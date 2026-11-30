@@ -12,18 +12,24 @@
  *   build      --ua=<xml> --ru=<xml> --prod-config=<config.php> --dev-config=<config.php>
  *              --root=<site root that receives the images> --out=<dir>
  *              [--overrides=<json>] [--id-start=7812001]
+ *              [--only=<code,code,...>] [--recycled=<code,code,...>]
  *              Reads both DBs (read-only), downloads images into --root, writes
  *              <out>/payload.json, <out>/files.json and <out>/preview.csv. No DB writes.
+ *              --only restricts the run to the listed supplier codes.
+ *              --recycled lists codes the supplier reused for a different product: their
+ *              only cards on both sites are unhooked (1INT-/1-INT-), so a new card is built
+ *              for them anyway. A hooked card still blocks. Each must also be in --only.
  *
  *   sync-files --manifest=<out>/files.json --from=<root> --to=<root> [--dry-run]
  *              Copies the downloaded images to another site root. Never overwrites a
  *              different file; aborts on any content conflict before copying anything.
  *
  *   apply      --config=<config.php> --payload=<json> --journal=<json>
- *              [--assign-sku] [--dry-run]
+ *              [--assign-sku] [--recycled=<code,code,...>] [--dry-run]
  *              Inserts the products in one transaction. --assign-sku allocates the
  *              internal sku from this DB at apply time (use on prod) and writes
- *              <payload>.applied.json with the final values.
+ *              <payload>.applied.json with the final values. --recycled must repeat the
+ *              build list; it lets an unhooked card with the same code exist.
  *
  *   rollback   --config=<config.php> --journal=<json> [--dry-run]
  *              Deletes exactly what apply inserted, using the journal.
@@ -192,10 +198,16 @@ function write_file($abs, $blob) {
  * Store a photo at its mirrored path. An existing file is kept as is (same path
  * means the same supplier file). Returns the relative path or null on failure.
  */
-function fetch_product_image($url, $root, &$files, &$warn) {
+function fetch_product_image($url, $root, &$files, &$warn, $verify = false) {
     $rel = product_image_rel($url);
     if ($rel === null) { $warn[] = "not a supplier image url: $url"; return null; }
     $abs = "$root/image/$rel";
+    if (is_file($abs) && $verify) {
+        // recycled code: the file on disk may show the old product, so do not trust the path
+        $blob = http_get($url);
+        if ($blob === null || !is_image_blob($blob)) { $warn[] = "download failed: $url"; return null; }
+        if (md5($blob) !== md5_file($abs)) fail("$abs exists with different content than $url (recycled code), resolve by hand");
+    }
     if (!is_file($abs)) {
         $blob = http_get($url);
         if ($blob === null || !is_image_blob($blob)) { $warn[] = "download failed: $url"; return null; }
@@ -257,6 +269,26 @@ function linked_skus($m) {
     }
     return $have;
 }
+/** Comma-separated code list option; empty array when the option is absent. */
+function code_list($o, $k) {
+    if (!isset($o[$k])) return array();
+    $l = array_values(array_unique(array_filter(array_map('trim', explode(',', need($o, $k))), 'strlen')));
+    if (!$l) fail("--$k is empty");
+    return $l;
+}
+/**
+ * Cards per supplier code, split into hooked (INT-x, or the code in model/mpn) and
+ * unhooked (1INT-x, 1-INT-x). Every token of a comma-separated upc is checked.
+ */
+function code_cards($m) {
+    $out = array();
+    foreach (rows($m, "SELECT product_id, upc, model, mpn FROM oc_product WHERE upc LIKE '%INT-%' OR model <> '' OR mpn <> ''") as $r) {
+        foreach (explode(',', $r['upc']) as $t)
+            if (preg_match('/^(1-?)?INT-(.+)$/i', trim($t), $mm)) $out[trim($mm[2])][$mm[1] === '' ? 'hooked' : 'unhooked'][] = (int)$r['product_id'];
+        foreach (array('model', 'mpn') as $f) if ($r[$f] !== '') $out[trim($r[$f])]['hooked'][] = (int)$r['product_id'];
+    }
+    return $out;
+}
 function category_votes($m, $feed) {
     $vote = array();
     foreach (rows($m, "SELECT p.upc, pc.category_id FROM oc_product p JOIN oc_product_to_category pc ON pc.product_id=p.product_id
@@ -305,10 +337,29 @@ function cmd_build($o) {
     $dev = db_connect(need($o, 'dev-config'), true);
     $have_p = linked_skus($prod);
     $have_d = linked_skus($dev);
+
+    $only = code_list($o, 'only');
+    $recycled = code_list($o, 'recycled');
+    foreach (array_merge($only, $recycled) as $s) if (!isset($ua[$s])) fail("$s is not in the feed");
+    if ($recycled && array_diff($recycled, $only)) fail('every --recycled code must also be listed in --only');
+    $recycled_from = array();
+    if ($recycled) {
+        $cards = array('prod' => code_cards($prod), 'dev' => code_cards($dev));
+        foreach ($recycled as $s) foreach ($cards as $env => $c) {
+            if (!empty($c[$s]['hooked'])) fail("--recycled: $s has a hooked card on $env: " . implode(',', $c[$s]['hooked']));
+            if (empty($c[$s]['unhooked'])) fail("--recycled: $s has no unhooked card on $env");
+        }
+        foreach ($recycled as $s) $recycled_from[$s] = $cards['prod'][$s]['unhooked'];
+    }
+
     $missing = array();
-    foreach ($ua as $sku => $f) if (!isset($have_p[$sku]) && !isset($have_d[$sku])) $missing[] = $sku;
+    foreach ($ua as $sku => $f) {
+        if ($only && !in_array($sku, $only, true)) continue;
+        if ((!isset($have_p[$sku]) && !isset($have_d[$sku])) || isset($recycled_from[$sku])) $missing[] = $sku;
+    }
+    if ($only && array_diff($only, $missing)) fail('--only: already on a site: ' . implode(',', array_diff($only, $missing)));
     sort($missing, SORT_STRING);
-    say('feed=' . count($ua) . ' missing on both sites=' . count($missing));
+    say('feed=' . count($ua) . ' missing on both sites=' . count($missing) . ($only ? ' (--only)' : '') . ($recycled ? ' recycled=' . count($recycled) : ''));
 
     $vote = category_votes($prod, $ua);
     $cn_p = category_names($prod);
@@ -360,7 +411,7 @@ function cmd_build($o) {
 
         // images: first picture is the main image, the rest go to the gallery
         $imgs = array();
-        foreach ($f['pics'] as $u) { $rel = fetch_product_image($u, $root, $files, $warn); if ($rel !== null) $imgs[] = $rel; }
+        foreach ($f['pics'] as $u) { $rel = fetch_product_image($u, $root, $files, $warn, isset($recycled_from[$sku])); if ($rel !== null) $imgs[] = $rel; }
         $imgs = array_values(array_unique($imgs));
         if (!$imgs) $flags[] = 'images: NONE';
 
@@ -386,6 +437,8 @@ function cmd_build($o) {
             if ($k !== $base) $flags[] = "seo keyword ($lang): suffixed";
             $kw[$k] = true; $keys[$lang] = $k;
         }
+
+        if (isset($recycled_from[$sku])) $flags[] = 'recycled code: unhooked card ' . implode(',', $recycled_from[$sku]) . ' kept';
 
         $price = round($f['price'] / RATE, 4);
         $products[] = array(
@@ -471,7 +524,17 @@ function cmd_apply($o) {
 
     $ids = array_column($P['products'], 'product_id');
     $upcs = array_column($P['products'], 'upc');
+    $recycled = code_list($o, 'recycled');
+    foreach ($recycled as $s) if (!in_array($s, array_column($P['products'], 'supplier_sku'), true)) fail("--recycled: $s is not in the payload");
     $created = array();
+    if (isset($o['assign-sku'])) {
+        // LOCK TABLES commits an open transaction, so take the sku before the transaction starts
+        q($m, 'LOCK TABLES oc_product WRITE');
+        $next = numeric_sku_max($m) + 1;
+        q($m, 'UNLOCK TABLES');
+        foreach ($P['products'] as $i => $p) $P['products'][$i]['sku'] = (string)$next++;
+        say('sku assigned from ' . $P['products'][0]['sku'] . ' to ' . end($P['products'])['sku']);
+    }
     q($m, 'START TRANSACTION');
     try {
         // guards
@@ -479,19 +542,21 @@ function cmd_apply($o) {
         if ($busy) throw new RuntimeException('product_id already used: ' . implode(',', array_column($busy, 'product_id')));
         foreach ($P['products'] as $p) {
             $s = $p['supplier_sku'];
-            $hit = rows($m, "SELECT product_id, upc FROM oc_product WHERE upc IN (" . e($m, "INT-$s") . ',' . e($m, "1INT-$s") . ',' . e($m, "1-INT-$s") . ") OR FIND_IN_SET(" . e($m, "INT-$s") . ", REPLACE(upc, ' ', ''))");
-            if ($hit) throw new RuntimeException("$s already on this site as product_id " . $hit[0]['product_id']);
+            // every token of a comma-separated upc counts
+            $hooked = array(); $unhooked = array();
+            foreach (rows($m, 'SELECT product_id, upc FROM oc_product WHERE upc LIKE ' . e($m, "%INT-$s%")) as $r)
+                foreach (explode(',', $r['upc']) as $t) {
+                    $t = str_replace(' ', '', $t);
+                    if (strcasecmp($t, "INT-$s") === 0) $hooked[] = $r['product_id'];
+                    elseif (strcasecmp($t, "1INT-$s") === 0 || strcasecmp($t, "1-INT-$s") === 0) $unhooked[] = $r['product_id'];
+                }
+            if ($hooked) throw new RuntimeException("$s already on this site as product_id " . $hooked[0]);
+            $is_recycled = in_array($s, $recycled, true);
+            if ($unhooked && !$is_recycled) throw new RuntimeException("$s already on this site as unhooked product_id " . $unhooked[0] . ' (pass --recycled if the supplier reused the code)');
+            if ($is_recycled && !$unhooked) throw new RuntimeException("--recycled: $s has no unhooked card on this site");
             foreach (array_unique(array($p['keyword_uk'], $p['keyword_ru'])) as $k)
                 if (rows($m, 'SELECT seo_url_id FROM oc_seo_url WHERE keyword=' . e($m, $k))) throw new RuntimeException("seo keyword taken: $k");
             if (!rows($m, 'SELECT category_id FROM oc_category WHERE status=1 AND category_id=' . (int)$p['category_id'])) throw new RuntimeException("category {$p['category_id']} missing/disabled");
-        }
-        if (isset($o['assign-sku'])) {
-            q($m, 'LOCK TABLES oc_product WRITE'); // not transactional; released right after reading
-            $next = numeric_sku_max($m) + 1;
-            q($m, 'UNLOCK TABLES');
-            q($m, 'START TRANSACTION');
-            foreach ($P['products'] as $i => $p) $P['products'][$i]['sku'] = (string)$next++;
-            say('sku assigned from ' . $P['products'][0]['sku'] . ' to ' . end($P['products'])['sku']);
         }
         foreach ($P['products'] as $p) {
             $pid = (int)$p['product_id'];
