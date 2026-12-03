@@ -185,6 +185,29 @@ drop images and the Dupont sentence, change only the parameter sentence, each re
 to match exactly once (`save/intertool_rt_20261130/make_desc.php`, donor pages saved next to it).
 Put such cards on the managers' list and replace the text once the supplier publishes its own.
 
+### Cards without sku / ru description (fixed 2026-12-03)
+
+An import on 2026-03-31 created 34 cards (7807698..7807731) with no sku, no ru description, no
+manufacturer and no specials. The admin product list only shows products that have a description
+in the admin language (ru), so managers could not find them while the uk storefront sold them.
+Five of them had an older twin under the same code (GS-0004, WT-0323, DT-1156, DT-1175, GS-0012).
+
+Fixed on both DBs with `scripts/intertool_fix_nosku.php` (build / translate / check-translation /
+apply / rollback), run data, journals and payload in `save/intertool_nosku_20261203/`, full dumps
+`save/ls_full_20261203_before_intertool_nosku.sql.gz` and
+`/var/www/radio-shop.com.ua/save/radioshop_full_20261203_before_intertool_nosku.sql.gz`.
+Decisions (Vadym): keep the new card; it takes the twin's sku, the twin gets status 0, upc
+`1INT-<code>`, sku `1<sku>`, its keywords become 301 redirects (a sound ru keyword of the twin
+moves to the card instead). Names get the "INTERTOOL <code>" tail in both languages. ru texts come
+from the ru feed; BX-1005..1010 are gone from the feed and got a Gemini translation of the site uk
+text, checked mechanically (tags, numbers, no uk letters) and read by hand.
+
+To find such cards again: `status=1 AND TRIM(sku)='' AND upc LIKE 'INT-%'` with no
+`language_id=2` row in `oc_product_description`.
+
+Gemini returns long HTML JSON-escaped twice (`<\/p>`, literal `\n`); the translate command decodes
+that layer. Always run `check-translation` before building.
+
 ## 9. Align dev from prod
 
 Copies upc, sku, quantity, price, status, stock_status_id and all specials of the prod INT group

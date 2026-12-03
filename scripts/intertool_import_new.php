@@ -725,13 +725,16 @@ function cmd_unhook($o) {
     } catch (Exception $ex) { q($m, 'ROLLBACK'); fail('rolled back: ' . $ex->getMessage()); }
 }
 
-$o = opts();
-switch ($o['_cmd']) {
-    case 'build': cmd_build($o); break;
-    case 'sync-files': cmd_sync_files($o); break;
-    case 'apply': cmd_apply($o); break;
-    case 'rollback': cmd_rollback($o); break;
-    case 'restore-names': cmd_restore_names($o); break;
-    case 'unhook': cmd_unhook($o); break;
-    default: fail('command: build | sync-files | apply | rollback | restore-names | unhook');
+// other scripts require this file for its helpers; dispatch only when run directly
+if (realpath($_SERVER['SCRIPT_FILENAME']) === __FILE__) {
+    $o = opts();
+    switch ($o['_cmd']) {
+        case 'build': cmd_build($o); break;
+        case 'sync-files': cmd_sync_files($o); break;
+        case 'apply': cmd_apply($o); break;
+        case 'rollback': cmd_rollback($o); break;
+        case 'restore-names': cmd_restore_names($o); break;
+        case 'unhook': cmd_unhook($o); break;
+        default: fail('command: build | sync-files | apply | rollback | restore-names | unhook');
+    }
 }

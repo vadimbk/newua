@@ -27,7 +27,7 @@
  *              writes payload.json, files.json, preview.csv, skipped.csv, translate_todo.json, warnings.txt. No DB writes.
  *
  *   translate  --todo=<translate_todo.json> --env=<.env with VERTEX_*> --overrides=<json>
- *              Asks gemini-3.1-pro-preview (location global) for the missing ru texts and merges them into overrides.json
+ *              Asks gemini-3.8-flash (location global) for the missing ru texts and merges them into overrides.json
  *              (existing keys are kept). Rebuild afterwards.
  *
  *   sync-files --manifest=<files.json> --from=<root> --to=<root> --created-log=<file> [--dry-run]
@@ -49,7 +49,7 @@ define('STOCK_STATUS_ID', 5);
 define('MANUFACTURER_ID', 832);
 define('IMG_PRODUCT_DIR', 'catalog/product/Toptul/files/products/');
 define('IMG_DESC_DIR', 'catalog/desc/HOEGERT/');
-define('GEMINI_MODEL', 'gemini-3.1-pro-preview');
+define('GEMINI_MODEL', 'gemini-3.8-flash');
 
 $TRANSLIT_DIR = dirname(__DIR__) . '/html/system/library/seo_url_generator/translit/';
 require $TRANSLIT_DIR . 'ukr.php';
