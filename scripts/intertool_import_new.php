@@ -99,6 +99,9 @@ function q($m, $sql) {
 }
 function rows($m, $sql) { return q($m, $sql)->fetch_all(MYSQLI_ASSOC); }
 function e($m, $v) { return "'" . $m->real_escape_string((string)$v) . "'"; }
+/** Text the admin edits in an <input value="...">: stored the way OpenCart's Request does it (htmlspecialchars ENT_COMPAT),
+ *  otherwise a raw " (inch sign) cuts the value at the next admin save. */
+function oc($s) { return htmlspecialchars((string)$s, ENT_COMPAT, 'UTF-8', false); }
 
 // ---------------------------------------------------------------- feed
 
@@ -502,12 +505,12 @@ function resolve_attribute($m, $a, &$created, $dry) {
     $key = $m->db_name . '|' . $a['name_uk'];
     if (isset($cache[$key])) return $cache[$key];
     $r = rows($m, "SELECT a.attribute_id FROM oc_attribute a JOIN oc_attribute_description d ON d.attribute_id=a.attribute_id AND d.language_id=" . LANG_UK . "
-                   WHERE a.attribute_group_id=" . ATTR_GROUP . " AND d.name=" . e($m, $a['name_uk']) . " ORDER BY a.attribute_id LIMIT 1");
+                   WHERE a.attribute_group_id=" . ATTR_GROUP . " AND d.name IN (" . e($m, $a['name_uk']) . ", " . e($m, oc($a['name_uk'])) . ") ORDER BY a.attribute_id LIMIT 1");
     if ($r) return $cache[$key] = (int)$r[0]['attribute_id'];
     if ($dry) { $created[] = array('attribute_id' => 0, 'name_uk' => $a['name_uk']); return $cache[$key] = 0; }
     q($m, "INSERT INTO oc_attribute SET attribute_group_id=" . ATTR_GROUP . ", sort_order=0");
     $aid = (int)$m->insert_id;
-    q($m, "INSERT INTO oc_attribute_description (attribute_id, language_id, name) VALUES ($aid, " . LANG_UK . ", " . e($m, $a['name_uk']) . "), ($aid, " . LANG_RU . ", " . e($m, $a['name_ru']) . ")");
+    q($m, "INSERT INTO oc_attribute_description (attribute_id, language_id, name) VALUES ($aid, " . LANG_UK . ", " . e($m, oc($a['name_uk'])) . "), ($aid, " . LANG_RU . ", " . e($m, oc($a['name_ru'])) . ")");
     $created[] = array('attribute_id' => $aid, 'name_uk' => $a['name_uk']);
     return $cache[$key] = $aid;
 }
@@ -567,10 +570,10 @@ function cmd_apply($o) {
                 date_added=NOW(), date_modified=NOW(), unixml_feed='', unixml_link='', viewed=0, oct_stickers=''");
             foreach (array(LANG_UK => 'uk', LANG_RU => 'ru') as $lang => $l) {
                 $name = $p["name_$l"]; $cat = $p["category_$l"];
-                q($m, "INSERT INTO oc_product_description SET product_id=$pid, language_id=$lang, name=" . e($m, $name) . ", featured='', fimage='', video1='',
+                q($m, "INSERT INTO oc_product_description SET product_id=$pid, language_id=$lang, name=" . e($m, oc($name)) . ", featured='', fimage='', video1='',
                     html_slick_listing='', html_product_right='', html_product_tab='', tab_title='', description=" . e($m, $p["description_$l"]) . ",
-                    tag=" . e($m, make_tags($name, $cat)) . ", meta_title=" . e($m, meta_title($name, $p['sku'], $lang)) . ",
-                    meta_description=" . e($m, meta_description($name, $cat, $lang)) . ", meta_keyword='', custom_alt='', custom_h1='', custom_h2='',
+                    tag=" . e($m, oc(make_tags($name, $cat))) . ", meta_title=" . e($m, oc(meta_title($name, $p['sku'], $lang))) . ",
+                    meta_description=" . e($m, oc(meta_description($name, $cat, $lang))) . ", meta_keyword='', custom_alt='', custom_h1='', custom_h2='',
                     custom_imgtitle='', custom_title='', default_meta=0");
                 q($m, "INSERT INTO oc_seo_url SET store_id=0, language_id=$lang, query='product_id=$pid', keyword=" . e($m, $p["keyword_$l"]));
             }
@@ -682,11 +685,11 @@ function cmd_restore_names($o) {
                 FROM oc_product p JOIN oc_product_description d ON d.product_id=p.product_id AND d.language_id=$lang WHERE p.product_id=$pid FOR UPDATE");
             if (!$cur) throw new RuntimeException("product $pid lang $lang not found");
             $c = $cur[0];
-            if ($c['name'] !== $d['expect_name']) throw new RuntimeException("product $pid lang $lang: name is '{$c['name']}', expected '{$d['expect_name']}'");
+            if ($c['name'] !== $d['expect_name'] && $c['name'] !== oc($d['expect_name'])) throw new RuntimeException("product $pid lang $lang: name is '{$c['name']}', expected '{$d['expect_name']}'");
             $sku = preg_replace('/\s+/', '', $c['sku']);
             $name = $d['name'];
-            q($m, "UPDATE oc_product_description SET name=" . e($m, $name) . ", meta_title=" . e($m, meta_title($name, $sku, $lang)) . ",
-                meta_description=" . e($m, meta_description($name, (string)$c['cat'], $lang)) . ", tag=" . e($m, make_tags($name, (string)$c['cat'])) . "
+            q($m, "UPDATE oc_product_description SET name=" . e($m, oc($name)) . ", meta_title=" . e($m, oc(meta_title($name, $sku, $lang))) . ",
+                meta_description=" . e($m, oc(meta_description($name, (string)$c['cat'], $lang))) . ", tag=" . e($m, oc(make_tags($name, (string)$c['cat']))) . "
                 WHERE product_id=$pid AND language_id=$lang");
             if ($m->affected_rows != 1) throw new RuntimeException("product $pid lang $lang: update affected {$m->affected_rows} rows");
             $before[] = array('product_id' => $pid, 'language_id' => $lang, 'name' => $c['name'], 'meta_title' => $c['meta_title'], 'meta_description' => $c['meta_description'], 'tag' => $c['tag']);
