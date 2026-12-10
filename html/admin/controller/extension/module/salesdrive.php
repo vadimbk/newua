@@ -395,7 +395,7 @@ class ControllerExtensionModuleSalesdrive extends Controller
         }
 
         if ($this->salesdriveLibrary->hasErrors()) {
-            $this->session->data['error'] = $this->salesdriveLibrary->getErrors();
+            $this->session->data['error'] = implode('; ', $this->salesdriveLibrary->getErrors());
         } else {
             $this->session->data['success'] = 'Товары успешно синхронизированы!';
         }
