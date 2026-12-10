@@ -4,6 +4,7 @@
  * Only touches attributes listed in the journal whose UK name still equals the RU name.
  * Usage: php scripts/gi_attr_uk.php <config.php> <import journal.json> scripts/gi_attr_uk.json [--dry-run]
  */
+require_once __DIR__ . '/lib/import_common.php';
 if ($argc < 4) { fwrite(STDERR, "usage: config journal map [--dry-run]\n"); exit(2); }
 $cfg = file_get_contents($argv[1]);
 $get = function ($k) use ($cfg) { if (!preg_match("/define\('$k',\s*'([^']*)'\)/", $cfg, $m)) { fwrite(STDERR, "no $k\n"); exit(2); } return $m[1]; };
@@ -21,9 +22,9 @@ foreach ($journal['created_attributes'] as $a) {
     if (!isset($map[$ru])) { $skip[] = "$id no translation: $ru"; continue; }
     $r = $db->query("SELECT language_id, name FROM oc_attribute_description WHERE attribute_id=$id")->fetch_all(MYSQLI_ASSOC);
     $names = array_column($r, 'name', 'language_id');
-    if (!isset($names[2], $names[3]) || $names[2] !== $ru) { $skip[] = "$id not as journaled"; continue; }
-    if ($names[3] !== $ru) { $skip[] = "$id UK already set: {$names[3]}"; continue; }
-    $db->query("UPDATE oc_attribute_description SET name='" . $db->real_escape_string($map[$ru]) . "' WHERE attribute_id=$id AND language_id=3");
+    if (!isset($names[2], $names[3]) || $names[2] !== $ru && $names[2] !== oc_fit($ru, 64)) { $skip[] = "$id not as journaled"; continue; }
+    if ($names[3] !== $names[2]) { $skip[] = "$id UK already set: {$names[3]}"; continue; }
+    $db->query("UPDATE oc_attribute_description SET name='" . $db->real_escape_string(oc_fit($map[$ru], 64)) . "' WHERE attribute_id=$id AND language_id=3");
     $done++;
 }
 echo 'DB=' . $get('DB_DATABASE') . " translated=$done skipped=" . count($skip) . "\n";

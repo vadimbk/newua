@@ -20,55 +20,12 @@
  *
  * Run with lsphp74.
  */
-
-function fail($msg) { fwrite(STDERR, "ERROR: $msg\n"); exit(1); }
-function say($msg) { echo $msg, "\n"; }
-
-function opts() {
-    global $argv;
-    $o = array('_cmd' => isset($argv[1]) ? $argv[1] : '');
-    foreach (array_slice($argv, 2) as $a) {
-        if (preg_match('/^--([a-z-]+)(?:=(.*))?$/', $a, $m)) $o[$m[1]] = isset($m[2]) ? $m[2] : true;
-        else fail("bad argument: $a");
-    }
-    return $o;
-}
-function need($o, $k) { if (!isset($o[$k]) || $o[$k] === true || $o[$k] === '') fail("--$k is required"); return $o[$k]; }
-
-function db_connect($config) {
-    $src = file_get_contents($config);
-    $c = array();
-    foreach (array('DB_HOSTNAME', 'DB_USERNAME', 'DB_PASSWORD', 'DB_DATABASE', 'DB_PORT', 'DB_PREFIX') as $k) {
-        if (!preg_match("/define\\(\\s*'$k'\\s*,\\s*'?([^')]*)'?\\s*\\)/", $src, $m)) fail("$k not found in $config");
-        $c[$k] = $m[1];
-    }
-    if ($c['DB_PREFIX'] !== 'oc_') fail('unexpected DB_PREFIX');
-    $m = new mysqli($c['DB_HOSTNAME'], $c['DB_USERNAME'], $c['DB_PASSWORD'], $c['DB_DATABASE'], (int)$c['DB_PORT']);
-    if ($m->connect_errno) fail('DB connect: ' . $m->connect_error);
-    $m->set_charset('utf8mb4');
-    $m->db_name = $c['DB_DATABASE'];
-    return $m;
-}
-function q($m, $sql) {
-    $r = $m->query($sql);
-    if ($r === false) throw new RuntimeException($m->error . ' | ' . mb_substr($sql, 0, 300));
-    return $r;
-}
-function rows($m, $sql) { return q($m, $sql)->fetch_all(MYSQLI_ASSOC); }
-function e($m, $v) { return "'" . $m->real_escape_string((string)$v) . "'"; }
-function oc($s) { return htmlspecialchars((string)$s, ENT_COMPAT, 'UTF-8', false); }
+require_once __DIR__ . '/lib/import_common.php';
 
 const PD_FIELDS = array('name' => 255, 'meta_title' => 255, 'tag' => 0);
 
-/** Encoded value for a field. meta_title is a varchar(255) that is usually full already: its tail is cut so the
- *  encoded form fits (same as the column would do). name overflow aborts the run. */
-function enc($field, $raw) {
-    $out = oc($raw);
-    if ($field !== 'meta_title' || mb_strlen($out) <= 255) return $out;
-    $s = $raw;
-    while (mb_strlen(oc($s)) > 255) $s = mb_substr($s, 0, -1);
-    return oc(rtrim($s));
-}
+/** meta_title is trimmed to fit its column; name overflow aborts the run. */
+function enc($field, $raw) { return $field === 'meta_title' ? oc_fit($raw, 255) : oc($raw); }
 
 /** Update one cell, checking the old value inside the WHERE so a concurrent change aborts the run. */
 function set_cell($m, $table, $key, $field, $before, $after, &$journal) {

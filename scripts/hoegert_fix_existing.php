@@ -24,6 +24,7 @@
  *   rollback --config=<config.php> --journal=<json> [--dry-run]
  *            Restores upc, quantity, price; aborts when a card changed its upc since apply.
  */
+require_once __DIR__ . '/lib/import_common.php';
 
 error_reporting(E_ALL);
 ini_set('memory_limit', '1024M');
@@ -33,41 +34,6 @@ define('UPC_PREFIX', 'BOC-');
 define('RATE', 45.0);
 define('MANUFACTURER_ID', 832);
 define('LANG_UK', 3);
-
-function fail($msg) { fwrite(STDERR, "ERROR: $msg\n"); exit(1); }
-function say($msg) { echo $msg, "\n"; }
-function opts() {
-    global $argv;
-    $o = array('_cmd' => isset($argv[1]) ? $argv[1] : '');
-    foreach (array_slice($argv, 2) as $a) {
-        if (preg_match('/^--([a-z-]+)(?:=(.*))?$/', $a, $m)) $o[$m[1]] = isset($m[2]) ? $m[2] : true;
-        else fail("bad argument: $a");
-    }
-    return $o;
-}
-function need($o, $k) { if (!isset($o[$k]) || $o[$k] === true || $o[$k] === '') fail("--$k is required"); return $o[$k]; }
-function db_connect($config, $read_only) {
-    $src = file_get_contents($config);
-    $c = array();
-    foreach (array('DB_HOSTNAME', 'DB_USERNAME', 'DB_PASSWORD', 'DB_DATABASE', 'DB_PORT', 'DB_PREFIX') as $k) {
-        if (!preg_match("/define\\(\\s*'$k'\\s*,\\s*'?([^')]*)'?\\s*\\)/", $src, $m)) fail("$k not found in $config");
-        $c[$k] = $m[1];
-    }
-    if ($c['DB_PREFIX'] !== 'oc_') fail('unexpected DB_PREFIX');
-    $m = new mysqli($c['DB_HOSTNAME'], $c['DB_USERNAME'], $c['DB_PASSWORD'], $c['DB_DATABASE'], (int)$c['DB_PORT']);
-    if ($m->connect_errno) fail('DB connect: ' . $m->connect_error);
-    $m->set_charset('utf8mb4');
-    if ($read_only) q($m, 'SET SESSION TRANSACTION READ ONLY');
-    $m->db_name = $c['DB_DATABASE'];
-    return $m;
-}
-function q($m, $sql) {
-    $r = $m->query($sql);
-    if ($r === false) throw new RuntimeException($m->error . ' | ' . mb_substr($sql, 0, 300));
-    return $r;
-}
-function rows($m, $sql) { return q($m, $sql)->fetch_all(MYSQLI_ASSOC); }
-function e($m, $v) { return "'" . $m->real_escape_string((string)$v) . "'"; }
 
 function dec($s) { for ($i = 0; $i < 3; $i++) $s = html_entity_decode($s, ENT_QUOTES | ENT_HTML5, 'UTF-8'); return trim(preg_replace('/\s+/u', ' ', $s)); }
 /** Article in the last bracket of a name; eopt names sometimes carry '((CODE)'. */

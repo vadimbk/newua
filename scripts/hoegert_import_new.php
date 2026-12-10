@@ -35,6 +35,7 @@
  *   apply      --config=<config.php> --payload=<json> --journal=<json> [--assign-sku] [--dry-run]
  *   rollback   --config=<config.php> --journal=<json> [--dry-run]
  */
+require_once __DIR__ . '/lib/import_common.php';
 
 error_reporting(E_ALL);
 ini_set('memory_limit', '3072M');
@@ -54,45 +55,6 @@ define('GEMINI_MODEL', 'gemini-3.8-flash');
 $TRANSLIT_DIR = dirname(__DIR__) . '/html/system/library/seo_url_generator/translit/';
 require $TRANSLIT_DIR . 'ukr.php';
 require $TRANSLIT_DIR . 'rus.php';
-
-function fail($msg) { fwrite(STDERR, "ERROR: $msg\n"); exit(1); }
-function say($msg) { echo $msg, "\n"; }
-function opts() {
-    global $argv;
-    $o = array('_cmd' => isset($argv[1]) ? $argv[1] : '');
-    foreach (array_slice($argv, 2) as $a) {
-        if (preg_match('/^--([a-z-]+)(?:=(.*))?$/', $a, $m)) $o[$m[1]] = isset($m[2]) ? $m[2] : true;
-        else fail("bad argument: $a");
-    }
-    return $o;
-}
-function need($o, $k) { if (!isset($o[$k]) || $o[$k] === true || $o[$k] === '') fail("--$k is required"); return $o[$k]; }
-
-function db_connect($config, $read_only) {
-    $src = file_get_contents($config);
-    $c = array();
-    foreach (array('DB_HOSTNAME', 'DB_USERNAME', 'DB_PASSWORD', 'DB_DATABASE', 'DB_PORT', 'DB_PREFIX') as $k) {
-        if (!preg_match("/define\\(\\s*'$k'\\s*,\\s*'?([^')]*)'?\\s*\\)/", $src, $m)) fail("$k not found in $config");
-        $c[$k] = $m[1];
-    }
-    if ($c['DB_PREFIX'] !== 'oc_') fail('unexpected DB_PREFIX');
-    $m = new mysqli($c['DB_HOSTNAME'], $c['DB_USERNAME'], $c['DB_PASSWORD'], $c['DB_DATABASE'], (int)$c['DB_PORT']);
-    if ($m->connect_errno) fail('DB connect: ' . $m->connect_error);
-    $m->set_charset('utf8mb4');
-    if ($read_only) q($m, 'SET SESSION TRANSACTION READ ONLY');
-    $m->db_name = $c['DB_DATABASE'];
-    return $m;
-}
-function q($m, $sql) {
-    $r = $m->query($sql);
-    if ($r === false) throw new RuntimeException($m->error . ' | ' . mb_substr($sql, 0, 300));
-    return $r;
-}
-function rows($m, $sql) { return q($m, $sql)->fetch_all(MYSQLI_ASSOC); }
-function e($m, $v) { return "'" . $m->real_escape_string((string)$v) . "'"; }
-/** Text the admin edits in an <input value="...">: stored the way OpenCart's Request does it (htmlspecialchars ENT_COMPAT),
- *  otherwise a raw " (inch sign) cuts the value at the next admin save. */
-function oc($s) { return htmlspecialchars((string)$s, ENT_COMPAT, 'UTF-8', false); }
 
 // ---------------------------------------------------------------- text helpers
 
@@ -332,7 +294,7 @@ function card_attributes($m, $pid) {
     foreach (rows($m, "SELECT pa.attribute_id, pa.language_id, pa.text, d.name FROM oc_product_attribute pa
                        JOIN oc_attribute_description d ON d.attribute_id=pa.attribute_id AND d.language_id=" . LANG_UK . "
                        WHERE pa.product_id=" . (int)$pid . " ORDER BY pa.attribute_id") as $r) {
-        $out[$r['attribute_id']]['name_uk'] = $r['name'];
+        $out[$r['attribute_id']]['name_uk'] = oc_plain($r['name']);
         $out[$r['attribute_id']][$r['language_id'] == LANG_UK ? 'text_uk' : 'text_ru'] = $r['text'];
     }
     return $out;
@@ -344,8 +306,8 @@ function attributes_by_uk($m) {
                        FROM oc_attribute a JOIN oc_attribute_description u ON u.attribute_id=a.attribute_id AND u.language_id=" . LANG_UK . "
                        LEFT JOIN oc_attribute_description r ON r.attribute_id=a.attribute_id AND r.language_id=" . LANG_RU . "
                        WHERE a.attribute_group_id=" . ATTR_GROUP . " ORDER BY used DESC, a.attribute_id") as $r) {
-        $k = mb_strtolower(ws($r['uk']));
-        if (!isset($out[$k])) $out[$k] = array('id' => (int)$r['attribute_id'], 'ru' => (string)$r['ru']);
+        $k = mb_strtolower(ws(oc_plain($r['uk']))); // the feed name is plain text
+        if (!isset($out[$k])) $out[$k] = array('id' => (int)$r['attribute_id'], 'ru' => oc_plain($r['ru']));
     }
     return $out;
 }
@@ -357,7 +319,7 @@ function value_dictionary($m) {
                        JOIN oc_attribute a ON a.attribute_id=u.attribute_id AND a.attribute_group_id=" . ATTR_GROUP . "
                        JOIN oc_attribute_description d ON d.attribute_id=u.attribute_id AND d.language_id=" . LANG_UK . "
                        WHERE u.language_id=" . LANG_UK . " AND u.text<>'' AND r.text<>'' GROUP BY 1,2,3 ORDER BY c DESC") as $r) {
-        $k = ws($r['n']) . '|' . ws($r['uk']);
+        $k = ws(oc_plain($r['n'])) . '|' . ws(oc_plain($r['uk']));
         if (!isset($cnt[$k])) $cnt[$k] = $r['ru'];
     }
     return $cnt;
@@ -752,19 +714,19 @@ function resolve_attribute($m, $a, &$created, $dry) {
     if (isset($cache[$key])) return $cache[$key];
     $r = rows($m, "SELECT a.attribute_id, (SELECT COUNT(*) FROM oc_product_attribute pa WHERE pa.attribute_id=a.attribute_id) used
                    FROM oc_attribute a JOIN oc_attribute_description d ON d.attribute_id=a.attribute_id AND d.language_id=" . LANG_UK . "
-                   WHERE a.attribute_group_id=" . ATTR_GROUP . " AND d.name IN (" . e($m, $a['name_uk']) . ", " . e($m, oc($a['name_uk'])) . ") ORDER BY used DESC, a.attribute_id LIMIT 1");
+                   WHERE a.attribute_group_id=" . ATTR_GROUP . " AND d.name IN (" . e($m, $a['name_uk']) . ", " . e($m, oc_fit($a['name_uk'], 64)) . ") ORDER BY used DESC, a.attribute_id LIMIT 1");
     if ($r) return $cache[$key] = (int)$r[0]['attribute_id'];
     // the existing UK name may carry a typo ("Масимальний діаметр ..."): fall back to the RU name
     if ($a['name_ru'] !== '') {
         $r = rows($m, "SELECT a.attribute_id, (SELECT COUNT(*) FROM oc_product_attribute pa WHERE pa.attribute_id=a.attribute_id) used
                        FROM oc_attribute a JOIN oc_attribute_description d ON d.attribute_id=a.attribute_id AND d.language_id=" . LANG_RU . "
-                       WHERE a.attribute_group_id=" . ATTR_GROUP . " AND d.name IN (" . e($m, $a['name_ru']) . ", " . e($m, oc($a['name_ru'])) . ") ORDER BY used DESC, a.attribute_id LIMIT 1");
+                       WHERE a.attribute_group_id=" . ATTR_GROUP . " AND d.name IN (" . e($m, $a['name_ru']) . ", " . e($m, oc_fit($a['name_ru'], 64)) . ") ORDER BY used DESC, a.attribute_id LIMIT 1");
         if ($r) return $cache[$key] = (int)$r[0]['attribute_id'];
     }
     if ($dry) { $created[] = array('attribute_id' => 0, 'name_uk' => $a['name_uk']); return $cache[$key] = 0; }
     q($m, "INSERT INTO oc_attribute SET attribute_group_id=" . ATTR_GROUP . ", sort_order=0");
     $aid = (int)$m->insert_id;
-    q($m, "INSERT INTO oc_attribute_description (attribute_id, language_id, name) VALUES ($aid, " . LANG_UK . ", " . e($m, oc($a['name_uk'])) . "), ($aid, " . LANG_RU . ", " . e($m, oc($a['name_ru'])) . ")");
+    q($m, "INSERT INTO oc_attribute_description (attribute_id, language_id, name) VALUES ($aid, " . LANG_UK . ", " . e($m, oc_fit($a['name_uk'], 64)) . "), ($aid, " . LANG_RU . ", " . e($m, oc_fit($a['name_ru'], 64)) . ")");
     $created[] = array('attribute_id' => $aid, 'name_uk' => $a['name_uk'], 'name_ru' => $a['name_ru']);
     return $cache[$key] = $aid;
 }
@@ -815,9 +777,9 @@ function cmd_apply($o) {
                 date_added=NOW(), date_modified=NOW(), unixml_feed='', unixml_link='', viewed=0, oct_stickers=''");
             foreach (array(LANG_UK => 'uk', LANG_RU => 'ru') as $lang => $l) {
                 $name = $p["name_$l"];
-                q($m, "INSERT INTO oc_product_description SET product_id=$pid, language_id=$lang, name=" . e($m, oc($name)) . ", featured='', fimage='', video1='',
+                q($m, "INSERT INTO oc_product_description SET product_id=$pid, language_id=$lang, name=" . e($m, oc_fit($name, 255)) . ", featured='', fimage='', video1='',
                     html_slick_listing='', html_product_right='', html_product_tab='', tab_title='', description=" . e($m, $p["description_$l"]) . ",
-                    tag='', meta_title=" . e($m, oc(meta_title($name, $lang))) . ", meta_description=" . e($m, oc(meta_description($name, $p["category_$l"], $lang))) . ",
+                    tag='', meta_title=" . e($m, oc_fit(meta_title($name, $lang), 255)) . ", meta_description=" . e($m, oc_fit(meta_description($name, $p["category_$l"], $lang), 255)) . ",
                     meta_keyword='', custom_alt='', custom_h1='', custom_h2='', custom_imgtitle='', custom_title='', default_meta=0");
                 q($m, "INSERT INTO oc_seo_url SET store_id=0, language_id=$lang, query='product_id=$pid', keyword=" . e($m, $p["keyword_$l"]));
             }
@@ -848,6 +810,7 @@ function cmd_apply($o) {
         if ($chk['p'] != $n || $chk['d'] != 2 * $n || $chk['s'] != 2 * $n || $chk['c'] != $n || $chk['st'] != $n || $chk['l'] != $n)
             throw new RuntimeException('verification counts do not match');
         if ($created) say('new attributes: ' . implode(' | ', array_column($created, 'name_uk')));
+        verify_import_text($m, $ids, array_column($created, 'attribute_id'));
         if ($dry) { q($m, 'ROLLBACK'); say('dry run: rolled back'); return; }
         $journal = array('db' => $m->db_name, 'applied' => date('c'), 'product_ids' => $ids, 'created_attributes' => $created, 'payload' => $payload_file);
         if (file_put_contents($journal_file, json_encode($journal, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE)) === false) throw new RuntimeException('cannot write journal');

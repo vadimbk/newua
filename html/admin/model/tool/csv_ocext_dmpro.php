@@ -16201,7 +16201,9 @@ $this->setLogDataRow($log_write_row,$log_data);
                 
                 $sql .= " AND a.".$table."_group_id = '" . $group_id . "'";
                 
-                $sql .= " AND ad.name = '" . $this->db->escape($name) . "'";
+                $name_db = $table == 'attribute' ? $this->encodeAdminText($name, 64) : $name;
+                // stored raw or encoded: match both, the exact one first
+                $sql .= " AND ad.name IN ('" . $this->db->escape($name) . "', '" . $this->db->escape($name_db) . "') ORDER BY ad.name = '" . $this->db->escape($name) . "' DESC";
                 
                 $query = $this->db->query($sql);
                 
@@ -16211,7 +16213,7 @@ $this->setLogDataRow($log_write_row,$log_data);
                     
                     $id_result = $this->db->getLastId();
                     
-                    $this->db->query("INSERT INTO `" . DB_PREFIX . $table . "_description` SET name = '".$this->db->escape($name)."', language_id = '" . (int)$language_id . "', ".$table."_id = '" . (int)$id_result . "' ");
+                    $this->db->query("INSERT INTO `" . DB_PREFIX . $table . "_description` SET name = '".$this->db->escape($name_db)."', language_id = '" . (int)$language_id . "', ".$table."_id = '" . (int)$id_result . "' ");
                     
                 }else{
                     
@@ -17396,6 +17398,31 @@ $this->setLogDataRow($log_write_row,$log_data);
         
     }
     
+    /**
+     * Product name, meta_title and tag and the attribute name are edited in <input value="...">. Store them the way
+     * OpenCart's Request does (htmlspecialchars ENT_COMPAT), otherwise a raw " cuts the value at the next admin save.
+     */
+    private function encodeAdminText($value, $max_length = 0) {
+        $encoded = htmlspecialchars((string)$value, ENT_COMPAT, 'UTF-8', false);
+        if($max_length && mb_strlen($encoded, 'UTF-8') > $max_length && mb_strlen((string)$value, 'UTF-8') <= $max_length){
+            // only the encoding made it too long: shorten the plain text, never split an entity
+            $plain = html_entity_decode((string)$value, ENT_QUOTES, 'UTF-8');
+            do{
+                $plain = mb_substr($plain, 0, -1, 'UTF-8');
+                $encoded = htmlspecialchars(rtrim($plain), ENT_COMPAT, 'UTF-8', false);
+            }while(mb_strlen($encoded, 'UTF-8') > $max_length);
+        }
+        return $encoded;
+    }
+
+    private function encodeDescriptionColumn($table, $column, $data) {
+        $columns = array('name' => 255, 'meta_title' => 255, 'tag' => 0);
+        if($table == 'product_description' && isset($columns[$column]) && is_string($data)){
+            return $this->encodeAdminText($data, $columns[$column]);
+        }
+        return $data;
+    }
+
     public function updateDataToDescriptionTable($table,$new_data,$language_id,$id_name,$id,$seo_url_generator=0,$delete_data=FALSE){
         
         $result = 0;
@@ -17416,7 +17443,7 @@ $this->setLogDataRow($log_write_row,$log_data);
                         
                     }else{
                         
-                        $set[$column] = " `".$column."` = '".$this->db->escape($data)."' ";
+                        $set[$column] = " `".$column."` = '".$this->db->escape($this->encodeDescriptionColumn($table,$column,$data))."' ";
                         
                     }
                     
@@ -17492,7 +17519,7 @@ $this->setLogDataRow($log_write_row,$log_data);
                 
                 if($column!='language_id' && $column!=$id_name){
                     
-                    $set[] = " `".$column."` = '".$this->db->escape($data)."' ";
+                    $set[] = " `".$column."` = '".$this->db->escape($this->encodeDescriptionColumn($table,$column,$data))."' ";
                     
                 }
                 
