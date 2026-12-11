@@ -26,7 +26,23 @@ class ControllerExtensionModuleSalesdrive extends Controller
 			return;
 		}
 
+		$this->pushOrder((int)$order_id);
+	}
+
+	// Builds the /handler/ payload. On the checkout request the referer and the utm cookies belong to the buyer,
+	// that is why pushOrder() stores the payload and every retry resends it unchanged.
+	private function buildOrderData($order_id) {
+		$this->load->model('account/order');
+		$this->load->model('checkout/order');
+		$this->load->model('catalog/product');
+
+			$data['position'] = isset($setting['position']) ? $setting['position'] : '';
+			
+
 		$order = $this->model_checkout_order->getOrder($order_id);
+		if (!$order) {
+			return array();
+		}
 		$order_products = $this->model_account_order->getOrderProducts($order_id);
 		$order_totals = $this->model_account_order->getOrderTotals($order_id);
 		$order_custom_field = $order['custom_field'];
@@ -466,10 +482,207 @@ class ControllerExtensionModuleSalesdrive extends Controller
 		}
 	
 
-		$this->load->library('salesdrive');
-		$salesdrive = new Salesdrive($this->config->get('module_salesdrive_domain'), $this->config->get('module_salesdrive_key'));
+		return $data;
+	}
 
-		$salesdrive->addOrder($data);
+	// ---- Order queue: oc_salesdrive_order ----
+	// SalesDrive creates a NEW order on every /handler/ call, and an HTTP 500 or a timeout does not prove that
+	// nothing was created. So: one atomic claim per push, a lookup by externalId before every repeated send,
+	// a limited number of attempts, and one e-mail to the store when the site gives up.
+
+	// Minutes to wait after failed attempt N (index N-1). The last attempt is number count + 1.
+	private $retry_delays = array(1, 2, 5, 10, 20, 30);
+
+	private function maxAttempts() {
+		return count($this->retry_delays) + 1;
+	}
+
+	// Returns 'fresh' (never tried: nothing can exist in SalesDrive yet), 'retry' (an earlier attempt exists
+	// or a 'sending' claim went stale: look the order up first) or '' (already sent, given up, or being sent now).
+	private function claimOrder($order_id) {
+		$this->db->query("INSERT IGNORE INTO `" . DB_PREFIX . "salesdrive_order` (`order_id`, `status`, `attempts`, `created_at`, `updated_at`) VALUES ('" . (int)$order_id . "', 'pending', 0, NOW(), NOW())");
+
+		$this->db->query("UPDATE `" . DB_PREFIX . "salesdrive_order` SET `status` = 'sending', `updated_at` = NOW() WHERE `order_id` = '" . (int)$order_id . "' AND `status` = 'pending' AND `attempts` = 0");
+		if ($this->db->countAffected() > 0) {
+			return 'fresh';
+		}
+
+		$this->db->query("UPDATE `" . DB_PREFIX . "salesdrive_order` SET `status` = 'sending', `updated_at` = NOW() WHERE `order_id` = '" . (int)$order_id . "' AND (`status` IN ('pending', 'error') OR (`status` = 'sending' AND `updated_at` < NOW() - INTERVAL 5 MINUTE))");
+		if ($this->db->countAffected() > 0) {
+			return 'retry';
+		}
+
+		return '';
+	}
+
+	private function getQueueRow($order_id) {
+		$query = $this->db->query("SELECT * FROM `" . DB_PREFIX . "salesdrive_order` WHERE `order_id` = '" . (int)$order_id . "'");
+
+		return $query->row;
+	}
+
+	// Tests put a fake client into the registry under 'salesdrive_client'.
+	private function getClient() {
+		if ($this->registry->has('salesdrive_client')) {
+			return $this->registry->get('salesdrive_client');
+		}
+
+		$this->load->library('salesdrive');
+
+		return new Salesdrive($this->config->get('module_salesdrive_domain'), $this->config->get('module_salesdrive_key'));
+	}
+
+	private function pushOrder($order_id) {
+		$claim = $this->claimOrder($order_id);
+		if ($claim === '') {
+			return array('ok' => false, 'skipped' => true);
+		}
+
+		$client = $this->getClient();
+
+		if ($claim === 'retry') {
+			$existing = $client->findOrderIdByExternalId($order_id, (string)$this->config->get('salesdrive_queue_api_key'));
+			if ($existing === null) {
+				return $this->markResult($order_id, array('ok' => false, 'orderId' => null, 'error' => 'lookup by externalId failed, not sent'));
+			}
+			if ($existing > 0) {
+				return $this->markResult($order_id, array('ok' => true, 'orderId' => $existing, 'error' => ''));
+			}
+		}
+
+		$row = $this->getQueueRow($order_id);
+		$data = !empty($row['payload']) ? json_decode($row['payload'], true) : null;
+
+		if (!is_array($data)) {
+			$data = $this->buildOrderData($order_id);
+			if (!$data) {
+				return $this->markResult($order_id, array('ok' => false, 'orderId' => null, 'error' => 'order not found'));
+			}
+
+			$payload = json_encode($data, JSON_UNESCAPED_UNICODE);
+			if ($payload !== false) {
+				$this->db->query("UPDATE `" . DB_PREFIX . "salesdrive_order` SET `payload` = '" . $this->db->escape($payload) . "' WHERE `order_id` = '" . (int)$order_id . "'");
+			}
+		}
+
+		return $this->markResult($order_id, $client->addOrder($data));
+	}
+
+	private function markResult($order_id, $result) {
+		$row = $this->getQueueRow($order_id);
+		$attempts = ($row ? (int)$row['attempts'] : 0) + 1;
+		$error = isset($result['error']) ? (string)$result['error'] : '';
+
+		if (!empty($result['ok'])) {
+			$sd_order_id = !empty($result['orderId']) ? (int)$result['orderId'] : 0;
+			$this->db->query("UPDATE `" . DB_PREFIX . "salesdrive_order` SET `status` = 'sent', `sd_order_id` = " . ($sd_order_id ? $sd_order_id : 'NULL') . ", `attempts` = " . $attempts . ", `last_error` = '', `next_attempt_at` = NULL, `updated_at` = NOW() WHERE `order_id` = '" . (int)$order_id . "'");
+		} elseif ($attempts >= $this->maxAttempts()) {
+			$this->db->query("UPDATE `" . DB_PREFIX . "salesdrive_order` SET `status` = 'failed', `attempts` = " . $attempts . ", `last_error` = '" . $this->db->escape($error) . "', `next_attempt_at` = NULL, `updated_at` = NOW() WHERE `order_id` = '" . (int)$order_id . "'");
+			$this->sendFailureAlert($order_id, $attempts, $error);
+		} else {
+			$delay = $this->retry_delays[$attempts - 1];
+			$this->db->query("UPDATE `" . DB_PREFIX . "salesdrive_order` SET `status` = 'error', `attempts` = " . $attempts . ", `last_error` = '" . $this->db->escape($error) . "', `next_attempt_at` = NOW() + INTERVAL " . (int)$delay . " MINUTE, `updated_at` = NOW() WHERE `order_id` = '" . (int)$order_id . "'");
+		}
+
+		return $result;
+	}
+
+	// Sent once, when the site stops trying: from then on the order has to be entered in SalesDrive by hand,
+	// and no later retry can create a duplicate of that manual order.
+	private function sendFailureAlert($order_id, $attempts, $error) {
+		$to = trim((string)$this->config->get('salesdrive_queue_alert_email'));
+		if ($to === '') {
+			$to = trim((string)$this->config->get('config_email'));
+		}
+		if ($to === '') {
+			return;
+		}
+
+		try {
+			$this->load->model('checkout/order');
+			$order = $this->model_checkout_order->getOrder($order_id);
+
+			$language = new Language('uk-ua');
+			$language->load('extension/module/salesdrive');
+
+			$admin_link = HTTPS_SERVER . 'admin/index.php?route=sale/order/info&order_id=' . (int)$order_id;
+
+			$lines = array();
+			$lines[] = sprintf($language->get('text_alert_intro'), (int)$order_id, (int)$attempts);
+			$lines[] = '<b>' . $language->get('text_alert_action') . '</b>';
+			if ($order) {
+				$lines[] = $language->get('text_alert_date') . ': ' . htmlspecialchars($order['date_added'], ENT_QUOTES, 'UTF-8');
+				$lines[] = $language->get('text_alert_customer') . ': ' . htmlspecialchars(trim($order['firstname'] . ' ' . $order['lastname']) . ', ' . $order['telephone'], ENT_QUOTES, 'UTF-8');
+				$lines[] = $language->get('text_alert_total') . ': ' . htmlspecialchars($this->currency->format($order['total'], $order['currency_code'], $order['currency_value']), ENT_QUOTES, 'UTF-8');
+				$lines[] = $language->get('text_alert_payment') . ': ' . htmlspecialchars(trim(preg_replace('/\s+/', ' ', strip_tags(html_entity_decode($order['payment_method'], ENT_QUOTES, 'UTF-8')))), ENT_QUOTES, 'UTF-8');
+				$lines[] = $language->get('text_alert_shipping') . ': ' . htmlspecialchars(trim(preg_replace('/\s+/', ' ', strip_tags(html_entity_decode($order['shipping_method'], ENT_QUOTES, 'UTF-8')))), ENT_QUOTES, 'UTF-8');
+			}
+			$lines[] = $language->get('text_alert_error') . ': ' . htmlspecialchars($error, ENT_QUOTES, 'UTF-8');
+			$lines[] = '<a href="' . htmlspecialchars($admin_link, ENT_QUOTES, 'UTF-8') . '">' . $language->get('text_alert_link') . '</a>';
+
+			$mail = new Mail($this->config->get('config_mail_engine'));
+			$mail->parameter = $this->config->get('config_mail_parameter');
+			$mail->smtp_hostname = $this->config->get('config_mail_smtp_hostname');
+			$mail->smtp_username = $this->config->get('config_mail_smtp_username');
+			$mail->smtp_password = html_entity_decode($this->config->get('config_mail_smtp_password'), ENT_QUOTES, 'UTF-8');
+			$mail->smtp_port = $this->config->get('config_mail_smtp_port');
+			$mail->smtp_timeout = $this->config->get('config_mail_smtp_timeout');
+
+			$mail->setTo($to);
+			$mail->setFrom($this->config->get('config_email'));
+			$mail->setSender(html_entity_decode($this->config->get('config_name'), ENT_QUOTES, 'UTF-8'));
+			$mail->setSubject(sprintf($language->get('text_alert_subject'), (int)$order_id));
+			$mail->setHtml('<p>' . implode('</p><p>', $lines) . '</p>');
+			$mail->send();
+		} catch (\Throwable $e) {
+			if (defined('DIR_LOGS')) {
+				@file_put_contents(DIR_LOGS . 'salesdrive.log', date('Y-m-d H:i:s') . ' alert order ' . (int)$order_id . ' | mail: ' . $e->getMessage() . "\n", FILE_APPEND | LOCK_EX);
+			}
+		}
+	}
+
+	// Cron, every minute: index.php?route=extension/module/salesdrive/cron&key=<salesdrive_queue_cron_key>
+	// Picks failed attempts that are due, claims older than 5 minutes (a push that died), and confirmed orders
+	// whose push never started (the event did not run). Unconfirmed orders (status 0) are never sent.
+	public function cron() {
+		$this->response->addHeader('Content-Type: text/plain; charset=utf-8');
+		$this->response->addHeader('Cache-Control: no-store, no-cache, must-revalidate');
+		$this->response->addHeader('X-LiteSpeed-Cache-Control: no-cache');
+
+		$key = (string)$this->config->get('salesdrive_queue_cron_key');
+		$given = isset($this->request->get['key']) ? (string)$this->request->get['key'] : '';
+		if ($key === '' || !hash_equals($key, $given)) {
+			$this->response->addHeader('HTTP/1.1 403 Forbidden');
+			$this->response->setOutput('Forbidden');
+			return;
+		}
+
+		if ($this->config->get('module_salesdrive_status') != 1) {
+			$this->response->setOutput('SalesDrive module disabled');
+			return;
+		}
+
+		$query = $this->db->query("SELECT s.`order_id` FROM `" . DB_PREFIX . "salesdrive_order` s JOIN `" . DB_PREFIX . "order` o ON o.`order_id` = s.`order_id`
+			WHERE (s.`status` = 'error' AND s.`next_attempt_at` <= NOW())
+			   OR (s.`status` = 'sending' AND s.`updated_at` < NOW() - INTERVAL 5 MINUTE)
+			   OR (s.`status` = 'pending' AND s.`attempts` = 0 AND o.`order_status_id` > 0 AND s.`created_at` < NOW() - INTERVAL 5 MINUTE AND s.`created_at` > NOW() - INTERVAL 3 DAY)
+			ORDER BY s.`updated_at` ASC LIMIT 10");
+
+		$sent = 0;
+		$failed = 0;
+		foreach ($query->rows as $row) {
+			$result = $this->pushOrder((int)$row['order_id']);
+			if (!empty($result['skipped'])) {
+				continue;
+			}
+			if (!empty($result['ok'])) {
+				$sent++;
+			} else {
+				$failed++;
+			}
+		}
+
+		$this->response->setOutput(date('Y-m-d H:i:s') . ' candidates=' . count($query->rows) . ' sent=' . $sent . ' failed=' . $failed . "\n");
 	}
 
 	private function getVirtualProductData($product_data, $options) {
@@ -675,6 +888,11 @@ class ControllerExtensionModuleSalesdrive extends Controller
 	
 	// Save utm data to $order['custom_field']
 	public function eventAddOrder($route = false, $order_info = false, $order_id = false) {
+		// Queue the order the moment it exists, so the cron can still send it if the push on confirmation never runs.
+		if ($this->config->get('module_salesdrive_status') == 1 && (int)$order_id > 0) {
+			$this->db->query("INSERT IGNORE INTO `" . DB_PREFIX . "salesdrive_order` (`order_id`, `status`, `attempts`, `created_at`, `updated_at`) VALUES ('" . (int)$order_id . "', 'pending', 0, NOW(), NOW())");
+		}
+
 		if(isset($order_info[0]['custom_field'])){
 			$data['custom_field'] = $order_info[0]['custom_field'];
 		}

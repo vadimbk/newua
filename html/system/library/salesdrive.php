@@ -41,15 +41,80 @@ class Salesdrive
 		return $this->last_response;
 	}
 
+    /**
+     * Sends one order to /handler/. SalesDrive creates a NEW order on every call, so the caller must make
+     * sure an order is not sent twice (see findOrderIdByExternalId()).
+     * Returns array('ok' => bool, 'orderId' => SalesDrive order id or null, 'error' => string).
+     */
     public function addOrder($data)
     {
         $values = $data;
 
         $values['form'] = $this->_key;
+        $values['getResultData'] = 1; // ask SalesDrive to return the id of the created order
 
         $url = $this->createUrl($this->order_handler);
 
         $this->execute($url, $values);
+
+        $sd_order_id = null;
+        $response = $this->last_response;
+        if (is_object($response) && isset($response->data) && is_object($response->data) && isset($response->data->orderId)) {
+            $sd_order_id = (int)$response->data->orderId;
+        }
+
+        return array(
+            'ok' => !$this->errors,
+            'orderId' => $sd_order_id,
+            'error' => implode('; ', $this->errors),
+        );
+    }
+
+    /**
+     * Looks an order up by externalId (= OpenCart order_id) through the read API.
+     * The API filter is a substring match (84643 also returns 846438743), so only an exact match counts.
+     * $api_key is the SalesDrive API key, not the form key used by the handlers.
+     * Returns the SalesDrive order id, 0 when there is no such order, null when the lookup failed.
+     */
+    public function findOrderIdByExternalId($external_id, $api_key)
+    {
+        $external_id = (string)$external_id;
+        if ($external_id === '' || (string)$api_key === '') {
+            return null;
+        }
+
+        for ($page = 1; $page <= 20; $page++) {
+            $url = $this->createUrl('/api/order/list/') . '?filter%5BexternalId%5D=' . rawurlencode($external_id) . '&limit=100&page=' . $page;
+
+            $ch = curl_init($url);
+            curl_setopt($ch, CURLOPT_RETURNTRANSFER, 1);
+            curl_setopt($ch, CURLOPT_HTTPHEADER, array('Content-Type: application/json', 'Form-Api-Key: ' . $api_key));
+            curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, 10);
+            curl_setopt($ch, CURLOPT_TIMEOUT, 20);
+            $body = curl_exec($ch);
+            $curl_error = curl_errno($ch) ? 'curl ' . curl_errno($ch) . ': ' . curl_error($ch) : '';
+            $http_code = (int)curl_getinfo($ch, CURLINFO_HTTP_CODE);
+            curl_close($ch);
+
+            $decoded = json_decode((string)$body, true);
+            if ($curl_error || $http_code != 200 || !is_array($decoded) || !isset($decoded['data']) || !is_array($decoded['data'])) {
+                $this->writeLog('/api/order/list/ lookup order ' . $external_id . ' | ' . ($curl_error ? $curl_error : 'http ' . $http_code . ': ' . substr(preg_replace('/\s+/', ' ', strip_tags((string)$body)), 0, 200)));
+                return null;
+            }
+
+            foreach ($decoded['data'] as $order) {
+                if (isset($order['externalId'], $order['id']) && (string)$order['externalId'] === $external_id) {
+                    return (int)$order['id'];
+                }
+            }
+
+            $page_count = isset($decoded['pagination']['pageCount']) ? (int)$decoded['pagination']['pageCount'] : 1;
+            if ($page >= $page_count) {
+                return 0;
+            }
+        }
+
+        return null; // more pages than we are willing to read: treat as a failed lookup
     }
 
 	public function saveCategories($data)
@@ -172,8 +237,13 @@ class Salesdrive
 		} elseif (isset($params['category'])) {
 			$what = 'categories';
 		}
+		$this->writeLog(parse_url($actionUrl, PHP_URL_PATH) . ' ' . $what . ' | ' . $message);
+	}
+
+	private function writeLog($line)
+	{
 		if (defined('DIR_LOGS')) {
-			@file_put_contents(DIR_LOGS . 'salesdrive.log', date('Y-m-d H:i:s') . ' ' . parse_url($actionUrl, PHP_URL_PATH) . ' ' . $what . ' | ' . $message . "\n", FILE_APPEND | LOCK_EX);
+			@file_put_contents(DIR_LOGS . 'salesdrive.log', date('Y-m-d H:i:s') . ' ' . $line . "\n", FILE_APPEND | LOCK_EX);
 		}
 	}
 
