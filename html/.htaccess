@@ -166,6 +166,7 @@ Redirect 301 /kompyuternye-aksessuary /
 # SEO part 9 (2026-12-16): uk category 104 keyword changed
 RedirectMatch 301 ^/uk/(payalne-obladnannya/)?olovootsosy(/.*)?$ /uk/$1olovovidsmoktuvachi$2
 Redirect 301 /uk/resyver-t2-goldstar-metallycheskyj-korpus /uk/resyver-t2-goldstar-gs8855hd-metalevyj-korpus
+Redirect 301 /resiver-t2-goldstar-metallicheskij-korpus /resiver-t2-goldstar-gs8855hd-metallicheskij-korpus
 Redirect 301 /uk/komp-yuterni-aksesuary /uk
 Redirect 301 /kompyuternaya-periferiya /
 Redirect 301 /uk/komp-yuterna-periferiya /uk
