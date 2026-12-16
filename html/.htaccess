@@ -163,6 +163,8 @@ Redirect 301 /sitemap.xml /sitemap_index.xml
 
 # Categories 189 and 844 both retired 2026-08-17; send either slug to the root
 Redirect 301 /kompyuternye-aksessuary /
+# SEO part 9 (2026-12-16): uk category 104 keyword changed
+RedirectMatch 301 ^/uk/(payalne-obladnannya/)?olovootsosy(/.*)?$ /uk/$1olovovidsmoktuvachi$2
 Redirect 301 /uk/komp-yuterni-aksesuary /uk
 Redirect 301 /kompyuternaya-periferiya /
 Redirect 301 /uk/komp-yuterna-periferiya /uk
