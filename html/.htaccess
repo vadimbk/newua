@@ -497,6 +497,7 @@ RedirectMatch 301 ^/sitemap\.xml/?$ /sitemap_index.xml
 RedirectMatch 301 ^/kompyuternye-aksessuary/?$ /
 RedirectMatch 301 ^/uk/resyver-t2-goldstar-metallycheskyj-korpus/?$ /uk/resyver-t2-goldstar-gs8855hd-metalevyj-korpus
 RedirectMatch 301 ^/resiver-t2-goldstar-metallicheskij-korpus/?$ /resiver-t2-goldstar-gs8855hd-metallicheskij-korpus
+RedirectMatch 301 ^/shpatel-iz-nerzhaveyushei-ctali-100mm-intertool-kt-2100/?$ /multimetr-cifrovoj-intertool-md-0001
 RedirectMatch 301 ^/uk/komp-yuterni-aksesuary/?$ /uk
 RedirectMatch 301 ^/kompyuternaya-periferiya/?$ /
 RedirectMatch 301 ^/uk/komp-yuterna-periferiya/?$ /uk
