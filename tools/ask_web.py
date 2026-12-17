@@ -8,7 +8,8 @@ Modes:
   default  Open WebUI chat with features.web_search (Open WebUI searches and injects results).
            If the model replies NOT_FOUND, the deep mode runs automatically (unless --no-deep).
   --deep   the script itself: search queries -> Open WebUI search endpoint -> fetch the pages
-           (GitHub through its API) -> the page texts go to the model as numbered sources.
+           (GitHub through its API, PDFs through local pdftotext) -> the page texts go to the
+           model as numbered sources.
   --url    deep mode over the given pages only, no search.
 
 Config from project-root .env: OWUI_BASE_URL, OWUI_API_KEY.
@@ -32,7 +33,9 @@ import argparse
 import json
 import pathlib
 import re
+import subprocess
 import sys
+import tempfile
 import time
 from concurrent.futures import ThreadPoolExecutor
 from html.parser import HTMLParser
@@ -46,6 +49,7 @@ UNRELIABLE_MODELS = ("gpt-oss",)        # prefix match; answers are flagged as a
 NOT_FOUND = "NOT_FOUND"
 FETCH_TIMEOUT = 20                      # seconds per page
 PAGE_CHARS = 30000                      # text kept per page
+PDF_CHARS = 80000                       # text kept per PDF (datasheet tables sit deep in the file)
 MAX_PAGES = 6
 SKIP_HOSTS = ("youtube.com", "youtu.be", "facebook.com", "instagram.com", "tiktok.com",
               "x.com", "twitter.com", "linkedin.com", "pinterest.com")
@@ -187,8 +191,22 @@ def github_api(url):
     return None
 
 
+def pdf_to_text(data):
+    """PDF bytes -> text via local pdftotext (poppler-utils); '' when it fails."""
+    with tempfile.NamedTemporaryFile(suffix=".pdf") as f:
+        f.write(data)
+        f.flush()
+        try:
+            p = subprocess.run(["pdftotext", "-layout", f.name, "-"], capture_output=True, timeout=60)
+        except (OSError, subprocess.TimeoutExpired):
+            return ""
+    text = p.stdout.decode("utf-8", "replace")
+    text = re.sub(r"[ \t\r\f\v]+", " ", text)
+    return re.sub(r"\n\s*\n+", "\n\n", text).strip()
+
+
 def fetch(url):
-    """-> dict(url, title, text, ok, note)."""
+    """-> dict(url, title, text, ok, note). PDFs are converted with pdftotext."""
     try:
         if urlparse(url).hostname in ("github.com", "www.github.com"):
             g = github_api(url)
@@ -199,6 +217,11 @@ def fetch(url):
         if r.status_code != 200:
             return {"url": url, "title": "", "text": "", "ok": False, "note": f"HTTP {r.status_code}"}
         ctype = r.headers.get("content-type", "")
+        if "pdf" in ctype.lower() or r.content[:5] == b"%PDF-":
+            text = pdf_to_text(r.content)
+            if len(text) < 300:
+                return {"url": url, "title": "", "text": text, "ok": False, "note": "pdf without text layer"}
+            return {"url": url, "title": "", "text": text[:PDF_CHARS], "ok": True, "note": "pdf"}
         if "html" not in ctype and "text" not in ctype:
             return {"url": url, "title": "", "text": "", "ok": False, "note": f"not text ({ctype[:40]})"}
         if not r.encoding or r.encoding.lower() == "iso-8859-1":
