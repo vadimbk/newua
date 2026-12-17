@@ -37,6 +37,8 @@ START_WAIT = 45        # seconds to wait for CDP after starting Chromium
 POLL = 3               # seconds between completion checks
 STABLE_POLLS = 2       # answer must stay unchanged this many polls after "done"
 AISTUDIO_ACCOUNT = "vadim@dau.org.ua"   # owner 2026-12-17: the only Google profile allowed in AI Studio
+CALL_TIMEOUT = 120     # seconds for one CDP call (the reply to one command)
+TRACE = os.environ.get("BP_TRACE")      # file path: log every completion poll of run_site (debugging)
 
 
 # ---------- tunnel + CDP HTTP ----------
@@ -208,7 +210,12 @@ class CDP:
     def call(self, method, **params):
         self.n += 1
         self._send({"id": self.n, "method": method, "params": params})
+        # Hard deadline per call: CDP events keep the socket busy, so the socket timeout alone never fires
+        # when the reply is lost and the loop below could spin forever (seen 2026-12-17 with AI Studio).
+        deadline = time.time() + CALL_TIMEOUT
         while True:
+            if time.time() > deadline:
+                raise RuntimeError("CDP %s: no reply in %ds" % (method, CALL_TIMEOUT))
             r = self._recv()
             if r.get("id") == self.n:
                 if "error" in r:
@@ -346,7 +353,14 @@ def run_site(tunnel, site, prompt, timeout=TIMEOUT):
             time.sleep(POLL)
             if time.time() - t0 > timeout:
                 raise RuntimeError("timeout %ds" % timeout)
-            if not cdp.js(site["done"]):
+            done = cdp.js(site["done"])
+            if TRACE:
+                with open(TRACE, "a") as tf:
+                    tf.write("%s %.0fs done=%s %s\n" % (label, time.time() - t0, done, cdp.js(
+                        'JSON.stringify({url:location.href.slice(-50),turns:document.querySelectorAll(".chat-turn-container").length,'
+                        'stop:[...document.querySelectorAll("button")].some(b=>/Stop/.test(b.innerText||"")),'
+                        'tail:(([...document.querySelectorAll(".chat-turn-container")].pop()||{}).innerText||"").slice(-60)})')))
+            if not done:
                 stable = 0
                 continue
             ans = cdp.js(site["answers"])

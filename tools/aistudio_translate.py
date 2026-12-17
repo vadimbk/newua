@@ -17,7 +17,10 @@ import browser_panel as bp
 SITE = dict(bp.AISTUDIO)
 SITE["answers"] = ('(()=>{const t=[...document.querySelectorAll(".chat-turn-container.model")].pop();if(!t)return [];'
     'const c=[...t.querySelectorAll("ms-code-block code, pre code")].filter(x=>!x.closest("ms-thought-chunk")).map(x=>x.textContent);'
-    'const code=c.sort((a,b)=>b.length-a.length)[0]||"";'
+    # 2026-12-17: the model sometimes returns the HTML as plain answer text without a ```html block;
+    # waiting for a code block then never ended. Fall back to the answer text when it starts with a tag.
+    'const p=[...t.querySelectorAll("ms-text-chunk")].filter(x=>!x.closest("ms-thought-chunk")).map(x=>x.innerText).join("\\n").trim();'
+    'const code=c.sort((a,b)=>b.length-a.length)[0]||(p.startsWith("<")?p:"");'
     'return code?[["model",JSON.stringify({code:code})]]:[]})()')
 
 
