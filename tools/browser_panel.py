@@ -5,7 +5,8 @@ in Chromium on VM 111 `deb13` and reads the answers back over the Chrome DevTool
 No API keys: the owner's browser sessions are used.
 
 Sites (owner 2026-12-08), each = one tab found by URL, model as set in the window:
-  AISTUDIO  aistudio.google.com  - must be in Temporary chat mode (checked before sending)
+  AISTUDIO  aistudio.google.com  - always opened as vadim@dau.org.ua (?authuser=, checked before sending),
+                                   must be in Temporary chat mode (checked before sending)
   CHATGPT   chatgpt.com          - always opened as ?temporary-chat=true (checked before sending)
   GROK      x.com/i/grok
   ChatPlayground: not in this panel (owner 2026-12-08); separate tool tools/chatplayground_review.py.
@@ -35,6 +36,7 @@ TIMEOUT = 300          # seconds per site, same limit as the NVIDIA panel
 START_WAIT = 45        # seconds to wait for CDP after starting Chromium
 POLL = 3               # seconds between completion checks
 STABLE_POLLS = 2       # answer must stay unchanged this many polls after "done"
+AISTUDIO_ACCOUNT = "vadim@dau.org.ua"   # owner 2026-12-17: the only Google profile allowed in AI Studio
 
 
 # ---------- tunnel + CDP HTTP ----------
@@ -227,7 +229,10 @@ class CDP:
 AISTUDIO = {
     "name": "AISTUDIO",
     "tab": "aistudio.google.com",
-    "new": "https://aistudio.google.com/prompts/new_chat",
+    # Owner 2026-12-17: AI Studio must ALWAYS run under vadim@dau.org.ua. A URL without the account selector
+    # opens Google's default account (/u/0), which is another account - never drop authuser here.
+    "new": "https://aistudio.google.com/prompts/new_chat?authuser=" + AISTUDIO_ACCOUNT,
+    "account": AISTUDIO_ACCOUNT,
     "input": 'document.querySelector("textarea")',
     # Owner 2026-12-08 turned "URL context" on; new_chat resets tools to defaults, so switch it back on.
     "setup": '(()=>{const b=document.querySelector("button[aria-label=\'Browse the url context\']");'
@@ -322,6 +327,8 @@ def run_site(tunnel, site, prompt, timeout=TIMEOUT):
         if site.get("setup"):
             cdp.js(site["setup"])
             time.sleep(1)
+        if site.get("account") and not cdp.js('document.body.innerText.includes(%s)' % json.dumps(site["account"])):
+            raise RuntimeError("AI Studio is not on %s - prompt NOT sent" % site["account"])
         if not cdp.js(site["guard"]):
             raise RuntimeError(site["guard_err"])
         cdp.js('(()=>{const e=%s;e.focus();document.execCommand("selectAll");'
