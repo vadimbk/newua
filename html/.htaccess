@@ -496,6 +496,10 @@ RewriteRule ^index\.php$ / [R=301,L]
 RedirectMatch 301 ^/sitemap\.xml/?$ /sitemap_index.xml
 RedirectMatch 301 ^/kompyuternye-aksessuary/?$ /
 RedirectMatch 301 ^/uk/resyver-t2-goldstar-metallycheskyj-korpus/?$ /uk/resyver-t2-goldstar-gs8855hd-metalevyj-korpus
+RedirectMatch 301 ^/uk/yak-pereviryty-kotushku-zapaliuvannia-multymetromlishchi/?$ /uk/yak-pereviryty-kotushku-zapaliuvannia-multymetrom
+RedirectMatch 301 ^/uk/yak-vybraty-shchup-dlia-ostsylohrafaostsyllohrafa/?$ /uk/yak-vybraty-shchup-dlia-ostsylohrafa
+RedirectMatch 301 ^/uk/princip-roboti-nvertora/?$ /uk/pryntsyp-roboty-invertora
+RedirectMatch 301 ^/uk/top-najkrashchih-nvertoriv/?$ /uk/top-naikrashchykh-invertoriv
 RedirectMatch 301 ^/resiver-t2-goldstar-metallicheskij-korpus/?$ /resiver-t2-goldstar-gs8855hd-metallicheskij-korpus
 RedirectMatch 301 ^/shpatel-iz-nerzhaveyushei-ctali-100mm-intertool-kt-2100/?$ /multimetr-cifrovoj-intertool-md-0001
 RedirectMatch 301 ^/uk/komp-yuterni-aksesuary/?$ /uk
@@ -1304,6 +1308,10 @@ Redirect 301 /kompyuternye-aksessuary /
 # SEO part 9 (2026-12-16): uk category 104 keyword changed
 RedirectMatch 301 ^/uk/(payalne-obladnannya/)?olovootsosy(/.*)?$ /uk/$1olovovidsmoktuvachi$2
 Redirect 301 /uk/resyver-t2-goldstar-metallycheskyj-korpus /uk/resyver-t2-goldstar-gs8855hd-metalevyj-korpus
+Redirect 301 /uk/yak-pereviryty-kotushku-zapaliuvannia-multymetromlishchi /uk/yak-pereviryty-kotushku-zapaliuvannia-multymetrom
+Redirect 301 /uk/yak-vybraty-shchup-dlia-ostsylohrafaostsyllohrafa /uk/yak-vybraty-shchup-dlia-ostsylohrafa
+Redirect 301 /uk/princip-roboti-nvertora /uk/pryntsyp-roboty-invertora
+Redirect 301 /uk/top-najkrashchih-nvertoriv /uk/top-naikrashchykh-invertoriv
 Redirect 301 /resiver-t2-goldstar-metallicheskij-korpus /resiver-t2-goldstar-gs8855hd-metallicheskij-korpus
 # Blog duplicates merged 2026-12-16: copy disabled, its URL sent to the original
 RedirectMatch 301 ^/kak-proverit-multimetr-1/?$ /kak-proverit-multimetr
