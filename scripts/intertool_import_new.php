@@ -45,6 +45,7 @@
  */
 require_once __DIR__ . '/lib/import_common.php';
 require_once __DIR__ . '/lib/attr_common.php';
+require_once __DIR__ . '/lib/attr_units.php';
 
 error_reporting(E_ALL);
 ini_set('memory_limit', '2048M');
@@ -310,6 +311,7 @@ function cmd_build($o) {
 
     $prod = db_connect(need($o, 'prod-config'), true);
     $dev = db_connect(need($o, 'dev-config'), true);
+    $usib = attr_unit_siblings($prod);
     $have_p = linked_skus($prod);
     $have_d = linked_skus($dev);
 
@@ -394,6 +396,7 @@ function cmd_build($o) {
         $attrs = array(); $weight = 0.0; $sk = 0;
         $triple = function ($p) { return array($p['name'], $p['unit'], $p['value']); };
         $targets = attr_int_targets(array_map($triple, $r['params']), array_map($triple, $f['params']), $sk);
+        if ($targets !== null) foreach ($targets as $ti => $tv) $targets[$ti] = attr_unit_fold($tv, $usib);  // "Гарантія" = "12 місяців" -> "Гарантія, міс." = "12"
         if ($targets === null) { $flags[] = 'attributes: ua/ru count differs, none imported'; $targets = array(); }
         foreach ($targets as $a) {
             if ($why = attr_row_defect($a)) { $flags[] = "attribute '{$a['name_uk']}': $why"; continue; }

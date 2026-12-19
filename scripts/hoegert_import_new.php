@@ -48,6 +48,7 @@
  */
 require_once __DIR__ . '/lib/import_common.php';
 require_once __DIR__ . '/lib/attr_common.php';
+require_once __DIR__ . '/lib/attr_units.php';
 
 error_reporting(E_ALL);
 ini_set('memory_limit', '3072M');
@@ -381,6 +382,7 @@ function cmd_build($o) {
 
     $prod = db_connect(need($o, 'prod-config'), true);
     $dev = db_connect(need($o, 'dev-config'), true);
+    $usib = attr_unit_siblings($prod);
     $lp = linked_eans($prod); $ld = linked_eans($dev);
     $old_ean = array('prod' => array(), 'dev' => array()); // EAN => card that gives it up in a pending fix
     // hoegert_fix_existing.php change lists not yet applied on a DB: count their final upc state
@@ -560,6 +562,10 @@ function cmd_build($o) {
             $a['text_ru'] = attr_text_fix(ATTR_LANG_RU, $a['text_ru']);
             $a['text_uk'] = attr_text_fix(ATTR_LANG_UK, $a['text_uk']);
             $a['text_uk'] = attr_uk_mt_fix($a['text_uk'], $a['text_ru']);
+            if ($a['name_ru'] !== '' && $a['text_ru'] !== '') {  // unit-less param with a unit in the value -> the unit sibling
+                $f_ = attr_unit_fold($a, $usib);
+                if ($f_['name_uk'] !== $a['name_uk']) { $a = $f_; $aid = attr_find($aidx, $a['name_ru'], $a['name_uk'], true, $how); }
+            }
             $a['attribute_id'] = $aid;
             $why = attr_row_defect($a);
             if ($why !== '' && $a['name_ru'] !== '' && $a['text_ru'] !== '') { $flags[] = "attribute '$an_uk': $why, left out"; continue; }

@@ -7,7 +7,8 @@
 // with an empty RU text, later rows with Ukrainian text stored as RU). Cards absent from the feed or with RU/UA param
 // lists of different length are skipped and counted. Language 1 rows are left alone.
 require '/var/www/ls.radio-shop.com.ua/scripts/blog_audit_20261216/lib.php';
-require '/var/www/ls.radio-shop.com.ua/scripts/lib/attr_common.php';  // shared attribute rules (pairs, values, text fixes, oc())
+require '/var/www/ls.radio-shop.com.ua/scripts/lib/attr_common.php';
+require '/var/www/ls.radio-shop.com.ua/scripts/lib/attr_units.php';  // unit-less params folded into their unit sibling  // shared attribute rules (pairs, values, text fixes, oc())
 [$cfg, $pf, $bdir] = [$argv[1], $argv[2], $argv[3]];
 $apply = in_array('--apply', $argv, true);
 $only = []; $show = 0;
@@ -23,14 +24,14 @@ $w = $only ? 'product_id in (' . implode(',', $only) . ')' : "upc like 'INT-%'";
 $P = []; $r = $db->query("select product_id, upc, status, quantity from oc_product where $w"); while ($x = $r->fetch_assoc()) $P[] = $x;
 $st = ['cards' => count($P), 'not_in_feed' => 0, 'len_mismatch' => 0, 'no_params' => 0, 'unchanged' => 0, 'changed' => 0, 'changed_in_stock' => 0,
        'rows_deleted' => 0, 'rows_inserted' => 0];
-$newA = []; $plan = []; $shown = 0;
+$newA = []; $plan = []; $shown = 0; $US = attr_unit_siblings($db);
 foreach ($P as $p) { $id = (int)$p['product_id']; $vc = substr($p['upc'], 4); $f = $F[$vc] ?? null;
   if (!$f || !isset($f['ru'], $f['ua'])) { $st['not_in_feed']++; continue; }
   if (count($f['ru']) !== count($f['ua'])) { $st['len_mismatch']++; continue; }
   $cur = []; $r = $db->query("select pa.attribute_id, pa.language_id, pa.text from oc_product_attribute pa join oc_attribute a on a.attribute_id=pa.attribute_id where a.attribute_group_id=8 and pa.product_id=$id and pa.language_id in (2,3)");
   while ($x = $r->fetch_assoc()) $cur[(int)$x['attribute_id']][(int)$x['language_id']] = $x['text'];
   $tgt = []; $sk = 0;
-  foreach (attr_int_targets($f['ru'], $f['ua'], $sk) as $t) { $k = $t['key'];
+  foreach (attr_int_targets($f['ru'], $f['ua'], $sk) as $t) { $t = attr_unit_fold($t, $US); $k = $t['key'];
     if (!isset($A[$k])) { $newA[$k] = [$t['name_ru'], $t['name_uk']]; $aid = 'new:' . $k; } else { $aid = $A[$k][0]; foreach ($A[$k] as $c) if (isset($cur[$c])) { $aid = $c; break; } }
     if (isset($tgt[$aid])) continue;  // the same name twice in one offer: keep the first
     $tgt[$aid] = [2 => $t['text_ru'], 3 => $t['text_uk']]; }
