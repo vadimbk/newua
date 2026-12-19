@@ -17,6 +17,7 @@ define('ATTR_LANG_RU', 2);
 define('ATTR_LANG_UK', 3);
 define('ATTR_GROUP_ID', 8);
 define('ATTR_TEXT_FIX_TSV', dirname(__DIR__) . '/attr_text_fix.tsv');
+define('ATTR_NAME_ALIAS_TSV', dirname(__DIR__) . '/attr_name_alias.tsv');
 
 // Intertool feed defects seen 2026-12-19: UA name missing for some params, Latin lookalike letters in RU names.
 const ATTR_INT_UA_NAME = array('Тип спирали' => 'Тип спіралі', 'Сила тока' => 'Сила струму', 'Максимальная ширина захвата' => 'Максимальна ширина захоплення');
@@ -68,6 +69,21 @@ function attr_text_fix($lang, $s) {
         }
     }
     return isset($M[$lang][$s]) ? $M[$lang][$s] : $s;
+}
+
+/** Supplier spelling of an attribute name -> the UK name of the existing attribute (scripts/attr_name_alias.tsv, typos fixed in the DB). */
+function attr_name_alias($uk) {
+    static $M = null;
+    if ($M === null) {
+        $M = array();
+        if (is_file(ATTR_NAME_ALIAS_TSV))
+            foreach (array_slice(file(ATTR_NAME_ALIAS_TSV, FILE_IGNORE_NEW_LINES), 1) as $x) {
+                $c = explode("\t", $x);
+                if (count($c) >= 2 && $c[0] !== '') $M[attr_key($c[0])] = $c[1];
+            }
+    }
+    $k = attr_key($uk);
+    return isset($M[$k]) ? $M[$k] : $uk;
 }
 
 /** '' or why the text does not belong to the language: Ukrainian-only letters in RU, Russian-only letters in UK. */

@@ -528,7 +528,8 @@ function cmd_build($o) {
         $words = function ($s) { return count(preg_split('/\s+/u', trim($s))); };
         foreach ($params as $p) {
             // override attr_rename {feed uk name: uk name of the existing attribute} joins a feed name variant to it
-            $an_uk = attr_clean_name(!empty($o_['attr_rename'][$p['name']]) ? $o_['attr_rename'][$p['name']] : $p['name']);
+            // and scripts/attr_name_alias.tsv does the same for every card (eopt typos fixed in the DB)
+            $an_uk = attr_clean_name(!empty($o_['attr_rename'][$p['name']]) ? $o_['attr_rename'][$p['name']] : attr_name_alias($p['name']));
             $at_uk = attr_clean_value($p['value']);
             if ($an_uk === '' || $at_uk === '') continue;
             $k = attr_key($an_uk);
