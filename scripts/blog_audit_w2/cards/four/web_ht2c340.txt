@@ -1,0 +1,26 @@
+[ask_web qwen4, mode=web, sources 4/4 loaded, 34s, not_found=False]
+**What's in the set / what it is**
+- The HT2C340 is a set of tips for a cordless (battery) soldering iron, 3 pieces in the package [1#1][1#9].
+- The tips are intended for the HT2C315 battery soldering iron and are described as suitable for all soldering applications, including spot soldering, line soldering and wire tinning; the precision of the tip allows connecting even the smallest metal elements, increasing work efficiency [1#4][1#8].
+
+**Tip shapes**
+- The sources do not actually name the shapes/types of the individual tips — they only give the count (3 pcs) and the mounting type. So there's no data on shapes here. [1#9]
+
+**Mounting / compatibility**
+- Mounting bracket (fitting): E10 [1#10][1#12].
+- Compatible with the HT2C315 soldering iron: yes; the technical data lists the application as HT2C315 [1#11][1#12].
+
+**Maximum temperature**
+- A temperature for the tips themselves is not given in the sources. For the compatible iron HT2C315 the sources list a high temperature of 450 °C [4#10][3#2][2#5] — treat this as the iron's maximum, not a tip rating. Other HT2C315 specs: charging time 2.5 h, 4 V / 1500 mAh Li‑ion battery, USB‑C charging, tip warm‑up time 30 s [4#8][4#9][4#12][3#2].
+
+**Manufacturer / product page**
+- Producer listed as GTV Poland S.A., ul. Przejazdowa 21, 05‑800 Pruszków, Poland; the manufacturer page provides product cards/downloads (e.g. "Karta produktowa HT2C340_EN.pdf") for HT2C340, and the HT2C315 page offers instruction and product cards in several languages [1#12][1#12][4#15].
+
+Note: the context covers only the tip set's composition/compatibility and the iron's specs — the actual tip shapes, tip sizes/material and any temperature rating for the tips are not present in these sources.
+
+Sources:
+[1] https://hoegert.in/product/set-of-tips-for-cordless-soldering-iron-3-pcs/  (open webui search)
+[2] https://www.toolbuy.com/tp/hogert-4v-battery-soldering-iron-ht2c315  (open webui search)
+[3] https://en.hoegert.com/wp-content/uploads/2023/05/HT2C315_EN.pdf  (open webui search)
+[4] https://en.hoegert.com/product/battery-soldering-iron-4v/  (open webui search)
+

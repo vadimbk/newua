@@ -167,7 +167,7 @@ RewriteRule ^uk/index\.php$ /uk/prozhektor-u-dorogu-svitlodiodnyy-akumulyatornyy
 RewriteCond %{QUERY_STRING} ^route=octemplates/blog/oct_blogarticle(&blog_path=[^&]*)?&blogarticle_id=48(&|$) [NC]
 RewriteRule ^uk/index\.php$ /uk/naykrashchi-byudzhetni-multymetry-roku-shcho-mynaye? [R=301,L]
 RewriteCond %{QUERY_STRING} ^route=octemplates/blog/oct_blogarticle(&blog_path=[^&]*)?&blogarticle_id=51(&|$) [NC]
-RewriteRule ^uk/index\.php$ /uk/remont-zhyvylnyka-procesora-materynskoyi-platy? [R=301,L]
+RewriteRule ^uk/index\.php$ /uk/remont-kola-zhyvlennia-protsesora-materynskoi-platy? [R=301,L]
 RewriteCond %{QUERY_STRING} ^route=octemplates/blog/oct_blogarticle(&blog_path=[^&]*)?&blogarticle_id=52(&|$) [NC]
 RewriteRule ^uk/index\.php$ /uk/chomu-mozhut-shvydko-peregoraty-led-lampy? [R=301,L]
 RewriteCond %{QUERY_STRING} ^route=octemplates/blog/oct_blogarticle(&blog_path=[^&]*)?&blogarticle_id=53(&|$) [NC]
@@ -371,7 +371,7 @@ RedirectMatch 301 ^/uk/gazovyj-payalnik-yato-yt-36706-nezamenimyj-instrument-dly
 RedirectMatch 301 ^/uk/luchshie-domashnie-multimetry/?$ /uk/naykrashchi-domashni-multymetry
 RedirectMatch 301 ^/uk/prozhektor-v-dorogu-svetodiodnyj-akkumulyatornyj-prozhektor-ot-yato/?$ /uk/prozhektor-u-dorogu-svitlodiodnyy-akumulyatornyy-prozhektor-vid-yato
 RedirectMatch 301 ^/uk/luchshie-byudzhetnye-multimetry-uhodyashhego-goda/?$ /uk/naykrashchi-byudzhetni-multymetry-roku-shcho-mynaye
-RedirectMatch 301 ^/uk/remont-pitalnika-protsessora-materinskoj-platy/?$ /uk/remont-zhyvylnyka-procesora-materynskoyi-platy
+RedirectMatch 301 ^/uk/remont-pitalnika-protsessora-materinskoj-platy/?$ /uk/remont-kola-zhyvlennia-protsesora-materynskoi-platy
 RedirectMatch 301 ^/uk/pochemu-mogut-bystro-peregorat-led-lampy/?$ /uk/chomu-mozhut-shvydko-peregoraty-led-lampy
 RedirectMatch 301 ^/uk/1698/?$ /uk/novorichni-podarunky-dlya-cholovikiv-nashi-varianty-elektryku
 RedirectMatch 301 ^/uk/novogodnie-podarki-nashi-varianty-dlya-pajshhikov/?$ /uk/novorichni-podarunky-nashi-varianty-dlya-payovykiv
@@ -496,6 +496,14 @@ RewriteRule ^index\.php$ / [R=301,L]
 RedirectMatch 301 ^/sitemap\.xml/?$ /sitemap_index.xml
 RedirectMatch 301 ^/kompyuternye-aksessuary/?$ /
 RedirectMatch 301 ^/uk/resyver-t2-goldstar-metallycheskyj-korpus/?$ /uk/resyver-t2-goldstar-gs8855hd-metalevyj-korpus
+# HOEGERT HT2C340 product card 2026-12-19: slug corrected (was "ot-1000-s")
+RedirectMatch 301 ^/nabor-zhal-dlya-besprovodnogo-payalnika-hoegert-ot-1000-s-ht2c340/?$ /nabor-zhal-dlya-besprovodnogo-payalnika-hoegert-ht2c315-3-sht-ht2c340
+RedirectMatch 301 ^/uk/nabir-zhal-dlya-bezdrotovogo-payalnyka-hoegert-vid-1000-s-ht2c340/?$ /uk/nabir-zhal-dlya-bezdrotovogo-payalnyka-hoegert-ht2c315-3-sht-ht2c340
+# blog 275 slug corrected (2026-12-19)
+RedirectMatch 301 ^/uk/yak-vibrati-akumulyator-dlya-invertora-z-12-na-220-volt/?$ /uk/yak-vybraty-akumuliator-dlia-invertora-z-12-na-220-volt
+# blog 51 slug corrected (2026-12-19)
+RedirectMatch 301 ^/remont-pitalnika-protsessora-materinskoj-platy/?$ /remont-tsepi-pitaniya-protsessora-materinskoj-platy
+RedirectMatch 301 ^/uk/remont-zhyvylnyka-procesora-materynskoyi-platy/?$ /uk/remont-kola-zhyvlennia-protsesora-materynskoi-platy
 # blog 295 merged into 233 (2026-12-19)
 RedirectMatch 301 ^/kak-vybrat-lazernyj-dalnomer/?$ /vidy-lazernyh-dalnomerov
 RedirectMatch 301 ^/uk/yak-vybraty-lazernyi-dalekomir/?$ /uk/vydy-lazernykh-dalnomiriv
@@ -1332,6 +1340,14 @@ Redirect 301 /kompyuternye-aksessuary /
 # SEO part 9 (2026-12-16): uk category 104 keyword changed
 RedirectMatch 301 ^/uk/(payalne-obladnannya/)?olovootsosy(/.*)?$ /uk/$1olovovidsmoktuvachi$2
 Redirect 301 /uk/resyver-t2-goldstar-metallycheskyj-korpus /uk/resyver-t2-goldstar-gs8855hd-metalevyj-korpus
+# HOEGERT HT2C340 product card 2026-12-19: slug corrected (was "ot-1000-s")
+Redirect 301 /nabor-zhal-dlya-besprovodnogo-payalnika-hoegert-ot-1000-s-ht2c340 /nabor-zhal-dlya-besprovodnogo-payalnika-hoegert-ht2c315-3-sht-ht2c340
+Redirect 301 /uk/nabir-zhal-dlya-bezdrotovogo-payalnyka-hoegert-vid-1000-s-ht2c340 /uk/nabir-zhal-dlya-bezdrotovogo-payalnyka-hoegert-ht2c315-3-sht-ht2c340
+# blog 275 slug corrected (2026-12-19)
+Redirect 301 /uk/yak-vibrati-akumulyator-dlya-invertora-z-12-na-220-volt /uk/yak-vybraty-akumuliator-dlia-invertora-z-12-na-220-volt
+# blog 51 slug corrected (2026-12-19)
+Redirect 301 /remont-pitalnika-protsessora-materinskoj-platy /remont-tsepi-pitaniya-protsessora-materinskoj-platy
+Redirect 301 /uk/remont-zhyvylnyka-procesora-materynskoyi-platy /uk/remont-kola-zhyvlennia-protsesora-materynskoi-platy
 # blog 295 merged into 233 (2026-12-19)
 Redirect 301 /kak-vybrat-lazernyj-dalnomer /vidy-lazernyh-dalnomerov
 Redirect 301 /uk/yak-vybraty-lazernyi-dalekomir /uk/vydy-lazernykh-dalnomiriv

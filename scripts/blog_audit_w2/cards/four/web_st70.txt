@@ -1,0 +1,36 @@
+[ask_web qwen4, mode=web, sources 6/6 loaded, 42s, not_found=False]
+## Goot ST-70 tip cleaner – what the sources actually say
+
+**Model / product**
+The ST‑70 is listed by the manufacturer under *Soldering Accessories → Tip Cleaners* on the goot.co.jp product page, described as "TIP CLEANER ST‑70 – Simple, portable, fold‑away cleaner. Can be kept in a tool box." [1#1][6#11][6#12]
+
+**Dimensions and weight (manufacturer's specification table)** [1#3][2#3]
+
+| Model | Width | Depth | Height | Weight |
+|---|---|---|---|---|
+| ST‑30 (for comparison) | 57 mm | 87 mm | 45 mm | 35 g |
+| **ST‑70** | **60 mm** | **110 mm** | **60 mm** | **70 g** |
+
+**Cleaning material – sponge, not brass wool**
+None of the sources describes the ST‑70 as containing brass/shaving wool; the cleaning element is a **sponge**. The manufacturer lists replacement consumables as "ST‑70/75/76/77/75V Sponge (2 pcs)" with the note "It is thin at first, but expands when moistened." [1#3][2#3] Distributor listings for the closely related GOOT ST‑70/75SP sponge describe it as "two sponges for cleaning soldering iron tips, made of pure cellulose," used to remove oxides from the tip surface and excess solder, sold as a set of two sponges. [3#11][4#9][5#8]
+
+**Fold‑away / portability**
+Yes – the fold‑away design is the stated feature, and the unit is meant to be kept in a tool box. [1#1][6#12] Note that the "comes with a cap so you can carry it around even when the sponge is wet" feature belongs to the separate **ST‑35** portable cleaner, not the ST‑70. [1#4][1#5][6#2][6#3]
+
+**Manufacturer page and price**
+The product page is hosted on goot.co.jp, with a listed price of **¥2,090 (tax included)**. [2#2][2#13] Inquiries for detailed specifications/catalogues are handled through the goot site's contact/inquiry page. [1#8][2#9]
+
+**Third‑party reseller data (for cross‑reference)**
+- Weight shown as 0.04 kg for the "ST‑70/75SP" sponge item at ToolBoom / All Spares, price USD 2.00. [3#4][3#6][4#3][4#5]
+- An Egyptian retailer lists the ST‑70/75SP sponge at EGP 155.00, currently **sold out**, SKU 4975205600033, brand Goot, "designed for use with Goot ST‑70 and ST‑75 irons." [5#10][5#11][5#12][5#17][5#18]
+
+**Caveats:** the sources do not mention a brass‑wool variant of the ST‑70, nor give material composition, sponge colour, case material, country of origin, or warranty terms; the goot spec table gives no tolerance, packaging or EAN data. For the sponge variants the sources use inconsistent naming (ST‑70/75SP vs ST‑70/75/76/77/75V), so the exact sponge part number should be confirmed on goot.co.jp before ordering.
+
+Sources:
+[1] https://en.goot.jp/products/detail/st_70  (open webui search)
+[2] https://en.goot.jp/education/detail/st_70  (open webui search)
+[3] https://toolboom.com/en/tip-cleaning-sponge-goot-st-70-75sp/  (open webui search)
+[4] https://all-spares.com/en/tip-cleaning-sponge-goot-st-70-75sp/  (open webui search)
+[5] https://makerselectronics.com/product/tip-cleaning-sponge-goot-st-70-75sp/  (open webui search)
+[6] https://en.goot.jp/products/cat/soldering_accessories/tip_cleaner  (open webui search)
+

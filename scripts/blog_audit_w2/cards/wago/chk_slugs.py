@@ -2,7 +2,7 @@
 """chk_slugs.py ls|prod [--set 221] - every old WAGO URL gives one 301 hop to the new URL; new URL 200 with its own hreflang link."""
 import sys, subprocess, re
 src = open(__file__.replace('chk_slugs.py', 'fix_wago_slugs.py')).read()
-exec(src[src.index('S = {'):src.index("A1 = b'")])  # S (or S221 with --set 221)
+exec(src[src.index('S = {'):src.index("A1 = b'")])  # S, S221 or SHT by --set
 site = sys.argv[1]
 base = ['-k', '-H', 'Host: ls.radio-shop.com.ua'] if site == 'ls' else []
 host = 'https://127.0.0.1:4443' if site == 'ls' else 'https://radio-shop.com.ua'

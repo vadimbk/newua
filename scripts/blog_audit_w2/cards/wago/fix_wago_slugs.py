@@ -24,13 +24,23 @@ S221 = {
  238168: ('', 'klemma-wago-221-prozrachnaya-s-rychagami-na-1-provod-450v-32a-0-2-4-mm-awg-18-14', 'klemma-wago-221-2411-prozrachnaya-prohodnaya-s-rychagami-na-2-provoda-450v-32a-0-2-4-mm-awg-18-14'),
  238169: ('/uk', 'klema-wago-221-prozora-z-vazhelyamy-na-1-provid-450v-32a-0-2-4-mm-awg-18-14', 'klema-wago-221-2411-prozora-prohidna-z-vazhelyamy-na-2-droty-450v-32a-0-2-4-mm-awg-18-14'),
 }
-if '--set' in sys.argv and sys.argv[sys.argv.index('--set') + 1] == '221':
+# third run (--set ht2c340): HOEGERT tip set 7809683, "ot-1000-s" in the slug was garbage (cards/four/fix_four.php)
+SHT = {
+ 238914: ('', 'nabor-zhal-dlya-besprovodnogo-payalnika-hoegert-ot-1000-s-ht2c340', 'nabor-zhal-dlya-besprovodnogo-payalnika-hoegert-ht2c315-3-sht-ht2c340'),
+ 238915: ('/uk', 'nabir-zhal-dlya-bezdrotovogo-payalnyka-hoegert-vid-1000-s-ht2c340', 'nabir-zhal-dlya-bezdrotovogo-payalnyka-hoegert-ht2c315-3-sht-ht2c340'),
+}
+_set = sys.argv[sys.argv.index('--set') + 1] if '--set' in sys.argv else ''
+if _set == '221':
     S = S221
+elif _set == 'ht2c340':
+    S = SHT
 A1 = b'RedirectMatch 301 ^/uk/resyver-t2-goldstar-metallycheskyj-korpus/?$ /uk/resyver-t2-goldstar-gs8855hd-metalevyj-korpus'
 A2 = b'Redirect 301 /uk/resyver-t2-goldstar-metallycheskyj-korpus /uk/resyver-t2-goldstar-gs8855hd-metalevyj-korpus'
 COMMENT = b'# WAGO 222/2773 product cards 2026-12-19: slugs corrected (0-8-4 -> 0-08-4, na-1 -> na-2)'
 if S is S221:
     COMMENT = b'# WAGO 221-2411 product card 2026-12-19: slug corrected (was "221 ... na-1-provod")'
+if S is SHT:
+    COMMENT = b'# HOEGERT HT2C340 product card 2026-12-19: slug corrected (was "ot-1000-s")'
 
 PHP = r'''<?php
 require '/var/www/ls.radio-shop.com.ua/scripts/blog_audit_20261216/lib.php';

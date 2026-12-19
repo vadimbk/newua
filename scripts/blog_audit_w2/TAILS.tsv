@@ -5,8 +5,8 @@ art	lang	bucket	issue	proposal	status
 233+295	-	B	duplicate/overlapping articles	same	done 2026-12-19 ls+prod: 295 types as H3 in 233 (stealth claim, 1,5-2 mm, wrong phase photo removed), 295 off, 301, 294 relinked
 128+127	-	B	duplicate/overlapping articles	same	done 2026-12-19 ls+prod: 127 appended to 128, 127 off, 301 RU+UK, old 127 redirects retargeted
 250	-	B	possible overlap with /kakoj-avtomobilnyj-invertor-vybrat and /kakoj-preobrazovatel-napryazheniya-s-12-na-220-vybrat-dlya-doma	compare with the duplicate pairs	done 2026-12-19 ls+prod: 250 kept as is; 249/251 H1/title/description rewritten (car / home); panel: dups/panel/out.txt
-51	2,3	B	H1/slug with the word "pytalnyka"	"Remont pytaniia protsessora..." - core is the owner's call	open
-275	2,3	B	slug "vibrati"	leave or 301 to a correct slug	open
+51	2,3	B	H1/slug with the word "pytalnyka"	"Remont pytaniia protsessora..." - core is the owner's call	done 2026-12-19 ls+prod: H1/title/description "Remont tsepi pitaniya protsessora", new RU+UK slugs, 301 (slugs/blog_slug.py)
+275	2,3	B	slug "vibrati"	leave or 301 to a correct slug	done 2026-12-19 ls+prod: UK slug yak-vybraty-akumuliator-..., 301, 5 articles relinked
 193	2,3	B	all 3 reviewed models out of stock (UT58D 104 q=0, YT-73087 879973 q=0, DT9208A 192 stale q=100)	rewrite the TOP-3 on in-stock models or drop the TOP format	open
 229	2,3	B	key phrase "prybor dlia izmereniia elektricheskogo toka" used as a synonym of wattmeter (wrong)	reword around the key phrase or drop it	open
 165	-	C	WAGO 222 card "0.8-4 mm2" (datasheet 0.08); 2773-2401 card "for 1 wire" (actually 2)	card fix by order - customer-visible error	done 2026-12-19 ls+prod: names, descriptions, attributes per WAGO datasheets (cards/wago/), URLs changed with 301 (fix_wago_slugs.py)
@@ -15,8 +15,8 @@ art	lang	bucket	issue	proposal	status
 240	-	C	duplicate UNI-T UT107+ 7790519 (q=10) and 7788834 (q=19)	merge	option (a) chosen 2026-12-19 after panel: both cards stay; mutual related products, 7790519 renamed "avtomobilnyj"; done ls+prod 2026-12-19
 240	-	C	panel ammeters WP 174-183 q=100 since 2023	check stock	open: question to managers (q=100 since 2023-11-02, 11 cards incl. WP03 7811113 2026-10-27)
 229	-	C	duplicate UT230B-EU 869561 (q=100 2026-08-27) next to 879258; EC-05 898104 q=100 2026-08-27	merge / check stock	option (a) chosen 2026-12-19 after panel: both cards stay; mutual related products, 7790519 renamed "avtomobilnyj"; done ls+prod 2026-12-19
-297	-	C	card 7809683 "Nabor zhal HOEGERT Ot 1000 C" odd name; Goot ST-70 7804414 card does not say what it is	fix name/description	open
-250	-	C	SAA-500W 7790769 no description; YT-81480 modified sine not in the name; SUS-500VA 7790090 q=100 since 2026-01-27	fill card / check stock	open: SAA-500W no description, YT-81480 name; SUS-500VA q=100 2026-01 q=100 dated 2026 is real stock set by managers (closed part)
+297	-	C	card 7809683 "Nabor zhal HOEGERT Ot 1000 C" odd name; Goot ST-70 7804414 card does not say what it is	fix name/description	done 2026-12-19 ls+prod: HT2C340 = 3 tips E10 for HT2C315, "Ot 1000 C" removed (name, attribute, slug+301); Goot ST-70 = sponge cleaner, desc/name (cards/four)
+250	-	C	SAA-500W 7790769 no description; YT-81480 modified sine not in the name; SUS-500VA 7790090 q=100 since 2026-01-27	fill card / check stock	done 2026-12-19 ls+prod: photos = Santer SAA-500, name+description from the housing marking; YT-81480 name/desc modified sine, UK garbage fixed
 51	-	C	Wood alloy 871131 q=100 since 2025	check stock	open: question to managers (q=100 since 2025-11-11)
 284	-	C	ProFix VRLA-AGM NP* and gel 7Ah 2196 q=100 stale	check stock	open: gel 2196 q=100 2026-03-31 = real stock (closed); ProFix NP* not checked
 165	2,3	D	links to PUE 2017 and DBN V.2.5-23:2010	recheck against PUE:2026 and DBN 2025 when the text is found	open

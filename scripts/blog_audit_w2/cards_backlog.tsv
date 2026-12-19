@@ -6,8 +6,8 @@ found_in_art	issue	proposal	status
 240	duplicate UNI-T UT107+ 7790519 (q=10) and 7788834 (q=19)	merge	option (a) 2026-12-19: both stay, mutual related, 7790519 renamed; done ls+prod 2026-12-19
 240	panel ammeters WP 174-183 q=100 since 2023	check stock	open: question to managers (q=100 since 2023-11-02, 11 cards incl. WP03 7811113 2026-10-27)
 229	duplicate UT230B-EU 869561 (q=100 2026-08-27) next to 879258; EC-05 898104 q=100 2026-08-27	merge / check stock	option (a) 2026-12-19: both stay, mutual related, 7790519 renamed; done ls+prod 2026-12-19
-297	card 7809683 "Nabor zhal HOEGERT Ot 1000 C" odd name; Goot ST-70 7804414 card does not say what it is	fix name/description	open
-250	SAA-500W 7790769 no description; YT-81480 modified sine not in the name; SUS-500VA 7790090 q=100 since 2026-01-27	fill card / check stock	open: SAA-500W no description, YT-81480 name; SUS-500VA q=100 2026-01 q=100 dated 2026 is real stock set by managers (closed part)
+297	card 7809683 "Nabor zhal HOEGERT Ot 1000 C" odd name; Goot ST-70 7804414 card does not say what it is	fix name/description	done 2026-12-19 ls+prod (cards/four/fix_four.php)
+250	SAA-500W 7790769 no description; YT-81480 modified sine not in the name; SUS-500VA 7790090 q=100 since 2026-01-27	fill card / check stock	done 2026-12-19 ls+prod (cards/four/fix_four.php)
 51	Wood alloy 871131 q=100 since 2025	check stock	open: question to managers (q=100 since 2025-11-11)
 284	ProFix VRLA-AGM NP* and gel 7Ah 2196 q=100 stale	check stock	open: gel 2196 q=100 2026-03-31 = real stock (closed); ProFix NP* not checked
 296	stale q=100: AOYUE 2703A+ 870195, 2738A+ 870200 (2026-06-24), YIHUA 852D+ fan 895797 (2026-09-03), YIHUA 852 895796 (2026-05-31) - still linked from article 296	confirm stock or set q=0	closed 2026-12-19: q=100 dated 2026 is real stock set by managers (memory qty100)

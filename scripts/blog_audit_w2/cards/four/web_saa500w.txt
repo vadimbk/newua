@@ -1,0 +1,65 @@
+[ask_web] web mode: NOT_FOUND, retrying in deep mode
+[ask_web] queries: ['Suoer SAA-500W inverter specifications rated power peak power output waveform', 'Suoer SAA-500W 12V to 220V power inverter with USB specs modified sine wave input voltage protection', 'Suoer SAA-500W 逆变器 规格 额定功率 峰值功率 波形 USB输出 保护功能']
+[ask_web qwen4, mode=web->deep, sources 4/6 loaded, 65s, not_found=False]
+## Suoer SAA‑500W (SAA‑500A) — 12V → 220V inverter
+
+**Note on model naming:** the sources cover two variants: **SAA‑500A** and **SAA‑500C**. The main specs below are for the SAA‑500A [1][4]; the differences with the SAA‑500C are flagged at the end.
+
+### Rated and peak power
+- Rated/continuous output: **500W**; peak (surge) output: **1000W** [1][4]
+- Suoer's own product page lists the same model as "SAA‑500A" in its Hybrid & Solar Inverters category [5]
+
+### Output waveform
+- **Modified sine wave** output [1][2][4]
+- Suoer Pakistan describes it more generally as "**Modified/Square waveform output**", and states it is **applicable for resistive loads** (i.e. not recommended for sensitive inductive/electronic loads) [5]
+- Total Harmonic Distortion: **<3%** [1][4]
+
+### Output voltage / frequency / efficiency
+- Output voltage: **220V AC ±10%** [1][4]
+- Output frequency: **50Hz ±2Hz** [1][2] (Suoer listing states 50±2Hz) [2]
+- Efficiency: **>90%** [1][4]
+- Universal socket, suitable for all kinds of plugs; input and output are completely independent [5]
+
+### USB output
+- **USB: 5V / 1A** for charging USB devices [1][4]
+- Caveat: Suoer Pakistan's own SAA‑500A page does **not** explicitly advertise a USB port (it only mentions a "USB Port for Mobile Charging" for a different model, SUA‑3000A), so the USB port claim appears in reseller listings rather than the manufacturer page [5]
+
+### Input voltage range
+- Nominal input: **12V DC** [1][4]
+- Stated operating input range: **10.5V to 15V DC** [1][4]
+- Conflicting/complementary data from a reseller: **low‑voltage shutdown at DC 9.2–9.8V**, **over‑voltage shutdown at DC 15–16V** [2]
+- No‑load current: **<0.6A** [1][4]
+
+### Protections
+- Protection features: **overload, short circuit, over‑temperature, over‑voltage, and under‑voltage protection** [1][4]
+- Consistent with Suoer's claim of "**Multiple safe protections**" and high‑precision voltage stability technology [5]
+- Thermal management: **built‑in cooling fan**; on the SAA‑500C variant the fan is thermally controlled with automatic operation [1][4] / Suoer states the cooler and working status are intelligently controlled by MCU [5]
+
+### Other specifications (SAA‑500A)
+- Dimensions: **200 × 150 × 70 mm**; Weight: **1.5 kg** [1][4]
+- Operating temperature: **0°C to 40°C**; Storage: **‑20°C to 50°C**; Humidity: **20%–90% non‑condensing** [1][4]
+- Housing material: **aluminium alloy, silver**; item type: power inverter [2]
+- Advertised features include smart soft start, "aerospace‑grade silence technology" [5]
+- Price: ₦65,000.00 (Hub360) [1][4]; ₨4,500 after a ‑10% discount from ₨5,000 (Suoer Pakistan) [5]
+- Intended uses: vehicles, boats, camping/off‑grid, emergency power [1][4]
+
+### Difference: SAA‑500C variant (with built‑in charger)
+- Rated 500W / surge 1000W; waveform also modified sine wave, but frequency listed as **50Hz ±1%**; efficiency ≥90% [3]
+- USB port: **1 × 5V / 2.1A** [3]
+- Built‑in battery charger with **10A battery charging current**, 2 standard AC outlets, LED indicators for power/charging/fault [3]
+- Dimensions **220 × 155 × 75 mm**, weight **2.5 kg**, operating temperature **‑10°C to +50°C** [3]
+- Price ₦98,000.00 (Hub360) [3]
+- Protections: overload, short‑circuit, low‑voltage, over‑voltage, over‑temperature [3]
+
+### Caveats
+- The input voltage range figure differs between sources (10.5–15V [1][4] vs. shutdown thresholds 9.2–9.8V / 15–16V [2]), so treat the exact low‑voltage cutoff as unconfirmed; source [6] is unrelated content and contributes nothing.
+- No datasheet contents were provided — only links to the Suoer datasheets referenced on the pages [1][4][3].
+
+Sources:
+[1] https://hub360.cc/shop/0399-suoer-saa-500a-500w-modified-sine-wave-inverter-12207
+[2] https://smarteshop.pk/products/saa-500a-power-inverter-dc12v-to-ac-220v-converter-500-w  (HTTP 429; search snippet only)  [NOT LOADED]
+[3] https://hub360.cc/shop/2385-suoer-saa-500c-500w-12v-220v-power-inverter-with-charger-13668
+[4] https://hub360.com.ng/product/suoer-saa-500a-500w-modified-sine-wave-inverter/
+[5] https://suoerpk.com/product/saa-500a/
+[6] https://moveplay.gg/  (HTTP 403; search snippet only)  [NOT LOADED]
+
