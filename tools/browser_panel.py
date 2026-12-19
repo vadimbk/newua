@@ -5,8 +5,9 @@ in Chromium on VM 111 `deb13` and reads the answers back over the Chrome DevTool
 No API keys: the owner's browser sessions are used.
 
 Sites (owner 2026-12-08), each = one tab found by URL, model as set in the window:
-  AISTUDIO  aistudio.google.com  - always opened as vadim@dau.org.ua (?authuser=, checked before sending),
-                                   must be in Temporary chat mode (checked before sending)
+  AISTUDIO  aistudio.google.com  - runs under the account already selected in the tab (never switched by
+                                   itself); on "reached your rate limit" it moves on to the next account of
+                                   AISTUDIO_ACCOUNTS and resends; must be in Temporary chat mode (checked before sending)
   CHATGPT   chatgpt.com          - always opened as ?temporary-chat=true (checked before sending)
   GROK      x.com/i/grok
   ChatPlayground: not in this panel (owner 2026-12-08); separate tool tools/chatplayground_review.py.
@@ -36,7 +37,9 @@ TIMEOUT = 300          # seconds per site, same limit as the NVIDIA panel
 START_WAIT = 45        # seconds to wait for CDP after starting Chromium
 POLL = 3               # seconds between completion checks
 STABLE_POLLS = 2       # answer must stay unchanged this many polls after "done"
-AISTUDIO_ACCOUNT = "vadim@dau.org.ua"   # owner 2026-12-17: the only Google profile allowed in AI Studio
+# Owner 2026-12-18: the only Google accounts allowed in AI Studio, in rotation order. A run starts on the
+# account already selected in the tab and switches to the next one only after "reached your rate limit".
+AISTUDIO_ACCOUNTS = ["vadim@dau.org.ua", "vadim@donetsk.biz", "vadim@donetsk.info", "private@webflyer.us"]
 CALL_TIMEOUT = 120     # seconds for one CDP call (the reply to one command)
 TRACE = os.environ.get("BP_TRACE")      # file path: log every completion poll of run_site (debugging)
 
@@ -236,10 +239,19 @@ class CDP:
 AISTUDIO = {
     "name": "AISTUDIO",
     "tab": "aistudio.google.com",
-    # Owner 2026-12-17: AI Studio must ALWAYS run under vadim@dau.org.ua. A URL without the account selector
-    # opens Google's default account (/u/0), which is another account - never drop authuser here.
-    "new": "https://aistudio.google.com/prompts/new_chat?authuser=" + AISTUDIO_ACCOUNT,
-    "account": AISTUDIO_ACCOUNT,
+    # A URL without the account selector opens Google's default account (/u/0), which is another account -
+    # never drop authuser here. {account} is filled by run_site from the tab's current account (owner 2026-12-18).
+    "new": "https://aistudio.google.com/prompts/new_chat?authuser={account}",
+    "accounts": AISTUDIO_ACCOUNTS,
+    # Email of the selected account, from the avatar button "Google Account: Name (email)"; "" when not found.
+    "account_js": '(()=>{for(const e of document.querySelectorAll("[aria-label*=\'Google Account\']")){'
+                  'const m=(e.getAttribute("aria-label")||"").match(/\\(([^()\\s]+@[^()\\s]+)\\)/);'
+                  'if(m)return m[1].toLowerCase()}return ""})()',
+    # Rate-limit notice anywhere on the page except inside our own prompt (user turns).
+    "rate_limit_js": '(()=>{const re=/reached your rate limit/gi;'
+                     'const all=(document.body.innerText.match(re)||[]).length;'
+                     'const own=[...document.querySelectorAll(".chat-turn-container.user")]'
+                     '.reduce((n,e)=>n+((e.innerText||"").match(re)||[]).length,0);return all>own})()',
     "input": 'document.querySelector("textarea")',
     # Owner 2026-12-08 turned "URL context" on; new_chat resets tools to defaults, so switch it back on.
     "setup": '(()=>{const b=document.querySelector("button[aria-label=\'Browse the url context\']");'
@@ -310,6 +322,28 @@ def find_or_open_tab(tunnel, site):
     return tunnel.http_json("/json/new", method="PUT")
 
 
+class RateLimited(Exception):
+    """AI Studio answered "reached your rate limit" for the current account."""
+
+
+def account_order(cdp, tab, site):
+    """AI Studio: accounts to try, starting with the one already selected in the tab (owner 2026-12-18:
+    never switch the account except after a rate limit). [None] for sites without accounts."""
+    accounts = site.get("accounts")
+    if not accounts:
+        return [None]
+    if site["tab"] in tab.get("url", ""):
+        current = cdp.js(site["account_js"])
+        if not current:
+            raise RuntimeError("cannot read the AI Studio account in the tab - prompt NOT sent")
+        if current not in accounts:
+            raise RuntimeError("AI Studio tab is on %s, not an allowed account - prompt NOT sent" % current)
+    else:
+        current = accounts[0]          # tab was not open at all: start with the first allowed account
+    i = accounts.index(current)
+    return accounts[i:] + accounts[:i]
+
+
 def run_site(tunnel, site, prompt, timeout=TIMEOUT):
     """Returns a list of (label, result) where result = {"ok", "text", "err", "dt"}."""
     t0 = time.time()
@@ -320,67 +354,91 @@ def run_site(tunnel, site, prompt, timeout=TIMEOUT):
         cdp = CDP(tunnel, tab["webSocketDebuggerUrl"])
         # Background tabs are throttled by Chromium; report the tab as focused so streaming is not paused.
         cdp.call("Emulation.setFocusEmulationEnabled", enabled=True)
-        # Mark the old document, navigate, then wait for a NEW document (marker gone) that finished loading,
-        # so input / guard / answers never run against the previous chat's DOM.
-        cdp.js("window.__bp_old_doc = 1")
-        nav = cdp.call("Page.navigate", url=site["new"])
-        if nav.get("errorText"):
-            raise RuntimeError("navigate: " + nav["errorText"])
-        while not cdp.js('!window.__bp_old_doc && document.readyState === "complete" && !!(%s)' % site["input"]):
-            if time.time() - t0 > 40:
-                raise RuntimeError("input field did not appear (logged out?)")
-            time.sleep(1)
-        time.sleep(1)
-        if site.get("setup"):
-            cdp.js(site["setup"])
-            time.sleep(1)
-        if site.get("account") and not cdp.js('document.body.innerText.includes(%s)' % json.dumps(site["account"])):
-            raise RuntimeError("AI Studio is not on %s - prompt NOT sent" % site["account"])
-        if not cdp.js(site["guard"]):
-            raise RuntimeError(site["guard_err"])
-        cdp.js('(()=>{const e=%s;e.focus();document.execCommand("selectAll");'
-               'document.execCommand("delete");return true})()' % site["input"])
-        cdp.call("Input.insertText", text=prompt)
-        time.sleep(1)
-        if site["send"] == "ENTER":
-            cdp.call("Input.dispatchKeyEvent", type="keyDown", key="Enter", code="Enter",
-                     windowsVirtualKeyCode=13, text="\r")
-            cdp.call("Input.dispatchKeyEvent", type="keyUp", key="Enter", code="Enter", windowsVirtualKeyCode=13)
-        elif not cdp.js(site["send"]):
-            raise RuntimeError("send button not found or disabled")
-        last, stable = None, 0
-        while True:
-            time.sleep(POLL)
-            if time.time() - t0 > timeout:
-                raise RuntimeError("timeout %ds" % timeout)
-            done = cdp.js(site["done"])
-            if TRACE:
-                with open(TRACE, "a") as tf:
-                    tf.write("%s %.0fs done=%s %s\n" % (label, time.time() - t0, done, cdp.js(
-                        'JSON.stringify({url:location.href.slice(-50),turns:document.querySelectorAll(".chat-turn-container").length,'
-                        'stop:[...document.querySelectorAll("button")].some(b=>/Stop/.test(b.innerText||"")),'
-                        'tail:(([...document.querySelectorAll(".chat-turn-container")].pop()||{}).innerText||"").slice(-60)})')))
-            if not done:
-                stable = 0
+        limited = []
+        for account in account_order(cdp, tab, site):
+            try:
+                rows = _attempt(cdp, site, prompt, timeout, account, t0)
+            except RateLimited:
+                limited.append(account)
+                print("%s: rate limit on %s - switching to the next account" % (label, account), file=sys.stderr)
                 continue
-            ans = cdp.js(site["answers"])
-            # Empty answer = not finished yet (keep polling until timeout), unless the adapter says "done" is
-            # reliable on its own (empty_ok: a finished model may return no visible text; it becomes a FAIL row).
-            if not ans or (not site.get("empty_ok") and not all(text for _, text in ans)):
-                stable, last = 0, None
-                continue
-            stable = stable + 1 if ans == last else 0
-            last = ans
-            if stable >= STABLE_POLLS:
-                break
-        dt = time.time() - t0
-        return [("%s %s" % (label, m), {"ok": bool(text), "text": text, "err": "empty answer", "dt": dt})
-                for m, text in last] or [(label, {"ok": False, "err": "no answer found", "dt": dt})]
+            if limited:
+                rows = [(lb, dict(r, switched_from=limited)) for lb, r in rows]
+            return rows
+        raise RuntimeError("rate limit on all accounts: " + ", ".join(limited))
     except Exception as e:
         return [(label, {"ok": False, "err": "%s: %s" % (type(e).__name__, str(e)[:160]), "dt": time.time() - t0})]
     finally:
         if cdp:
             cdp.close()
+
+
+def _attempt(cdp, site, prompt, timeout, account, t0):
+    """One send + wait on one account (account None = site without accounts). Raises RateLimited."""
+    ta = time.time()
+    label = site["name"] + (" " + account if account else "")
+    # Mark the old document, navigate, then wait for a NEW document (marker gone) that finished loading,
+    # so input / guard / answers never run against the previous chat's DOM.
+    cdp.js("window.__bp_old_doc = 1")
+    nav = cdp.call("Page.navigate", url=site["new"].format(account=account) if account else site["new"])
+    if nav.get("errorText"):
+        raise RuntimeError("navigate: " + nav["errorText"])
+    while not cdp.js('!window.__bp_old_doc && document.readyState === "complete" && !!(%s)' % site["input"]):
+        if time.time() - ta > 40:
+            raise RuntimeError("input field did not appear (logged out?)")
+        time.sleep(1)
+    time.sleep(1)
+    if site.get("setup"):
+        cdp.js(site["setup"])
+        time.sleep(1)
+    if account:
+        on = cdp.js(site["account_js"])
+        if on != account:
+            raise RuntimeError("AI Studio opened as %r, not %s - prompt NOT sent" % (on, account))
+        if cdp.js(site["rate_limit_js"]):
+            raise RateLimited(account)
+    if not cdp.js(site["guard"]):
+        raise RuntimeError(site["guard_err"])
+    cdp.js('(()=>{const e=%s;e.focus();document.execCommand("selectAll");'
+           'document.execCommand("delete");return true})()' % site["input"])
+    cdp.call("Input.insertText", text=prompt)
+    time.sleep(1)
+    if site["send"] == "ENTER":
+        cdp.call("Input.dispatchKeyEvent", type="keyDown", key="Enter", code="Enter",
+                 windowsVirtualKeyCode=13, text="\r")
+        cdp.call("Input.dispatchKeyEvent", type="keyUp", key="Enter", code="Enter", windowsVirtualKeyCode=13)
+    elif not cdp.js(site["send"]):
+        raise RuntimeError("send button not found or disabled")
+    last, stable = None, 0
+    while True:
+        time.sleep(POLL)
+        if time.time() - ta > timeout:
+            raise RuntimeError("timeout %ds" % timeout)
+        if account and cdp.js(site["rate_limit_js"]):
+            raise RateLimited(account)
+        done = cdp.js(site["done"])
+        if TRACE:
+            with open(TRACE, "a") as tf:
+                tf.write("%s %.0fs done=%s %s\n" % (label, time.time() - t0, done, cdp.js(
+                    'JSON.stringify({url:location.href.slice(-50),turns:document.querySelectorAll(".chat-turn-container").length,'
+                    'stop:[...document.querySelectorAll("button")].some(b=>/Stop/.test(b.innerText||"")),'
+                    'tail:(([...document.querySelectorAll(".chat-turn-container")].pop()||{}).innerText||"").slice(-60)})')))
+        if not done:
+            stable = 0
+            continue
+        ans = cdp.js(site["answers"])
+        # Empty answer = not finished yet (keep polling until timeout), unless the adapter says "done" is
+        # reliable on its own (empty_ok: a finished model may return no visible text; it becomes a FAIL row).
+        if not ans or (not site.get("empty_ok") and not all(text for _, text in ans)):
+            stable, last = 0, None
+            continue
+        stable = stable + 1 if ans == last else 0
+        last = ans
+        if stable >= STABLE_POLLS:
+            break
+    dt = time.time() - t0
+    return [("%s %s" % (label, m), {"ok": bool(text), "text": text, "err": "empty answer", "dt": dt})
+            for m, text in last] or [(label, {"ok": False, "err": "no answer found", "dt": dt})]
 
 
 def run(prompt, timeout=TIMEOUT):
