@@ -3,7 +3,11 @@ import sys, re, hashlib, html as H
 from curl_cffi import requests
 url, out = sys.argv[1], sys.argv[2]
 pats = sys.argv[3:]
-r = requests.get(url, impersonate=__import__("os").environ.get("IMP","chrome"), timeout=40, allow_redirects=True)
+import os
+px = None
+if os.environ.get("UA"):  # UA=1 -> Ukrainian proxy RPROXY_UA from the project .env
+    px = [l.split("=", 1)[1].strip() for l in open("/var/www/ls.radio-shop.com.ua/.env") if l.startswith("RPROXY_UA=")][0]
+r = requests.get(url, impersonate=os.environ.get("IMP", "chrome"), timeout=int(os.environ.get("TO", "60")), allow_redirects=True, proxies={"http": px, "https": px} if px else None)
 open(out, "wb").write(r.content)
 t = r.text
 vis = re.sub(r"\s+", " ", H.unescape(re.sub(r"<[^>]+>", " ", re.sub(r"(?is)<(script|style)[^>]*>.*?</\1>", " ", t))))
