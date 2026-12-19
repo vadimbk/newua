@@ -7,6 +7,11 @@
  * (seo_url_generator translit), images, localised description images,
  * attributes in group 8, -10% special for customer groups 1 and 2.
  *
+ * Attributes follow the 2026-12-19 cleanup rules (lib/attr_common.php, same code as the rebuild script
+ * blog_audit_w2/cards/intertool/rebuild_int.php): RU/UA params paired by position, attribute found by its RU+UK name
+ * pair or created with both names, values without <br>/markup, known wrong-language texts fixed from attr_text_fix.tsv,
+ * rows written in both languages through oc(). A row with a defect is left out and flagged in preview.csv.
+ *
  * Commands (run with /usr/local/lsws/lsphp74/bin/php):
  *
  *   build      --ua=<xml> --ru=<xml> --prod-config=<config.php> --dev-config=<config.php>
@@ -39,6 +44,7 @@
  *              Small guarded fixes on existing cards (see the functions below).
  */
 require_once __DIR__ . '/lib/import_common.php';
+require_once __DIR__ . '/lib/attr_common.php';
 
 error_reporting(E_ALL);
 ini_set('memory_limit', '2048M');
@@ -126,13 +132,19 @@ function meta_description($name, $category, $lang) {
 // ---------------------------------------------------------------- images
 
 function http_get($url) {
-    $ch = curl_init($url);
-    curl_setopt_array($ch, array(CURLOPT_RETURNTRANSFER => 1, CURLOPT_FOLLOWLOCATION => 1, CURLOPT_CONNECTTIMEOUT => 15,
-        CURLOPT_TIMEOUT => 120, CURLOPT_USERAGENT => 'Mozilla/5.0'));
-    $body = curl_exec($ch);
-    $code = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-    curl_close($ch);
-    return ($body !== false && $code == 200 && strlen($body) > 0) ? $body : null;
+    // three tries: on 2026-12-19 the CDN refused pictures in a burst of downloads that it served a minute later
+    usleep(300000);
+    for ($try = 1; $try <= 3; $try++) {
+        $ch = curl_init($url);
+        curl_setopt_array($ch, array(CURLOPT_RETURNTRANSFER => 1, CURLOPT_FOLLOWLOCATION => 1, CURLOPT_CONNECTTIMEOUT => 15,
+            CURLOPT_TIMEOUT => 120, CURLOPT_USERAGENT => 'Mozilla/5.0'));
+        $body = curl_exec($ch);
+        $code = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+        curl_close($ch);
+        if ($body !== false && $code == 200 && strlen($body) > 0) return $body;
+        sleep(2 * $try);
+    }
+    return null;
 }
 function is_image_blob($blob) { return @getimagesizefromstring($blob) !== false; }
 function supplier_path($url) {
@@ -365,8 +377,8 @@ function cmd_build($o) {
 
         // descriptions
         // an override description is a translation of the supplier text; it goes through the same cleaning
-        if (isset($x['description_uk'])) $flags[] = 'description uk: translated';
-        if (isset($x['description_ru'])) $flags[] = 'description ru: translated';
+        if (isset($x['description_uk']) || isset($x['description_ru']))
+            $flags[] = 'description: ' . (isset($x['description_source']) ? $x['description_source'] : 'override');
         $desc_uk = clean_description(isset($x['description_uk']) ? $x['description_uk'] : $f['description'], $root, $files, $warn, $cache, $stat);
         $desc_ru = clean_description(isset($x['description_ru']) ? $x['description_ru'] : $r['description'], $root, $files, $warn, $cache, $stat);
         if (trim(strip_tags($desc_uk)) === '' && strpos($desc_uk, '<img') === false) $flags[] = 'description uk: EMPTY';
@@ -378,17 +390,16 @@ function cmd_build($o) {
         $imgs = array_values(array_unique($imgs));
         if (!$imgs) $flags[] = 'images: NONE';
 
-        // attributes: ua/ru params line up by position
-        $attrs = array(); $weight = 0.0;
-        if (count($f['params']) != count($r['params'])) $flags[] = 'attributes: ua/ru count differs, ru skipped';
-        foreach ($f['params'] as $i => $p) {
-            if ($p['value'] === '') continue;
-            $pr = (count($f['params']) == count($r['params'])) ? $r['params'][$i] : $p;
-            $nu = cut($p['name'] . ($p['unit'] !== '' ? ', ' . mb_strtolower($p['unit']) : ''), 64);
-            $nr = cut($pr['name'] . ($pr['unit'] !== '' ? ', ' . mb_strtolower($pr['unit']) : ''), 64);
-            $attrs[] = array('name_uk' => $nu, 'name_ru' => $nr, 'text_uk' => $p['value'], 'text_ru' => $pr['value'] !== '' ? $pr['value'] : $p['value']);
-            if ($p['name'] === 'Вага') $weight = to_float($p['value']);
+        // attributes: ua/ru params line up by position; rules shared with rebuild_int.php (lib/attr_common.php)
+        $attrs = array(); $weight = 0.0; $sk = 0;
+        $triple = function ($p) { return array($p['name'], $p['unit'], $p['value']); };
+        $targets = attr_int_targets(array_map($triple, $r['params']), array_map($triple, $f['params']), $sk);
+        if ($targets === null) { $flags[] = 'attributes: ua/ru count differs, none imported'; $targets = array(); }
+        foreach ($targets as $a) {
+            if ($why = attr_row_defect($a)) { $flags[] = "attribute '{$a['name_uk']}': $why"; continue; }
+            $attrs[] = $a;
         }
+        foreach ($f['params'] as $p) if ($p['name'] === 'Вага' && $p['value'] !== '') { $weight = to_float($p['value']); break; }
 
         // seo keywords, unique across both DBs and this batch; the uk and ru keyword of the
         // same product may be identical (1709 prod products already do that)
@@ -460,19 +471,19 @@ function cmd_sync_files($o) {
 
 // ---------------------------------------------------------------- apply / rollback
 
+/** Group-8 attribute by its RU+UK name pair (lib/attr_common.php), created with both names when missing. */
 function resolve_attribute($m, $a, &$created, $dry) {
-    static $cache = array();
-    $key = $m->db_name . '|' . $a['name_uk'];
-    if (isset($cache[$key])) return $cache[$key];
-    $r = rows($m, "SELECT a.attribute_id FROM oc_attribute a JOIN oc_attribute_description d ON d.attribute_id=a.attribute_id AND d.language_id=" . LANG_UK . "
-                   WHERE a.attribute_group_id=" . ATTR_GROUP . " AND d.name IN (" . e($m, $a['name_uk']) . ", " . e($m, oc_fit($a['name_uk'], 64)) . ") ORDER BY a.attribute_id LIMIT 1");
-    if ($r) return $cache[$key] = (int)$r[0]['attribute_id'];
-    if ($dry) { $created[] = array('attribute_id' => 0, 'name_uk' => $a['name_uk']); return $cache[$key] = 0; }
-    q($m, "INSERT INTO oc_attribute SET attribute_group_id=" . ATTR_GROUP . ", sort_order=0");
-    $aid = (int)$m->insert_id;
-    q($m, "INSERT INTO oc_attribute_description (attribute_id, language_id, name) VALUES ($aid, " . LANG_UK . ", " . e($m, oc_fit($a['name_uk'], 64)) . "), ($aid, " . LANG_RU . ", " . e($m, oc_fit($a['name_ru'], 64)) . ")");
-    $created[] = array('attribute_id' => $aid, 'name_uk' => $a['name_uk']);
-    return $cache[$key] = $aid;
+    static $idx = array(), $new = array();
+    $db = $m->db_name;
+    if (!isset($idx[$db])) $idx[$db] = attr_index($m);
+    $k = $db . '|' . attr_key($a['name_ru']) . '|' . attr_key($a['name_uk']);
+    if (isset($new[$k])) return $new[$k];
+    $aid = attr_find($idx[$db], $a['name_ru'], $a['name_uk'], false, $how);
+    if ($aid) return $aid;
+    if ($dry) { $created[] = array('attribute_id' => 0, 'name_uk' => $a['name_uk'], 'name_ru' => $a['name_ru']); return $new[$k] = -count($created); }
+    $aid = attr_create($m, $a['name_ru'], $a['name_uk']);
+    $created[] = array('attribute_id' => $aid, 'name_uk' => $a['name_uk'], 'name_ru' => $a['name_ru']);
+    return $new[$k] = $aid;
 }
 
 function cmd_apply($o) {
@@ -523,7 +534,7 @@ function cmd_apply($o) {
         }
         foreach ($P['products'] as $p) {
             $pid = (int)$p['product_id'];
-            q($m, "INSERT INTO oc_product SET product_id=$pid, model='', sku=" . e($m, $p['sku']) . ", upc=" . e($m, $p['upc']) . ", ean='', jan='', isbn='', mpn='', location='',
+            q($m, "INSERT INTO oc_product SET product_id=$pid, model='', sku=" . e($m, trim($p['sku'])) . ", upc=" . e($m, $p['upc']) . ", ean='', jan='', isbn='', mpn='', location='',
                 quantity=" . (int)$p['quantity'] . ", stock_status_id=" . STOCK_STATUS_ID . ", image=" . e($m, $p['image']) . ", manufacturer_id=" . MANUFACTURER_ID . ",
                 shipping=1, price=" . sprintf('%.4F', $p['price']) . ", points=0, tax_class_id=0, date_available=CURDATE(), weight=" . sprintf('%.8F', $p['weight']) . ",
                 weight_class_id=1, length=0, width=0, height=0, length_class_id=0, subtract=0, minimum=1, sort_order=0, status=1,
@@ -546,12 +557,12 @@ function cmd_apply($o) {
                     date_start='0000-00-00', date_end=" . e($m, $p['special_end']) . ", timer=0, product_special_group_id=" . SPECIAL_GROUP_ID);
             $seen = array();
             foreach ($p['attributes'] as $a) {
+                if ($why = attr_row_defect($a)) throw new RuntimeException("$pid attribute '{$a['name_uk']}': $why");
                 $aid = resolve_attribute($m, $a, $created, $dry);
-                if ($aid && isset($seen[$aid])) continue; // same attribute twice in one card: keep the first
+                if (isset($seen[$aid])) continue; // same attribute twice in one card: keep the first
                 $seen[$aid] = true;
-                if (!$aid) continue;
-                q($m, "INSERT INTO oc_product_attribute (product_id, attribute_id, language_id, text) VALUES
-                    ($pid, $aid, " . LANG_UK . ", " . e($m, $a['text_uk']) . "), ($pid, $aid, " . LANG_RU . ", " . e($m, $a['text_ru']) . ")");
+                if ($aid <= 0) continue; // dry run: attribute not created
+                attr_write_row($m, $pid, $aid, $a['text_ru'], $a['text_uk']);
             }
         }
         // verification inside the transaction
@@ -567,6 +578,7 @@ function cmd_apply($o) {
         say("inserted: products={$chk['p']} descriptions={$chk['d']} seo={$chk['s']} categories={$chk['c']} specials={$chk['sp']} gallery={$chk['i']} attribute rows={$chk['a']} new attributes=" . count($created));
         if ($chk['p'] != $n || $chk['d'] != 2 * $n || $chk['s'] != 2 * $n || $chk['c'] != $n || $chk['sp'] != 2 * $n) throw new RuntimeException('verification counts do not match');
         verify_import_text($m, $ids, array_column($created, 'attribute_id'));
+        verify_import_attrs($m, $ids);
         if ($dry) { q($m, 'ROLLBACK'); say('dry run: rolled back'); return; }
         $journal = array('db' => $m->db_name, 'applied' => date('c'), 'product_ids' => $ids, 'created_attributes' => $created, 'payload' => $payload_file);
         if (file_put_contents($journal_file, json_encode($journal, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE)) === false) throw new RuntimeException('cannot write journal');

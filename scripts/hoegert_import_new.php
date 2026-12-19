@@ -8,8 +8,14 @@
  *
  * Content:
  *  - uk: the feed (name, description, params);
- *  - ru: the eopt /ru/ product page (h1, description tab, features tab aligned with the feed params by position);
- *    what is still missing comes from overrides.json (filled by the translate command, Gemini, marked);
+ *  - ru: the eopt /ru/ product page (h1, description tab);
+ *  - attributes (2026-12-19 rules, lib/attr_common.php): the eopt uk and ru pages list the same features in the same
+ *    order, so each feed param (uk) takes its ru name and value from the ru page at the position of its uk name, and a
+ *    multi-value feature ("3 батарейки ААА, Акумулятор") is taken in full from the pages (the feed keeps only the first
+ *    value). Attribute = existing group-8 attribute by name pair, uk name, ru name or loose uk name (flagged), else a new
+ *    one with both names. Rows are written in both languages through oc(), values without markup, known wrong-language
+ *    texts fixed from scripts/attr_text_fix.tsv; apply refuses a row with a missing language or wrong-language letters;
+ *    what is still missing comes from overrides.json (filled by the translate command through AI Studio, reviewed);
  *  - work clothing (article HT5K...-<size>): category, and photos/description/attributes when the feed has none,
  *    come from a sibling card of the same family (same article stem); only the size differs;
  *  - category: overrides > clothing sibling > vote of existing HOEGERT cards sharing the longest article prefix (>= 70 %).
@@ -19,6 +25,9 @@
  * description photos catalog/desc/HOEGERT/, attributes in group 8, no special price,
  * status 0 when the product has no photo or no description (Vadym, 2026-11-23).
  *
+ * overrides.json per EAN: category_id, name_ru, description_ru, attr_names {uk: ru}, attr_values {uk: ru},
+ * attr_rename {feed uk attribute name: uk name of an existing attribute}, note.
+ *
  * Commands (run with /usr/local/lsws/lsphp74/bin/php):
  *
  *   build      --feed=<eopt xml> --csv=<6_hoegert.csv> --prod-config=<config.php> --dev-config=<config.php>
@@ -26,9 +35,11 @@
  *              Reads both DBs read-only, fetches eopt ru pages (cached in <out>/pages), downloads images into --root,
  *              writes payload.json, files.json, preview.csv, skipped.csv, translate_todo.json, warnings.txt. No DB writes.
  *
- *   translate  --todo=<translate_todo.json> --env=<.env with VERTEX_*> --overrides=<json>
- *              Asks gemini-3.8-flash (location global) for the missing ru texts and merges them into overrides.json
- *              (existing keys are kept). Rebuild afterwards.
+ *   translate  --todo=<translate_todo.json> --overrides=<json> [--work=<dir>]
+ *              Sends the missing ru texts to Google AI Studio (tools/aistudio_translate.py, the owner's rule since
+ *              2026-12-19: shop translations go through AI Studio), prints every answer for review and merges them into
+ *              overrides.json (existing keys are kept). Review the printed pairs, fix overrides.json by hand where AI
+ *              Studio is wrong, then rebuild.
  *
  *   sync-files --manifest=<files.json> --from=<root> --to=<root> --created-log=<file> [--dry-run]
  *   remove-files --created-log=<file> --root=<root> [--dry-run]
@@ -36,6 +47,7 @@
  *   rollback   --config=<config.php> --journal=<json> [--dry-run]
  */
 require_once __DIR__ . '/lib/import_common.php';
+require_once __DIR__ . '/lib/attr_common.php';
 
 error_reporting(E_ALL);
 ini_set('memory_limit', '3072M');
@@ -50,7 +62,6 @@ define('STOCK_STATUS_ID', 5);
 define('MANUFACTURER_ID', 832);
 define('IMG_PRODUCT_DIR', 'catalog/product/Toptul/files/products/');
 define('IMG_DESC_DIR', 'catalog/desc/HOEGERT/');
-define('GEMINI_MODEL', 'gemini-3.8-flash');
 
 $TRANSLIT_DIR = dirname(__DIR__) . '/html/system/library/seo_url_generator/translit/';
 require $TRANSLIT_DIR . 'ukr.php';
@@ -143,8 +154,12 @@ function parse_eopt_page($html) {
     $feat = array();
     foreach ($x->query('//div[@id="features"]//ul[contains(@class,"features_tab")]/li') as $li) {
         $n = $x->query('.//span[contains(@class,"features_name")]', $li);
-        $v = $x->query('.//*[contains(@class,"features_value")]', $li);
-        if ($n->length && $v->length) $feat[] = array(ws($n->item(0)->textContent), ws($v->item(0)->textContent));
+        $v = $x->query('.//div[contains(concat(" ", normalize-space(@class), " "), " features_value ")]', $li);
+        if (!$n->length || !$v->length) continue;
+        // a multi-value feature is a list of features_value_item blocks: keep every value, separated by ", "
+        $items = array();
+        foreach ($x->query('.//*[contains(@class,"features_value_item")]', $v->item(0)) as $it) { $t = ws($it->textContent); if ($t !== '') $items[] = $t; }
+        $feat[] = array(ws($n->item(0)->textContent), $items ? implode(', ', $items) : ws($v->item(0)->textContent));
     }
     $crumbs = array();
     foreach ($x->query('//*[@itemtype="https://schema.org/BreadcrumbList"]//*[@itemprop="name"]') as $c) { $t = ws($c->textContent); if ($t !== '') $crumbs[] = $t; }
@@ -155,18 +170,21 @@ function parse_eopt_page($html) {
         'crumbs' => array_slice($crumbs, 1, -1), // drop "E-opt" and the product itself
     );
 }
-function eopt_ru_page($url, $cache_dir) {
+/** eopt product page, uk ($ru = false) or ru, cached in $cache_dir (ru pages keep the md5(uk url) file name of older runs). */
+function eopt_page($url, $cache_dir, $ru) {
     if (!preg_match('#^https://eopt\.ua/products/[^/?\#]+$#', $url)) return null;
-    $file = $cache_dir . '/' . md5($url) . '.html';
+    $get = $ru ? str_replace('https://eopt.ua/products/', 'https://eopt.ua/ru/products/', $url) : $url;
+    $file = $cache_dir . '/' . ($ru ? md5($url) : 'uk_' . md5($url)) . '.html';
     if (is_file($file)) $html = file_get_contents($file);
     else {
         usleep(400000);
-        $html = http_get(str_replace('https://eopt.ua/products/', 'https://eopt.ua/ru/products/', $url));
+        $html = http_get($get);
         if ($html === null) return null;
         file_put_contents($file, $html);
     }
     return parse_eopt_page($html);
 }
+function eopt_ru_page($url, $cache_dir) { return eopt_page($url, $cache_dir, true); }
 
 // ---------------------------------------------------------------- images
 
@@ -299,18 +317,6 @@ function card_attributes($m, $pid) {
     }
     return $out;
 }
-/** Group 8 attributes by lower-case UK name (most used first): name => [id, ru name]. */
-function attributes_by_uk($m) {
-    $out = array();
-    foreach (rows($m, "SELECT a.attribute_id, u.name uk, r.name ru, (SELECT COUNT(*) FROM oc_product_attribute pa WHERE pa.attribute_id=a.attribute_id) used
-                       FROM oc_attribute a JOIN oc_attribute_description u ON u.attribute_id=a.attribute_id AND u.language_id=" . LANG_UK . "
-                       LEFT JOIN oc_attribute_description r ON r.attribute_id=a.attribute_id AND r.language_id=" . LANG_RU . "
-                       WHERE a.attribute_group_id=" . ATTR_GROUP . " ORDER BY used DESC, a.attribute_id") as $r) {
-        $k = mb_strtolower(ws(oc_plain($r['uk']))); // the feed name is plain text
-        if (!isset($out[$k])) $out[$k] = array('id' => (int)$r['attribute_id'], 'ru' => oc_plain($r['ru']));
-    }
-    return $out;
-}
 /** uk -> ru value dictionary per attribute name from existing products: lower(uk name) | uk text => ru text (most common). */
 function value_dictionary($m) {
     $cnt = array();
@@ -398,7 +404,7 @@ function cmd_build($o) {
     say('indexing product tokens...');
     $tok = array('prod' => token_index($prod), 'dev' => token_index($dev));
     $cards = hoegert_cards($prod);
-    $attr = attributes_by_uk($prod);
+    $aidx = attr_index($prod);
     $vdict = value_dictionary($prod);
     $cn_p = category_names($prod);
     $cn_d = category_names($dev);
@@ -427,6 +433,8 @@ function cmd_build($o) {
         // eopt ru page
         $page = eopt_ru_page($f['url'], "$out/pages");
         if ($page === null) $flags[] = 'ru page: not fetched';
+        $page_uk = eopt_page($f['url'], "$out/pages", false);
+        if ($page_uk === null) $flags[] = 'uk page: not fetched';
 
         // clothing sibling
         $sib = null; $fam = clothing_family($f['code']);
@@ -496,15 +504,17 @@ function cmd_build($o) {
         $imgs = array_values(array_unique($imgs));
         if (!$imgs) $flags[] = 'images: NONE';
 
-        // attributes: feed params (uk); ru name from the DB attribute or the eopt feature at the same position; ru value from
-        // the eopt feature, the DB dictionary, the value itself without Cyrillic, or the override
+        // attributes (lib/attr_common.php rules): uk from the feed; the eopt uk and ru pages list the same features in the
+        // same order, so the ru name and value come from the ru page at the position of the uk name, and a multi-value
+        // feature is taken in full from the pages. Fallbacks: override, sibling card, value without Cyrillic, value
+        // dictionary of existing cards (only pairs of similar length), else translate.
         $attrs = array(); $seen = array();
-        // eopt ru features come in another order and may carry extra lines: match by ru attribute name, or by an equal value
-        $feat_by_name = array(); $feat_by_value = array();
-        if ($page) foreach ($page['features'] as $fe) {
-            $feat_by_name[mb_strtolower(rtrim($fe[0], ':, '))] = $fe[1];
-            if (!has_cyrillic($fe[1])) $feat_by_value[$fe[1]][] = $fe[0];
-        }
+        $pu = $page_uk ? $page_uk['features'] : array();
+        $pr = $page ? $page['features'] : array();
+        $paired = $pu && count($pu) === count($pr);
+        if ($pu && !$paired) $flags[] = 'attributes: uk/ru page feature lists differ, ru from fallbacks';
+        $pos = array();
+        foreach ($pu as $i => $fe) { $k = attr_key($fe[0]); if (!isset($pos[$k])) $pos[$k] = $i; }
         $params = $f['params'];
         if (!$params && $sib) {
             foreach (card_attributes($prod, $sib['product_id']) as $a) {
@@ -515,24 +525,42 @@ function cmd_build($o) {
             }
             if ($params) $src[] = 'attributes: sibling';
         }
-        foreach ($params as $i => $p) {
-            if ($p['name'] === '' || $p['value'] === '') continue;
-            $k = mb_strtolower($p['name']);
+        $words = function ($s) { return count(preg_split('/\s+/u', trim($s))); };
+        foreach ($params as $p) {
+            // override attr_rename {feed uk name: uk name of the existing attribute} joins a feed name variant to it
+            $an_uk = attr_clean_name(!empty($o_['attr_rename'][$p['name']]) ? $o_['attr_rename'][$p['name']] : $p['name']);
+            $at_uk = attr_clean_value($p['value']);
+            if ($an_uk === '' || $at_uk === '') continue;
+            $k = attr_key($an_uk);
             if (isset($seen[$k])) continue;
             $seen[$k] = true;
-            $a = array('name_uk' => cut($p['name'], 64), 'text_uk' => $p['value'], 'attribute_id' => isset($attr[$k]) ? $attr[$k]['id'] : 0);
-            $vm = isset($feat_by_value[$p['value']]) && count($feat_by_value[$p['value']]) == 1 ? $feat_by_value[$p['value']][0] : '';
-            if (isset($attr[$k]) && $attr[$k]['ru'] !== '') $a['name_ru'] = $attr[$k]['ru'];
-            elseif (!empty($o_['attr_names'][$p['name']])) $a['name_ru'] = cut($o_['attr_names'][$p['name']], 64);
-            elseif ($vm !== '') $a['name_ru'] = cut(rtrim($vm, ':, '), 64);
-            else { $todo[$ean]['attr_names'][] = $p['name']; $a['name_ru'] = ''; }
-            $fk = mb_strtolower(rtrim($a['name_ru'], ':, '));
-            if (isset($p['ru']) && $p['ru'] !== '') $a['text_ru'] = $p['ru'];
-            elseif (!empty($o_['attr_values'][$p['value']])) $a['text_ru'] = $o_['attr_values'][$p['value']];
-            elseif (isset($vdict[$k . '|' . $p['value']])) $a['text_ru'] = $vdict[$k . '|' . $p['value']];
-            elseif (!has_cyrillic($p['value'])) $a['text_ru'] = $p['value'];
-            elseif ($fk !== '' && isset($feat_by_name[$fk])) $a['text_ru'] = $feat_by_name[$fk];
-            else { $todo[$ean]['attr_values'][] = $p['value']; $a['text_ru'] = ''; }
+            $i = isset($pos[$k]) ? $pos[$k] : -1;
+            $full_uk = $i >= 0 ? attr_clean_value($pu[$i][1]) : '';
+            if ($full_uk !== '' && mb_strlen($full_uk) > mb_strlen($at_uk) && mb_strpos($full_uk, $at_uk) === 0) $at_uk = $full_uk;
+            $a = array('name_uk' => $an_uk, 'text_uk' => $at_uk, 'name_ru' => '', 'text_ru' => '');
+            $page_ru_name = ($paired && $i >= 0) ? attr_clean_name($pr[$i][0]) : '';
+            $page_ru_text = ($paired && $i >= 0) ? attr_clean_value($pr[$i][1]) : '';
+            // attribute and its ru name
+            $aid = attr_find($aidx, $page_ru_name, $an_uk, true, $how);
+            if ($aid && $aidx['names'][$aid]['ru'] !== '') $a['name_ru'] = $aidx['names'][$aid]['ru'];
+            elseif (!empty($o_['attr_names'][$p['name']])) $a['name_ru'] = attr_clean_name($o_['attr_names'][$p['name']]);
+            elseif ($page_ru_name !== '') $a['name_ru'] = $page_ru_name;
+            else $todo[$ean]['attr_names'][] = $p['name'];
+            if ($aid && $how !== 'pair' && $how !== 'uk name') $flags[] = "attribute '$an_uk' matched by $how: #$aid " . $aidx['names'][$aid]['uk'];
+            // ru text
+            if (!empty($o_['attr_values'][$p['value']])) $a['text_ru'] = attr_clean_value($o_['attr_values'][$p['value']]);
+            elseif ($page_ru_text !== '') $a['text_ru'] = $page_ru_text;
+            elseif (isset($p['ru']) && $p['ru'] !== '') $a['text_ru'] = attr_clean_value($p['ru']);
+            elseif (!has_cyrillic($at_uk)) $a['text_ru'] = $at_uk;
+            elseif (isset($vdict[mb_strtolower($p['name']) . '|' . $p['value']]) && $at_uk === attr_clean_value($p['value'])
+                    && abs($words(oc_plain($vdict[mb_strtolower($p['name']) . '|' . $p['value']])) - $words($at_uk)) <= 1)
+                $a['text_ru'] = attr_clean_value($vdict[mb_strtolower($p['name']) . '|' . $p['value']]);
+            else $todo[$ean]['attr_values'][] = $p['value'];
+            $a['text_ru'] = attr_text_fix(ATTR_LANG_RU, $a['text_ru']);
+            $a['text_uk'] = attr_text_fix(ATTR_LANG_UK, $a['text_uk']);
+            $a['attribute_id'] = $aid;
+            $why = attr_row_defect($a);
+            if ($why !== '' && $a['name_ru'] !== '' && $a['text_ru'] !== '') { $flags[] = "attribute '$an_uk': $why, left out"; continue; }
             $attrs[] = $a;
         }
         if ($name_ru === '' || (plain_len($desc_uk) > 0 && $desc_ru === '')) $flags[] = 'ru text: MISSING (run translate)';
@@ -593,71 +621,51 @@ function cmd_build($o) {
     say('provisional sku from ' . ($sku_next - count($products)) . ' (final sku is assigned at apply with --assign-sku)');
 }
 
-// ---------------------------------------------------------------- translate (Gemini)
+// ---------------------------------------------------------------- translate (AI Studio)
 
-function vertex_token($sa) {
-    $b64 = function ($s) { return rtrim(strtr(base64_encode($s), '+/', '-_'), '='); };
-    $now = time();
-    $h = $b64(json_encode(array('alg' => 'RS256', 'typ' => 'JWT')));
-    $c = $b64(json_encode(array('iss' => $sa['client_email'], 'scope' => 'https://www.googleapis.com/auth/cloud-platform',
-        'aud' => 'https://oauth2.googleapis.com/token', 'iat' => $now, 'exp' => $now + 3600)));
-    if (!openssl_sign("$h.$c", $sig, $sa['private_key'], 'sha256WithRSAEncryption')) fail('openssl_sign failed');
-    $ch = curl_init('https://oauth2.googleapis.com/token');
-    curl_setopt_array($ch, array(CURLOPT_RETURNTRANSFER => 1, CURLOPT_TIMEOUT => 30,
-        CURLOPT_POSTFIELDS => http_build_query(array('grant_type' => 'urn:ietf:params:oauth:grant-type:jwt-bearer', 'assertion' => "$h.$c." . $b64($sig)))));
-    $r = json_decode(curl_exec($ch), true);
-    if (empty($r['access_token'])) fail('no Vertex access token');
-    return $r['access_token'];
-}
 function cmd_translate($o) {
-    $todo = json_decode(file_get_contents(need($o, 'todo')), true);
+    $todo_file = need($o, 'todo');
+    $todo = json_decode(file_get_contents($todo_file), true);
     if (!is_array($todo)) fail('bad todo file');
     if (!$todo) { say('nothing to translate'); return; }
     $ovf = need($o, 'overrides');
     $ov = is_file($ovf) ? json_decode(file_get_contents($ovf), true) : array();
     if (!is_array($ov)) fail('overrides: invalid JSON');
-    $env = array();
-    foreach (file(need($o, 'env'), FILE_IGNORE_NEW_LINES) as $l) if (preg_match('/^(VERTEX_[A-Z_]+)=(.*)$/', $l, $m)) $env[$m[1]] = trim($m[2], "\"'");
-    $sa = isset($env['VERTEX_SERVICE_ACCOUNT_JSON']) ? $env['VERTEX_SERVICE_ACCOUNT_JSON'] : '';
-    $sa = is_file($sa) ? json_decode(file_get_contents($sa), true) : json_decode($sa, true);
-    if (!$sa || empty($env['VERTEX_PROJECT_ID'])) fail('VERTEX_* settings not found');
-
+    $work = isset($o['work']) && $o['work'] !== true ? rtrim($o['work'], '/') : dirname($todo_file);
+    $in = "$work/tr_hoegert_" . date('Ymd_His') . '.txt';
     $prompt = "Translate Ukrainian product texts of an online tool shop (HOEGERT brand) into Russian.\n"
         . "Rules: keep the brand, article codes in brackets, numbers, units and sizes unchanged; keep HTML tags exactly as they are, translate only text;\n"
-        . "use normal Russian trade terms (e.g. 'Головка торцевая', 'Отвертка', 'Перчатки'); do not add or drop information.\n"
-        . "Return JSON only, same keys as the input: for every EAN an object with name_ru (if 'name' given), description_ru (if 'description' given),\n"
-        . "attr_names (object uk -> ru, if 'attr_names' given), attr_values (object uk -> ru, if 'attr_values' given).\n\nInput:\n"
-        . json_encode($todo, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT);
-    $url = "https://aiplatform.googleapis.com/v1/projects/{$env['VERTEX_PROJECT_ID']}/locations/global/publishers/google/models/" . GEMINI_MODEL . ':generateContent';
-    $ch = curl_init($url);
-    $body = array(
-        'contents' => array(array('role' => 'user', 'parts' => array(array('text' => $prompt)))),
-        'generationConfig' => array('temperature' => 0.1, 'responseMimeType' => 'application/json'),
-    );
-    curl_setopt_array($ch, array(CURLOPT_RETURNTRANSFER => 1, CURLOPT_TIMEOUT => 600,
-        CURLOPT_HTTPHEADER => array('Authorization: Bearer ' . vertex_token($sa), 'Content-Type: application/json'),
-        CURLOPT_POSTFIELDS => json_encode($body)));
-    $r = json_decode(curl_exec($ch), true);
-    if (!isset($r['candidates'][0]['content']['parts'])) fail('Gemini: ' . mb_substr(json_encode($r), 0, 500));
-    $txt = '';
-    foreach ($r['candidates'][0]['content']['parts'] as $p) if (isset($p['text'])) $txt .= $p['text'];
+        . "use normal Russian trade terms of tool shops (e.g. 'Головка торцевая', 'Отвертка', 'Перчатки'); do not add or drop information;\n"
+        . "attribute names are short shop specification labels, keep the unit after the comma (\"Час зарядки, год\" -> \"Время зарядки, ч\").\n"
+        . "Return JSON only, in ONE ```json code block, same keys as the input: for every EAN an object with name_ru (if 'name' given),\n"
+        . "description_ru (if 'description' given), attr_names (object uk -> ru, if 'attr_names' given), attr_values (object uk -> ru, if 'attr_values' given).\n\nInput:\n"
+        . json_encode($todo, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT) . "\n";
+    if (file_put_contents($in, $prompt) === false) fail("cannot write $in");
+    $tool = dirname(__DIR__) . '/tools/aistudio_translate.py';
+    say("AI Studio: $in");
+    exec('python3 ' . escapeshellarg($tool) . ' ' . escapeshellarg($in) . ' 2>&1', $lines, $code);
+    say(implode("\n", $lines));
+    $outf = "$in.out.txt";
+    if ($code !== 0 || !is_file($outf)) fail("AI Studio run failed (exit $code), no $outf");
+    $txt = trim(file_get_contents($outf));
+    if (preg_match('/^```[a-z]*\s*\n(.*)\n```\s*$/s', $txt, $mm)) $txt = $mm[1];
+    if (preg_match('/^```[a-z]*\s*\n(.*)\n```\s*$/s', trim($txt), $mm)) $txt = $mm[1];
     $res = json_decode($txt, true);
-    if (!is_array($res)) fail('Gemini answer is not JSON: ' . mb_substr($txt, 0, 300));
-    $model = isset($r['modelVersion']) ? $r['modelVersion'] : GEMINI_MODEL;
+    if (!is_array($res)) fail("AI Studio answer is not JSON, see $outf");
     $added = 0;
     foreach ($todo as $ean => $t) {
         if (!isset($res[$ean])) { say("no answer for $ean"); continue; }
         $a = $res[$ean];
         if (!isset($ov[$ean])) $ov[$ean] = array();
-        foreach (array('name' => 'name_ru', 'description' => 'description_ru') as $in => $k)
-            if (isset($t[$in]) && empty($ov[$ean][$k]) && !empty($a[$k])) { $ov[$ean][$k] = $a[$k]; $added++; }
+        foreach (array('name' => 'name_ru', 'description' => 'description_ru') as $k_in => $k)
+            if (isset($t[$k_in]) && empty($ov[$ean][$k]) && !empty($a[$k])) { $ov[$ean][$k] = $a[$k]; $added++; say("$ean $k: " . mb_substr(strip_tags($a[$k]), 0, 200)); }
         foreach (array('attr_names', 'attr_values') as $k)
             if (!empty($t[$k]) && !empty($a[$k]) && is_array($a[$k]))
-                foreach ($t[$k] as $uk) if (empty($ov[$ean][$k][$uk]) && !empty($a[$k][$uk])) { $ov[$ean][$k][$uk] = $a[$k][$uk]; $added++; }
-        $ov[$ean]['note'] = trim((isset($ov[$ean]['note']) ? $ov[$ean]['note'] . '; ' : '') . "ru: Gemini translation ($model, " . date('Y-m-d') . ')', '; ');
+                foreach ($t[$k] as $uk) if (empty($ov[$ean][$k][$uk]) && !empty($a[$k][$uk])) { $ov[$ean][$k][$uk] = $a[$k][$uk]; $added++; say("$ean $k: $uk => {$a[$k][$uk]}"); }
+        $ov[$ean]['note'] = trim((isset($ov[$ean]['note']) ? $ov[$ean]['note'] . '; ' : '') . 'ru: AI Studio translation (' . date('Y-m-d') . ')', '; ');
     }
     file_put_contents($ovf, json_encode($ov, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT));
-    say("added $added texts to $ovf (model $model)");
+    say("added $added texts to $ovf; review the lines above, then rebuild");
 }
 
 // ---------------------------------------------------------------- files
@@ -707,28 +715,19 @@ function cmd_remove_files($o) {
 
 // ---------------------------------------------------------------- apply / rollback
 
-/** Attribute in group 8 by UK name; created with the given RU name when missing. */
+/** Group-8 attribute of this DB (ids differ between ls and prod): attr_find() loose order, else created with both names. */
 function resolve_attribute($m, $a, &$created, $dry) {
-    static $cache = array();
-    $key = $m->db_name . '|' . mb_strtolower($a['name_uk']);
-    if (isset($cache[$key])) return $cache[$key];
-    $r = rows($m, "SELECT a.attribute_id, (SELECT COUNT(*) FROM oc_product_attribute pa WHERE pa.attribute_id=a.attribute_id) used
-                   FROM oc_attribute a JOIN oc_attribute_description d ON d.attribute_id=a.attribute_id AND d.language_id=" . LANG_UK . "
-                   WHERE a.attribute_group_id=" . ATTR_GROUP . " AND d.name IN (" . e($m, $a['name_uk']) . ", " . e($m, oc_fit($a['name_uk'], 64)) . ") ORDER BY used DESC, a.attribute_id LIMIT 1");
-    if ($r) return $cache[$key] = (int)$r[0]['attribute_id'];
-    // the existing UK name may carry a typo ("Масимальний діаметр ..."): fall back to the RU name
-    if ($a['name_ru'] !== '') {
-        $r = rows($m, "SELECT a.attribute_id, (SELECT COUNT(*) FROM oc_product_attribute pa WHERE pa.attribute_id=a.attribute_id) used
-                       FROM oc_attribute a JOIN oc_attribute_description d ON d.attribute_id=a.attribute_id AND d.language_id=" . LANG_RU . "
-                       WHERE a.attribute_group_id=" . ATTR_GROUP . " AND d.name IN (" . e($m, $a['name_ru']) . ", " . e($m, oc_fit($a['name_ru'], 64)) . ") ORDER BY used DESC, a.attribute_id LIMIT 1");
-        if ($r) return $cache[$key] = (int)$r[0]['attribute_id'];
-    }
-    if ($dry) { $created[] = array('attribute_id' => 0, 'name_uk' => $a['name_uk']); return $cache[$key] = 0; }
-    q($m, "INSERT INTO oc_attribute SET attribute_group_id=" . ATTR_GROUP . ", sort_order=0");
-    $aid = (int)$m->insert_id;
-    q($m, "INSERT INTO oc_attribute_description (attribute_id, language_id, name) VALUES ($aid, " . LANG_UK . ", " . e($m, oc_fit($a['name_uk'], 64)) . "), ($aid, " . LANG_RU . ", " . e($m, oc_fit($a['name_ru'], 64)) . ")");
+    static $idx = array(), $new = array();
+    $db = $m->db_name;
+    if (!isset($idx[$db])) $idx[$db] = attr_index($m);
+    $k = $db . '|' . attr_key($a['name_ru']) . '|' . attr_key($a['name_uk']);
+    if (isset($new[$k])) return $new[$k];
+    $aid = attr_find($idx[$db], $a['name_ru'], $a['name_uk'], true, $how);
+    if ($aid) return $aid;
+    if ($dry) { $created[] = array('attribute_id' => 0, 'name_uk' => $a['name_uk'], 'name_ru' => $a['name_ru']); return $new[$k] = -count($created); }
+    $aid = attr_create($m, $a['name_ru'], $a['name_uk']);
     $created[] = array('attribute_id' => $aid, 'name_uk' => $a['name_uk'], 'name_ru' => $a['name_ru']);
-    return $cache[$key] = $aid;
+    return $new[$k] = $aid;
 }
 
 function cmd_apply($o) {
@@ -770,7 +769,7 @@ function cmd_apply($o) {
         }
         foreach ($P['products'] as $p) {
             $pid = (int)$p['product_id'];
-            q($m, "INSERT INTO oc_product SET product_id=$pid, model='', sku=" . e($m, $p['sku']) . ", upc=" . e($m, $p['upc']) . ", ean='', jan='', isbn='', mpn='', location='',
+            q($m, "INSERT INTO oc_product SET product_id=$pid, model='', sku=" . e($m, trim($p['sku'])) . ", upc=" . e($m, $p['upc']) . ", ean='', jan='', isbn='', mpn='', location='',
                 quantity=" . (int)$p['quantity'] . ", stock_status_id=" . STOCK_STATUS_ID . ", image=" . e($m, $p['image']) . ", manufacturer_id=" . MANUFACTURER_ID . ",
                 shipping=1, price=" . sprintf('%.4F', $p['price']) . ", cost_price=0, points=0, tax_class_id=0, date_available=CURDATE(),
                 weight=0, weight_class_id=1, length=0, width=0, height=0, length_class_id=1, subtract=0, minimum=1, sort_order=0, status=" . (int)$p['status'] . ",
@@ -789,11 +788,12 @@ function cmd_apply($o) {
             foreach ($p['gallery'] as $i => $img) q($m, "INSERT INTO oc_product_image SET product_id=$pid, image=" . e($m, $img) . ", sort_order=$i");
             $seen = array();
             foreach ($p['attributes'] as $a) {
+                if ($why = attr_row_defect($a)) throw new RuntimeException("$pid attribute '{$a['name_uk']}': $why (run translate / fix overrides)");
                 $aid = resolve_attribute($m, $a, $created, $dry);
-                if (!$aid || isset($seen[$aid])) continue;
+                if (isset($seen[$aid])) continue;
                 $seen[$aid] = true;
-                q($m, "INSERT INTO oc_product_attribute (product_id, attribute_id, language_id, text) VALUES
-                    ($pid, $aid, " . LANG_UK . ", " . e($m, $a['text_uk']) . "), ($pid, $aid, " . LANG_RU . ", " . e($m, $a['text_ru']) . ")");
+                if ($aid <= 0) continue; // dry run: attribute not created
+                attr_write_row($m, $pid, $aid, $a['text_ru'], $a['text_uk']);
             }
         }
         $in = implode(',', array_map('intval', $ids));
@@ -811,6 +811,7 @@ function cmd_apply($o) {
             throw new RuntimeException('verification counts do not match');
         if ($created) say('new attributes: ' . implode(' | ', array_column($created, 'name_uk')));
         verify_import_text($m, $ids, array_column($created, 'attribute_id'));
+        verify_import_attrs($m, $ids);
         if ($dry) { q($m, 'ROLLBACK'); say('dry run: rolled back'); return; }
         $journal = array('db' => $m->db_name, 'applied' => date('c'), 'product_ids' => $ids, 'created_attributes' => $created, 'payload' => $payload_file);
         if (file_put_contents($journal_file, json_encode($journal, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE)) === false) throw new RuntimeException('cannot write journal');

@@ -8,6 +8,7 @@
  */
 $ROOT = dirname(dirname(__DIR__));
 require_once "$ROOT/scripts/lib/import_common.php";
+require_once "$ROOT/scripts/lib/attr_common.php";
 $CONFIG = "$ROOT/html/config.php";
 $m = db_connect($CONFIG);
 if ($m->db_name !== 'ls') fail("staging only, config points to {$m->db_name}");
@@ -28,6 +29,17 @@ check(oc('1/2" A & B <5 з\'єднання &quot;x&quot;') === '1/2&quot; A &amp
 $long = str_repeat('1/2" ', 60);
 foreach (array(64, 255) as $n) check(mb_strlen(oc_fit(mb_substr($long, 0, $n), $n)) <= $n && text_defect(oc_fit(mb_substr($long, 0, $n), $n)) === '', "oc_fit(): $n characters with quotes fit, no split entity");
 check(text_defect('a 1/2&quo') !== '' && text_defect('a "b') !== '' && text_defect('R&amp;l') === '' && text_defect('AT&amp;T 1/2&quot;') === '', 'text_defect(): finds defects, no false alarms');
+
+// ---- attribute rules (lib/attr_common.php, 2026-12-19 cleanup)
+check(attr_clean_value('a<br>b <br/> c;<br>d &amp; <b>e</b>') === 'a; b; c; d & e', 'attr_clean_value(): <br> to "; ", tags and entities gone', attr_clean_value('a<br>b <br/> c;<br>d &amp; <b>e</b>'));
+check(attr_clean_name('Емкость аккумулятора, A·ч:') === 'Емкость аккумулятора, А·ч' && attr_clean_name('USB Type-C') === 'USB Type-C', 'attr_clean_name(): Latin lookalikes in Cyrillic words, trailing colon, Latin words kept');
+check(attr_lang_defect(2, 'Поліестер') !== '' && attr_lang_defect(3, 'Полиэстер') !== '' && attr_lang_defect(2, 'Полиэстер') === '' && attr_lang_defect(3, '1/2&quot; сталь') === '', 'attr_lang_defect(): wrong-language letters found, no false alarms');
+check(attr_key('Вага,  кг') === attr_key('вага кг') && attr_loose_key('Щільність тканини, г/м²') === attr_loose_key('Щільність тканини, г/м2'), 'attr_key()/attr_loose_key(): case, punctuation, superscripts');
+$sk = 0; $t = attr_int_targets(array(array('Сила тока', 'А', '5<br>6'), array('Цена', '', '1'), array('Вес', 'кг', '')),
+    array(array('', 'А', '5<br>6'), array('Ціна', '', '1'), array('Вага', 'кг', '')), $sk);
+check(count($t) === 1 && $t[0]['name_uk'] === 'Сила струму, а' && $t[0]['text_ru'] === '5; 6' && $sk === 1 && attr_int_targets(array(1), array(), $sk) === null,
+    'attr_int_targets(): missing UA name filled, price param and empty rows dropped, count mismatch refused', json_encode($t, JSON_UNESCAPED_UNICODE));
+check(attr_row_defect(array('name_ru' => 'Размер', 'name_uk' => 'Розмір', 'text_ru' => '', 'text_uk' => '5')) !== '' && attr_row_defect(array('name_ru' => 'Размер', 'name_uk' => 'Розмір', 'text_ru' => '5', 'text_uk' => '5')) === '', 'attr_row_defect(): one-language row refused');
 
 // ---- admin form, rendered by the site's own template class
 define('DIR_CATALOG', "$ROOT/html/catalog/");
@@ -74,7 +86,7 @@ $before = $counts();
 foreach (array('gi' => 'GI-', 'intertool' => 'INT-', 'hoegert' => 'BOC-') as $s => $prefix) {
     $script = "{$s}_import_new.php";
     $names = array('ТЕСТ головка 1/2" A & B з\'єднання ' . $s, mb_substr("ТЕСТ $s " . str_repeat('1/2" ', 60), 0, 255));
-    $new_attr = "ТЕСТ $s розмір, \""; $long_attr = mb_substr("ТЕСТ $s " . str_repeat('3/8" ', 20), 0, 64);
+    $new_attr = "ТЕСТ $s розмір, \""; $new_attr_ru = $s === 'gi' ? $new_attr : "ТЕСТ $s размер, \""; $long_attr = mb_substr("ТЕСТ $s " . str_repeat('3/8" ', 20), 0, 64);
     $products = array();
     foreach ($names as $i => $name) {
         $pid++; $code = "T$pid";
@@ -83,7 +95,7 @@ foreach (array('gi' => 'GI-', 'intertool' => 'INT-', 'hoegert' => 'BOC-') as $s 
             'name_uk' => $name, 'name_ru' => $name, 'description_uk' => '<p>x</p>', 'description_ru' => '<p>x</p>', 'category_uk' => 'A & B', 'category_ru' => 'A & B',
             'category_id' => $cat, 'keyword_uk' => "test-uk-$pid", 'keyword_ru' => "test-ru-$pid", 'gallery' => array(),
             'attributes' => array(
-                array('name_uk' => $new_attr, 'name_ru' => $new_attr, 'text_uk' => '1/2"', 'text_ru' => '1/2"', 'attribute_id' => 0),
+                array('name_uk' => $new_attr, 'name_ru' => $new_attr_ru, 'text_uk' => '1/2"', 'text_ru' => '1/2"', 'attribute_id' => 0),
                 array('name_uk' => $long_attr, 'name_ru' => $long_attr, 'text_uk' => '1', 'text_ru' => '1', 'attribute_id' => 0),
                 array('name_uk' => oc_plain($known['uk']), 'name_ru' => oc_plain($known['ru']), 'text_uk' => '1', 'text_ru' => '1', 'attribute_id' => 0)));
     }
@@ -94,6 +106,12 @@ foreach (array('gi' => 'GI-', 'intertool' => 'INT-', 'hoegert' => 'BOC-') as $s 
     $code = run($script, $args, $out);
     check($code !== 0 && strpos($out, 'empty sku') !== false && $counts() == $before, "$s: card without sku is refused and rolled back", $out);
 
+    if ($s !== 'gi') {
+        $broken = $products; $broken[0]['attributes'][0]['text_ru'] = '';
+        file_put_contents("$TMP/$s.json", json_encode(array('products' => $broken), JSON_UNESCAPED_UNICODE));
+        $code = run($script, $args, $out);
+        check($code !== 0 && (strpos($out, 'text missing in one language') !== false || strpos($out, 'ru attribute missing') !== false) && $counts() == $before, "$s: attribute row without RU text is refused and rolled back", $out);
+    }
     file_put_contents("$TMP/$s.json", json_encode(array('products' => $products), JSON_UNESCAPED_UNICODE));
     $code = run($script, $args, $out);
     check($code === 0, "$s: import of quotes, ampersand and 255-character names", $out);

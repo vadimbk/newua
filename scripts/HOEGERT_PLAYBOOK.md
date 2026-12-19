@@ -64,9 +64,17 @@ already holds is reported as a duplicate card (2026-11: 7808817/7809078/7809079 
 $PHP scripts/hoegert_import_new.php build --feed=$D/src/eopt_feed.xml --csv=$D/src/6_hoegert.csv --prod-config=$P \
   --dev-config=html/config.php --root=html --out=$D/build1 --overrides=$D/overrides.json \
   --fix-data=$D/fix_data_prod.json[,$D/fix_data_ls.json] --id-start=<block free on both DBs>
-$PHP scripts/hoegert_import_new.php translate --todo=$D/build1/translate_todo.json --env=.env --overrides=$D/overrides.json
+$PHP scripts/hoegert_import_new.php translate --todo=$D/build1/translate_todo.json --overrides=$D/overrides.json
+# AI Studio (tools/aistudio_translate.py); read every printed pair, fix overrides.json where AI Studio is wrong,
 # rebuild after translate; translate_todo.json must end empty
 ```
+Attributes (since 2026-12-19, `scripts/lib/attr_common.php`): the eopt uk and ru pages list the same features in the same
+order, so the ru name/value comes from the ru page at the position of the uk name, multi-value features are taken in full
+from the pages (the feed keeps only the first value). Attribute = existing pair, uk name, ru name or loose uk name
+(flagged in preview), else new with both names. A feed name variant of an existing attribute goes to overrides as
+`"attr_rename": {"<feed uk name>": "<existing uk name>"}`. Apply refuses rows without one language or with
+wrong-language letters. Names are imported exactly as the feed gives them: the word between HOEGERT and (code) is part
+of the name ("HOEGERT 50", "HOEGERT Ліхтарі", "HOEGERT 1/4\"").
 `--fix-data` makes the build count fixes that are not applied yet on a DB (otherwise released EANs look taken).
 Review `preview.csv`: category source (`override`, `sibling`, `vote <prefix> n/m`), flags, ru names. Wrong votes go to
 `overrides.json` as `{"<EAN>": {"category_id": N, "note": "..."}}`. Check `files.json` paths are jpeg/png/gif only.
@@ -79,6 +87,8 @@ $PHP scripts/hoegert_fix_existing.php apply --config=html/config.php --data=$D/f
 # repeat build/apply (fix2_..., fix3_...) until build reports no changes
 $PHP scripts/hoegert_import_new.php apply --config=html/config.php --payload=$D/build1/payload.json --journal=$D/import_journal_ls.json [--dry-run]
 rm -rf /var/www/ls.radio-shop.com.ua/cache/*
+lsphp74 scripts/blog_audit_w2/cards/attrs_other/merge_split.php html/config.php $D/checks --upc=BOC-%   # expect pairs 0
+lsphp74 scripts/blog_audit_w2/cards/attrs_other/mixed.php html/config.php | grep -c .                 # expect 0
 ```
 Verify on `https://ls.radio-shop.com.ua:4443/` (uk under `/uk/`, ru at the root): product pages, search by article, category.
 Do NOT run the align script before prod is fixed: it copies prod upc back.

@@ -35,6 +35,11 @@ all, so dev always drifts; it is realigned from prod (step 9), never from the fe
 - `quantity` = 100 when `available="true"`, otherwise 0. `stock_status_id` 5, `subtract` 0, `manufacturer_id` 92.
 - Name: `<feed name> INTERTOOL <sku>`, or `<feed name> <sku>` for the `NONAME (INTERTOOL)` brand.
 - Languages: uk = 3, ru = 2. The ru storefront is the site root, `/ru/x` 301s to `/x`.
+- Attributes (since 2026-12-19 through `scripts/lib/attr_common.php`, the same code as the rebuild script
+  `blog_audit_w2/cards/intertool/rebuild_int.php`): RU/UA params paired by position, attribute found by its RU+UK name
+  pair or created with both names, values without `<br>`/markup, wrong-language supplier texts fixed from
+  `scripts/attr_text_fix.tsv`, rows in both languages through oc(); apply refuses a row with one language missing.
+  After apply, `rebuild_int.php <config> <params.json> <dir> --only=<new ids>` must report `unchanged` for all of them.
 - Attributes: group 8, unit folded into the name as "<name>, <unit>" (weight in kg becomes "<weight>, kg" in the shop language). Attribute ids differ between the two
   DBs, so they are resolved by name per DB.
 - Special: `round(price * 0.9, 2)` for customer groups 1 and 2, `product_special_group_id` 18
@@ -61,7 +66,12 @@ all, so dev always drifts; it is realigned from prod (step 9), never from the fe
 - Descriptions are **copied from the supplier, never written by us**. Translate only when one
   language is missing on the supplier side (2026-11-20: WT-9207 ru description from ua), and
   mark it in the overrides. If neither feed nor intertool.ua has a description, import without
-  one and put the product on the managers' list.
+  one... superseded 2026-12-19 (owner: "resolve everything yourself"): when the supplier has no text, write the UK
+  description from the supplier's own sources (intertool.ua spec table, the PDF manual linked on the product page,
+  `s3.intertool.ua/b2c/files/products_instructions/intertool-<code>-manual.pdf`), facts only, and translate it to RU
+  through AI Studio; record the source in overrides `description_source`. No managers' list.
+  Product pages: `https://intertool.ua/catalog/?query=<code>` gives the catalogue URL. A name_ru override is the
+  feed form (the script appends " INTERTOOL <code>" itself).
 
 ## 4. Before you start
 
@@ -232,7 +242,9 @@ $PHP scripts/intertool_align_dev_from_prod.php --source-config=/var/www/radio-sh
    group 0 / timer 0, the Bulk Specials Editor OCMOD insert is missing; see
    `storage/logs/ocmod.log` for "OPERATIONS ABORTED".
 
-## 11. Report for managers
+## 11. Report
+
+No managers' list (owner 2026-12-19): every open item is resolved during the run. Older text below kept for history.
 
 Short, in correct Ukrainian, no developer terms. What changed (counts), then what managers must
 do with the attached xlsx: unhooked cards still sold by the supplier, possibly recycled codes,
