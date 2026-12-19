@@ -9,7 +9,7 @@ found_in_art	issue	proposal	status
 297	card 7809683 "Nabor zhal HOEGERT Ot 1000 C" odd name; Goot ST-70 7804414 card does not say what it is	fix name/description	done 2026-12-19 ls+prod (cards/four/fix_four.php)
 250	SAA-500W 7790769 no description; YT-81480 modified sine not in the name; SUS-500VA 7790090 q=100 since 2026-01-27	fill card / check stock	done 2026-12-19 ls+prod (cards/four/fix_four.php)
 51	Wood alloy 871131 q=100 since 2025	check stock	open: question to managers (q=100 since 2025-11-11)
-284	ProFix VRLA-AGM NP* and gel 7Ah 2196 q=100 stale	check stock	open: gel 2196 q=100 2026-03-31 = real stock (closed); ProFix NP* not checked
+284	ProFix VRLA-AGM NP* and gel 7Ah 2196 q=100 stale	check stock	closed 2026-12-19: gel 2196 and ProFix NP* (EMT-30-*) q=100 dated 2026-08/10 = real stock set by managers
 296	stale q=100: AOYUE 2703A+ 870195, 2738A+ 870200 (2026-06-24), YIHUA 852D+ fan 895797 (2026-09-03), YIHUA 852 895796 (2026-05-31) - still linked from article 296	confirm stock or set q=0	closed 2026-12-19: q=100 dated 2026 is real stock set by managers (memory qty100)
 296	YIHUA 852 895796 card says compressor hot air; maker series page 852/852D/852D+ says brushless fan (pump only on separate 852D pump page)	check the real unit, fix card name	open
 296	LUKEY 852D+FAN 470 card: 'for soldering plastic pipes' (not in Lukey text) and attribute pump=turbine vs distributor sheet diaphragm pump	remove pipes claim, check pump type	open
