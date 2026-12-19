@@ -101,6 +101,7 @@ These are written up in detail under `/var/www/.claude/projects/-var-www-radio-s
 - NO OVERCOMPLICATIONS OR "CODE OPTIMIZATIONS" OUTSIDE THE SCOPE OF THE TASK.
 - STRICTLY FORBIDDEN TO TOUCH WORKING CODE UNLESS EXPLICITLY REQUIRED BY THE TASK.
 - **NEVER modify, revert, or touch any code without explicit user instruction. Always ask for permission first.**
+- **ANY SELF-INITIATED ACTION OUTSIDE THE ORDERED TASK IS FORBIDDEN.** Do only what the current task orders. Everything else (side findings, "related" fixes, data or meta changes, new pages, renames, cache purges, writes to auto-memory, letting a consequence "fix itself") is reported in chat and waits for an explicit order. An answer to one question is not permission for anything beyond that question.
 - **If any questions remain unanswered or requirements are unclear, you MUST ask before writing any code.**
 - Before generating the final response, double-check yourself once more to ensure absolutely nothing is missing in the code.
 - No Cyrillic characters in the script/code whatsoever — use American English only.
