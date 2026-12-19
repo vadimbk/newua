@@ -719,6 +719,8 @@ function cmd_remove_files($o) {
 /** Group-8 attribute of this DB (ids differ between ls and prod): attr_find() loose order, else created with both names. */
 function resolve_attribute($m, $a, &$created, $dry) {
     static $idx = array(), $new = array();
+    // a payload built before an attribute rename still carries the supplier spelling (2026-12-19 prod dry run)
+    $a['name_uk'] = attr_clean_name(attr_name_alias($a['name_uk']));
     $db = $m->db_name;
     if (!isset($idx[$db])) $idx[$db] = attr_index($m);
     $k = $db . '|' . attr_key($a['name_ru']) . '|' . attr_key($a['name_uk']);
