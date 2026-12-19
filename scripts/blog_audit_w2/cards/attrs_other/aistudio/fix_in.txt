@@ -1,0 +1,82 @@
+You translate product attribute values for a Ukrainian online shop of hand tools, power tools, garage equipment and measuring instruments.
+Rules: correct technical terminology as used by Ukrainian/Russian tool shops; keep numbers, units, Latin model codes, standards and punctuation;
+keep the case pattern of the source (lowercase stays lowercase); Ukrainian units: об/хв, л/хв, год; straight ASCII quotes only, plain hyphen, no long dashes.
+Answer with ONE fenced block ```tsv containing exactly one line per input line: <id><TAB><translation>. Same ids, same order, nothing else in the block.
+
+Part A - translate each line from Ukrainian (or mixed) into RUSSIAN. If a line is already correct Russian or a pure code (e.g. letters that should be Latin like IK08, HVLP II), give the corrected form.
+1	поліестер (600d)
+2	стілець: 420x310x360 мм; сумка: 300х230х220
+3	сталь з антикорозійним покриттям
+4	10 (включно з ящиком)
+5	бавовна з додаванням поліестеру
+6	метал з гумовою накладкою
+7	від -25 до +40 C, вологість не більше 80%
+8	поліестер
+9	сталь з накладками з дерева
+10	високоякісна інструментальна сталь
+11	фосфатовані
+12	алюміній
+13	2-5 проводів
+14	так
+15	знімний патрон
+16	екошкіра, спандекс і неопрен
+17	екошкіра, лайкра
+18	натуральна козяча шкіра
+19	Немає
+20	Кабельний наконечник (гільза)
+21	на провід
+22	7-дюймовий TFT LCD, WVGA (800×480 пікселів)
+23	Свинцевий
+24	4-тактний
+25	ІК08
+26	HVLP ІІ
+
+Part B - translate each line from Russian (or mixed) into UKRAINIAN.
+27	Высококачественная нержавеющая сталь AISI 420J2
+28	Широкополосный
+29	Нихромовый
+30	Контактный
+31	Бесконтактный
+32	Свинцовый
+33	от перегрева, короткого замыкания, неправильной установки батареи
+34	USB-C вход/выход, USB выход
+35	USB-C вход/выход, USB-C, Lightning, USB.
+36	USB-C вход/выход, USB-C, Lightning, USB
+37	прозрачный
+38	5 ГВыб/с
+39	Импульсный
+40	Контактные
+41	4-тактный
+42	съемный патрон
+43	шестигранные, головки с насадками, свечные
+44	шестигранные, TORX, удлиненные, головки с насадками, свечные
+45	шестигранные, impact, TORX, удлиненные, головки с насадками, свечные
+46	усиленный пластик
+47	п'эзопідпалювання, пластиковий кейс
+48	высоколегована сталь
+49	нож сегментный
+50	прямоугольный
+51	плавный пуск
+52	ІК08
+53	HVLP ІІ
+101	Да
+102	через USB
+103	0.3 мм
+104	Полиуретан
+105	Метрика
+106	Латекс
+107	Нитрил
+108	Дюймы
+109	Шлифовальная машина
+110	Китай
+111	М2
+112	0.5 мм
+113	Новое
+114	Гайковерт
+115	350°С
+116	1/4″. 3/8″ и 1/2″ с патроном 1/4″HEX
+117	Плоский
+118	ІК08
+119	Метрика/ Дюймы
+
+Put Part A and Part B lines together in the single ```tsv block, ids as given.

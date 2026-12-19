@@ -1,0 +1,27 @@
+You translate product attribute values for a Ukrainian online shop of hand tools, power tools, garage equipment and measuring instruments.
+Rules: correct technical terminology as used by Ukrainian/Russian tool shops; keep numbers, units, Latin model codes, standards and punctuation;
+keep the case pattern of the source (lowercase stays lowercase); Ukrainian units: об/хв, л/хв, год; straight ASCII quotes only, plain hyphen, no long dashes.
+Answer with ONE fenced block ```tsv containing exactly one line per input line: <id><TAB><translation>. Same ids, same order, nothing else in the block.
+
+Part A - translate each line from Ukrainian into RUSSIAN.
+1	вигнуті на розтискання
+2	вигнуті на стискання
+3	викруткові насадки
+4	з різьбою M14
+5	магнітна
+6	міський рюкзак
+7	набір інструментів у ящику
+8	ніж електрика
+9	прямі на розтискання
+10	прямі на стискання
+11	ручний міні дриль
+12	свердло-мітчик
+13	складаний стілець-сумка
+14	чорні ПВХ-крапки на долоні
+
+Part B - translate each line from Russian into UKRAINIAN.
+101	Быстрозажимной
+102	Профессиональный
+103	высококачественная инструментальная сталь
+
+Put Part A and Part B lines together in the single ```tsv block, ids as given.

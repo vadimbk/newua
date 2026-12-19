@@ -9,6 +9,10 @@
 require '/var/www/ls.radio-shop.com.ua/scripts/blog_audit_20261216/lib.php';
 require '/var/www/ls.radio-shop.com.ua/scripts/lib/import_common.php';  // oc(): the admin's htmlspecialchars(ENT_COMPAT) form
 // feed values carry <br>; an admin save would escape it into visible text, so it becomes a separator
+// wrong-language texts in the supplier feed (e.g. Russian words in the UA feed): ../attrs_other/text_fix.tsv (lang, old, new)
+function text_fix($l, $s) { static $M = null;
+  if ($M === null) { $M = []; foreach (array_slice(file(__DIR__ . '/../attrs_other/text_fix.tsv', FILE_IGNORE_NEW_LINES), 1) as $x) { $c = explode("\t", $x); if (count($c) === 3) $M[(int)$c[0]][$c[1]] = $c[2]; } }
+  return $M[$l][$s] ?? $s; }
 function clean_val($s) { $s = html_entity_decode($s, ENT_QUOTES, 'UTF-8');
   $s = preg_replace('/\s*<br\s*\/?>\s*/i', "\x01", $s);
   $s = preg_replace('/([;,])\x01/u', '$1 ', $s); $s = str_replace("\x01", '; ', $s);
@@ -27,7 +31,7 @@ const FIX_RU = ['Мaксимальная' => 'Максимальная', 'Цeн�
 $full = fn($p) => trim($p[0]) . (trim($p[1]) !== '' ? ', ' . mb_strtolower(trim($p[1])) : '');
 // existing group-8 attributes by name pair; prefer one whose RU name is not Ukrainian
 $A = []; $r = $db->query("select a.attribute_id id, d2.name n2, d3.name n3 from oc_attribute a join oc_attribute_description d2 on d2.attribute_id=a.attribute_id and d2.language_id=2 join oc_attribute_description d3 on d3.attribute_id=a.attribute_id and d3.language_id=3 where a.attribute_group_id=8 order by a.attribute_id");
-while ($x = $r->fetch_assoc()) { $k = $key($x['n2']) . '|' . $key($x['n3']); if (!isset($A[$k])) $A[$k] = (int)$x['id']; }
+while ($x = $r->fetch_assoc()) { $k = $key($x['n2']) . '|' . $key($x['n3']); $A[$k][] = (int)$x['id']; }  // all ids per name pair; the card's own wins
 $w = $only ? 'product_id in (' . implode(',', $only) . ')' : "upc like 'INT-%'";
 $P = []; $r = $db->query("select product_id, upc, status, quantity from oc_product where $w"); while ($x = $r->fetch_assoc()) $P[] = $x;
 $st = ['cards' => count($P), 'not_in_feed' => 0, 'len_mismatch' => 0, 'no_params' => 0, 'unchanged' => 0, 'changed' => 0, 'changed_in_stock' => 0,
@@ -36,6 +40,8 @@ $newA = []; $plan = []; $shown = 0;
 foreach ($P as $p) { $id = (int)$p['product_id']; $vc = substr($p['upc'], 4); $f = $F[$vc] ?? null;
   if (!$f || !isset($f['ru'], $f['ua'])) { $st['not_in_feed']++; continue; }
   if (count($f['ru']) !== count($f['ua'])) { $st['len_mismatch']++; continue; }
+  $cur = []; $r = $db->query("select pa.attribute_id, pa.language_id, pa.text from oc_product_attribute pa join oc_attribute a on a.attribute_id=pa.attribute_id where a.attribute_group_id=8 and pa.product_id=$id and pa.language_id in (2,3)");
+  while ($x = $r->fetch_assoc()) $cur[(int)$x['attribute_id']][(int)$x['language_id']] = $x['text'];
   $tgt = [];
   foreach ($f['ru'] as $i => $ru) { $ua = $f['ua'][$i];
     if (trim($ru[2]) === '' && trim($ua[2]) === '') continue;
@@ -43,12 +49,10 @@ foreach ($P as $p) { $id = (int)$p['product_id']; $vc = substr($p['upc'], 4); $f
     if ($ua[0] === '' && isset(UA_NAME[$ru[0]])) $ua[0] = UA_NAME[$ru[0]];
     if ($ru[0] === '' || $ua[0] === '' || in_array(mb_strtolower($ru[0]), ['цена', 'ціна'], true)) { $st['params_skipped'] = ($st['params_skipped'] ?? 0) + 1; continue; }
     $n2 = $full($ru); $n3 = $full($ua); $k = $key($n2) . '|' . $key($n3);
-    if (!isset($A[$k])) { $newA[$k] = [$n2, $n3]; $aid = 'new:' . $k; } else $aid = $A[$k];
+    if (!isset($A[$k])) { $newA[$k] = [$n2, $n3]; $aid = 'new:' . $k; } else { $aid = $A[$k][0]; foreach ($A[$k] as $c) if (isset($cur[$c])) { $aid = $c; break; } }
     if (isset($tgt[$aid])) continue;  // the same name twice in one offer: keep the first
-    $tgt[$aid] = [2 => clean_val($ru[2]), 3 => clean_val($ua[2])]; }
+    $tgt[$aid] = [2 => text_fix(2, clean_val($ru[2])), 3 => text_fix(3, clean_val($ua[2]))]; }
   if (!$tgt) { $st['no_params']++; continue; }
-  $cur = []; $r = $db->query("select pa.attribute_id, pa.language_id, pa.text from oc_product_attribute pa join oc_attribute a on a.attribute_id=pa.attribute_id where a.attribute_group_id=8 and pa.product_id=$id and pa.language_id in (2,3)");
-  while ($x = $r->fetch_assoc()) $cur[(int)$x['attribute_id']][(int)$x['language_id']] = $x['text'];
   $same = count($cur) === count($tgt);
   if ($same) foreach ($tgt as $aid => $v) if (!isset($cur[$aid][2], $cur[$aid][3]) || $dec($cur[$aid][2]) !== $v[2] || $dec($cur[$aid][3]) !== $v[3]) { $same = false; break; }
   if ($same) { $st['unchanged']++; continue; }
