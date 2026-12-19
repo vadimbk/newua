@@ -1,0 +1,19 @@
+{
+    "workbench.colorTheme": "Tokyo Night Light",
+    "workbench.colorCustomizations": {
+        "titleBar.activeBackground": "#1e5631",
+        "titleBar.activeForeground": "#ffffff",
+        "titleBar.inactiveBackground": "#163f24",
+        "titleBar.inactiveForeground": "#cfe8d6",
+        "activityBar.background": "#1e5631",
+        "activityBar.foreground": "#ffffff",
+        "activityBar.inactiveForeground": "#a9d3b5",
+        "activityBarBadge.background": "#f2c14e",
+        "activityBarBadge.foreground": "#000000",
+        "statusBar.background": "#1e5631",
+        "statusBar.foreground": "#ffffff",
+        "statusBarItem.remoteBackground": "#163f24",
+        "statusBarItem.remoteForeground": "#ffffff"
+    },
+    "window.title": "STAGING ls - ${activeEditorShort}${separator}${rootName}"
+}
