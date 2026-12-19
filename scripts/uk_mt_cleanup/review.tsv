@@ -1,0 +1,21 @@
+td	1568	set	Тип дисплея
+td	2147	set	<=3 ppm/рік
+td	2262	set	+/- 100 ppm, виміряні через інтервал 10 мс
+td	2291	set	<=2 ppm/рік
+td	2294	set	<=2 ppm
+attr	1112	global	
+attr	1122	global	
+attr	1123	global	
+attr	3666	global	
+attr	4438	global	
+td	489	global	
+td	1435	global	
+td	1665	global	
+td	2000	global	
+td	2020	global	
+td	2028	global	
+td	2103	global	
+td	2299	global	
+td	2600	global	
+td	2665	global	
+td	3078	global	

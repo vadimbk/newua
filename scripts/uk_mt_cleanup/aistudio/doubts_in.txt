@@ -1,0 +1,12 @@
+You are a Ukrainian technical editor of an online shop of measuring instruments (oscilloscopes, frequency counters, spectrum analyzers).
+Below are cells of specification tables. Column 2 is the current Ukrainian text, column 3 is the earlier proposed fix, column 4 is the Russian source if known.
+1) Line 1568: the source is garbled; give a correct, literate Ukrainian label (it is a row label naming the kind of display used in the device).
+2) Lines 2147, 2262, 2291, 2294: "ppm" (parts per million, frequency stability / aging) is written in different ways. Use ONE form for all of them - the form a Ukrainian technical datasheet normally uses - and give each full corrected line.
+Keep all numbers, Latin letters, signs and spacing. Straight ASCII quotes only, plain hyphen.
+Answer with ONE fenced block ```tsv: one line per input line, <id><TAB><final Ukrainian text>, same ids, nothing else.
+
+1568	Вид вжитися дисплея	Вид вжитого дисплея	Вид вжитого дисплея
+2147	<=3 мд/год	<=3 мд/рік	<=3 мд/год
+2262	+/- 100 М.Д., виміряні через інтервал 10 мс	+/- 100 м.ч., виміряні через інтервал 10 мс	
+2291	<=2 мд/рік	<=2 м.ч./рік	
+2294	<=2 мд	<=2 м.ч.	

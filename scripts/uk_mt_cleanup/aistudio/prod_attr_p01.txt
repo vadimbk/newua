@@ -1,0 +1,19 @@
+You are a Ukrainian technical editor of an online shop of electronics, measuring instruments, soldering and hand tools.
+Each input line: <id> TAB <UK: current Ukrainian text of a product attribute value> TAB <RU: the Russian value of the same attribute, may be empty> TAB <attribute name in Russian, context only>.
+The UK texts were often produced by poor machine translation. For every line decide whether UK is correct, literate Ukrainian technical text that says the same as RU.
+- If UK is correct, answer "=". If unsure, answer "=". Do not rephrase correct text and do not improve style.
+- Otherwise answer the corrected Ukrainian text. Fix: Russian words or letters (ы э ъ ё), untranslated Russian, surzhyk, word-for-word machine translation, wrong grammar or agreement (e.g. "перекус дроти" -> "перекушування дроту"), invented words (e.g. "междуціфровой інтервал"), wrong terminology, wrong Ukrainian units (gram = г, NOT р; hour = год; minute = хв; second = с; rpm = об/хв; mAh = мА·год; Wh = Вт·год).
+- Keep exactly: all numbers, Latin letters and English words, model codes, standards, signs (± × ≥ ~ / %), punctuation and spacing style, the case of the first letter. Do not add or drop information. Straight ASCII quotes only, plain hyphen, no long dashes.
+Answer with ONE fenced block ```tsv containing exactly one line per input line: <id><TAB><answer>. Same ids, same order, nothing else in the block.
+
+904961	2 батарейки LR03 AAA 1,5 В	2 батарейки LR03 AAA 1,5 В	Элементы питания
+904963	Батарея 6LR61 9 В x1	Батарея 6LR61 9 В x1	Элементы питания
+904965	Портативний (ручний)	Портативный (ручной)	Тип
+904967	до 66 МОм	до 66 МОм	Сопротивление
+904973	110...220 В змінного струму	110...220 В переменного тока	Напряжение питания
+904974	вольтметр	вольтметр	Дополнительные функции
+904978	110...240 В змінного струму	100...240 В переменного тока	Напряжение питания
+904981	7, 12, 24, 42, 65, 100 Ач	7, 12, 24, 42, 65, 100 Ач	Диапазон измерений
+904982	5–100 А·год з кроком у 1 А·год	5–100 Ач с шагом в 1 Ач	Диапазон измерений
+904983	100...240 В змінного струму	100...240 В переменного тока	Напряжение питания
+904988	352х224х111 мм	352х224х111 мм	Размеры
