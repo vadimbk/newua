@@ -6,3 +6,7 @@ bf_img/
 norms/*.html
 cards/**/*.pdf
 cards/**/*.jpg
+dups/img/
+dups/a[0-9]*/ls/
+dups/a[0-9]*/prod/
+dups/t_*.txt

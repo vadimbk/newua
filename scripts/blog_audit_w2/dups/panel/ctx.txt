@@ -1,0 +1,37 @@
+GOAL: choose and justify one option per item. Answer in English. No code involved - this is a business/SEO decision; "dry run" = apply each option to the concrete numbers below and show what happens (stock availability, which URL keeps rankings, what breaks).
+
+SHOP FACTS
+- OpenCart 3, prices stored in USD, shown in UAH. Every product and blog article exists in RU and UK (hreflang pairs, /uk/ prefix).
+- Supplier importer (DMPRO) matches a card by oc_product.upc LIKE '<PREFIX><code>%' (prefix match on the START of the upc string). Each feed overwrites the matched card's quantity and price. So two suppliers' codes cannot share one card: the second code would not be at the start of the string and its feed would not find the card; and both feeds would overwrite the same quantity.
+- quantity=100 set by managers by hand means real stock (not a placeholder). quantity from feeds is live.
+- Orders go to SalesDrive CRM (source of truth), product keyed by our internal sku; disabling a card does not break past orders.
+- Product pages currently have NO rel=canonical tag at all (theme does not output it). Adding canonical would be a theme change.
+- 301s are done in .htaccess (path-only Redirect/RedirectMatch); this is routine for us.
+- No Search Console data available. Views = cumulative counter since publication (not monthly traffic).
+
+DECISION 1 DATA (prod, 2026-12-19; orders = last 2 years)
+| Model | Card A | Card B |
+| UT673A battery tester | 7793977, codes LP-MIE0552 + EMT-12-2540, 2268 UAH, qty 100 (manual), 4 orders, 1613 views, name "Battery analyzer UNI-T UT673A" | 7788848, Masteram MAST905845, 2425 UAH, qty 70 (feed), 9 orders, 5439 views, name "Battery tester UNI-T UT673A" |
+| UT107+ multimeter | 7790519, LP-MIE0466, 1890 UAH, qty 10, 16 orders, 3310 views, "Universal multimeter Uni-T UT107+" | 7788834, Masteram MAST909407, 1938 UAH, qty 18, 10 orders, 3415 views, "Digital car multimeter UNI-T UT107+" |
+| UT230B-EU power meter | 869561, RCS171621 + EMT-12-2505, 1260 UAH, qty 100 (manual), 8 orders, 3233 views, "Energy meter Uni-T UT230B-EU" | 879258, All-Spares ALLS-870506, 1418 UAH, qty 49, 4 orders, 4818 views, "Power meter UNI-T UT230B-EU" |
+Risk of (b): when the kept supplier runs out, the model disappears from the site although the other supplier still has it.
+
+DECISION 2 DATA (RU views; UK pages exist for all)
+| id | published | views | RU H1 / angle | notes |
+| 323 | 2025-09-16 | 640 | How to choose the best clamp meters; H2: types, parameters, how to choose, rating UT204+/MS2015A/YATO, summary | no internal links to it |
+| 337 | 2026-05-25 | 111 | Best clamp meters - how to choose; H2: which to choose, popular models review | rewritten + fact-checked 2026-12-18; title almost identical to 323 |
+| 262 | 2025-01-20 | 76756 | How to check a capacitor with a multimeter; 11 H2 incl. "how to check on the board" | very strong page |
+| 344 | 2026-07-06 | 218 | How to check a capacitor without desoldering; H2: start, precautions, capacitance on board, symptom table, when you must desolder | |
+| 233 | 2025-04-01 | 5089 | How to choose a laser tape (slug "types of laser rangefinders"); H2: types, how to choose, TOP-5 | meta title identical to 295 |
+| 295 | 2023-12-23 | 1375 | Rules for choosing a laser rangefinder; H2 types (pulse/interferometric/phase), choosing rules | linked from article 294 |
+| 128 | 2017-12-29 | 1923 | Garage lighting (2.6k chars) | links to 127 |
+| 127 | 2017-12-29 | 1809 | Garage lighting. Continued (3.1k chars): LED floodlight, power calculation | |
+| 250 | 2023-07-11 | 14601 | What a 12->220 V converter is and how to choose it (13k chars, general guide) | |
+| 249 | 2023-07-07 | 5114 | Best car inverter: how to choose; reviews of QW-M3000, SW12-220 1000W, EASUN hybrid MPPT | product picks may be out of stock |
+| 251 | 2023-07-14 | 11024 | Choosing a 12->220 V converter for home; picks Suoer SAA-1000C (out of stock), RS500PT | |
+Text overlap by word 4-grams between any two of these: under 3% (no copied text).
+
+QUESTIONS
+1. Decision 1: per pair, (a), (b) or (c) - and why. If (c), which card gets the canonical and is it worth a theme change?
+2. Decision 2: per item, merge+301 vs keep and differentiate vs canonical; which URL survives (older URL with more views vs fresher text); risks (ranking dip after merge, UK versions, hreflang, internal links).
+3. Final verdict table.

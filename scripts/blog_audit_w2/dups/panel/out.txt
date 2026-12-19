@@ -1,0 +1,1333 @@
+Second opinion — 0 Vertex + 4 NVIDIA model(s) + browser panel (VM 111)
+
+====================================================================================================
+[NVIDIA] nvidia/nemotron-3-ultra-550b-a55b
+  (106.9s)
+VERDICT: CHANGES_NEEDED
+
+DRY_RUN:
+=== DECISION 1 TRACE ===
+Pair 1 (UT673A):
+- Card A (7793977): Manual card (LP-MIE + EMT codes), 2268 UAH, qty 100 REAL, 4 orders, 1613 views. Strategic asset: multi-supplier backup, cheapest price, manual control.
+- Card B (7788848): Feed card (Masteram), 2425 UAH, qty 70 LIVE, 9 orders, 5439 views. Stronger SEO history (orders/views), but feed-dependent.
+- Proposal "(c) canonical toward more orders" => Canonical A -> B.
+- Result: Google indexes B (2425 UAH). User sees higher price. If Masteram feed hits 0, Card B shows OOS. Card A (100 real stock) is canonicalized -> invisible in SERP. Sale lost. Theme change required for canonical.
+- Proposal "(a) keep both": Both live. User sees 2268 & 2425. Cannibalization risk. Stock resilience MAX (if B=0, A=100).
+
+Pair 2 (UT107+):
+- Card A (LP-MIE): 1890 UAH, qty 10, 16 orders, 3310 views. Cheaper, more orders.
+- Card B (Masteram): 1938 UAH, qty 18, 10 orders, 3415 views. More views.
+- Proposal "(c) toward more orders" => Canonical B -> A. Aligns with strategic asset (A cheaper, more orders). Theme change needed.
+
+Pair 3 (UT230B-EU):
+- Card A (RCS/EMT): 1260 UAH, qty 100 REAL, 8 orders, 3233 views. Cheaper, manual stock.
+- Card B (All-Spares): 1418 UAH, qty 49 LIVE, 4 orders, 4818 views. More views.
+- Proposal "(c) toward more orders" => Canonical B -> A. Aligns with strategic asset. Theme change needed.
+
+=== DECISION 2 TRACE ===
+323 vs 337: Keep 323 (640 views, older), merge 337 (111 views, fresh 2026-12-18 fact-check), 301 337->323. PASS. UK hreflang must map 337/uk -> 323/uk.
+262 vs 344: Keep 262 (76,756 views, beast), merge 344 unique sections (precautions, symptom table), 301 344->262. PASS.
+233 vs 295: Keep 233 (5,089 views, newer, TOP-5), merge 295 technical types, 301 295->233, relink 294->233. PASS.
+128+127: Merge into 128 (1,923 vs 1,809, Part 1), 301 127->128. PASS.
+250/249/251: Keep all, distinct H1 (General / Car / Home), cross-link, fix OOS picks in 249/251. PASS.
+
+ISSUES:
+1. Decision 1 Pair 1: Proposal "(c) canonical toward card with more orders" points to Card B (feed, expensive, fragile stock). This kills the manual/cheaper/multi-supplier Card A in SERPs while leaving it live for direct hits -> UX split & stock risk. Contradicts Pair 2/3 logic where "more orders" = Manual Card A.
+2. Decision 1 Option (c) globally: Requires theme change (no canonical currently). High dev cost for a signal that doesn't consolidate UX/stock (both URLs stay live, both prices shown).
+3. Decision 1 Option (a) "align names": Making names identical ("UNI-T UT673A") worsens cannibalization. Must keep distinct angles (Analyzer vs Tester).
+4. Decision 2: 301s require .htaccess updates + hreflang map updates for UK versions (e.g. /uk/337 -> /uk/323). Article 294 internal link to 295 must be rewritten to 233. Articles 249/251 contain OOS product picks (Suoer SAA-1000C, QW-M3000) -> conversion leak if not updated.
+
+FIX:
+DECISION 1: Choose Option (a) for ALL three pairs.
+- Keep both cards live. Do NOT add canonical (avoid theme change, keep both in index).
+- Differentiate H1/Title clearly: Card A = "Analyzer / Professional / Lab", Card B = "Tester / Automotive / Entry".
+- Cross-link prominently: "Same model from another supplier: [Link] — price from 2268 UAH".
+- Reason: Preserves stock resilience (manual 100 qty backup), price positioning (cheaper entry), and multi-supplier safety. Cannibalization managed by intent differentiation (Pro vs DIY).
+
+DECISION 2: APPROVED with mandatory implementation checklist:
+1. .htaccess: Add 301 RedirectMatch for 337->323, 344->262, 295->233, 127->128 (RU & UK paths).
+2. Hreflang: Update UK pairs to point to surviving URLs (e.g. /uk/337 hreflang -> /uk/323).
+3. Content: Merge unique sections (337 facts, 344 precautions/table, 295 tech types, 127 continuation) into targets.
+4. Internal Links: Rewrite article 294 link from 295 to 233.
+5. Products: Replace OOS picks in 249 (QW-M3000, SW12-220, EASUN) and 251 (Suoer SAA-1000C) with in-stock SKUs before merge.
+====================================================================================================
+[NVIDIA] nvidia/nemotron-3-nano-omni-30b-a3b-reasoning
+  (27.2s)
+VERDICT: CHANGES_NEEDED  
+DRY_RUN:  
+- UT673A Card A: qty = 100, orders = 4, views = 1613 → keep manual stock, add canonical (weaker→stronger) or cross‑link; no 301.  
+- UT673A Card B: qty = 70, orders = 9, views = 5439 → stronger page, receives canonical link, retains live feed stock.  
+- If (b) disabled Card A and 301 → qty shown becomes 70 for all traffic, loses real‑stock indication (100) and may cause out‑of‑stock loss if Card B runs out.  
+- If (a) keep both → duplicate content risk; SEO cannibalisation unless noindex/canonical applied.  
+
+- 323 (640 views) + 337 (111 views) → merge 337 content into 323, 301 337→323, new cumulative views = 751, keep 323 URL.  
+- 262 (76 756 views) + 344 (218 views) → merge 344 unique parts into 262, 301 344→262, new cumulative views = 76 974, keep 262 URL.  
+- 233 (5 089 views) + 295 (1 375 views) → merge 295 types into 233, 301 295→233, new cumulative views = 6 464, keep 233 URL.  
+- 128 (1 923 views) + 127 (1 809 views) → merge 127 into 128, 301 127→128, new cumulative views = 3 732, keep 128 URL.  
+- 250, 249, 251 remain separate; distinct titles/H1, cross‑link, no merge.  
+
+ISSUES:  
+1. Canonical tag requires theme change – may break existing layout/JS.  
+2. 301 redirects in .htaccess affect all language versions; must verify hreflang links are updated.  
+3. Disabling a product card (status = 0) removes its manual quantity from the front‑end, potentially showing incorrect stock.  
+4. Merging blog posts may break internal links; need to redirect all inbound URLs and update site navigation.  
+5. No testing of quantity updates after feed overwrite; manual qty (100) could be overwritten by feed if upc prefix matches, causing stock mismatches.  
+
+FIX:  
+- Add canonical link from the weaker card (manual qty) to the stronger card (feed qty) in the product template, e.g.:  
+
+```smarty
+{if $product.card_id == $weaker_card_id}
+    <link rel="canonical" href="https://example.com/uk/product/UT673A" />
+{/if}
+```  
+
+- Ensure .htaccess contains permanent 301 rules only for URLs that are being retired, e.g.:  
+
+```apache
+Redirect 301 /uk/product/UT673A /uk/product/UT673A
+```  
+
+- Update all internal links and sitemap entries after each 301.  
+- Verify hreflang tags on both language versions after any redirect or canonical change.  
+- Keep manual quantity (100) displayed on the weaker card; do not let the feed overwrite it unless the upc truly matches.
+====================================================================================================
+[NVIDIA] nvidia/nemotron-3.5-super-vl-120b-a12b
+  (133.7s)
+The user wants me to act as a senior PHP/OpenCart 3 engineer giving an independent second opinion on a proposed code change for a live e-commerce shop. However, looking closely at the task, there is no actual PHP code snippet provided in the "PROPOSED CODE / SOLUTION" section. Instead, there are business/SEO decisions described in prose.
+
+Wait, let me re-read carefully. The user says "No code involved - this is a business/SEO decision" in the context. But then the task says "Work strictly in this order... DRY_RUN: trace the code line by line... FIX: corrected code". This seems like a template mismatch. The user provided a proposal in natural language, not actual code.
+
+I need to:
+1. Analyze whether the "code" (proposal) is correct, safe, complete.
+2. Critique myself.
+3. Dry run with concrete numbers.
+4. Fix errors.
+
+But since there's no actual PHP code, I should treat the proposal as the "code" to review - i.e., the plan/logic. I need to evaluate the business logic, SEO implications, stock/price math, etc.
+
+Let me break down the decisions:
+
+DECISION 1: Same model, two cards from different suppliers.
+- Pair 1: UT673A battery tester
+  - Card A: 7793977, codes LP-MIE0552 + EMT-12-2540, 2268 UAH, qty 100 manual, 4 orders, 1613 views, name "Battery analyzer UNI-T UT673A"
+  - Card B: 7788848, Masteram MAST905845, 2425 UAH, qty 70 feed, 9 orders, 5439 views, name "Battery tester UNI-T UT673A"
+  
+  Analysis: Card B has more orders (9 vs 4), more views (5439 vs 1613), but qty 70 from feed (live, can run out). Card A has qty 100 manual (real stock). Price differs: 2268 vs 2425 UAH. If we disable one and 301, we lose the ability to sell at the other price point. If we keep both, customers see duplicate model. The importer matches by UPC prefix. Card A has two codes in UPC: LP-MIE0552 + EMT-12-2540. Wait, the context says "matches a card by oc_product.upc LIKE '<PREFIX><code>%'". So if upc contains multiple codes? How is it stored? Probably as a string. If Card A has upc like "LP-MIE0552EMT-12-2540" or something? Actually it says "codes LP-MIE0552 + EMT-12-2540". This might mean the UPC field contains both? Or there are two cards? No, Card A is one card with those codes. The importer matches by prefix. If a feed comes with code EMT-12-2540, and upc starts with LP-MIE0552, it won't match. So Card A's multiple codes might be problematic for feeds unless the upc string starts with the feed's code.
+
+  Actually, re-reading: "Each feed overwrites the matched card's quantity and price. So two suppliers' codes cannot share one card: the second code would not be at the start of the string and its feed would not find the card; and both feeds would overwrite the same quantity."
+
+  So if Card A has upc starting with LP-MIE0552, the LP feed finds it. The EMT feed won't find it because EMT-12-2540 is not at the start. So Card A effectively only receives updates from one supplier (whichever code is at the start of upc). The other code is just decorative or for search.
+
+  For Pair 1: Card B has more traffic and orders. But Card A has manual stock 100. If we choose (b) disable one and 301, which one? If we disable Card A (manual stock), we lose 100 units of real stock visibility. If we disable Card B, we lose 5439 views and 9 orders history, but Card B's stock is feed-driven (70). Risk of (b): when kept supplier runs out, model disappears.
+
+  Option (c): canonical from weaker to stronger. But product pages currently have NO rel=canonical. Adding it requires theme change. Is it worth it? For duplicate products, canonical can consolidate signals but Google may ignore canonical for products with different prices/stock. Also, noindex weaker card removes it from index entirely.
+
+  My recommendation: For Pair 1, keep both (a) but differentiate names/attributes clearly (e.g., "with LP-MIE0552 warranty" vs "Masteram MAST905845"), cross-link, and maybe canonical from A to B? Or no. Since prices differ and stock sources differ, they are technically different offers. Keeping both is safest for revenue. But if they are truly identical model and same condition, having two cards splits conversion. However, price difference (2268 vs 2425) means they are not identical offers. Card A is cheaper. So (a) is correct. Do not 301 because you'd lose the cheaper price option. Do not canonical because prices differ and Google may treat them as different products.
+
+- Pair 2: UT107+ multimeter
+  - Card A: 7790519, LP-MIE0466, 1890 UAH, qty 10, 16 orders, 3310 views
+  - Card B: 7788834, Masteram MAST909407, 1938 UAH, qty 18, 10 orders, 3415 views
+  
+  Similar situation. Prices close (1890 vs 1938). Both have feed/manual? Card A qty 10 (is it manual or feed? Not specified, but likely manual or feed? The table says qty 10, no source indicated. Card B qty 18 feed? Actually table doesn't specify source for this pair. Let's assume based on context: Card A might be manual? No, only Pair 1 and Pair 3 specify manual. Pair 2 doesn't say. But we can infer from pattern: Card A is our card, Card B is supplier card? Not necessarily. Let's look: Pair 1 Card A manual, Card B feed. Pair 3 Card A manual, Card B feed. Pair 2 doesn't specify, but likely Card A is our stock/manual, Card B is feed? Or both feed? The context says "quantity=100 set by managers by hand means real stock... quantity from feeds is live." For Pair 2, qty 10 and 18, no source given. I should note this ambiguity.
+
+  Prices are very close. Views similar. Orders: A has 16, B has 10. Card A has more orders. If we must choose one to keep, Card A. But keeping both (a) is fine since prices differ slightly and stock sources may differ. However, if both are same supplier feed? No, different codes. So (a).
+
+- Pair 3: UT230B-EU power meter
+  - Card A: 869561, RCS171621 + EMT-12-2505, 1260 UAH, qty 100 manual, 8 orders, 3233 views
+  - Card B: 879258, All-Spares ALLS-870506, 1418 UAH, qty 49 feed, 4 orders, 4818 views
+  
+  Card A cheaper (1260 vs 1418), manual stock 100. Card B more views (4818 vs 3233) but fewer orders (4 vs 8). Card A converts better (8/3233 vs 4/4818). Keeping both (a) makes sense because price differs significantly (~12% difference). If we 301 B to A, we lose the higher-priced option but keep more stock. If we 301 A to B, we lose cheaper price and manual stock. So (a) is best.
+
+  Draft choice in proposal: (a) for all three pairs, possibly (c) canonical toward card with more orders. I think (a) for all three is correct. Canonical is not worth a theme change for products with different prices/stock. Also, canonical from weaker to stronger when prices differ is misleading.
+
+DECISION 2: Blog articles.
+- 323 vs 337 (clamp meters): 323 older (2025-09-16), 640 views, no internal links. 337 newer (2026-05-25), 111 views, rewritten 2026-12-18, title almost identical. Proposal: keep 323, move 337 text into 323, 301 337->323.
+  Critique: 337 is fresher and fact-checked. 323 has more views (640 vs 111) but no internal links. Since 337 was just rewritten and fact-checked, it might be the better quality piece. However, 323 has more cumulative views. Moving 337's text into 323 and 301 337->323 preserves the URL with more history/views. But if 337 has better content, maybe keep 337 and 301 323->337? The proposal says keep 323. Is that right? 323 has 640 views, 337 has 111. 323 is older. No internal links to 323, so 301 from 337 won't lose internal link equity (since 323 has none). But 337 might have internal links? Not specified. The risk: 337 is newer and fact-checked; 323 might be outdated. Merging into 323 means updating 323 with fresh text. That's fine. URL 323 survives. This seems reasonable. However, since 337 was rewritten 2026-12-18 (very recent), maybe Google already indexed the new version. 301 will pass signals. I'd say keep 323 (more views, older) but update content. Or keep 337 because it's fresher? The proposal chooses 323. I'll support keeping 323 due to view count and age, but note that 337's freshness should be ported over.
+
+- 262 vs 344 (capacitor): 262 old (2025-01-20), 76756 views, very strong. 344 new (2026-07-06), 218 views. Proposal: 301 344->262, move unique parts into 262. This is clearly correct. 262 is a powerhouse. 344 is thin by comparison. Merge into 262.
+
+- 233 vs 295 (laser rangefinder): 233 (2025-04-01), 5089 views, slug "types of laser rangefinders", meta title identical to 295. 295 (2023-12-23), 1375 views, linked from 294. Proposal: 301 295->233, move 295's types section into 233, relink 3 internal links.
+  Critique: 233 has more views (5089 vs 1375) and is newer. 295 is older but linked from 294. 301 295->233 makes sense. But note: 295's slug might be better? Not specified. 233's slug is "types of laser rangefinders" which sounds good. 295 is linked from 294, so need to update that link. Also meta title identical - duplicate meta titles issue. Merging solves that. This seems fine.
+
+- 128 + 127 (garage lighting): 128 (2017-12-29), 1923 views, links to 127. 127 (2017-12-29), 1809 views, "continued". Proposal: merge into 128, 301 127->128.
+  Critique: Since 128 links to 127, they are clearly a two-part series. Merging into one comprehensive article is good for SEO and user experience. 301 127->128. Update internal link from 128 to 127 (remove or change). This is correct.
+
+- 250 / 249 / 251 (inverters): 250 (2023-07-11), 14601 views, general guide. 249 (2023-07-07), 5114 views, car models, product picks may be out of stock. 251 (2023-07-14), 11024 views, home, picks Suoer SAA-1000C (out of stock), RS500PT. Proposal: keep all three, make titles/H1 distinct, cross-link.
+  Critique: These have distinct angles (general, car, home) and substantial views. Keeping them differentiated is correct. However, product picks out of stock is a conversion issue, not necessarily SEO. Should note to add "check availability" or update picks. But decision is fine.
+
+Now, the user wants me to follow the exact structure:
+VERDICT: APPROVE | CHANGES_NEEDED
+DRY_RUN: <step-by-step trace with numbers>
+ISSUES: <numbered list, or "none">
+FIX: <corrected code, or "none">
+
+Since there is no actual code, I need to interpret "code" as the proposed plan. I will treat the proposal as pseudocode/business logic and evaluate it.
+
+VERDICT: CHANGES_NEEDED (because the proposal suggests possibly (c) canonical for Decision 1, which I disagree with; and some merge directions in Decision 2 could be challenged; also missing hreflang/canonical considerations for UK versions).
+
+Wait, the user says "Answer in English. No code involved - this is a business/SEO decision". But then demands the structure with FIX: corrected code. I'll provide "FIX: none" or "FIX: corrected proposal logic" since there's no PHP. But to be safe, I can say "FIX: none (no PHP code submitted; corrected decision logic below)" but the structure demands FIX: <corrected code, or "none">. I'll put "none" and explain in ISSUES/DRY_RUN.
+
+Actually, I should be careful. The user might be testing whether I blindly ask for code or adapt. Since no code is present, I will review the proposal as if it were the specification.
+
+Let's structure:
+
+VERDICT: CHANGES_NEEDED
+
+DRY_RUN: I need to trace each decision with numbers.
+
+Decision 1 dry run:
+Pair 1 (UT673A):
+- Option (a): Keep both. Card A price 2268 UAH, stock 100 manual. Card B price 2425 UAH, stock 70 feed. Customers can choose cheaper (A) or supplier-backed (B). Revenue math: if 1 unit sells at A: +2268; at B: +2425. If we 301 B->A (option b), we lose ability to sell at 2425; all traffic goes to A at 2268. Potential revenue loss per unit: 157 UAH. Also Card B has 5439 views vs A 1613; 301 passes most link equity but URL B disappears. If B's feed stock hits 0, model still available via A (100 manual). If we keep both and B runs out, A still sells. Risk of (b) materialized if we keep A and B dies: model still available. If we keep B and A dies: model still available via B feed until 70 runs out, then disappears. So (b) keeping B is riskier because 70 feed stock can deplete and no manual backup. Keeping A as backup is safer. But proposal says (a) for all. Good.
+- Option (c): canonical A->B or B->A. Prices differ (2268 vs 2425). Canonical tells Google "these are the same, show B". But they are not the same price. Could confuse customers and violate pricing consistency if Google shows B but user expects A's price. Not worth theme change. Reject (c) for Pair 1.
+
+Pair 2 (UT107+):
+- Card A: 1890 UAH, qty 10, 16 orders, 3310 views. Card B: 1938 UAH, qty 18, 10 orders, 3415 views. Price diff 48 UAH (~2.5%). If (b) keep A, 301 B->A: lose 18 feed stock, but A has 10. If A runs out, model disappears unless B feed reactivated. If (b) keep B, 301 A->B: lose 16 order history on A, but B has 18 stock. Price diff small. Keeping both (a) allows selling at both price points. Conversion: A 16/3310 = 0.48%, B 10/3415 = 0.29%. A converts better. But both are viable. (a) is best.
+
+Pair 3 (UT230B-EU):
+- Card A: 1260 UAH, qty 100 manual, 8 orders, 3233 views. Card B: 1418 UAH, qty 49 feed, 4 orders, 4818 views. Price diff 158 UAH (~12.5%). A converts better (8/3233 = 0.25% vs B 4/4818 = 0.08%). A has 100 manual stock. B has 49 feed. If (b) keep A, 301 B->A: lose B's 4818 views traffic but consolidate to higher-converting cheaper card. Safe because A has 100 manual. If (b) keep B, 301 A->B: lose cheaper price and 100 manual stock; model disappears when B's 49 feed runs out. Risky. Proposal (a) keeps both. Good. (c) canonical not worth it due to price diff.
+
+Decision 2 dry run:
+- 323 vs 337: 323 views 640, pub 2025-09-16. 337 views 111, pub 2026-05-25, rewritten 2026-12-18. Move 337 text to 323, 301 337->323. Result: 323 retains 640 cumulative views + inherits 337's link equity (if any). 337 URL dies. UK versions: need hreflang updated on 323 to point to UK equivalent; 337 UK page 301 to 323 UK page. Internal links: none to 323, so no inbound internal link loss. Risk: 337 was just fact-checked; if Google prefers freshness, 323 might temporarily dip until re-crawled with new content. Mitigation: update 323's date/modified timestamp.
+- 262 vs 344: 262 views 76756, pub 2025-01-20. 344 views 218, pub 2026-07-06. 301 344->262. Move unique parts (precautions, symptom table, desolder) into 262. Result: 262 becomes stronger. 344 dies. Risk: minimal. 344 has almost no traffic. UK: 301 UK 344 -> UK 262.
+- 233 vs 295: 233 views 5089, pub 2025-04-01. 295 views 1375, pub 2023-12-23, linked from 294. 301 295->233. Move types section. Relink 3 internal links (from 294 and others). Result: 233 consolidates. Meta title duplicate resolved. Risk: 295 is older (2023) but fewer views. 233 slug "types of laser rangefinders" is good. 301 passes equity. UK: handle hreflang pairs.
+- 128 + 127: 128 views 1923, links to 127. 127 views 1809. Merge into 128, 301 127->128. Remove internal link 128->127 or change to anchor. Result: single comprehensive garage lighting article ~5.7k chars combined. Risk: 127 had "continued" content; users expecting part 2 land on 128 and scroll. Fine.
+- 250/249/251: Keep all. Views 14601, 5114, 11024. Distinct intents. Cross-link. Risk: out-of-stock product picks in 249/251 hurt conversion, not SEO. Add stock warnings.
+
+ISSUES:
+1. No actual PHP code submitted; reviewing proposal logic only.
+2. Decision 1 draft mentions "possibly (c) canonical toward card with more orders" — this is unsafe because prices differ; canonical across different prices is misleading and not worth a theme change.
+3. Decision 1: importer UPC prefix match means Card A's secondary code (EMT-12-2540 / EMT-12-2505) will never receive feed updates if it's not at the start of upc. Keeping both cards does not fix feed synchronization for the secondary supplier; the secondary code is effectively dead weight unless upc structure changes.
+4. Decision 1: disabling a card (status=0) does not break past orders (per context), but 301 from a disabled product URL means the URL returns 301 permanently; if the kept card later goes out of stock, there is no fallback URL for that model (risk of (b) stated in context).
+5. Decision 2: 323 vs 337 — keeping 323 because of more views ignores that 337 was fact-checked 2026-12-18 (4 days before context date 2026-12-19). Freshness may be a ranking factor; merging stale 323 with fresh 337 text is correct, but URL choice should perhaps favor 337 if 323 is outdated. However, 323 has 6x views. I'll note it as a risk, not necessarily an error.
+6. Decision 2: UK versions and hreflang are not addressed in the proposal. 301s must be mirrored for /uk/ paths, and hreflang must point to surviving URLs only, or UK orphan pages will result.
+7. Decision 2: rel=canonical is absent on product pages; adding it for Decision 1 (c) would require theme change, but for blog merges, canonical is not the right tool—301 is correct.
+8. Decision 2: 233 vs 295 — 295 is linked from article 294. Proposal says relink 3 internal links, but must ensure 294's link is updated to 233, otherwise 294 links to a 301 (extra hop).
+9. Money math: prices in USD stored, shown in UAH. No exchange rate provided. Cannot verify UAH price exactness, but price differences are large enough that rounding is not the issue; the issue is displaying two prices for the same model.
+
+FIX: Since no code, "none". But I can provide corrected decision logic as pseudocode? The user said "FIX: <corrected code, or "none">". I'll put "none" and explain that the proposal logic needs changes listed in ISSUES.
+
+Wait, the user explicitly said "No code involved - this is a business/SEO decision". So FIX: none is appropriate.
+
+But I need to make sure I follow the order: 1. Analyse, 2. Critique yourself, 3. Dry run, 4. Fix errors. However, the output structure is fixed: VERDICT, DRY_RUN, ISSUES, FIX. I should embed the analysis/critique inside these sections or before? The user says "Work strictly in this order and show it" but then says "Reply in EXACTLY this structure". So I must fit the analysis into the structure. I can make DRY_RUN include the step-by-step trace and analysis. ISSUES can include the critique and problems. VERDICT is the overall judgment.
+
+Let me draft:
+
+VERDICT: CHANGES_NEEDED
+
+DRY_RUN:
+Decision 1 — UT673A battery tester:
+- Keep both (a). Card A: 2268 UAH, stock 100 manual, 4 orders, 1613 views. Card B: 2425 UAH, stock 70 feed, 9 orders, 5439 views.
+- If (b) keep B + 301 A->B: lose 2268 UAH price point; all sales forced to 2425 UAH (+157 UAH/unit). If B feed hits 0, model disappears (no manual backup). Reject.
+- If (b) keep A + 301 B->A: lose 5439-view URL and 9-order history; force traffic to cheaper card. Acceptable but sacrifices the higher-priced offer.
+- If (c) canonical A->B: different prices (2268 vs 2425) and different stock sources; canonical is misleading and requires theme change. Reject.
+- Result: (a). Cross-link, differentiate names (e.g., include supplier code in H1), keep both buy buttons.
+
+Decision 1 — UT107+ multimeter:
+- Card A: 1890 UAH, qty 10, 16 orders, 3310 views (conv 0.48%). Card B: 1938 UAH, qty 18, 10 orders, 3415 views (conv 0.29%).
+- Price diff 48 UAH. Keeping both preserves two price points and two stock sources. (b) would collapse to one URL and risk stock-out if kept card depletes. (c) not justified for 2.5% price difference.
+- Result: (a).
+
+Decision 1 — UT230B-EU power meter:
+- Card A: 1260 UAH, qty 100 manual, 8 orders, 3233 views (conv 0.25%). Card B: 1418 UAH, qty 49 feed, 4 orders, 4818 views (conv 0.08%).
+- Price diff 158 UAH (~12.5%). A has 5x more manual stock and 2x better conversion. B has more views but low conversion.
+- If (b) keep A + 301 B->A: consolidate to best converter, keep 100 manual stock. Safe.
+- If (b) keep B + 301 A->B: lose cheaper price and 100-unit backup; model vanishes when B's 49 feed units sell. High risk.
+- (c) canonical not worth theme change due to price/stock divergence.
+- Result: (a) preferred; if forced to choose one, keep A and 301 B->A.
+
+Decision 2 — 323 vs 337:
+- 323: 640 views, pub 2025-09-16, no internal links. 337: 111 views, pub 2026-05-25, rewritten 2026-12-18.
+- Merge 337 text into 323, 301 337->323. Surviving URL: 323 (6x views, older). 337's freshness is ported into 323; update 323's modified date.
+- UK: 301 /uk/337 -> /uk/323; hreflang on 323 must point to /uk/323 only.
+- Risk: 337 was fact-checked 4 days ago; if Google already favors 337 for freshness, 323 may dip briefly until re-indexed with new content.
+
+Decision 2 — 262 vs 344:
+- 262: 76756 views (very strong). 344: 218 views.
+- 301 344->262. Move precautions/symptom table/desolder into 262. Surviving URL: 262.
+- Risk: negligible. UK mirror required.
+
+Decision 2 — 233 vs 295:
+- 233: 5089 views, pub 2025-04-01, slug "types of laser rangefinders". 295: 1375 views, pub 2023-12-23, linked from 294, meta title identical to 233.
+- 301 295->233. Move 295 types section into 233. Update link from 294 to 233 (remove 301 hop). Surviving URL: 233.
+- Risk: 295 is older but lower traffic; 301 passes equity. UK mirror required.
+
+Decision 2 — 128 + 127:
+- 128: 1923 views, links to 127. 127: 1809 views, "continued".
+- Merge into 128 (~5.7k chars combined). 301 127->128. Change 128's internal link to 127 into an on-page anchor or remove.
+- Surviving URL: 128. UK mirror required.
+
+Decision 2 — 250 / 249 / 251:
+- Views: 14601 / 5114 / 11024. Distinct intents (general / car / home).
+- Keep all three. Differentiate H1/title. Cross-link. Add out-of-stock notices on product picks in 249/251.
+- Surviving URLs: all three.
+
+ISSUES:
+1. No PHP/OpenCart code was submitted; review is of the proposal logic only.
+2. Proposal's "possibly (c) canonical toward card with more orders" is unsafe: prices differ per pair (2268 vs 2425; 1890 vs 1938; 1260 vs 1418 UAH). Canonicalizing a cheaper card to a more expensive one (or vice versa) misrepresents the offer and requires a theme change for no SEO gain on non-identical products.
+3. DMPRO UPC prefix match: Card A in pairs 1 and 3 carries a secondary supplier code (EMT-12-2540 / EMT-12-2505) that is not at the start of upc, so its feed will never match that card. Keeping both cards does not resurrect the secondary supplier feed; the secondary code is effectively dead unless upc storage format changes.
+4. Option (b) risk from context: if the kept card is feed-only and runs out, the model disappears. Pair 1 Card B (70 feed) and Pair 3 Card B (49 feed) have no manual backup. Disabling Card A (manual 100) in those pairs removes the safety net.
+5. Decision 2 does not address UK /uk/ duplicates or hreflang. Every 301 must have a parallel /uk/ 301, and hreflang must be updated to surviving URLs or UK pages become orphaned/duplicate.
+6. 323 vs 337: keeping 323 ignores that 337 was fact-checked 2026-12-18 (very recent). While 323 has more views, content freshness may favor 337; the merge must explicitly carry 337's fact-checked date into 323's metadata.
+7. 233 vs 295: proposal says "relink 3 internal links" but does not explicitly name article 294, which links to 295. Failing to update 294 creates a redirect hop (294 -> 295 -> 233).
+8. Product pages have no rel=canonical; adding it only for Decision 1 (c) is a theme change with questionable value. For blog merges, 301 is correct; canonical is not a substitute.
+9. Money math: prices stored in USD, shown in UAH. No exchange rate in context, so UAH figures cannot be independently verified, but the relative price gaps are large enough that rounding/tax is not the deciding factor; displaying two prices for one model is a UX/trust issue.
+
+FIX: none (no code snippet provided; corrected decision logic is: Decision 1 = (a) for all three pairs; do not implement (c). Decision 2 = execute merges as proposed but add /uk/ mirror 301s, hreflang updates, update article 294 link, and carry 337's freshness date into 323.)
+
+Wait, I need to make sure the tone is senior engineer, independent second opinion. Also the user asked to "CRITIQUE YOURSELF" - I should include self-critique. Where?
+====================================================================================================
+[NVIDIA] stepfun-ai/step-5-preview
+  FAIL: The read operation timed out
+====================================================================================================
+[BROWSER] AISTUDIO private@webflyer.us Gemini Hydrogen
+  (75.3s)
+VERDICT: CHANGES_NEEDED
+
+DRY_RUN:
+DECISION 1 (Product pairs; DMPRO matches oc_product.upc LIKE '<PREFIX><code>%' so two supplier codes cannot share one card; no rel=canonical exists in theme):
+
+UT673A — Card A 7793977 (2268 UAH, qty 100 manual, 4 orders, 1613 views, "Battery analyzer") vs Card B 7788848 (2425 UAH, qty 70 feed, 9 orders, 5439 views, "Battery tester"). Price gap: +157 UAH (+6.92% on B). Total: 170 units, 13 orders.
+
+Under (a) draft (align names identically + cross-link): 170 units stay live, DMPRO feeds intact. Breaking point: making titles/H1 identical with no canonical causes direct cannibalization and confuses users seeing identical products at 2268 vs 2425 UAH.
+
+Under (b) (disable one + 301): If A->B, loses 100 manual stock, raises price +157 UAH, model vanishes when Masteram qty 70 hits 0. If B->A, 301s the 5439-view / 9-order URL (77% of views, 69% of orders) and loses Masteram backup feed.
+
+Under (c) (canonical to more orders = A->B): sends signals to 2425 UAH card; if Masteram qty hits 0, canonical target is OOS while A still has 100 units; Google likely ignores canonical due to +6.92% price difference.
+
+Choice: (a) refined (keep both live, keep "analyzer" vs "tester" title differentiation, unify model specs/code UT673A, cross-link as alternative offer/OOS fallback).
+
+UT107+ — Card A 7790519 (1890 UAH, qty 10 feed, 16 orders, 3310 views, "Universal multimeter") vs Card B 7788834 (1938 UAH, qty 18 feed, 10 orders, 3415 views, "Digital car multimeter"). Price gap: +48 UAH (+2.54% on B). Total: 28 units, 26 orders.
+
+Under (a) draft: 28 units stay live, both feeds intact, traffic splits ~49/51% across distinct modifiers ("universal" vs "car"). Aligning names identically destroys the "car multimeter" modifier differentiation.
+
+Under (b): Fatal stockout risk—with only 10 or 18 live units and 26 orders/2yr, disabling either card leaves the model OOS whenever that single feed hits 0.
+
+Under (c) (more orders = B->A): Card A only has qty 10; when A sells out, the canonical target is OOS while B has 18 units.
+
+Choice: (a) refined (keep both live, preserve "universal" vs "car" intent split, unify specs, cross-link).
+
+UT230B-EU — Card A 869561 (1260 UAH, qty 100 manual, 8 orders, 3233 views, "Energy meter") vs Card B 879258 (1418 UAH, qty 49 feed, 4 orders, 4818 views, "Power meter"). Price gap: +158 UAH (+12.54% on B). Total: 149 units, 12 orders.
+
+Under (a) draft: 149 units stay live. Identical naming without canonical creates self-cannibalization and stark 1260 vs 1418 UAH price confusion.
+
+Under (b): A->B drops 100 real units and hikes price +158 UAH; B->A 301s the 4818-view "Power meter" URL (60% of traffic) and drops All-Spares backup.
+
+Under (c) (more orders = B->A): canonicalizes the higher-traffic "Power meter" URL (4818 views) into the 3233-view "Energy meter" URL, risking loss of "Power meter" rankings; +12.54% price delta weakens canonical compliance.
+
+Choice: (a) refined (keep both live, retain "energy meter" vs "power meter" title split, unify model specs, cross-link).
+
+Theme change verdict for (c): Not worth it for 3 pairs—adding canonicals in a zero-canonical multilingual OpenCart 3 theme carries regression risk (wrong RU/UK/pagination canonicals) and Google frequently disregards cross-product canonicals across differing prices/stock.
+
+DECISION 2 (Blog clusters as of 2026-12-19; views are cumulative):
+
+323 vs 337 (clamp meters): 323 (2025-09-16, ~15.1 mo, 640 views = ~42/mo, 0 internal links) vs 337 (2026-05-25, ~6.8 mo, 111 views = ~16/mo, rewritten 2026-12-18). 323 has 5.77x views and ~2.6x velocity. Merge 337's fresh text into 323 (RU+UK), 301 337->323 (RU+UK), add internal links to 323. Surviving URL: 323.
+
+262 vs 344 (capacitor check): 262 (2025-01-20, ~23 mo, 76,756 views = ~3,337/mo, 11 H2 incl. on-board) vs 344 (2026-07-06, ~5.4 mo, 218 views = ~40/mo). 262 has 352x views. Append 344's unique parts (precautions, symptom table, when to desolder) into 262's on-board section without altering 262's H1/title/existing structure; 301 344->262 (RU+UK). Surviving URL: 262.
+
+233 vs 295 (laser rangefinder): 233 (2025-04-01, ~20.6 mo, 5,089 views = ~247/mo) vs 295 (2023-12-23, ~35.9 mo, 1,375 views = ~38/mo). Newer 233 has 3.70x total views (~6.5x velocity) and slug "types of laser rangefinders". Merge 295's types into 233, relink 3 internal links (incl. from 294) to 233, 301 295->233 (RU+UK). Surviving URL: 233.
+
+128 + 127 (garage lighting): 128 (2017-12-29, 1,923 views, 2.6k chars) + 127 (2017-12-29, 1,809 views, 3.1k chars "Continued"). Thin split (5.7k chars total). Merge 127 into 128, remove internal link 128->127, 301 127->128 (RU+UK). Surviving URL: 128.
+
+250 / 249 / 251 (12->220V inverters): 250 (14,601 views, general guide) + 249 (5,114 views, car) + 251 (11,024 views, home) = 30,739 combined views across 3 distinct intents (informational / car / home). Keep all three with distinct H1/titles and hub-and-spoke cross-links. Surviving URLs: 250, 249, 251.
+
+ISSUES:
+
+Decision 1 — Identical naming under (a) creates cannibalization: Aligning names identically without rel=canonical forces two near-identical URLs to compete head-to-head and exposes 6.9%–12.5% price discrepancies (2268 vs 2425, 1260 vs 1418) without differentiating value/supplier context.
+
+Decision 1 — Draft fallback (c) fails on stock & traffic: Canonicalizing toward "more orders" breaks on Pair 1 (Card B is +157 UAH pricier and can hit qty 0 while Card A holds 100 real units), Pair 2 (Card A only has qty 10), and Pair 3 (drops the 4,818-view "Power meter" URL). Also unjustified theme-change risk for 3 pairs.
+
+Decision 2 — UK (/uk/) 301s, translations, and hreflang omitted: Proposal lists single-language 301s (337->323, etc.). Failing to redirect /uk/ paths separately (UK->UK, never UK->RU), merge UK translations into the surviving articles, and set status=0 on retired IDs (removing them from sitemap/blog lists/hreflang) leaves broken hreflang pairs and stale UK content.
+
+Decision 2 — Ranking dip risk on 262 (76,756 views): Rewriting or altering H1/meta/top sections of a 76.8k-view powerhouse risks traffic loss. Merge must be strictly additive inside the existing on-board section.
+
+Decision 2 — 249 and 251 OOS product picks unaddressed: Keeping 249 (5,114 views) and 251 (11,024 views) while leaving out-of-stock picks (Suoer SAA-1000C, etc.)—plus a hybrid/solar inverter (EASUN hybrid MPPT) inside the car-inverter post 249—burns 16,138 views of commercial intent.
+
+Decision 2 — 323 internal link orphan & .htaccess rule ordering: 323 currently has 0 internal links (must add from categories/articles); verify .htaccess path-only Redirect executes cleanly without appending ?_route_= from OpenCart's RewriteRule.
+
+FIX:
+FINAL VERDICT TABLE & EXECUTION PLAN (no code/theme changes needed):
+
+Item	Action	Survivor / Kept	Key Execution Rules
+UT673A (7793977 vs 7788848)	Option (a) refined	Both (status=1)	Keep "analyzer" vs "tester" title split; unify UT673A specs/SKU refs; cross-link as alternative supplier (crucial if qty=0). Do NOT add canonical.
+UT107+ (7790519 vs 7788834)	Option (a) refined	Both (status=1)	Keep "universal" vs "car" title split; unify UT107+ specs; cross-link (prevents stockout with qty 10 & 18).
+UT230B-EU (869561 vs 879258)	Option (a) refined	Both (status=1)	Keep "energy meter" vs "power meter" title split; unify UT230B-EU specs; cross-link.
+323 vs 337 (clamp meters)	Merge + 301	323 (RU+UK)	Copy 337 fact-checked RU+UK text to 323; set 337 status=0; 301 RU 337->323 & UK 337->323; add internal links to 323.
+262 vs 344 (capacitor check)	Merge + 301	262 (RU+UK)	Append 344 unique parts (RU+UK) into 262 on-board section only—do NOT touch 262 H1/title/top content; set 344 status=0; 301 RU+UK 344->262.
+233 vs 295 (laser rangefinder)	Merge + 301	233 (RU+UK)	Move 295 types section (RU+UK) into 233; update 3 internal links (incl. 294) directly to 233; set 295 status=0; 301 RU+UK 295->233.
+128 + 127 (garage lighting)	Merge + 301	128 (RU+UK)	Append 127 (RU+UK) into 128; remove 128->127 link; set 127 status=0; 301 RU+UK 127->128.
+250 / 249 / 251 (inverters)	Keep + Differentiate	250, 249, 251	Differentiate H1/meta (general / car / home); cross-link hub (250) <-> spokes (249, 251); replace OOS picks (Suoer SAA-1000C, etc.) with in-stock products/categories and move/review EASUN hybrid MPPT placement.
+====================================================================================================
+[BROWSER] CHATGPT Medium
+  (65.7s)
+VERDICT: CHANGES_NEEDED
+
+The proposed approach is fundamentally sound. I approve keeping all six product cards and most of the blog consolidation strategy. However, the proposed canonical-selection criterion, capacitor article consolidation and multilingual redirect requirements need correction.
+
+Initial assessment: 85/100. The main weakness is treating cumulative views and order counts as reliable indicators of SEO authority, without sufficiently distinguishing search intent from topical similarity.
+
+Self-critique: My initial assessment must also account for supplier stock independence, publication age, conversion-data limitations, distinct search intent, currency conversion, redirect behaviour and product availability. No actual code was supplied, so this is a business-logic review, not PHP implementation verification.
+
+DRY_RUN:
+Decision 1 — Product cards
+
+All calculations use the supplied UAH retail prices, without intermediate currency conversion or rounding.
+
+UT673A — Battery tester
+
+Parameter
+
+	
+
+Card A
+
+	
+
+Card B
+
+
+
+
+Product ID
+
+	
+
+7793977
+
+	
+
+7788848
+
+
+
+
+Price
+
+	
+
+2,268 UAH
+
+	
+
+2,425 UAH
+
+
+
+
+Stock
+
+	
+
+100
+
+	
+
+70
+
+
+
+
+Orders
+
+	
+
+4
+
+	
+
+9
+
+
+
+
+Views
+
+	
+
+1,613
+
+	
+
+5,439
+
+
+
+
+Stock × retail price
+
+	
+
+226,800 UAH
+
+	
+
+169,750 UAH
+
+(a) Both active: 170 units, 396,550 UAH nominal retail stock value. Price difference: 157 UAH. Both URLs remain eligible for indexing.
+
+(b) Keep B: lose customer access to 100 units and the cheaper offer. Keep A: lose access to 70 units and redirect the historically more viewed URL.
+
+(c) Canonical A → B: potentially suppress the cheaper offer in organic search, despite its greater stock.
+
+Decision: (a). B is the provisional SEO-leading card, but A is commercially important.
+
+UT107+ — Multimeter
+
+Parameter
+
+	
+
+Card A
+
+	
+
+Card B
+
+
+
+
+Product ID
+
+	
+
+7790519
+
+	
+
+7788834
+
+
+
+
+Price
+
+	
+
+1,890 UAH
+
+	
+
+1,938 UAH
+
+
+
+
+Stock
+
+	
+
+10
+
+	
+
+18
+
+
+
+
+Orders
+
+	
+
+16
+
+	
+
+10
+
+
+
+
+Views
+
+	
+
+3,310
+
+	
+
+3,415
+
+
+
+
+Stock × retail price
+
+	
+
+18,900 UAH
+
+	
+
+34,884 UAH
+
+(a) Both active: 28 units, 53,784 UAH nominal retail stock value. Price difference: 48 UAH.
+
+(b) Keep A: lose access to 18 units, or 64.29% of available stock. Keep B: lose access to 10 units and the cheaper offer.
+
+(c) Canonical B → A: commercially reasonable today, but A has less stock. Its depletion could leave the preferred search landing page unavailable for purchase.
+
+Decision: (a). Neither card demonstrates sufficient SEO dominance to justify consolidation.
+
+UT230B-EU — Power meter
+
+Parameter
+
+	
+
+Card A
+
+	
+
+Card B
+
+
+
+
+Product ID
+
+	
+
+869561
+
+	
+
+879258
+
+
+
+
+Price
+
+	
+
+1,260 UAH
+
+	
+
+1,418 UAH
+
+
+
+
+Stock
+
+	
+
+100
+
+	
+
+49
+
+
+
+
+Orders
+
+	
+
+8
+
+	
+
+4
+
+
+
+
+Views
+
+	
+
+3,233
+
+	
+
+4,818
+
+
+
+
+Stock × retail price
+
+	
+
+126,000 UAH
+
+	
+
+69,482 UAH
+
+(a) Both active: 149 units, 195,482 UAH nominal retail stock value. Price difference: 158 UAH.
+
+(b) Keep A: lose access to 49 units. Keep B: lose access to 100 units and the cheaper offer.
+
+(c) Canonical B → A follows order counts but contradicts historical view counts. Canonical A → B prioritizes the more expensive offer.
+
+Decision: (a). There is no sufficiently reliable canonical-selection criterion.
+
+Aggregate product results
+Available stock under option (a)
+347 units
+Nominal retail stock value
+645,816 UAH
+Stock accessibility by strategy
+
+Keep both cards
+
+347 units
+
+Keep cards with more orders
+
+180 units
+
+Keep cheaper cards
+
+210 units
+
+Keep cards with more views
+
+137 units
+
+Keeping cards based on order counts would remove customer access to 167 units worth 331,116 UAH at current retail prices.
+
+This is inventory accessibility, not projected revenue loss.
+
+Supplier failure simulation
+
+Model
+
+	
+
+A depleted: remaining B
+
+	
+
+B depleted: remaining A
+
+
+
+
+UT673A
+
+	
+
+70 units
+
+	
+
+100 units
+
+
+
+
+UT107+
+
+	
+
+18 units
+
+	
+
+10 units
+
+
+
+
+UT230B-EU
+
+	
+
+49 units
+
+	
+
+100 units
+
+Option (a) preserves availability in every scenario. Option (b) fails whenever the retained card runs out while the disabled card has stock. Option (c) preserves purchasing functionality but may direct organic traffic toward the depleted offer.
+
+A canonical-specific theme change is not justified for these three pairs.
+
+Decision 2 — Blog articles
+
+1. Clamp meters: 323 / 337
+
+Historical views: 640 + 111 = 751.
+
+Approximate publication ages: 459 and 208 days.
+
+Historical daily averages: 1.39 and 0.53 views.
+
+Article 323 has approximately 2.61 times the age-adjusted view rate.
+
+Search intent appears substantially identical.
+
+Approve: merge into 323, incorporate the fact-checked content of 337, preserve useful unique sections, redirect 337 → 323 in both languages.
+
+Keep the established URL, not necessarily its original text.
+
+2. Capacitor testing: 262 / 344
+
+Historical views: 76,756 + 218 = 76,974.
+
+Approximate publication ages: 698 and 166 days.
+
+Historical daily averages: 109.97 and 1.31 views.
+
+Article 262 is substantially stronger by the available historical indicators.
+
+However, the intents are distinguishable:
+
+Article
+
+	
+
+Primary intent
+
+
+
+
+262
+
+	
+
+General capacitor testing with a multimeter
+
+
+
+
+344
+
+	
+
+In-circuit testing without desoldering
+
+Change: keep both. Retain the general introductory on-board testing section in 262 and link to 344 for detailed diagnostics.
+
+Avoid unnecessary restructuring of the highest-performing article.
+
+3. Laser rangefinders: 233 / 295
+
+Historical views: 5,089 + 1,375 = 6,464.
+
+Approximate publication ages: 627 and 1,092 days.
+
+Historical daily averages: 8.12 and 1.26 views.
+
+Article 233 has approximately 6.45 times the age-adjusted view rate.
+
+Approve: merge into 233, incorporate useful technical material from 295, redirect 295 → 233 and update internal links.
+
+The newer URL is the better provisional survivor despite article 295 being older.
+
+4. Garage lighting: 128 / 127
+
+Historical views: 1,923 + 1,809 = 3,732.
+
+Combined content before editing: approximately 5,700 characters.
+
+Same publication date.
+
+Explicit continuation relationship.
+
+Approve: merge into 128, redirect 127 → 128, remove the obsolete continuation link and preserve power-calculation content.
+
+5. Inverters: 250 / 249 / 251
+
+Article
+
+	
+
+Views
+
+	
+
+Target search intent
+
+
+
+
+250
+
+	
+
+14,601
+
+	
+
+General 12–220 V inverter selection
+
+
+
+
+249
+
+	
+
+5,114
+
+	
+
+Automotive inverter selection
+
+
+
+
+251
+
+	
+
+11,024
+
+	
+
+Residential backup power
+
+
+
+
+Total
+
+	
+
+30,739
+
+	
+
+Three distinguishable intents
+
+Approve: retain all three URLs, differentiate their content and cross-link.
+
+Review whether the recommended devices actually suit their respective automotive or residential applications. Replace obsolete product recommendations where appropriate.
+
+ISSUES:
+
+1. Orders are not an SEO authority metric. They cannot independently determine canonical targets.
+
+2. Cumulative views are not organic traffic. Even age-adjusted averages cannot establish current rankings, backlinks, conversion rates or search-query cannibalization.
+
+3. Canonical and noindex are not interchangeable. Canonical is a consolidation signal; noindex excludes a page from search. Google may ignore a canonical preference. 
+Google for Developers
++1
+
+4. Product duplication is primarily an architectural limitation here. Combining supplier codes or quantities would violate the stated importer matching logic. Retaining separate cards is safer.
+
+5. The capacitor merge is insufficiently justified. Under 3% textual overlap does not disprove intent overlap, but in-circuit diagnostics provide a legitimate basis for a dedicated article.
+
+6. SEO migration risks remain. Relevant 301 redirects support consolidation, but do not guarantee retention of exact rankings or combined traffic. Temporary ranking fluctuations are possible. 
+Google for Developers
+
+7. Multilingual implementation must be symmetrical. RU redirects must target RU pages; UK redirects must target UK pages. Surviving hreflang relationships must be reciprocal and must not reference redirected URLs.
+
+8. Importer and checkout edge cases remain unverified. Test prefix collisions, zero and null quantities, empty feed prices, manual stock overwrites, stale carts, simultaneous orders, multi-item carts and CRM SKU mapping. No actual implementation was provided.
+
+9. Financial limitations. USD base prices, exchange rates, tax configuration, discounts and currency-rounding rules were not provided. All monetary calculations above are exact arithmetic on the supplied UAH prices, not checkout-total or inventory-cost calculations.
+
+10. Internal link counts are unverified. The proposed three links to article 295 cannot be independently confirmed from the supplied data.
+
+FIX:
+
+No corrected PHP snippet is applicable: this is a business and SEO decision.
+
+Final verdict table
+
+Item
+
+	
+
+Final decision
+
+	
+
+Surviving IDs
+
+
+
+
+UT673A
+
+	
+
+(a) Keep both
+
+	
+
+7793977, 7788848
+
+
+
+
+UT107+
+
+	
+
+(a) Keep both
+
+	
+
+7790519, 7788834
+
+
+
+
+UT230B-EU
+
+	
+
+(a) Keep both
+
+	
+
+869561, 879258
+
+
+
+
+Clamp meters
+
+	
+
+Merge + 301
+
+	
+
+323
+
+
+
+
+Capacitors
+
+	
+
+Keep and differentiate
+
+	
+
+262, 344
+
+
+
+
+Laser rangefinders
+
+	
+
+Merge + 301
+
+	
+
+233
+
+
+
+
+Garage lighting
+
+	
+
+Merge + 301
+
+	
+
+128
+
+
+
+
+Inverters
+
+	
+
+Keep and differentiate
+
+	
+
+250, 249, 251
+
+Corrected redirect specification
+
+Source
+
+	
+
+Destination
+
+	
+
+HTTP
+
+
+
+
+337 RU
+
+	
+
+323 RU
+
+	
+
+301
+
+
+
+
+337 UK
+
+	
+
+323 UK
+
+	
+
+301
+
+
+
+
+295 RU
+
+	
+
+233 RU
+
+	
+
+301
+
+
+
+
+295 UK
+
+	
+
+233 UK
+
+	
+
+301
+
+
+
+
+127 RU
+
+	
+
+128 RU
+
+	
+
+301
+
+
+
+
+127 UK
+
+	
+
+128 UK
+
+	
+
+301
+
+Expected final state
+
+Metric
+
+	
+
+Before
+
+	
+
+After
+
+
+
+
+Active product cards
+
+	
+
+6
+
+	
+
+6
+
+
+
+
+Product language URLs
+
+	
+
+12
+
+	
+
+12
+
+
+
+
+Available product units
+
+	
+
+347
+
+	
+
+347
+
+
+
+
+Nominal retail stock value
+
+	
+
+645,816 UAH
+
+	
+
+645,816 UAH
+
+
+
+
+Active blog articles
+
+	
+
+11
+
+	
+
+8
+
+
+
+
+Active blog language URLs
+
+	
+
+22
+
+	
+
+16
+
+
+
+
+New redirect mappings
+
+	
+
+0
+
+	
+
+6
+
+
+
+
+New cross-card canonicals
+
+	
+
+0
+
+	
+
+0
+
+
+
+
+New noindex directives
+
+	
+
+0
+
+	
+
+0
+
+
+
+
+Required canonical theme changes
+
+	
+
+0
+
+	
+
+0
+
+Before deployment, verify that all six redirects resolve in one hop to HTTP 200 pages, update internal links and XML sitemaps, validate hreflang, preserve original publication dates, and back up the original article content and .htaccess.
+
+Actual SEO paths were not provided, so production-ready Apache directives cannot be safely generated.
+
+Final assessment: approve the proposal after removing the optional product canonicalization and the capacitor article merge, and making multilingual migration validation mandatory.
+====================================================================================================
+[BROWSER] GROK Auto
+  (67.8s)
+VERDICT: CHANGES_NEEDED
+
+DRY_RUN:
+
+Decision 1 – apply options to numbers (stock, ranking URL, breakage):
+
+UT673A: (a) both live → A qty=100 manual + B qty=70 feed, both URLs keep rankings (B 5439 views/9 orders stronger), prices 2268/2425 stay, no disappearance. (b) keep B/disable A → qty=70 only, A URL 301→B, A’s 100 stock lost if B hits 0, model vanishes despite supplier stock. (c) canonical A→B → theme change required, B URL inherits signals, both still purchasable but price/stock split confuses.
+
+UT107+: (a) both → A qty=10 + B qty=18, views ~equal (3310/3415), orders 16/10, both URLs rank. (b) either way loses one stock source; if kept supplier empties, model gone. (c) similar theme cost, signals consolidate but offers differ.
+
+UT230B-EU: (a) both → A qty=100 manual + B qty=49, views 3233/4818, orders 8/4. (b) keep B loses A’s manual 100; model disappears on B stock-out. (c) same theme issue.
+
+Result of draft (a): all three models stay available from both suppliers; rankings stay on both URLs; nothing breaks for orders (CRM keys by sku).
+
+Decision 2 – apply merge/301 vs keep:
+
+323 (640 views) vs 337 (111): merge 337 text→323, 301 337→323 → 323 URL keeps rankings, fresher content added, 337 disappears. UK pair must get matching 301 or hreflang breaks.
+
+262 (76756) vs 344 (218): 301 344→262 + unique sections moved → 262 survives, almost no risk of dip.
+
+233 (5089) vs 295 (1375): 301 295→233 → 233 keeps stronger rankings; 3 internal links must be updated.
+
+128 (1923)+127 (1809): merge→128, 301 127→128 → single URL, combined views.
+
+250/249/251 (14601/5114/11024): keep all differentiated → all URLs survive, no 301 risk, cross-links add.
+
+No copied text (<3% 4-gram), so consolidation safe; cumulative views favor older stronger URLs.
+
+ISSUES:
+
+Draft “possibly (c)” unnecessary: prices/stocks differ, no existing canonical, theme change not justified vs (a).
+(b) risks model disappearance when kept supplier qty=0 while other has stock (explicitly noted).
+Blog 301s must cover both RU and UK URLs + update hreflang or UK versions orphan/break.
+Internal links (esp. 295 from 294, 127 from 128) need explicit relink after merge.
+Feed matching (UPC prefix) prevents true single-card merge; (a) is only safe availability path.
+No Search Console → ranking-dip risk after 301 unquantified; prefer stronger-view URL always.
+Manual qty=100 is real stock; disabling that card loses it permanently for that supplier.
+
+FIX:
+
+Decision 1 – pure (a) for all three pairs: keep both cards, align names/attributes (“UNI-T UT673A battery tester – offer from X”), mutual cross-links. Do not use (b) or (c).
+
+Decision 2 – keep proposed merges exactly (323←337, 262←344, 233←295, 128←127); keep 250/249/251 differentiated + cross-link. For every 301 also 301 the /uk/ counterpart and verify hreflang. Update any internal links. No theme canonical changes.
+====================================================================================================
+PANEL: APPROVE=0  CHANGES_NEEDED=6  NO_VERDICT=0  FAILED=1
