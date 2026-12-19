@@ -1,0 +1,457 @@
+                                                      DG4000 Series
+    Function/Arbitrary Waveform Generator
+
+                           Maximum output frequency: 200MHz, 160MHz, 100MHz, 60MHz
+                           500MSa/s sample rate, 14 bit vertical resolution
+                           Dual channel outputs with identical performance
+                           2ppm high-frequency stability
+                           -115dBc/Hz low phase noise
+                           Versatile analog and digital modulation functions
+                           150 built-in waveforms
+                           7digits/s, 200MHz built-in Counter
+                           Harmonic generator that can generate up to 16th order of harmonic (Std.)
+                           Powerful waveform editing PC software
+                           Connectivity: USB Host & Device, LAN
+                           7 inch LCD display (800 × 480)
+
+
+
+
+DG4000 series is a multifunctional generator that combines many functions in one, including Function
+Generator, Arbitrary Waveform Generator, Pulse Generator, Harmonic Generator, Analog/Digital Modulator
+and Counter. All the models have two channels with complete equivalent functions and precisely adjustable
+phases.
+
+
+
+
+             RIGOL TECHNOLOGIES, INC.
+Product Overview
+
+
+
+
+      Product Dimensions: Width × Height × Depth = 313mm × 160.7mm × 116.7mm Weight: 3.2kg (Without Package)
+Function Interfaces
+
+
+
+
+  Two channels with complete equivalent functions    Standard arbitrary waveform function and 150
+    and precisely adjustable phases (standard)               built-in arbitrary waveforms
+
+
+
+
+  Abundant analog and digital modulation functions                Various sweep modes
+
+
+
+
+              Noise and burst modes                  Up to 16 orders customized harmonic generation
+                                                                         function
+
+
+
+
+     Standard high resolution counter function             Statistic analysis function of counter
+    Specifications
+All the specifications can be guaranteed if the following two conditions are met unless where noted.
+ ● The generator is within the calibration period and has performed self-calibration.
+ ● The generator has been working continuously for at least 30 minutes under the specified temperature (18℃ to 28℃ ).
+All the specifications are guaranteed unless those marked with “typical”.
+
+
+Model                                DG4202                 DG4162                 DG4102                   DG4062
+Number of Channels                   2                      2                      2                        2
+Maximum Frequency                    200MHz                 160MHz                 100MHz                   60MHz
+Sample Rate                          500MSa/s
+
+
+Waveforms
+Standard Waveform                    Sine, Square, Ramp, Pulse, Noise, Harmonics
+                                     150 kinds, including Sinc, Exponential Rise, Exponential Fall, ECG, Gauss, HaverSine, Lorentz,
+Arbitrary Waveform
+                                     Dual-Tone, DC, etc.
+
+
+Frequency Characteristics
+Sine                                 1μHz to 200MHz         1μHz to 160MHz         1μHz to 100MHz           1μHz to 60MHz
+Square                               1μHz to 60MHz          1μHz to 50MHz          1μHz to 40MHz            1μHz to 25MHz
+Ramp                                 1μHz to 5MHz           1μHz to 4MHz           1μHz to 3MHz             1μHz to 1MHz
+Pulse                                1μHz to 50MHz          1μHz to 40MHz          1μHz to 25MHz            1μHz to 15MHz
+Harmonic                             1μHz to 100MHz         1μHz to 80MHz          1μHz to 50MHz            1μHz to 30MHz
+Noise (-3dB)                         120MHz bandwidth       120MHz bandwidth       80MHz bandwidth          60MHz bandwidth
+Arbitrary Waveform                   1μHz to 50MHz          1μHz to 40MHz          1μHz to 25MHz            1μHz to 15MHz
+Resolution                           1μHz
+Accuracy                             ±2ppm, 18℃ to 28℃
+
+
+Sine Wave Spectrum Purity
+                                     Typical (0dBm)
+                                     DC to 1MHz: <-60dBc
+Harmonic Distortion                  1MHz to 10MHz: <-55dBc
+                                     10MHz to 100MHz: <-50dBc
+                                     100MHz to 200MHz: <-40dBc
+Total Harmonic Distortion            <0.1% (10Hz to 20kHz, 0dBm)
+                                     Typical (0dBm)
+Spurious (non-harmonic)              ≤10MHz: <-65dBc
+                                     >10MHz: <-65dBc + 6dB/octave
+                                     Typical (0dBm, 10kHz deviation)
+Phase Noise
+                                     10MHz: ≤-115dBc/Hz
+
+
+Signal Characteristics
+Square
+                                     Typical (1Vpp)                                Typical (1Vpp)           Typical (1Vpp)
+Rise/Fall Time
+                                     <8ns                                          <10ns                    <12ns
+                                     Typical (100kHz, 1Vpp)
+Overshoot
+                                     <3%
+                                     ≤10MHz: 20.0% to 80.0%
+Duty Cycle                           10MHz to 40MHz: 40.0% to 60.0%
+                                     >40MHz: 50.0% (fixed)
+Non-symmetry                         1% of period + 5ns
+                                     Typical (1MHz, 1Vpp, 50Ω)
+Jitter (rms)                         ≤5MHz: 2ppm + 500ps
+                                     >5MHz: 500ps
+Ramp
+Linearity                    ≤1% of peak output (Typical, 1kHz, 1VPP, 100% Symmetry)
+Symmetry                     0% to 100%
+Pulse
+Period                       25ns to 1000000s                                40ns to 1000000s       66.7ns to 1000000s
+Pulse Width                  ≥10ns                                           ≥12ns                  ≥18ns
+Leading/Trailing Edge Time   ≥5ns                                            ≥7ns                   ≥11ns
+                             Typical (1Vpp)
+Overshoot
+                             <3%
+                             Typical (1Vpp)
+Jitter (rms)                 ≤5MHz: 2ppm + 500ps
+                             >5MHz: 500ps
+Arb
+Waveform Length              16k points
+Vertical Resolution          14bits
+Sample Rate                  500MSa/s
+                             Typical (1Vpp)
+Minimum Rise/Fall Time
+                             <5ns
+                             Typical (1Vpp)
+Jitter (rms)                 ≤5MHz: 2ppm + 500ps
+                             >5MHz: 500ps
+Interpolation Method         Off, Linear
+Edit Method                  Edit Points, Edit Block
+Harmonic
+Harmonic Order               ≤16
+Harmonic Type                Even, Odd, All, User
+Harmonic Amplitude           Can be set for all the orders of harmonics
+Harmonic Phase               Can be set for all the orders of harmonics
+
+
+Output Characteristics
+Amplitude (into 50 Ω)
+                             ≤20MHz: 1mVpp to          ≤20MHz: 1mVpp to
+                             10Vpp                     10Vpp                 ≤20MHz: 1mVpp to
+                             ≤70MHz: 1mVpp to          ≤70MHz: 1mVpp to      10Vpp                  ≤20MHz: 1mVpp to
+                             5Vpp                      5Vpp                  ≤70MHz: 1mVpp to       10Vpp
+Range
+                             ≤120MHz: 1mVpp to         ≤120MHz: 1mVpp to     5Vpp                   ≤60MHz: 1mVpp to
+                             2.5Vpp                    2.5Vpp                ≤100MHz: 1mVpp to      5Vpp
+                             ≤200MHz: 1mVpp to         ≤160MHz: 1mVpp to     2.5Vpp
+                             1Vpp                      1Vpp
+                             Typical (1kHz Sine, 0V Offset, >10mVpp, Auto)
+Accuracy
+                             ± 1% of setting ± 2mVpp
+                             Typical (relative to 1kHz Sine, 500mVpp, 50Ω)
+                             ≤10MHz: ±0.1dB
+                                                       ≤10MHz: ±0.1dB
+Flatness                     ≤60MHz: ±0.2dB                                  ≤10MHz: ±0.1dB         ≤10MHz: ±0.1dB
+                                                       ≤60MHz: ±0.2dB
+                             ≤100MHz: ±0.4dB                                 ≤60MHz: ±0.2dB         ≤60MHz: ±0.2dB
+                                                       ≤100MHz: ±0.4dB
+                             ≤160MHz: ±0.8dB                                 ≤100MHz: ±0.4dB
+                                                       ≤160MHz: ±0.8dB
+                             ≤200MHz: ±1dB
+Unit                         Vpp, Vrms, dBm
+Resolution                   1mV or 3bits
+Offset (into 50 Ω)
+Range                        ±5Vpk ac + dc
+Accuracy                     ±(1% of setting + 5mV + 0.5% of amplitude)
+Waveform Output
+Impedance                    50Ω (Typical)
+Protection                   Short-circuit protection, automatically disable waveform output when overload occurs
+Modulation Characteristics
+Modulation Type              AM, FM, PM, ASK, FSK, PSK, BPSK, QPSK, 3FSK, 4FSK, OSK, PWM
+AM
+Carrier Waveform             Sine, Square, Ramp, Arb (except DC)
+Source                       Internal/External
+Modulating Waveform          Sine, Square, Ramp, Noise, Arb
+Depth                        0% to 120%
+Modulating Frequency         2mHz to 50KHz
+FM
+Carrier Waveform             Sine, Square, Ramp, Arb (except DC)
+Source                       Internal/External
+Modulating Waveform          Sine, Square, Ramp, Noise, Arb
+Modulating Frequency         2mHz to 50KHz
+PM
+Carrier Waveform             Sine, Square, Ramp, Arb (except DC)
+Source                       Internal/External
+Modulating Waveform          Sine, Square, Ramp, Noise, Arb
+Phase Deviation              0° to 360°
+Modulating Frequency         2mHz to 50KHz
+ASK
+Carrier Waveform             Sine, Square, Ramp, Arb (except DC)
+Source                       Internal/External
+Modulating Waveform          Square with 50% duty cycle
+Key Frequency                2mHz to 1MHz
+FSK
+Carrier Waveform             Sine, Square, Ramp, Arb (except DC)
+Source                       Internal/External
+Modulating Waveform          Square with 50% duty cycle
+Key Frequency                2mHz to 1MHz
+3FSK
+Carrier Waveform             Sine, Square, Ramp, Arb (except DC)
+Source                       Internal
+Modulating Waveform          Square with 50% duty cycle
+Key Frequency                2mHz to 1MHz
+4FSK
+Carrier Waveform             Sine, Square, Ramp, Arb (except DC)
+Source                       Internal
+Modulating Waveform          Square with 50% duty cycle
+Key Frequency                2mHz to 1MHz
+PSK
+Carrier Waveform             Sine, Square, Ramp, Arb (except DC)
+Source                       Internal/External
+Modulating Waveform          Square with 50% duty cycle
+Key Frequency                2mHz to 1MHz
+BPSK
+Carrier Waveform             Sine, Square, Ramp, Arb (except DC)
+Source                       Internal
+Modulating Waveform          Sine, Square, Ramp, Noise, Arb
+Key Frequency                2mHz to 1MHz
+QPSK
+Carrier Waveform             Sine, Square, Ramp, Arb (except DC)
+Source                               Internal
+Modulating Waveform                  Sine, Square, Ramp, Noise, Arb
+Key Frequency                        2mHz to 1MHz
+OSK
+Carrier Waveform                     Sine
+Source                               Internal/External
+Oscillation Time                     8ns to 499.75μs
+Key Frequency                        2mHz to 1MHz
+PWM
+Carrier Waveform                     Pulse
+Source                               Internal/External
+Modulating Waveform                  Sine, Square, Ramp, Noise, Arb
+Width Deviation                      0% to 100% of pulse width
+Modulating Frequency                 2mHz to 50KHz
+External Modulation Input
+Maximum Input Range                  75mVRMS to ±2.5Vac+dc
+Input Bandwidth                      5MHz
+Input Impedance                      1kΩ
+
+
+Burst Characteristics
+Carrier Waveform                     Sine, Square, Ramp, Pulse, Noise, Arb (except DC)
+Carrier Frequency                    2mHz to 100MHz                               2mHz to 100MHz          2mHz to 60MHz
+Burst Count                          1 to 1000000 or Infinite
+Start/Stop Phase                     0° to 360°
+Internal Period                      2μs to 500s
+Gated Source                         External Trigger
+Trigger Source                       Internal, External or Manual
+Trigger Delay                        0ns to 85s
+
+
+Sweep Characteristics
+Carrier Waveform                     Sine, Square, Ramp, Arb (except DC)
+Type                                 Linear, Log or Step
+Direction                            Up or Down
+Start/Stop Frequency                 1μHz to 200MHz             1μHz to 160MHz    1μHz to 100MHz          1μHz to 60MHz
+Sweep Time                           1ms to 300s
+Hold/Return Time                     0ms to 300s
+Trigger Source                       Internal, External or Manual
+Mark                                 Falling edge of Sync signal (programmable)
+
+
+Counter
+Function                             Frequency, Period, Positive/Negative Pulse Width, Duty Cycle
+Frequency Resolution                 7 digits/second (Gate Time =1s)
+Frequency Range                      1μHz to 200MHz
+Period Measurement                   5ns to 16 days
+Voltage Range and Sensitivity (Non-modulating signal)
+                                     DC Offset Range                              ±1.5VDC
+                                                                                  50mVRMS to ±2.5Vac +
+                                     1μHz to 100MHz
+DC Coupling                                                                       dc
+                                                                                                          Input Attenuation:
+                                                                                  100mVRMS to ±2.5Vac +
+                                     100MHz to 200MHz                                                     OFF
+                                                                                  dc
+                                     1μHz to 100MHz                               50mVRMS to ±2.5Vpp
+AC Coupling
+                                     100MHz to 200MHz                             100mVRMS to ±2.5Vpp
+Pulse Width and Duty Cycle Measurements
+
+                                                                   50mVRMS to
+Frequency/Amplitude Range         1μHz to 25MHz
+                                                                   ±2.5Vac + dc
+                                                                                              DC Coupling,
+                                  Minimum                          ≥20ns                      Input Attenuation:
+Pulse Width
+                                  Resolution                       2ns                        OFF
+Duty Cycle                        Range (Display)                  0% to 100%
+
+Input Characteristics
+
+                                                                   ±7Vac + dc (Attenuation:
+                                                                   OFF)                      Input Impedance =
+                                                                   ±70Vac + dc (Attenuation: 1MΩ
+Input Range                       Breakdown Voltage
+                                                                   OFF)
+                                                                                              Input Impedance =
+                                                                   5Vrms
+                                                                                              50Ω
+                                  Input Attenuation                ON: ×10; OFF: ×1
+                                  Input Impedance                  50Ω                        1MΩ
+Input Adjustment                  Coupling Mode                    AC                         DC
+                                                                   ON: input bandwidth = 250kHz; OFF: input
+                                  HF Reject
+                                                                   bandwidth = 225MHz
+                                  Trigger Level Range              -2.5V to +2.5V
+Input Trigger                                                      0% (140mV hysteresis voltage) to 100% (2mV
+                                  Trigger Sensitivity Range
+                                                                   hysteresis voltage)
+                                  GateTime1                        1ms
+                                  GateTime2                        10ms
+                                  GateTime3                        100ms
+Gate Time
+                                  GateTime4                        1s
+                                  GateTime5                        10s
+                                  GateTime6                        >10s
+
+
+Trigger Characteristics
+Trigger Input
+Level                             TTL-compatible
+Slope                             Rising or falling (selectable)
+Pulse Width                       >50ns
+                                  Sweep: <100ns (typical)
+Latency
+                                  Burst: <300ns (typical)
+Trigger Output
+Level                             TTL-compatible
+Pulse Width                       >60ns (typical)
+Maximum Rate                      1MHz
+
+
+Clock Reference
+Phase Offset
+Range                             0° to 360°
+Resolution                        0.03°
+External Reference Input
+Lock Range                        10MHz ± 50Hz
+Level                             250mVpp to 5Vpp
+Lock Time                         <2s
+Input Impedance (Typical)         1kΩ, AC coupling
+Internal Reference Output
+Frequency                         10MHz ± 50Hz
+Level                             3.3Vpp
+Input Impedance (Typical)         50Ω, AC coupling
+Sync Output
+Level                               TTL-compatible
+Impedance                           50 Ω, nominal
+
+
+Programming Time (Typical)
+                                    USB 2.0                                          LAN
+Function Variation                  500ms                                            510ms
+Frequency Variation                 50ms                                             50ms
+Amplitude Variation                 300ms                                            310ms
+Select User Arbitrary Waveform      500ms                                            510ms
+
+
+General Specifications
+Power
+Power Voltage                       100V to 240V, 45Hz to 440Hz
+Power Consumption                   Less than 50W
+Fuse                                250V, T2A
+Display
+Type                                7-inch TFT LCD
+Resolution                          800 Horizontal × RGB × 480 Vertical Resolution
+Color                               16M color
+Environment
+                                    Operating: 10℃ to 40℃
+Temperature Range
+                                    Non-Operating: -20℃ to 60℃
+Cooling Method                      Cooling by fans compulsively
+                                    Less than 35℃ : ≤90% Relative Humidity
+Humidity Range
+                                    35℃ to 40℃ : ≤60% Relative Humidity
+                                    Operating: Less than 3000 meters
+Altitude
+                                    Non-Operating: Less than 15000 meters
+Mechanical
+Dimensions (W × H × D)              313mm × 160.7mm × 116.7mm
+                                    Without package: 3.2kg
+Weight
+                                    With package: 4.5kg
+Interface
+USB Host, USB Device, LAN
+IP Protection
+IP2X
+Calibration Interval
+Recommend 1 year for standard interval
+      Ordering Information
+
+                             Description                                                                  Order Number
+                             DG4202 (200MHz, dual-channel)                                                DG4202
+                             DG4162 (160MHz, dual-channel)                                                DG4162
+  Models
+                             DG4102 (100MHz, dual-channel)                                                DG4102
+                             DG4062 (60MHz, dual-channel)                                                 DG4062
+                             Power Cord                                                                   -
+                             USB Cable                                                                    CB-USBA-USBB-FF-150
+                             BNC Cable (1 meter)                                                          CB-BNC-BNC-MM-100
+  Standard Accessories
+                             Quick Guide                                                                  -
+                             Resource CD (including User’s Guide and Application Software)                -
+                             Warranty                                                                     -
+                             40dB Attenuator                                                              RA5040K
+                             Rack Mount Kit                                                               RM-DG4000
+  Optional Accessories       10W Power Amplifier Module                                                   PA1011
+                             DG4 PC Software (Advanced Function Software)                                 Ultra Station-adv
+                             Soft Carrying Bag                                                            BAG-G1
+
+
+  Warranty
+  Three-year warranty, excluding accessories.
+
+
+
+
+HEADQUARTER                             EUROPE                             NORTH AMERICA                       JAPAN
+RIGOL TECHNOLOGIES, INC.                RIGOL TECHNOLOGIES GmbH            RIGOL TECHNOLOGIES,                 RIGOL TECHNOLOGIES JAPAN G.K.
+No.156,Cai He Village,                  Lindbergh str. 4                   USA INC.                            Tonematsu Bldg. 5F, 2-33-8 Nihonbashi-
+Sha He Town,                            82178 Puchheim                     10200 SW Allen Blvd, Suite C        Ningyocho, Chuo-ku,
+Chang Ping District, Beijing,           Germany                            Beaverton, OR 97005, USA            Tokyo 103-0013
+102206 P.R.China                        Tel: 0049- 89/89418950             Toll free: 877-4-RIGOL-1            Japan
+Tel:+86-10-80706688                     Email: info-europe@rigoltech.com   Office: (440) 232-4488              Tel: +81-3-6264-9251
+Fax:+86-10-80705070                                                        Fax: (216)-754-8107                 Fax: +81-3-6264-9252
+Electronic Measurement                                                     Email: info@rigol.com               Email: info-japan@rigol.com
+Instrument service and support
+email:EMD_support@rigol.com
+Chemical Analysis Instrument
+service and support email:service.
+chem@rigol.com
+
+
+
+
+RIGOL® is the registered trademark of RIGOL Technologies, Inc. Product information in
+this document subject to update without notice. For the latest information about RIGOL's
+products, applications and services, please contact local RIGOL office or access
+RIGOL official website: www.rigol.com
+
+                                                                                                                               November 2015
+

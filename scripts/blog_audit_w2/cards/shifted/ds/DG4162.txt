@@ -1,0 +1,30 @@
+RIGOL DG4162 (product 869220)
+Sources:
+ [A] https://www.rigolna.com/products/waveform-generators/dg4000/  (DG4000 series page; DG4162: Sine 160 MHz, Square 50 MHz, 2 channels, 16 K arb length)
+ [B] DG4000 Datasheet PDF: https://beyondmeasure.rigoltech.com/acton/attachment/1579/f-00a0/1/-/-/-/-/file.pdf
+     saved as DG4000_Datasheet.pdf (text: DG4000_Datasheet.txt)
+
+[B] copied:
+Maximum output frequency: 200MHz, 160MHz, 100MHz, 60MHz
+500MSa/s sample rate, 14 bit vertical resolution
+Dual channel outputs with identical performance
+2ppm high-frequency stability; -115dBc/Hz low phase noise
+150 built-in waveforms; 7digits/s, 200MHz built-in Counter
+Harmonic generator that can generate up to 16th order of harmonic (Std.)
+Connectivity: USB Host & Device, LAN
+7 inch LCD display (800 x 480)
+Model DG4202 DG4162 DG4102 DG4062
+Sine 1uHz to 200MHz / 1uHz to 160MHz / 1uHz to 100MHz / 1uHz to 60MHz
+AM: Carrier Waveform Sine, Square, Ramp, Arb (except DC); Source Internal/External; Modulating Waveform Sine, Square, Ramp, Noise, Arb; Depth 0% to 120%; Modulating Frequency 2mHz to 50KHz
+Modulation Type AM, FM, PM, ASK, FSK, PSK, BPSK, QPSK, 3FSK, 4FSK, OSK, PWM
+General Specifications
+Power Voltage 100V to 240V, 45Hz to 440Hz
+Power Consumption Less than 50W
+Fuse 250V, T2A
+Display Type 7-inch TFT LCD; Resolution 800 Horizontal x RGB x 480 Vertical Resolution; Color 16M color
+Dimensions (W x H x D) 313mm x 160.7mm x 116.7mm
+Weight Without package: 3.2kg; With package: 4.5kg
+Interface USB Host, USB Device, LAN
+IP Protection IP2X
+Warranty: "Three-year warranty, excluding accessories."
+Ordering: DG4162 (160MHz, dual-channel)

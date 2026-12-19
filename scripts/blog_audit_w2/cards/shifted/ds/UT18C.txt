@@ -1,0 +1,67 @@
+UNI-T UT18C / UTM 118C (product 869262)
+Sources:
+ [A] https://meters.uni-trend.com/product/ut18-series/ (page text: page_ut18-series.txt)
+ [B] Datasheet PDF UT18C_UT18C_D_Datasheet.pdf (text: UT18C_UT18C_D_Datasheet.txt)
+
+                                      UT18 SERIES
+                                      Voltage and Continuity Testers
+
+
+UT18 series are designed for tes�ng AC/DC voltage, 3-phase voltage, phase
+sequence, con�nuity, and more. This series is categorized as CAT IV 600V
+and meets IP65 standard. These voltage testers are perfect tools for
+electricians to quickly measure voltage levels in all environments.
+
+
+
+
+                                                                                                     UT18C                UT18D
+
+Speciﬁca�ons                   Range                                                  UT18C                   UT18D
+Cer�ﬁcates                     CE, UKCA, cETLus
+                               6V                                                                             5V±1V
+                               12V                                                    8V±1V                   8V±1V
+                               24V                                                    18V±2V                  18V±2V
+                               50V                                                    38V±4V                  38V±4V
+Voltage (V)
+                               120V                                                   94V±8V                  94V±8V
+                               230V                                                   180V±14V                180V±14V
+                               400V                                                   325V±15V                325V±15V
+                               690V                                                   562V±24V                562V±24V
+                               57Vac~400Vac (3 phase)                                 √                       √
+Phase rota�on test
+                               Frequency: 50Hz~400Hz                                  √                       √
+                               Resistance: 0Ω~100kΩ (+50% accuracy)                   √                       √
+Con�nuity test
+                               Buzzer and LED light indica�on                         √                       √
+No power test                  Opera�ng voltage: 100~690V                             √
+Voltage indica�on                                                                     LED                     LCD
+LCD backlight                                                                                                 √
+LCD display (voltage)          6V~690V                                                ±(1.5%+5)               ±(1.5%+5)
+LCD display (Frequency)        40Hz~400Hz                                             ±(3%+5)                 ±(3%+5)
+Category ra�ngs                CAT III 690V; CAT IV 600V; IP65
+
+
+Features
+RCD test (Opera�ng voltage: 230V/50Hz~400Hz)                            Auto standby (Standby current＜10μA)
+Polarity detec�on: Posi�ve & Nega�ve                                    Slient mode: All range
+Self-inspec�on: All LED or LCD                                          Work light
+Exceed voltage (Voltage range: 713V~788V)                               Low ba�ery indica�on: Around 2.5V
+
+
+
+Characteris�cs
+Standard accessories           Ba�eries, English manual
+Power                          1.5V ba�ery (R03) x 2
+Display                        UT18C: 31 x 20mm; UT18D: 73.5 x 35.5mm
+Product size                   272 x 85 x 31mm
+Product net weight             280g
+Standard individual packing    Blister
+Standard quan�ty per carton    20pcs
+Standard carton measurement    415 x 380 x 365mm
+Standard carton gross weight   15.9kg
+
+
+
+
+ 049          www.uni-trend.com

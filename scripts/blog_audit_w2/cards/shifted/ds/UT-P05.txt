@@ -1,0 +1,20 @@
+UNI-T UT-P05 (product 869462)
+Sources:
+ [A] https://instruments.uni-trend.com/products/options-and-accessories  (listing: "UT-P05  Probe factor:(10:1) Bandwidth: 200MHz.voltage:600Vpp")
+ [B] Instructions PDF "UT-P00 Series Probe", English: https://unitrend.oss-cn-hongkong.aliyuncs.com/uploads/attach/20250625/1118499a7f858652865c38f801319.pdf
+     saved as UT-P05_probe_manual_en.pdf (text: UT-P05_probe_manual_en.txt)
+
+[B] Specifications (UT-P05 column of the UT-P00 table), copied:
+Attenuation 1:10   (probe is switchable 1X & 10X: "Passive Probe 1X&10X")
+Input Resistance 1MOhm:10MOhm
+Input Capacitance 1X:85pF-115pF 10X:14.5pF-17.5pF
+System Bandwidth UT-P05: 1X:6MHz  10X:200MHz
+Compensation Range 10X:5pF-30pF
+Maximum Working Input Voltage 1X:<200V pk 10X:<600V pk
+Safety Conformed IEC-61010 CAT II 1X:150V AC 10X:300V AC
+Net Weight <55g
+Length 130cm+-1.5cm
+Temperature -10C - +50C
+Humidity <85% (Relative Humidity)
+Probe label: "UT-P05 200MHz ... 100MHz/6MHz ... 10X:600V Pk 1X:200V Pk"
+(Warranty: not stated)

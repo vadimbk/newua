@@ -1,0 +1,400 @@
+Description
+Description
+Features
+Specifications
+Applications
+Docs & Software
+Features
+Features of UT251 Series High Sensitivity Leakage Current Clamp Meters
+● 4-digit LCD digital display, 10000 display count
+● Auto range, 2/s sampling rate
+● Peaks hold
+● Store 99 sets of data
+● RS-232 interface
+● Data hold
+● Auto power off
+● Overload indication, low battery indication
+Specifications
+Specifications of UT251 Series High Sensitivity Leakage Current Clamp Meters
+Specifications
+Range
+UT251A
+UT251C
+Leakage current (A)
+0.001mA～60A
+±(1.5%+5)
+±(1.5%+5)
+60A～199.9A
+±(2%+5)
+200A～300A
+±(3%+5)
+300A～600A
+±(4%+5)
+Voltage (Freq.) 0V~600V (50Hz/60Hz)
+√
+√
+Resolution
+1uA
+1mA
+Features
+Display
+4 digits LCD
+√
+√
+Clamp size
+25mm x 30mm
+35mm x 40mm
+Auto range
+√
+√
+RS-232
+√
+√
+Data storage
+99
+99
+Peak/Data hold
+√
+√
+Overload protection
+OL
+√
+√
+Auto power off
+5 minutes
+√
+√
+Low battery indication
+≤7.2V
+≤7.2V
+Over-range display
+OL
+√
+√
+Test mode
+Clamp CT, integral mode
+√
+√
+General Characteristics
+Power
+9V battery (6F22)
+Display
+32mm x 15mm
+Product color
+Red and grey
+Product net weight
+120g
+Product size
+175mm x 70mm x 38mm
+Standard accessories
+Battery, RS-232 interface cable, PC software CD
+Standard individual packing
+Gift box, carrying bag, English manual, tool box
+Standard quantity per carton
+6pcs
+Standard carton measurement
+385mm x 290mm x 115mm
+Standard carton gross weight
+3.3kg
+Applications
+Applications of UT251 Series High Sensitivity Leakage Current Clamp Meters
+AC leakage current measurement
+Docs & Software
+Documents
+Tittle
+Download
+UT251A/UT251C | Datasheet
+1 file(s)
+768.12 KB
+Download
+UT251A/UT251C | User Manual
+1 file(s)
+4.25 MB
+Download
+UT251A/UT251C | Software Instruction
+1 file(s)
+54.06 KB
+Download
+Software
+Tittle
+Download
+UT251A/UT251C | Software (.exe)
+1 file(s)
+137.50 KB
+Download
+UT251A/UT251C | Software (.zip)
+1 file(s)
+20.54 MB
+Download
+Related Products
+Read more
+UT253A Large Jaw Leakage Current Clamp Meter
+Large current high precision leakage clamp meters that can measure up to 2000A
+Learn more
+Compare Models
+User Support
+Downloads
+Click here for product software, technical documents & catalog
+Contact us
+Any questions or need help? Click here to contact UNI-T team
+Feedback
+Leave your comments, questions or complaints at here
+Products
+New Products
+New Products
+Digital Multimeters
+Clamp Meters
+Enviromental Testers
+Gauss Meters
+HVAC/R tools
+Infrared Thermometers
+Infrared Thermometers (Medical)
+Coating Thickness Gauges
+Temperature Humidity Meters
+Infrared + Contact Thermometer
+Sound Level Meters
+Air Quality Monitors
+Gas Meters
+Contact Type Thermometers
+Wind Speed Meters
+Vibration Testers
+Tachometers
+Laser Power Meters
+Light Meters
+Wood Moisture Meters
+Leeb Hardness Testers
+Manometers
+iENV
+Electrical Power Tools
+Solar MPPT Meters
+Renewable Energy Tools
+Transformer Grounding Current Tester
+Large Current Fork Meter
+Insulation Resistance Testers
+Laser Distance Meters
+Voltage Detectors
+Voltage and Continuity Testers
+Battery Testers
+Earth Resistance Testers
+Digital RCD Testers
+Inductance Capacitance Meters
+LCR Meters
+Power Quality Analyzers
+Digital Micro Ohm Meters
+Acoustic Imager
+High & Low voltage transformer turns ratio tester
+Hook Ammeters
+Clamp Earth Resistance Testers
+Borescopes
+Cable Testers
+Wire Trackers
+USB Testers
+LED Testers
+Fiber Optical Cable Testers
+Process Calibrators
+Wall Scanning Tools
+Gauss Meters
+Water Leakage Detector
+Discontinued Product List
+Solutions
+Photovoltaic (PV) Power Station
+HVAC
+Industry Electricity
+Electronic and Electricity
+Environment Monitoring
+Ranging and Mapping
+Communication
+Services & Support
+Downloads
+FAQs
+Where to buy
+Feedback
+Co-operation
+Insights
+News & Events
+New Products Launch
+Blogs
+About UNI-T
+Overview
+Milestones
+Brand Story
+Security
+Facebook
+Youtube
+Linkedin
+Twitter
+Instagram
+Newsletter Signup
+Contents Menu
+Products
+New Products
+New Products
+Digital Multimeters
+Clamp Meters
+Enviromental Testers
+Gauss Meters
+HVAC/R tools
+Infrared Thermometers
+Infrared Thermometers (Medical)
+Coating Thickness Gauges
+Temperature Humidity Meters
+Infrared + Contact Thermometer
+Sound Level Meters
+Air Quality Monitors
+Gas Meters
+Contact Type Thermometers
+Wind Speed Meters
+Vibration Testers
+Tachometers
+Laser Power Meters
+Light Meters
+Wood Moisture Meters
+Leeb Hardness Testers
+Manometers
+iENV
+Electrical Power Tools
+Solar MPPT Meters
+Renewable Energy Tools
+Transformer Grounding Current Tester
+Large Current Fork Meter
+Insulation Resistance Testers
+Laser Distance Meters
+Voltage Detectors
+Voltage and Continuity Testers
+Battery Testers
+Earth Resistance Testers
+Digital RCD Testers
+Inductance Capacitance Meters
+LCR Meters
+Power Quality Analyzers
+Digital Micro Ohm Meters
+Acoustic Imager
+High & Low voltage transformer turns ratio tester
+Hook Ammeters
+Clamp Earth Resistance Testers
+Borescopes
+Cable Testers
+Wire Trackers
+USB Testers
+LED Testers
+Fiber Optical Cable Testers
+Process Calibrators
+Wall Scanning Tools
+Gauss Meters
+Water Leakage Detector
+Discontinued Product List
+Insights
+News & Events
+New Products Launch
+Blogs
+About UNI-T
+Overview
+Milestones
+Brand Story
+Security
+Solutions
+Photovoltaic (PV) Power Station
+HVAC
+Industry Electricity
+Electronic and Electricity
+Environment Monitoring
+Ranging and Mapping
+Communication
+Services & Support
+Downloads
+FAQs
+Where to buy
+Feedback
+Co-operation
+Facebook
+Youtube
+Linkedin
+Twitter
+Instagram
+Newsletter Signup
+Site Map
+|
+Privacy Policy
+|
+Terms of Use
+|
+Feedback
+©2024 UNI-TREND TECHNOLOGY (CHINA) CO., LTD.
+Home
+Products
+All Products
+New Products
+General Meters
+Digital Multimeters
+Clamp Meters
+Electrical Power Tools
+Power Quality Analyzers
+Socket Testers
+Voltage Detectors
+Voltage and Continuity Testers
+SMD Testers
+Circuit Breaker Finders
+Environmental Testers
+Infrared Thermometers
+Infrared Thermometers (Medical)
+Temperature Humidity Meters
+Wind Speed Meters
+Sound Level Meters
+Contact Type Thermometers
+Infrared + Contact Thermometer
+Coating Thickness Gauges
+Vibration Testers
+Air Quality Monitors
+Gas Meters
+Light Meters
+Tachometers
+Laser Power Meters
+Wood Moisture Meters
+Manometers
+Leeb Hardness Testers
+HVAC/R tools
+iENV
+Electrical Power Testers
+Insulation Resistance Testers
+Earth Resistance Testers
+Digital RCD Testers
+Inductance Capacitance Meters
+LCR Meters
+Digital Micro Ohm Meters
+Clamp Earth Resistance Testers
+Hook Ammeters
+Borescopes
+Cable Testers
+Wire Trackers
+Acoustic Imager
+High & Low voltage transformer turns ratio tester
+USB Testers
+LED Testers
+Battery Testers
+Fiber Optical Cable Testers
+Process Calibrators
+Layout & Measurement Tools
+Wall Scanning Tools
+Laser Distance Meters
+Laser Levels
+Laser Rangefinders
+Angle Meters
+Pipeline Blockage Detectors
+Radiation Dose Testers
+Renewable Energy Tools
+Solar MPPT Meters
+Accessories
+Solution
+All Solutions
+Photovoltaic (PV) Power Station
+HVAC
+Industry Electricity
+Electronic and Electricity
+Environment Monitoring
+Ranging and Mapping
+Communication
+Services & Supports
+All Services & Supports
+Downloads
+FAQs
+Where to Buy

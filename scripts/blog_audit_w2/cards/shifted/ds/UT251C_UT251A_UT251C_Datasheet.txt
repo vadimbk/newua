@@ -1,0 +1,54 @@
+                                   UT251 Series
+                                   High Sensitivity Leakage Current Clamp Meters
+
+
+UT251 series high-accuracy high sensi�vity leakage current clamp meters are designed
+for tes�ng AC leakage current. These high resolu�on meters are great for applica�ons
+such as checking leakage current for motor, home appliances and other electrical
+equipment up to 600A.
+
+
+
+
+                                                                                                        UT251A
+
+
+
+Speciﬁca�ons                   Range                                            UT251A        UT251C
+                               0.001mA~60A                                      ±(1.5%+5)     ±(1.5%+5)
+                               60A~199.9A                                                     ±(2%+5)
+                               200A~300A                                                      ±(3%+5)
+Leakage current (A)
+                               300A~600A                                                      ±(4%+5)
+                               Voltage (Freq.) 0V~600V (50Hz/60Hz)              √             √
+                               Resolu�on                                        1uA           1mA
+Clamp size                                                                      25mm x 30mm   35mm x 40mm
+Data storage                                                                    99            99
+Category ra�ngs                CAT III 600V
+
+
+Features
+Display: 4 digits LCD          Overload protec�on: OL
+Auto range                     Auto power oﬀ: 5 minutes
+RS-232                         Low ba�ery indica�on: ≤7.2V
+Peak                           Over-range display: OL
+Data hold                      Test mode: Clamp CT, integral mode
+
+
+
+Characteris�cs
+Standard accessories           Ba�ery, RS-232 interface cable, English manual
+Power                          9V ba�ery (6F22)
+Display                        32 x 15mm
+Product size                   175 x 70 x 38mm
+Product net weight             120g
+Standard individual packing    Gi� box, carrying bag, tool box
+Standard quan�ty per carton    5pcs
+Standard carton measurement    325 x 293 x 110mm
+Standard carton gross weight   2.3kg
+
+
+
+
+ 089           www.uni-trend.com
+

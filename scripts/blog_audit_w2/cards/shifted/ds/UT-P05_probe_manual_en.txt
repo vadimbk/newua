@@ -1,0 +1,121 @@
+R                    Instructions 使用手册   UT-P00 Series Probe Assembly Drawing/ 装配图
+
+
+
+
+    Passive Probe                           BNC adapte /BNC转接器
+
+      无源探极
+      1X&10X
+                                            Electrical Contact Ground/ 探地弹簧                       X1
+
+
+     UT-P01 25MHz
+                                                                                            X1
+
+     UT-P03 60MHz                                                                   600V
+                                                                                              0
+
+
+
+                                                                                   AC DC
+
+
+
+
+     UT-P04 100MHz
+                                                                                  CA PK
+
+
+
+                                            IC Tip/IC针套
+                                                                                     T II
+
+
+
+
+                                                                    UT-P04
+
+
+
+     UT-P05 200MHz
+                                                                    100MHz/6MHz
+                                                                    10X:600V Pk
+                                                                    1X:200V Pk
+
+
+                                                                    RoHS
+
+
+
+
+     UT-P06 300MHz
+                                            Sprung Hook/ 探钩
+
+
+
+                                             Adjustment Tool/ 调试棒
+
+
+
+
+                                             Marker Ring/ 色环
+
+
+
+                                             Ground Lead/ 接地线
+性能与指标                                                                                          Specifications
+UT-P00 系列探极的下列参数要求与其连接的示波器必须具有 1MΩ的输入阻抗。使用                                                     These characteristics apply to a UT-P00 series probe installed on a specified oscill-
+                                                                                               oscope.When used with another instrument.the oscilloscope must have an input
+的测试设备至少有20分钟的预热时间，并在不超过表中描述的极限环境中使用。
+                                                                                               impedance of 1 MΩ.The instrument must have a warm-up period of at least 20
+项目           UT-P01          UT-P03           UT-P04           UT-P05          UT-P06          minutes and be in an environment that does not exceed the limits.
+ 衰减                                             1:10                                            Item                   UT-P01          UT-P03           UT-P04           UT-P05          UT-P06
+
+ 输入电阻                                       1MΩ:10MΩ                                            Attenuation                                               1:10
+
+ 输入电空                            1X:85pF-115pF 10X:14.5pF-17.5pF                                Input Resistance                                      1MΩ:10MΩ
+
+           1X:6MHz          1X:6MHz         1X:6MHz          1X:6MHz          1X:6MHz           Input Capacitance                          1X:85pF-115pF 10X:14.5pF-17.5pF
+ 系统带宽
+           10X:25MHz        10X:60MHz       10X:100MHz       10X:200MHz       10X:300MHz                              1X:6MHz         1X:6MHz         1X:6MHz          1X:6MHz         1X:6MHz
+                                                                                                System Bandwidth
+ 补偿范围      10X:5pF-30pF    10X:5pF-30pF     10X:5pF-30pF     10X:5pF-30pF    10X:5pF-30pF                             10X:25MHz       10X:60MHz       10X:100MHz       10X:200MHz      10X:300MHz
+
+最大工作电压                                1X:<200V pk 10X:<600V pk                                  Compensation Range   10X:5pF-30pF    10X:5pF-30pF     10X:5pF-30pF     10X:5pF-30pF    10X:5pF-30pF
+ 安全                       Conformed IEC-61010 CAT II 1X:150V AC 10X:300V AC                     Maximum Working
+                                                                                                                                                1X:<200V pk 10X:<600V pk
+                                                <55g                                            Input Voltage
+ 净重
+                                             130cm±1.5cm                                        Safety                              Conformed IEC-61010 CAT II 1X:150V AC 10X:300V AC
+ 线长
+                                                                                                Net Weight                                                <55g
+ 使用温度                                        -10°C - +50°C
+                                                                                                Lenght                                                 130cm±1.5cm
+ 湿度                                        <85% ( 相对湿度 )
+                                                                                                Temperature                                            -10°C - +50°C
+                                                                                                Humidity                                          <85% (Relative Humidity)
+维护
+低频探极补偿
+                                                                                               Maintenance
+                                                                                               Compensation Adjustment
+使用探极进行测试前，首先请检查本品的低频补偿，将其调至与使用的示波器匹配。                                                          Before taking any measurements using a probe,first check the compensation of the
+一般的示波器在其前面板上都有一个校准信号输出端，将探极开关拨至 X10 位置，并接                                                      probe and adjust it to match the channel inputs.Most oscilloscopes have a square
+到此信号源，示波器显示 1KHz 测试信号。如图所示，用调试棒调节探极 BNC 端的调节                                                   wave reference signal available at a terminal on the front panel used to compensate
+孔内的器件，使波形上下平整。                                                                                 the probe.Connect the probe to the signal source to display a1KHz test signal on
+                                                                                               your oscilloscope.Set the probe to X10 position.
+
+
+
+
+电压 -频率特性图 (VDC+Peak AC)                                                                        Maximum Working Voltage Derating Curve (VDC+Peak AC)
+700V                                                                                           700V
+600V                                                                                           600V
+500V             10X                                                                           500V                       10X
+400V                                                                                           400V
+300V            1X                                                                             300V                           1X
+200V                                                                                           200V
+100V                                                                                           100V
+   0                                                                                              0
+   10KHz   100KHz             1MHz               10MHz              100MHz              1GHz      10KHz              100KHz             1MHz               10MHz              100MHz           1GHz
+

@@ -1,0 +1,400 @@
+Description
+Description
+Features
+Specifications
+Applications
+Docs & Software
+Features
+Features of UT267B Intelligent 3 Phase Voltammeter
+Certificates: CE, UKCA
+● Measures voltage, current, power, frequency, relationships between U-U, U-I, I-I all at the same time
+● Auto range, 2/s sampling rate
+● Data hold
+● RS-232 interface
+● Low power consumption (40mA), low battery indication
+● Auto power off; LCD backlight
+● Anti-vibration, anti-skidding, high-insulation case
+● LCD: 240×160 pixel display
+● Comes with 0.5A current clamp
+Specifications
+Specifications of UT267B Intelligent 3 Phase Voltammeter
+Specifications
+Range
+UT267B
+AC current (A)
+0mA~20A
+±(1.5%+3)
+AC voltage (V)
+0V~600V
+±(1.5%+3)
+Frequency (Hz)
+45Hz~65Hz
+±(2%+3)
+Active power (W)
+0W~12kW
+±(3%+3)
+Apparent power (VA)
+0VA~12kVA
+±(3%+3)
+Reactive power (VAR)
+0VAR~12kVAR
+±(3%+3)
+Power factor
+-1~+1
+±0.03
+Phase angle (°)
+0°~360°
+±1°
+Current vector sum
+0mA~60A
+√
+Phase sequence test
+Forward rotation, U1-U2-U3 or I1-I2-I3;
+reverse rotation, U1-U3-U2 or I1-I3-I2
+√
+Features
+Display mode
+LCD: 240 dots×160 dots
+√
+Clamp size
+Acuminate current clamp: 7.5mm×13mm (optional)
+Round jaw current clamp: 35mm×40mm (optional)
+Auto range
+√
+RS-232
+√
+Data storage
+99
+LCD backlight
+√
+Data hold
+√
+Input impedance for DCV
+≥2MΩ
+√
+Auto power off
+About 15 minutes
+√
+Low battery indication
+√
+Sampling rate
+About 0.5 times/s
+√
+General Characteristics
+Power
+1.5V battery (LR6) x 6
+Product color
+Red and grey
+Product net weight
+550g
+Product size
+196mm x 92mm x 54mm
+Standard accessories
+Batteries, current clamps (3pcs), test leads (1 yellow, 1 green, 1 red, 1 black)
+Standard individual packing
+Gift box, tool box, English manual
+Standard quantity per carton
+1pcs
+Standard carton measurement
+337mm x 136mm x 333mm
+Standard carton gross weight
+3.3kg
+Applications
+Applications of UT267B Intelligent 3 Phase Voltammeter
+The UT267B can be used to monitor power distribution box, suitable for electricians, electrical maintenance, repair, and training personnel.
+Docs & Software
+Documents
+Tittle
+Download
+UT267B | Datasheet
+1 file(s)
+313.15 KB
+Download
+UT267B | User Manual
+1 file(s)
+2.29 MB
+Download
+UT267B | Software Instruction
+1 file(s)
+53.99 KB
+Download
+Software
+Tittle
+Download
+UT267B | Software (.exe)
+1 file(s)
+137.50 KB
+Download
+UT267B | Software (.zip)
+1 file(s)
+20.33 MB
+Download
+Related Products
+Read more
+UT262E Non-Contact Phase Detector
+Able to avoid electric sparks due to contacting with bare wires, reducing the risk of electrical shock to users
+Learn more
+Compare Models
+Read more
+UT261 Series Phase Sequence and Motor Rotation Indicators
+Used for determining 3-phase power phase sequence, missing phase indication, and motor phase  rotation (UT261B)
+Learn more
+Compare Models
+Read more
+UT265B Intelligent 2 Phase Clamp Voltammeter
+Able to simultaneous measure 2 phase systems and display phase diagram on the LCD screen
+Learn more
+Compare Models
+Discontinued
+Read more
+UT285C Three Phase Power Quality Analyzer
+Learn more
+Compare Models
+User Support
+Downloads
+Click here for product software, technical documents & catalog
+Contact us
+Any questions or need help? Click here to contact UNI-T team
+Feedback
+Leave your comments, questions or complaints at here
+Products
+New Products
+New Products
+Digital Multimeters
+Clamp Meters
+Enviromental Testers
+Gauss Meters
+HVAC/R tools
+Infrared Thermometers
+Infrared Thermometers (Medical)
+Coating Thickness Gauges
+Temperature Humidity Meters
+Infrared + Contact Thermometer
+Sound Level Meters
+Air Quality Monitors
+Gas Meters
+Contact Type Thermometers
+Wind Speed Meters
+Vibration Testers
+Tachometers
+Laser Power Meters
+Light Meters
+Wood Moisture Meters
+Leeb Hardness Testers
+Manometers
+iENV
+Electrical Power Tools
+Solar MPPT Meters
+Renewable Energy Tools
+Transformer Grounding Current Tester
+Large Current Fork Meter
+Insulation Resistance Testers
+Laser Distance Meters
+Voltage Detectors
+Voltage and Continuity Testers
+Battery Testers
+Earth Resistance Testers
+Digital RCD Testers
+Inductance Capacitance Meters
+LCR Meters
+Power Quality Analyzers
+Digital Micro Ohm Meters
+Acoustic Imager
+High & Low voltage transformer turns ratio tester
+Hook Ammeters
+Clamp Earth Resistance Testers
+Borescopes
+Cable Testers
+Wire Trackers
+USB Testers
+LED Testers
+Fiber Optical Cable Testers
+Process Calibrators
+Wall Scanning Tools
+Gauss Meters
+Water Leakage Detector
+Discontinued Product List
+Solutions
+Photovoltaic (PV) Power Station
+HVAC
+Industry Electricity
+Electronic and Electricity
+Environment Monitoring
+Ranging and Mapping
+Communication
+Services & Support
+Downloads
+FAQs
+Where to buy
+Feedback
+Co-operation
+Insights
+News & Events
+New Products Launch
+Blogs
+About UNI-T
+Overview
+Milestones
+Brand Story
+Security
+Facebook
+Youtube
+Linkedin
+Twitter
+Instagram
+Newsletter Signup
+Contents Menu
+Products
+New Products
+New Products
+Digital Multimeters
+Clamp Meters
+Enviromental Testers
+Gauss Meters
+HVAC/R tools
+Infrared Thermometers
+Infrared Thermometers (Medical)
+Coating Thickness Gauges
+Temperature Humidity Meters
+Infrared + Contact Thermometer
+Sound Level Meters
+Air Quality Monitors
+Gas Meters
+Contact Type Thermometers
+Wind Speed Meters
+Vibration Testers
+Tachometers
+Laser Power Meters
+Light Meters
+Wood Moisture Meters
+Leeb Hardness Testers
+Manometers
+iENV
+Electrical Power Tools
+Solar MPPT Meters
+Renewable Energy Tools
+Transformer Grounding Current Tester
+Large Current Fork Meter
+Insulation Resistance Testers
+Laser Distance Meters
+Voltage Detectors
+Voltage and Continuity Testers
+Battery Testers
+Earth Resistance Testers
+Digital RCD Testers
+Inductance Capacitance Meters
+LCR Meters
+Power Quality Analyzers
+Digital Micro Ohm Meters
+Acoustic Imager
+High & Low voltage transformer turns ratio tester
+Hook Ammeters
+Clamp Earth Resistance Testers
+Borescopes
+Cable Testers
+Wire Trackers
+USB Testers
+LED Testers
+Fiber Optical Cable Testers
+Process Calibrators
+Wall Scanning Tools
+Gauss Meters
+Water Leakage Detector
+Discontinued Product List
+Insights
+News & Events
+New Products Launch
+Blogs
+About UNI-T
+Overview
+Milestones
+Brand Story
+Security
+Solutions
+Photovoltaic (PV) Power Station
+HVAC
+Industry Electricity
+Electronic and Electricity
+Environment Monitoring
+Ranging and Mapping
+Communication
+Services & Support
+Downloads
+FAQs
+Where to buy
+Feedback
+Co-operation
+Facebook
+Youtube
+Linkedin
+Twitter
+Instagram
+Newsletter Signup
+Site Map
+|
+Privacy Policy
+|
+Terms of Use
+|
+Feedback
+©2024 UNI-TREND TECHNOLOGY (CHINA) CO., LTD.
+Home
+Products
+All Products
+New Products
+General Meters
+Digital Multimeters
+Clamp Meters
+Electrical Power Tools
+Power Quality Analyzers
+Socket Testers
+Voltage Detectors
+Voltage and Continuity Testers
+SMD Testers
+Circuit Breaker Finders
+Environmental Testers
+Infrared Thermometers
+Infrared Thermometers (Medical)
+Temperature Humidity Meters
+Wind Speed Meters
+Sound Level Meters
+Contact Type Thermometers
+Infrared + Contact Thermometer
+Coating Thickness Gauges
+Vibration Testers
+Air Quality Monitors
+Gas Meters
+Light Meters
+Tachometers
+Laser Power Meters
+Wood Moisture Meters
+Manometers
+Leeb Hardness Testers
+HVAC/R tools
+iENV
+Electrical Power Testers
+Insulation Resistance Testers
+Earth Resistance Testers
+Digital RCD Testers
+Inductance Capacitance Meters
+LCR Meters
+Digital Micro Ohm Meters
+Clamp Earth Resistance Testers
+Hook Ammeters
+Borescopes
+Cable Testers
+Wire Trackers
+Acoustic Imager
+High & Low voltage transformer turns ratio tester
+USB Testers
+LED Testers
+Battery Testers
+Fiber Optical Cable Testers
+Process Calibrators
+Layout & Measurement Tools
+Wall Scanning Tools
+Laser Distance Meters
+Laser Levels
+Laser Rangefinders
+Angle Meters
+Pipeline Blockage Detectors

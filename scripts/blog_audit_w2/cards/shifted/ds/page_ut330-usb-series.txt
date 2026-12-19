@@ -1,0 +1,400 @@
+Description
+Description
+Features
+Specifications
+Applications
+Docs & Software
+Features
+Features of UT330-USB Series Dataloggers
+Certificates: CE, RoHS
+● 60000 sets data storage
+● PC software
+● Trend capture to BMP/CSV/TXT files
+● High/low temperature alarm, customizable user settings
+Specifications
+Specifications of UT330-USB Series Dataloggers
+Specifications
+UT330A
+UT330B
+UT330C
+Temperature
+Range
+-40°C~80C (-40°F~176°F)
+√
+√
+√
+Accuracy
+0°C~40°C
+±0.5℃
+±0.5℃
+±0.5℃
+-30°C~0°C, 40℃~70℃
+±1℃
+±1℃
+±1℃
+-40°C~-30°C, 70℃~80℃
+±2℃
+±2℃
+±2℃
+Resolution
+0.1℃/0.1℉
+√
+√
+√
+Relative humidity
+Range
+0%RH~100%RH
+√
+√
+Accuracy
+20%RH~80%RH
+±3%RH
+±3%RH
+＜20%RH or
+＞80%RH
+±5%RH
+±5%RH
+Resolution
+0.1%RH
+√
+√
+Atmospheric pressure
+Range
+750hPa~1100hPa
+√
+Accuracy
+±3hPa
+Resolution
+0.1hPa
+√
+Features
+IP67
+√
+√
+√
+℃/℉ selection
+√
+√
+√
+Temperature offset settings
+√
+√
+√
+Humidity offset settings
+√
+√
+Pressure offset settings
+√
+Data storage
+60000
+60000
+60000
+Data recall
+√
+√
+√
+USB interface
+√
+√
+√
+Auto record time setup
+√
+√
+√
+User name settings
+√
+√
+√
+Alarm threshold
+√
+√
+√
+Start mode setup
+√
+√
+√
+General Characterisitics
+Power
+3.6V 1/2 battery (R6) x 1
+Product color
+Grey
+Product net weight
+52g (with battery, no bracket)
+Product size
+122mm x 30mm x 24mm
+Standard accessories
+Battery, PC software CD, bracket, screws
+Standard individual packing
+Gift box, English manual
+Standard quantity per carton
+20pcs
+Standard carton measurement
+287mm x 207mm x 250mm
+Standard carton gross weight
+2.3kg
+Optional accessory
+Magnet bracket
+Applications
+Applications of UT330-USB Series Dataloggers
+Temperature and humidity measurement in computer room
+Environment measurement in office
+Docs & Software
+Documents
+Tittle
+Download
+UT330A/B/C | Datasheet
+1 file(s)
+93.89 KB
+Download
+UT330A/B/C | User Manual
+1 file(s)
+4.73 MB
+Download
+Software
+Tittle
+Download
+UT330A/B/C | Software (.zip)
+1 file(s)
+8.36 MB
+Download
+Related Products
+Read more
+UT330+ Series Temperature Humidity Meters
+Measuring temperature and humidity with low power consumption and high precision
+Learn more
+Compare Models
+Compare:
+UT331+
+UT332+
+User Support
+Downloads
+Click here for product software, technical documents & catalog
+Contact us
+Any questions or need help? Click here to contact UNI-T team
+Feedback
+Leave your comments, questions or complaints at here
+Products
+New Products
+New Products
+Digital Multimeters
+Clamp Meters
+Enviromental Testers
+Gauss Meters
+HVAC/R tools
+Infrared Thermometers
+Infrared Thermometers (Medical)
+Coating Thickness Gauges
+Temperature Humidity Meters
+Infrared + Contact Thermometer
+Sound Level Meters
+Air Quality Monitors
+Gas Meters
+Contact Type Thermometers
+Wind Speed Meters
+Vibration Testers
+Tachometers
+Laser Power Meters
+Light Meters
+Wood Moisture Meters
+Leeb Hardness Testers
+Manometers
+iENV
+Electrical Power Tools
+Solar MPPT Meters
+Renewable Energy Tools
+Transformer Grounding Current Tester
+Large Current Fork Meter
+Insulation Resistance Testers
+Laser Distance Meters
+Voltage Detectors
+Voltage and Continuity Testers
+Battery Testers
+Earth Resistance Testers
+Digital RCD Testers
+Inductance Capacitance Meters
+LCR Meters
+Power Quality Analyzers
+Digital Micro Ohm Meters
+Acoustic Imager
+High & Low voltage transformer turns ratio tester
+Hook Ammeters
+Clamp Earth Resistance Testers
+Borescopes
+Cable Testers
+Wire Trackers
+USB Testers
+LED Testers
+Fiber Optical Cable Testers
+Process Calibrators
+Wall Scanning Tools
+Gauss Meters
+Water Leakage Detector
+Discontinued Product List
+Solutions
+Photovoltaic (PV) Power Station
+HVAC
+Industry Electricity
+Electronic and Electricity
+Environment Monitoring
+Ranging and Mapping
+Communication
+Services & Support
+Downloads
+FAQs
+Where to buy
+Feedback
+Co-operation
+Insights
+News & Events
+New Products Launch
+Blogs
+About UNI-T
+Overview
+Milestones
+Brand Story
+Security
+Facebook
+Youtube
+Linkedin
+Twitter
+Instagram
+Newsletter Signup
+Contents Menu
+Products
+New Products
+New Products
+Digital Multimeters
+Clamp Meters
+Enviromental Testers
+Gauss Meters
+HVAC/R tools
+Infrared Thermometers
+Infrared Thermometers (Medical)
+Coating Thickness Gauges
+Temperature Humidity Meters
+Infrared + Contact Thermometer
+Sound Level Meters
+Air Quality Monitors
+Gas Meters
+Contact Type Thermometers
+Wind Speed Meters
+Vibration Testers
+Tachometers
+Laser Power Meters
+Light Meters
+Wood Moisture Meters
+Leeb Hardness Testers
+Manometers
+iENV
+Electrical Power Tools
+Solar MPPT Meters
+Renewable Energy Tools
+Transformer Grounding Current Tester
+Large Current Fork Meter
+Insulation Resistance Testers
+Laser Distance Meters
+Voltage Detectors
+Voltage and Continuity Testers
+Battery Testers
+Earth Resistance Testers
+Digital RCD Testers
+Inductance Capacitance Meters
+LCR Meters
+Power Quality Analyzers
+Digital Micro Ohm Meters
+Acoustic Imager
+High & Low voltage transformer turns ratio tester
+Hook Ammeters
+Clamp Earth Resistance Testers
+Borescopes
+Cable Testers
+Wire Trackers
+USB Testers
+LED Testers
+Fiber Optical Cable Testers
+Process Calibrators
+Wall Scanning Tools
+Gauss Meters
+Water Leakage Detector
+Discontinued Product List
+Insights
+News & Events
+New Products Launch
+Blogs
+About UNI-T
+Overview
+Milestones
+Brand Story
+Security
+Solutions
+Photovoltaic (PV) Power Station
+HVAC
+Industry Electricity
+Electronic and Electricity
+Environment Monitoring
+Ranging and Mapping
+Communication
+Services & Support
+Downloads
+FAQs
+Where to buy
+Feedback
+Co-operation
+Facebook
+Youtube
+Linkedin
+Twitter
+Instagram
+Newsletter Signup
+Site Map
+|
+Privacy Policy
+|
+Terms of Use
+|
+Feedback
+©2024 UNI-TREND TECHNOLOGY (CHINA) CO., LTD.
+Home
+Products
+All Products
+New Products
+General Meters
+Digital Multimeters
+Clamp Meters
+Electrical Power Tools
+Power Quality Analyzers
+Socket Testers
+Voltage Detectors
+Voltage and Continuity Testers
+SMD Testers
+Circuit Breaker Finders
+Environmental Testers
+Infrared Thermometers
+Infrared Thermometers (Medical)
+Temperature Humidity Meters
+Wind Speed Meters
+Sound Level Meters
+Contact Type Thermometers
+Infrared + Contact Thermometer
+Coating Thickness Gauges
+Vibration Testers
+Air Quality Monitors
+Gas Meters
+Light Meters
+Tachometers
+Laser Power Meters
+Wood Moisture Meters
+Manometers
+Leeb Hardness Testers
+HVAC/R tools
+iENV
+Electrical Power Testers
+Insulation Resistance Testers
+Earth Resistance Testers
+Digital RCD Testers
+Inductance Capacitance Meters
+LCR Meters
+Digital Micro Ohm Meters
+Clamp Earth Resistance Testers
+Hook Ammeters
+Borescopes

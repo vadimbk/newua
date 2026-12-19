@@ -1,0 +1,66 @@
+UNI-T UT267B / UTM 1267B (product 869412)
+Sources:
+ [A] https://meters.uni-trend.com/product/ut267b/ (page text: page_ut267b.txt)
+ [B] Datasheet PDF UT267B_UT267B_Datasheet.pdf (text: UT267B_UT267B_Datasheet.txt)
+Page [A] additionally: Measures voltage, current, power, frequency, relationships between U-U, U-I, I-I all at the same time; Auto range, 2/s sampling rate (feature list) / Sampling rate About 0.5 times/s (table); RS-232 interface; Low power consumption (40mA); Comes with 0.5A current clamp; Power 1.5V battery (LR6) x 6; Product net weight 550g; Input impedance for DCV >=2MOhm
+
+                                       UT267B
+                                       Intelligent 3 Phase Clamp Voltammeter
+
+
+UT267B is an economical 3 phase clamp meter. This meter is able to simultaneous
+measure 3 phase systems and display phase diagram on the LCD screen. This
+meter can be used to monitor power distribu�on box, suitable for electricians,
+electrical maintenance and repair.
+
+
+Features
+Display mode: 240×160 dots LCD
+Auto range
+RS-232
+LCD backlight
+Data hold
+Auto power oﬀ: about 15 minutes
+Low ba�ery indica�on
+Sampling rate: 0.5 �mes/s
+
+
+
+
+                                                                                                                                    UT267B
+
+
+
+
+Speciﬁca�ons                      Range                                                         Accuracy
+Cer�ﬁcates                        CE, UKCA
+AC current (A)                    0mA~20A                                                       ±(1.5%+3)
+AC voltage (V)                    0V~600V                                                       ±(1.5%+3)
+Frequency (Hz)                    45Hz~65Hz                                                     ±(2%+3)
+Ac�ve power (W)                   0W~12kW                                                       ±(3%+3)
+Apparent power (VA)               0VA~12kVA                                                     ±(3%+3)
+Reac�ve power (VAR)               0VAR~12kVAR                                                   ±(3%+3)
+Power factor                      -1~+1                                                         ±0.03
+Phase angle (°)                   0°~360°                                                       ±1°
+Current vector sum                0mA~60A
+Phase                             3
+Data storage                      99
+Clamp size                        Acuminate current clamp: 7.5mm×13mm (op�onal); Round jaw current clamp: 35mm×40mm (op�onal)
+Category ra�ngs                   CAT II 600V, CAT III 300V
+
+
+
+Characteris�cs
+Standard accessories              Ba�eries, current clamps (3pcs), test leads (1 yellow, 1 green, 1 red, 1 black), English manual
+Power                             1.5V ba�ery (LR6) x 6
+Product size                      196 x 92 x 54mm
+Product net weight                550g
+Standard individual packing       Gi� box, tool box
+Standard quan�ty per carton       6pcs
+Standard carton measurement       760 x 340 x 335mm
+Standard carton gross weight      19.5kg
+
+
+
+
+ 093           www.uni-trend.com

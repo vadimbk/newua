@@ -2,7 +2,7 @@
 found_in_art	issue	proposal	status
 165	WAGO 222 card "0.8-4 mm2" (datasheet 0.08); 2773-2401 card "for 1 wire" (actually 2)	card fix by order - customer-visible error	done 2026-12-19 ls+prod: names, descriptions, attributes per WAGO datasheets (cards/wago/), URLs changed with 301 (fix_wago_slugs.py)
 290	duplicate UNI-T UT673A 7793977 (q=100 2026-11-25) next to 7788848	merge/disable duplicate	option (a) 2026-12-19: both stay, mutual related, 7790519 renamed; done ls+prod 2026-12-19
-290	14 cards from 2017-2018 (incl. UT251C 869264, 7 in stock): UK attributes shifted by column (SEO text in warranty, HTML in screen), RU attributes garbage	cards only by order	open
+290	14 cards from 2017-2018 (incl. UT251C 869264, 7 in stock): UK attributes shifted by column (SEO text in warranty, HTML in screen), RU attributes garbage	cards only by order	done ls+prod 2026-12-19 (cards/shifted): UK rows rebuilt for all 14, RU+UK checked vs maker datasheets for the 7 in stock (ds/check.tsv), N/A functions deleted, UT890C revision values neutralised
 240	duplicate UNI-T UT107+ 7790519 (q=10) and 7788834 (q=19)	merge	option (a) 2026-12-19: both stay, mutual related, 7790519 renamed; done ls+prod 2026-12-19
 240	panel ammeters WP 174-183 q=100 since 2023	check stock	open: question to managers (q=100 since 2023-11-02, 11 cards incl. WP03 7811113 2026-10-27)
 229	duplicate UT230B-EU 869561 (q=100 2026-08-27) next to 879258; EC-05 898104 q=100 2026-08-27	merge / check stock	option (a) 2026-12-19: both stay, mutual related, 7790519 renamed; done ls+prod 2026-12-19

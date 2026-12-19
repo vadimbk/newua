@@ -1,0 +1,400 @@
+Description
+Description
+Features
+Specifications
+Applications
+Docs & Software
+Features
+Features of UT890 Series True RMS Digital Multimeters
+● Manual range/True RMS
+● Data hold/REL
+● Audible/visual alarm (NCV/continuity)
+● Current (AC/DC) mode memory
+● Low battery indication: ≤2.5V
+● NCV/hFE/Max/Min
+● Diode test/Continuity test
+● High voltage false detection: 1000Vrms
+● Over-current alarm: ≥20A
+● Auto power off/LCD backlight
+Specifications
+Specifications of UT890 Series True RMS Digital Multimeters
+Specification
+Range
+UT890C
+UT890D+
+DC Voltage
+600mV/6V/60V/600V/1000V
+±(0.5%+2)
+±(0.5%+2)
+AC Voltage
+6V/60V/600V/750V
+±(0.8%+3)
+±(0.8%+3)
+ACV Frequency
+10Hz～10kHz
+±（0.1%+5)
+±（0.1%+5)
+DC Current
+60uA//600uA/6mA/60mA/600mA/20A
+±(0.8%+8)
+±(0.8%+8)
+AC Current
+60uA/600uA/6mA/60mA/600mA/20A
+±(1%+12)
+±(1%+12)
+Resistance
+600Ω/6kΩ/60kΩ/600kΩ/6MΩ/60MΩ
+±(0.8%+3)
+±(0.8%+3)
+Capacitor
+6.000nF/60.00nF/600.0nF/6.000μF/60.00μF/
+600.0μF/6.000mF/60.00mF/100.0mF
+±(3%+10)
+±(3%+10)
+Frequency
+9.999Hz～9.999MHz
+±(1.0%+5)
+±(1.0%+5)
+Temperatue
+–40℃～1000℃/–40°F～1832°F
+±(1.5%+5)
+Fetures
+Display Count
+6000
+6000
+Manual Range
+√
+√
+NCV
+√
+√
+hFE
+√
+√
+Diode Test
+√
+√
+Continuity Test
+√
+√
+Live
+√
+True RMS
+√
+√
+Fuse blowing alarm
+√
+√
+Acousto-optic indication(NCV/continuity)
+√
+√
+High voltage false detection
+1000Vrms
+√
+√
+Current (AC/DC) mode memory
+√
+√
+Over-current alarm
+≥20A
+√
+√
+Low Battery Indication
+≤2.5V
+√
+√
+Data Hold
+√
+√
+REL
+√
+√
+Max/Min
+V 、A
+√
+√
+Auto  Power Off
+15Min
+√
+√
+Back light
+30s
+√
+√
+Operation Temperature
+0℃～40℃
+Safety
+CAT II 1000V/CAT III 600V
+General Characteristics
+Power
+1.5V x 2
+Product color
+Red and Gray
+Product Net Weight
+346g
+Product Size
+183mm x 88mm x 56mm
+Standard Individual Packing
+Gift Box, Manual
+Standard Quantity Per Carton
+40pcs
+Standard carton measurement
+690mm x 450mm x 340mm
+Standard carton gross weight
+23Kg
+Applications
+Applications of UT890 Series True RMS Digital Multimeters
+Live and nature wires identification
+Voltage measurement
+Temperature measurement
+NCV measurement
+Docs & Software
+Documents
+Tittle
+Download
+UT890C/D+ | Datasheet
+1 file(s)
+982.06 KB
+Download
+UT890C/D+ | User Manual
+1 file(s)
+6.70 MB
+Download
+Related Products
+Read more
+UT61+ Series 1000V True RMS Digital Multimeters
+Reliable true RMS digital multimeters with display counts 6000 (UT61B+/D+) and 22,000 (UT61E+).
+Learn more
+Compare Models
+Compare:
+UT61B+
+UT61D+
+UT61E+
+Read more
+UT89X Series Digital Multimeters
+Reliable hand-held 3 5/6 bit digital multimeters with true RMS sine wave measurement
+Learn more
+Compare Models
+Compare:
+UT89X
+UT89XD
+UT89XE
+Read more
+UT136+ Series Digital Multimeters
+An innovative industrial design that ensures the product can withstand a drop of 2 meters height
+Learn more
+Compare Models
+Compare:
+UT136B+
+UT136C+
+User Support
+Downloads
+Click here for product software, technical documents & catalog
+Contact us
+Any questions or need help? Click here to contact UNI-T team
+Feedback
+Leave your comments, questions or complaints at here
+Products
+New Products
+New Products
+Digital Multimeters
+Clamp Meters
+Enviromental Testers
+Gauss Meters
+HVAC/R tools
+Infrared Thermometers
+Infrared Thermometers (Medical)
+Coating Thickness Gauges
+Temperature Humidity Meters
+Infrared + Contact Thermometer
+Sound Level Meters
+Air Quality Monitors
+Gas Meters
+Contact Type Thermometers
+Wind Speed Meters
+Vibration Testers
+Tachometers
+Laser Power Meters
+Light Meters
+Wood Moisture Meters
+Leeb Hardness Testers
+Manometers
+iENV
+Electrical Power Tools
+Solar MPPT Meters
+Renewable Energy Tools
+Transformer Grounding Current Tester
+Large Current Fork Meter
+Insulation Resistance Testers
+Laser Distance Meters
+Voltage Detectors
+Voltage and Continuity Testers
+Battery Testers
+Earth Resistance Testers
+Digital RCD Testers
+Inductance Capacitance Meters
+LCR Meters
+Power Quality Analyzers
+Digital Micro Ohm Meters
+Acoustic Imager
+High & Low voltage transformer turns ratio tester
+Hook Ammeters
+Clamp Earth Resistance Testers
+Borescopes
+Cable Testers
+Wire Trackers
+USB Testers
+LED Testers
+Fiber Optical Cable Testers
+Process Calibrators
+Wall Scanning Tools
+Gauss Meters
+Water Leakage Detector
+Discontinued Product List
+Solutions
+Photovoltaic (PV) Power Station
+HVAC
+Industry Electricity
+Electronic and Electricity
+Environment Monitoring
+Ranging and Mapping
+Communication
+Services & Support
+Downloads
+FAQs
+Where to buy
+Feedback
+Co-operation
+Insights
+News & Events
+New Products Launch
+Blogs
+About UNI-T
+Overview
+Milestones
+Brand Story
+Security
+Facebook
+Youtube
+Linkedin
+Twitter
+Instagram
+Newsletter Signup
+Contents Menu
+Products
+New Products
+New Products
+Digital Multimeters
+Clamp Meters
+Enviromental Testers
+Gauss Meters
+HVAC/R tools
+Infrared Thermometers
+Infrared Thermometers (Medical)
+Coating Thickness Gauges
+Temperature Humidity Meters
+Infrared + Contact Thermometer
+Sound Level Meters
+Air Quality Monitors
+Gas Meters
+Contact Type Thermometers
+Wind Speed Meters
+Vibration Testers
+Tachometers
+Laser Power Meters
+Light Meters
+Wood Moisture Meters
+Leeb Hardness Testers
+Manometers
+iENV
+Electrical Power Tools
+Solar MPPT Meters
+Renewable Energy Tools
+Transformer Grounding Current Tester
+Large Current Fork Meter
+Insulation Resistance Testers
+Laser Distance Meters
+Voltage Detectors
+Voltage and Continuity Testers
+Battery Testers
+Earth Resistance Testers
+Digital RCD Testers
+Inductance Capacitance Meters
+LCR Meters
+Power Quality Analyzers
+Digital Micro Ohm Meters
+Acoustic Imager
+High & Low voltage transformer turns ratio tester
+Hook Ammeters
+Clamp Earth Resistance Testers
+Borescopes
+Cable Testers
+Wire Trackers
+USB Testers
+LED Testers
+Fiber Optical Cable Testers
+Process Calibrators
+Wall Scanning Tools
+Gauss Meters
+Water Leakage Detector
+Discontinued Product List
+Insights
+News & Events
+New Products Launch
+Blogs
+About UNI-T
+Overview
+Milestones
+Brand Story
+Security
+Solutions
+Photovoltaic (PV) Power Station
+HVAC
+Industry Electricity
+Electronic and Electricity
+Environment Monitoring
+Ranging and Mapping
+Communication
+Services & Support
+Downloads
+FAQs
+Where to buy
+Feedback
+Co-operation
+Facebook
+Youtube
+Linkedin
+Twitter
+Instagram
+Newsletter Signup
+Site Map
+|
+Privacy Policy
+|
+Terms of Use
+|
+Feedback
+©2024 UNI-TREND TECHNOLOGY (CHINA) CO., LTD.
+Home
+Products
+All Products
+New Products
+General Meters
+Digital Multimeters
+Clamp Meters
+Electrical Power Tools
+Power Quality Analyzers
+Socket Testers
+Voltage Detectors
+Voltage and Continuity Testers
+SMD Testers
+Circuit Breaker Finders
+Environmental Testers
+Infrared Thermometers
+Infrared Thermometers (Medical)
+Temperature Humidity Meters
+Wind Speed Meters
+Sound Level Meters
+Contact Type Thermometers
+Infrared + Contact Thermometer
+Coating Thickness Gauges

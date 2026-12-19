@@ -1,0 +1,59 @@
+product_id	attribute_id	ru_name	card_ru_value	datasheet_value	verdict	note
+869220	15	Экран	7-дюймовый ЖК-дисплей (800 × 480)	7 inch LCD display (800 x 480); 7-inch TFT LCD, 800x480, 16M color	OK	
+869220	23	Источник питания	100 В ～ 240 В (45 Гц ～ 440 Гц) меньше 50 Вт	Power Voltage 100V to 240V, 45Hz to 440Hz; Power Consumption Less than 50W	OK	
+869220	431	Глубина	0% до 120%	AM Depth 0% to 120%	OK	it is the AM modulation depth; attribute name "Глубина" is ambiguous
+869220	88	Интерфейсы	USB-хост (2), USB, LAN	USB Host, USB Device, LAN	NOT_IN_DATASHEET	interface types match; "(2)" USB host count is not stated in the datasheet
+869262	15	Экран	ЖКД, 31 × 20 мм	Display UT18C: 31 x 20mm; Voltage indication UT18C: LED (LCD is UT18D only)	WRONG	size 31x20 mm is correct but UT18C has an LED voltage indication, not an LCD
+869262	23	Источник питания	батарея 1.5 В (R03) × 2	1.5V battery (R03) x 2	OK	
+869262	273	Габаритные размеры	272 × 85 × 31 мм	272 x 85 x 31mm	OK	
+869262	26	Прозвонка цепи (со звуковым сигналом)	Звуковой сигнал и светодиодный индикатор	Continuity test: Resistance 0Ohm~100kOhm; Buzzer and LED light indication	OK	
+869264	152	Тип	Детекторы	Leakage current clamp meter (site category: Clamp Meters)	NOT_IN_DATASHEET	type "Детекторы" is a shop category, not a datasheet value
+869264	158	Гарантия	24 месяца	not stated	NOT_IN_DATASHEET	warranty not in datasheet/page
+869264	15	Экран	4-разрядный ЖК (32 × 15 мм)	Display 32 x 15mm; 4 digits LCD	OK	
+869264	24	Габариты	175 × 70 × 38 мм	175 x 70 x 38mm	OK	
+869264	23	Источник питания	6F22, 9 В	9V battery (6F22)	OK	
+869264	271	Назначение	Измерение напряжения	Voltage (Freq.) 0V~600V (50Hz/60Hz) listed; main purpose is AC leakage current	OK	device measures voltage 0-600 V but the primary purpose is leakage current
+869264	26	Прозвонка цепи (со звуковым сигналом)	+	not listed	NOT_APPLICABLE	continuity test not applicable to a leakage current clamp
+869264	36	Выбор диапазона	Автомат	Auto range	OK	
+869264	27	Тестирование диодов	+	not listed	NOT_APPLICABLE	diode test not applicable to a leakage current clamp
+869264	28	Тестирование транзисторов	+	not listed	NOT_APPLICABLE	transistor test not applicable to a leakage current clamp
+869264	30	Функция удержания данных	+	Peak/Data hold	OK	
+869264	32	Защита от перегрузок до 10А	+	Overload protection: OL (overrange display); no 10 A figure	NOT_IN_DATASHEET	"10 A" overload protection not stated
+869264	34	Автоотключение («спящий» режим)	+	Auto power off: 5 minutes	OK	
+869264	65	Подключение к компьютеру через USB-порт	+	RS-232 interface (RS-232 interface cable and PC software supplied); USB not mentioned	WRONG	datasheet says RS-232, not USB
+869329	23	Источник питания	3,6 В ER14250 батарея	3.6V 1/2 battery (R6) x 1	OK	1/2 AA 3.6 V lithium; ER14250 designation is not named in the datasheet but it is the 1/2 AA 3.6V cell
+869329	59	Запись данных	0 - 60000	Data storage 60000 (sets)	OK	card "0 - 60000" - datasheet states 60000 sets
+869412	13	Переменное напряжение (AC)	0,00 В ～ 600 В	0V~600V +-(1.5%+3)	OK	
+869412	17	Переменный ток (AC)	0,0 мА ～ 20,0 А	0mA~20A +-(1.5%+3)	OK	
+869412	20	Частота	45 Гц ～ 65 Гц	45Hz~65Hz +-(2%+3)	OK	
+869412	43	Реактивная мощность	0,0 ВАr ～ 12 кВАr	0VAR~12kVAR +-(3%+3)	OK	card unit "ВАr" is a mixed-script spelling of VAR/ВАр; datasheet writes VAR
+869412	44	Коэффициент мощности	-1 ～ +1	-1~+1 +-0.03	OK	
+869412	45	Фазовый угол	0,0° ～ 360°	0 to 360 deg +-1 deg	OK	
+869412	152	Тип	Детекторы	Intelligent 3 Phase Clamp Voltammeter	NOT_IN_DATASHEET	type "Детекторы" is a shop category, not a datasheet value
+869412	158	Гарантия	24 месяца	not stated	NOT_IN_DATASHEET	warranty not in datasheet/page
+869412	15	Экран	ЖК, 240×160	LCD: 240 dots x 160 dots	OK	
+869412	24	Габариты	196 × 92 × 54 мм	196 x 92 x 54mm	OK	
+869412	23	Источник питания	4 × 1,5 В батарея	1.5V battery (LR6) x 6	WRONG	card says 4 x 1.5 V; datasheet says 6 x LR6
+869412	271	Назначение	Измерение напряжения	measures AC voltage 0V~600V, current, power, frequency, phase	OK	voltage is one of the measured quantities
+869412	26	Прозвонка цепи (со звуковым сигналом)	+	not listed	NOT_APPLICABLE	continuity test is not a function of a 3-phase clamp voltammeter (not in datasheet)
+869412	36	Выбор диапазона	Автомат	Auto range	OK	
+869412	27	Тестирование диодов	+	not listed	NOT_APPLICABLE	diode test is not a function of a 3-phase clamp voltammeter (not in datasheet)
+869412	30	Функция удержания данных	+	Data hold	OK	
+869412	32	Защита от перегрузок до 10А	+	not listed	NOT_IN_DATASHEET	10 A overload protection not stated
+869412	34	Автоотключение («спящий» режим)	+	Auto power off: about 15 minutes	OK	
+869412	35	Подсветка дисплея	+	LCD backlight	OK	
+869462	82	Полоса пропускания	200 МГц	System bandwidth 1X:6MHz, 10X:200MHz	OK	200 MHz applies to the 10X position only (1X: 6 MHz)
+869595	12	Постоянное напряжение (DC)	600.0mv / 6.000V / 60.00v / 600.0v / 1000V	600mV/6V/60V/600V/1000V	WRONG	format: mv->mV, v->V (units case)
+869595	13	Переменное напряжение (AC)	6.000V / 60.00v / 600.0v / 750V	6V/60V/600V/750V	WRONG	format: v->V (units case)
+869595	16	Постоянный ток (DC)	60.00a / 6.000ma / 60.00ma / 600.0ma / 20.00a	60uA/600uA/6mA/60mA/600mA/20A (manual older rev: 60uA/6mA/60mA/600mA/20A)	WRONG	format: "60.00a" must be 60.00uA; ma->mA; a->A; datasheet also lists 600uA
+869595	17	Переменный ток (AC)	6.000ma / 60.00ma / 600.0ma / 20.00a	60uA/600uA/6mA/60mA/600mA/20A (manual older rev: 6mA/60mA/600mA/20A)	WRONG	format: ma->mA, a->A; card matches older manual, current datasheet adds 60uA and 600uA
+869595	18	Сопротивление	600.0 / 6.000 тыс / 60.00k / 600.0k / 6.000m / 60.00M	600Ohm/6kOhm/60kOhm/600kOhm/6MOhm/60MOhm	WRONG	format: garbage "тыс", missing Ohm sign, "6.000m" must be 6.000M (MOhm), k/M case
+869595	20	Частота	10 Гц ~ 10 МГц	9.999Hz~9.999MHz (datasheet) / 9.999Hz~10.00MHz (older manual)	OK	range matches in substance; low end is 9.999 Hz
+869595	19	Емкость	6.000nf / 6000uF	datasheet page: 6.000nF...100.0mF (100mF max); older manual: 9.999nF...99.99mF	WRONG	format + incomplete: nf->nF; 6000uF is 6.000mF while max is 100mF (datasheet) / 99.99mF (manual)
+869595	22	Температура	-400 ℃ ~ 1000 ℃	-40C~1000C/-40F~1832F	WRONG	-400 is wrong, must be -40 (manual: -40~0, >0~100, >100~1000 C); temperature measurement with K-type probe
+869595	152	Тип	Мультиметры	Digital multimeter (True RMS)	OK	
+869595	158	Гарантия	12 месяца	1 year warranty period (manual, accuracy statement)	WRONG	format: "12 месяца" must be "12 месяцев"; value 12 months = 1 year OK
+869595	15	Экран	ЖК дисплей 6000: 63 х 29 мм	older manual: LCD visible area 63x29mm; current datasheet: 60 x 35mm; count 6000 (max 5999)	OK	REVISION-DEPENDENT: matches older manual (UT890C+), differs from current datasheet
+869595	23	Источник питания	9В (6F22)	older manual: 6F22-9V battery; current datasheet: 1.5V battery (R03) x 2	OK	REVISION-DEPENDENT: matches older manual, differs from current datasheet (2 x R03)
+869595	271	Назначение	Измерение напряжения	Applications: Voltage measurement; Temperature measurement; NCV; Live/neutral identification	OK	
+869595	273	Габаритные размеры	186 х 91 х 39 мм	183 x 88 x 56mm (current datasheet); older manual gives no size	WRONG	dimensions differ clearly (depth 39 vs 56 mm); may be an older revision - neutralise or verify against the physical unit

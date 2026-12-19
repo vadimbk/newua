@@ -1,0 +1,27 @@
+UNI-T UT330C (product 869329)
+Sources:
+ [A] https://meters.uni-trend.com/product/ut330-usb-series/  (page text saved: page_ut330-usb-series.txt)
+ [B] Datasheet PDF "UT330A/B/C | Datasheet": UT330C_UT330A_B_C_Datasheet.pdf (text: UT330C_ds.txt)
+
+Features of UT330-USB Series Dataloggers
+Certificates: CE, RoHS
+60000 sets data storage; PC software; Trend capture to BMP/CSV/TXT files; High/low temperature alarm, customizable user settings
+"UT330-USB series satisfies IP67 water and dust proof, can store 60000 sets of data and transmit them through USB to PC."
+SPECIFICATIONS (UT330C column)
+Temperature Range -40C~80C (-40F~176F)
+Temperature Accuracy 0C~40C +-0.5C; -30C~0C, 40C~70C +-1C; -40C~-30C, 70C~80C +-2C
+Temperature Resolution 0.1C/0.1F
+Relative humidity Range 0%RH~100%RH
+Relative humidity Accuracy 20%RH~80%RH +-3%RH; <20%RH or >80%RH +-5%RH
+Relative humidity Resolution 0.1%RH
+Atmospheric pressure Range 750hPa~1100hPa; Accuracy +-3hPa; Resolution 0.1hPa
+Features: IP67; C/F selection; Temperature offset settings; Humidity offset settings; Pressure offset settings; Data storage 60000; Data recall; USB interface; Auto record time setup; User name settings; Alarm threshold; Start mode setup
+GENERAL CHARACTERISTICS
+Power 3.6V 1/2 battery (R6) x 1
+Product color Grey
+Product net weight 52g (with battery, no bracket)
+Product size 122mm x 30mm x 24mm
+Standard accessories Battery, PC software CD, bracket, screws
+Optional accessories Magnet bracket
+Applications: Temperature and humidity measurement in computer room; Environment measurement in office
+(Warranty: not stated)

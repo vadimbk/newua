@@ -1,0 +1,400 @@
+Description
+Description
+Features
+Specifications
+Applications
+Docs & Software
+Features
+Features of UT18 Series Voltage and Continuity Testers
+Certifications: CE, UKCA, cETLus
+● RCD test (Operating voltage: 230V/50Hz~400Hz)
+● Polarity detection: Positive & Negative
+● Self-inspection: All LED or LCD
+● Exceed voltage (voltage range: 713V~788V)
+● Auto standby (standby current < 10μA)
+● Silent mode: All range
+● Work light
+● Low battery indication: around 2.5V
+Specifications
+Specifications of UT18 Series Voltage and Continuity Testers
+Specifications
+Range
+UT18C
+UT18D
+Voltage (V)
+6V
+5V±1V
+12V
+8V±1V
+8V±1V
+24V
+18V±2V
+18V±2V
+50V
+38V±4V
+38V±4V
+120V
+94V±8V
+94V±8V
+230V
+180V±14V
+180V±14V
+400V
+325V±15V
+325V±15V
+690V
+562V±24V
+562V±24V
+Phase rotation test
+57Vac～400Vac (3 phase)
+✔
+✔
+Frequency: 50Hz~400Hz
+Single lead (L2)
+voltage detection
+Operating voltage: 100V~690V
+✔
+✔
+Frequency: 50Hz~400Hz
+Continuity test
+Resistance: 0Ω~100kΩ (+50% accuracy)
+✔
+✔
+Beeper and LED light indication
+RCD test
+Operating voltage: 230V (50Hz~400Hz)
+✔
+✔
+Polarity detection
+Positive & Negative
+✔
+✔
+Self-inspection
+All LED or LCD
+✔
+✔
+No power test
+Operating voltage: 100~690V
+✔
+Features
+Voltage indication
+LED
+LCD
+Exceed voltage
+Voltage range: 713V~788V
+✔
+✔
+Auto standby
+Standby current＜10μA
+✔
+✔
+Silent mode
+All range
+✔
+✔
+Work light
+✔
+✔
+Low battery indication
+Around 2.5V
+✔
+✔
+LCD backlight
+✔
+LCD (voltage)
+6V~690V
+±(1.5%+5)
+±(1.5%+5)
+LCD (Frequency)
+40Hz~400Hz
+±(3%+5)
+±(3%+5)
+IP65
+✔
+✔
+General Characteristics
+Power
+1.5V battery (R03)×2
+Display
+UT18C: 31mm x 20mm; UT18D: 73.5mm x 35.5mm
+Product color
+Red and grey
+Product net weight
+280g
+Product size (W x H x D)
+272mm x 85mm x 31mm
+Standard accessories
+Batteries
+Standard individual packing
+Blister, English manual
+Standard quantity per carton
+30pcs
+Standard carton measurement
+440mm x 295mm x 455mm
+Standard carton gross weight
+17.5kg
+Applications
+Applications of UT18 Series Voltage and Continuity Testers
+UT18C voltage measurement
+UT18D voltage measurement
+Docs & Software
+Documents
+Tittle
+Download
+UT18C/D | Datasheet
+1 file(s)
+760.13 KB
+Download
+UT18A/B/C/D/E | User Manual
+1 file(s)
+9.77 MB
+Download
+Related Products
+Read more
+UT131 Series Palm Size Multimeters
+This series meters ensures that users can work safely in CAT II 250V environment
+Learn more
+Compare Models
+Compare:
+UT131A
+UT131B
+UT131C
+UT131D
+Read more
+UT22B-EU Voltage Tester
+Simple to use tool for electricians and DIYers to measure AC/DC voltage
+Learn more
+Compare Models
+Read more
+UT15 Series Waterproof Type Voltage Tester
+AC/DC voltage measurement, phase position indication, continuity test and single probe measurement
+Learn more
+Compare Models
+User Support
+Downloads
+Click here for product software, technical documents & catalog
+Contact us
+Any questions or need help? Click here to contact UNI-T team
+Feedback
+Leave your comments, questions or complaints at here
+Products
+New Products
+New Products
+Digital Multimeters
+Clamp Meters
+Enviromental Testers
+Gauss Meters
+HVAC/R tools
+Infrared Thermometers
+Infrared Thermometers (Medical)
+Coating Thickness Gauges
+Temperature Humidity Meters
+Infrared + Contact Thermometer
+Sound Level Meters
+Air Quality Monitors
+Gas Meters
+Contact Type Thermometers
+Wind Speed Meters
+Vibration Testers
+Tachometers
+Laser Power Meters
+Light Meters
+Wood Moisture Meters
+Leeb Hardness Testers
+Manometers
+iENV
+Electrical Power Tools
+Solar MPPT Meters
+Renewable Energy Tools
+Transformer Grounding Current Tester
+Large Current Fork Meter
+Insulation Resistance Testers
+Laser Distance Meters
+Voltage Detectors
+Voltage and Continuity Testers
+Battery Testers
+Earth Resistance Testers
+Digital RCD Testers
+Inductance Capacitance Meters
+LCR Meters
+Power Quality Analyzers
+Digital Micro Ohm Meters
+Acoustic Imager
+High & Low voltage transformer turns ratio tester
+Hook Ammeters
+Clamp Earth Resistance Testers
+Borescopes
+Cable Testers
+Wire Trackers
+USB Testers
+LED Testers
+Fiber Optical Cable Testers
+Process Calibrators
+Wall Scanning Tools
+Gauss Meters
+Water Leakage Detector
+Discontinued Product List
+Solutions
+Photovoltaic (PV) Power Station
+HVAC
+Industry Electricity
+Electronic and Electricity
+Environment Monitoring
+Ranging and Mapping
+Communication
+Services & Support
+Downloads
+FAQs
+Where to buy
+Feedback
+Co-operation
+Insights
+News & Events
+New Products Launch
+Blogs
+About UNI-T
+Overview
+Milestones
+Brand Story
+Security
+Facebook
+Youtube
+Linkedin
+Twitter
+Instagram
+Newsletter Signup
+Contents Menu
+Products
+New Products
+New Products
+Digital Multimeters
+Clamp Meters
+Enviromental Testers
+Gauss Meters
+HVAC/R tools
+Infrared Thermometers
+Infrared Thermometers (Medical)
+Coating Thickness Gauges
+Temperature Humidity Meters
+Infrared + Contact Thermometer
+Sound Level Meters
+Air Quality Monitors
+Gas Meters
+Contact Type Thermometers
+Wind Speed Meters
+Vibration Testers
+Tachometers
+Laser Power Meters
+Light Meters
+Wood Moisture Meters
+Leeb Hardness Testers
+Manometers
+iENV
+Electrical Power Tools
+Solar MPPT Meters
+Renewable Energy Tools
+Transformer Grounding Current Tester
+Large Current Fork Meter
+Insulation Resistance Testers
+Laser Distance Meters
+Voltage Detectors
+Voltage and Continuity Testers
+Battery Testers
+Earth Resistance Testers
+Digital RCD Testers
+Inductance Capacitance Meters
+LCR Meters
+Power Quality Analyzers
+Digital Micro Ohm Meters
+Acoustic Imager
+High & Low voltage transformer turns ratio tester
+Hook Ammeters
+Clamp Earth Resistance Testers
+Borescopes
+Cable Testers
+Wire Trackers
+USB Testers
+LED Testers
+Fiber Optical Cable Testers
+Process Calibrators
+Wall Scanning Tools
+Gauss Meters
+Water Leakage Detector
+Discontinued Product List
+Insights
+News & Events
+New Products Launch
+Blogs
+About UNI-T
+Overview
+Milestones
+Brand Story
+Security
+Solutions
+Photovoltaic (PV) Power Station
+HVAC
+Industry Electricity
+Electronic and Electricity
+Environment Monitoring
+Ranging and Mapping
+Communication
+Services & Support
+Downloads
+FAQs
+Where to buy
+Feedback
+Co-operation
+Facebook
+Youtube
+Linkedin
+Twitter
+Instagram
+Newsletter Signup
+Site Map
+|
+Privacy Policy
+|
+Terms of Use
+|
+Feedback
+©2024 UNI-TREND TECHNOLOGY (CHINA) CO., LTD.
+Home
+Products
+All Products
+New Products
+General Meters
+Digital Multimeters
+Clamp Meters
+Electrical Power Tools
+Power Quality Analyzers
+Socket Testers
+Voltage Detectors
+Voltage and Continuity Testers
+SMD Testers
+Circuit Breaker Finders
+Environmental Testers
+Infrared Thermometers
+Infrared Thermometers (Medical)
+Temperature Humidity Meters
+Wind Speed Meters
+Sound Level Meters
+Contact Type Thermometers
+Infrared + Contact Thermometer
+Coating Thickness Gauges
+Vibration Testers
+Air Quality Monitors
+Gas Meters
+Light Meters
+Tachometers
+Laser Power Meters
+Wood Moisture Meters
+Manometers
+Leeb Hardness Testers
+HVAC/R tools
+iENV
+Electrical Power Testers
+Insulation Resistance Testers
+Earth Resistance Testers
+Digital RCD Testers
+Inductance Capacitance Meters
+LCR Meters
