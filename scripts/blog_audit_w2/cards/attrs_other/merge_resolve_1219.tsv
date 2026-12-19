@@ -1,0 +1,36 @@
+product_id	source_attribute_id	keep	note
+869258	604	source	12 месяцев (target RU 12 месяца)
+869594	604	source	12 месяцев (target RU 12 месяца)
+871310	604	source	12 месяцев (target RU 12 месяца)
+129831	1161	target	value with unit
+129836	1161	target	value with unit
+129973	1161	target	value with unit
+129028	4194	target	same value, target clean
+129029	4194	target	same value, target clean
+7790166	4194	target	same value, target clean
+869617	1694	target	source UK row in Russian
+869618	1694	target	source UK row in Russian
+7791320	2814	source	range includes the max
+7791323	2814	source	range includes the max
+7791324	2814	source	range includes the max
+7791326	2814	source	range includes the max
+7791327	2814	source	range includes the max
+7791329	2814	source	range includes the max
+7791333	2814	source	range includes the max
+7791334	2814	source	range includes the max
+7791336	2814	source	range includes the max
+7791337	2814	source	range includes the max
+7791338	2814	source	range includes the max
+7791341	2814	source	range includes the max
+7791342	2814	source	range includes the max
+7791343	2814	source	range includes the max
+7791344	2814	source	range includes the max
+7791345	2814	source	range includes the max
+7791346	2814	source	range includes the max
+7791348	2814	source	range includes the max
+7791349	2814	source	range includes the max
+7791352	2814	source	range includes the max
+7791353	2814	source	range includes the max
+7791354	2814	source	range includes the max
+7791355	2814	source	range includes the max
+118772	1073	source	detailed tank volumes

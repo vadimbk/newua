@@ -559,6 +559,7 @@ function cmd_build($o) {
             else $todo[$ean]['attr_values'][] = $p['value'];
             $a['text_ru'] = attr_text_fix(ATTR_LANG_RU, $a['text_ru']);
             $a['text_uk'] = attr_text_fix(ATTR_LANG_UK, $a['text_uk']);
+            $a['text_uk'] = attr_uk_mt_fix($a['text_uk'], $a['text_ru']);
             $a['attribute_id'] = $aid;
             $why = attr_row_defect($a);
             if ($why !== '' && $a['name_ru'] !== '' && $a['text_ru'] !== '') { $flags[] = "attribute '$an_uk': $why, left out"; continue; }

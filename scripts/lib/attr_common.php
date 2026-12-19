@@ -18,6 +18,8 @@ define('ATTR_LANG_UK', 3);
 define('ATTR_GROUP_ID', 8);
 define('ATTR_TEXT_FIX_TSV', dirname(__DIR__) . '/attr_text_fix.tsv');
 define('ATTR_NAME_ALIAS_TSV', dirname(__DIR__) . '/attr_name_alias.tsv');
+// UK machine-translation fixes of attribute values (uk_mt_cleanup session, 2026-12-19): old TAB new TAB ru-condition
+define('ATTR_UK_MT_TSV', dirname(__DIR__) . '/uk_mt_cleanup/final_attr_prod.tsv');
 
 // Intertool feed defects seen 2026-12-19: UA name missing for some params, Latin lookalike letters in RU names.
 const ATTR_INT_UA_NAME = array('Тип спирали' => 'Тип спіралі', 'Сила тока' => 'Сила струму', 'Максимальная ширина захвата' => 'Максимальна ширина захоплення');
@@ -33,6 +35,10 @@ function attr_loose_key($s) {
     return strtr(attr_key($s), array('²' => '2', '³' => '3', '·' => '', 'a' => 'а', 'e' => 'е', 'o' => 'о', 'p' => 'р', 'c' => 'с',
         'x' => 'х', 'y' => 'у', 'k' => 'к', 'm' => 'м', 't' => 'т', 'b' => 'в', 'h' => 'н', 'i' => 'і'));
 }
+
+/** Key of an RU+UK name pair: RU by attr_key, UK by attr_loose_key (the supplier writes "Твердiсть" with a Latin i;
+ *  the 2026-12-19 duplicate merge grouped attributes the same way). */
+function attr_pair_key($ru, $uk) { return attr_key($ru) . '|' . attr_loose_key($uk); }
 
 /** Attribute value as plain text: entities decoded, <br> -> "; ", tags stripped, spaces collapsed. */
 function attr_clean_value($s) {
@@ -69,6 +75,23 @@ function attr_text_fix($lang, $s) {
         }
     }
     return isset($M[$lang][$s]) ? $M[$lang][$s] : $s;
+}
+
+/** UK value after the reviewed machine-translation fixes (ATTR_UK_MT_TSV): exact match, and the RU text must equal the
+ *  fix's RU condition when it has one ("6 г" -> "6 год" only where RU says "6 ч"). */
+function attr_uk_mt_fix($uk, $ru) {
+    static $M = null;
+    if ($M === null) {
+        $M = array();
+        if (is_file(ATTR_UK_MT_TSV))
+            foreach (array_slice(file(ATTR_UK_MT_TSV, FILE_IGNORE_NEW_LINES), 1) as $x) {
+                $c = explode("\t", $x);
+                if (count($c) >= 2 && $c[0] !== $c[1]) $M[$c[0]] = array($c[1], isset($c[2]) ? $c[2] : '');
+            }
+    }
+    $k = trim($uk);
+    if (!isset($M[$k])) return $uk;
+    return ($M[$k][1] === '' || trim($M[$k][1]) === trim($ru)) ? $M[$k][0] : $uk;
 }
 
 /** Supplier spelling of an attribute name -> the UK name of the existing attribute (scripts/attr_name_alias.tsv, typos fixed in the DB). */
@@ -110,11 +133,12 @@ function attr_int_targets($ru, $ua, &$skipped) {
         if ($u[0] === '' && isset(ATTR_INT_UA_NAME[$r[0]])) $u[0] = ATTR_INT_UA_NAME[$r[0]];
         if ($r[0] === '' || $u[0] === '' || in_array(mb_strtolower($r[0]), array('цена', 'ціна'), true)) { $skipped++; continue; }
         $n_ru = $full($r); $n_uk = $full($u);
-        $k = attr_key($n_ru) . '|' . attr_key($n_uk);
+        $k = attr_pair_key($n_ru, $n_uk);
         if (isset($seen[$k])) continue;
         $seen[$k] = true;
         $out[] = array('name_ru' => $n_ru, 'name_uk' => $n_uk, 'key' => $k,
             'text_ru' => attr_text_fix(ATTR_LANG_RU, attr_clean_value($r[2])), 'text_uk' => attr_text_fix(ATTR_LANG_UK, attr_clean_value($u[2])));
+        $out[count($out) - 1]['text_uk'] = attr_uk_mt_fix($out[count($out) - 1]['text_uk'], $out[count($out) - 1]['text_ru']);
     }
     return $out;
 }
@@ -133,13 +157,13 @@ function attr_index($m) {
         $ru = attr_clean_name($r['ru']); $uk = attr_clean_name($r['uk']);
         $good = ($ru !== '' && $uk !== '' ? 2 : 0) + (attr_lang_defect(ATTR_LANG_RU, $ru) === '' ? 1 : 0);
         // keys from the stored names (as rebuild_int.php matched them), display names cleaned
-        $all[] = array('id' => (int)$r['id'], 'ru' => $ru, 'uk' => $uk, 'kr' => attr_key($r['ru']), 'ku' => attr_key($r['uk']), 'used' => (int)$r['used'], 'good' => $good);
+        $all[] = array('id' => (int)$r['id'], 'ru' => $ru, 'uk' => $uk, 'kr' => attr_key($r['ru']), 'ku' => attr_key($r['uk']), 'kl' => attr_loose_key($r['uk']), 'used' => (int)$r['used'], 'good' => $good);
     }
     usort($all, function ($a, $b) { return array($b['good'], $b['used'], $a['id']) <=> array($a['good'], $a['used'], $b['id']); });
     $idx = array('pair' => array(), 'uk' => array(), 'ru' => array(), 'loose' => array(), 'names' => array());
     foreach ($all as $a) {
         $idx['names'][$a['id']] = array('ru' => $a['ru'], 'uk' => $a['uk']);
-        if ($a['kr'] !== '' && $a['ku'] !== '') $idx['pair'][$a['kr'] . '|' . $a['ku']][] = $a['id'];
+        if ($a['kr'] !== '' && $a['ku'] !== '') $idx['pair'][$a['kr'] . '|' . $a['kl']][] = $a['id'];
         if ($a['ku'] !== '') { $idx['uk'][$a['ku']][] = $a['id']; $idx['loose'][attr_loose_key($a['uk'])][] = $a['id']; }
         if ($a['kr'] !== '') $idx['ru'][$a['kr']][] = $a['id'];
     }
@@ -153,8 +177,8 @@ function attr_index($m) {
  */
 function attr_find($idx, $name_ru, $name_uk, $loose, &$how) {
     $how = '';
-    $kr = attr_key($name_ru); $ku = attr_key($name_uk);
-    if ($kr !== '' && $ku !== '' && isset($idx['pair']["$kr|$ku"])) { $how = 'pair'; return $idx['pair']["$kr|$ku"][0]; }
+    $kr = attr_key($name_ru); $ku = attr_key($name_uk); $kp = attr_pair_key($name_ru, $name_uk);
+    if ($kr !== '' && $ku !== '' && isset($idx['pair'][$kp])) { $how = 'pair'; return $idx['pair'][$kp][0]; }
     if (!$loose) return 0;
     if ($ku !== '' && isset($idx['uk'][$ku])) { $how = 'uk name'; return $idx['uk'][$ku][0]; }
     if ($kr !== '' && isset($idx['ru'][$kr])) { $how = 'ru name'; return $idx['ru'][$kr][0]; }

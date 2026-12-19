@@ -18,7 +18,7 @@ $dec = fn($s) => html_entity_decode($s, ENT_QUOTES, 'UTF-8');
 $key = 'attr_key';
 // existing group-8 attributes by name pair; prefer one whose RU name is not Ukrainian
 $A = []; $r = $db->query("select a.attribute_id id, d2.name n2, d3.name n3 from oc_attribute a join oc_attribute_description d2 on d2.attribute_id=a.attribute_id and d2.language_id=2 join oc_attribute_description d3 on d3.attribute_id=a.attribute_id and d3.language_id=3 where a.attribute_group_id=8 order by a.attribute_id");
-while ($x = $r->fetch_assoc()) { $k = $key($x['n2']) . '|' . $key($x['n3']); $A[$k][] = (int)$x['id']; }  // all ids per name pair; the card's own wins
+while ($x = $r->fetch_assoc()) { $k = attr_pair_key($x['n2'], $x['n3']); $A[$k][] = (int)$x['id']; }  // all ids per name pair; the card's own wins
 $w = $only ? 'product_id in (' . implode(',', $only) . ')' : "upc like 'INT-%'";
 $P = []; $r = $db->query("select product_id, upc, status, quantity from oc_product where $w"); while ($x = $r->fetch_assoc()) $P[] = $x;
 $st = ['cards' => count($P), 'not_in_feed' => 0, 'len_mismatch' => 0, 'no_params' => 0, 'unchanged' => 0, 'changed' => 0, 'changed_in_stock' => 0,
