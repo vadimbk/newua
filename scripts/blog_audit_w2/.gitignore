@@ -5,3 +5,4 @@ __pycache__/
 bf_img/
 norms/*.html
 cards/**/*.pdf
+cards/**/*.jpg

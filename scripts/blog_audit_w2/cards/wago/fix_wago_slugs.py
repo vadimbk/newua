@@ -19,9 +19,18 @@ S = {
  238182: ('', 'klemma-wago-222-415-seraya-s-rychagami-na-5-provodov-400v-32a-0-8-4-mm-awg-28-12', 'klemma-wago-222-415-seraya-s-rychagami-na-5-provodov-400v-32a-0-08-4-mm-awg-28-12'),
  238183: ('/uk', 'klema-wago-222-415-sira-z-vazhelyamy-na-5-drotiv-400v-32a-0-8-4-mm-awg-28-12', 'klema-wago-222-415-sira-z-vazhelyamy-na-5-drotiv-400v-32a-0-08-4-mm-awg-28-12'),
 }
+# second run (--set 221): 7816212 is WAGO 221-2411, inline 2-conductor connector (fix_221_and_sku.php)
+S221 = {
+ 238168: ('', 'klemma-wago-221-prozrachnaya-s-rychagami-na-1-provod-450v-32a-0-2-4-mm-awg-18-14', 'klemma-wago-221-2411-prozrachnaya-prohodnaya-s-rychagami-na-2-provoda-450v-32a-0-2-4-mm-awg-18-14'),
+ 238169: ('/uk', 'klema-wago-221-prozora-z-vazhelyamy-na-1-provid-450v-32a-0-2-4-mm-awg-18-14', 'klema-wago-221-2411-prozora-prohidna-z-vazhelyamy-na-2-droty-450v-32a-0-2-4-mm-awg-18-14'),
+}
+if '--set' in sys.argv and sys.argv[sys.argv.index('--set') + 1] == '221':
+    S = S221
 A1 = b'RedirectMatch 301 ^/uk/resyver-t2-goldstar-metallycheskyj-korpus/?$ /uk/resyver-t2-goldstar-gs8855hd-metalevyj-korpus'
 A2 = b'Redirect 301 /uk/resyver-t2-goldstar-metallycheskyj-korpus /uk/resyver-t2-goldstar-gs8855hd-metalevyj-korpus'
 COMMENT = b'# WAGO 222/2773 product cards 2026-12-19: slugs corrected (0-8-4 -> 0-08-4, na-1 -> na-2)'
+if S is S221:
+    COMMENT = b'# WAGO 221-2411 product card 2026-12-19: slug corrected (was "221 ... na-1-provod")'
 
 PHP = r'''<?php
 require '/var/www/ls.radio-shop.com.ua/scripts/blog_audit_20261216/lib.php';

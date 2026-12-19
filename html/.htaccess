@@ -496,6 +496,9 @@ RewriteRule ^index\.php$ / [R=301,L]
 RedirectMatch 301 ^/sitemap\.xml/?$ /sitemap_index.xml
 RedirectMatch 301 ^/kompyuternye-aksessuary/?$ /
 RedirectMatch 301 ^/uk/resyver-t2-goldstar-metallycheskyj-korpus/?$ /uk/resyver-t2-goldstar-gs8855hd-metalevyj-korpus
+# WAGO 221-2411 product card 2026-12-19: slug corrected (was "221 ... na-1-provod")
+RedirectMatch 301 ^/klemma-wago-221-prozrachnaya-s-rychagami-na-1-provod-450v-32a-0-2-4-mm-awg-18-14/?$ /klemma-wago-221-2411-prozrachnaya-prohodnaya-s-rychagami-na-2-provoda-450v-32a-0-2-4-mm-awg-18-14
+RedirectMatch 301 ^/uk/klema-wago-221-prozora-z-vazhelyamy-na-1-provid-450v-32a-0-2-4-mm-awg-18-14/?$ /uk/klema-wago-221-2411-prozora-prohidna-z-vazhelyamy-na-2-droty-450v-32a-0-2-4-mm-awg-18-14
 # WAGO 222/2773 product cards 2026-12-19: slugs corrected (0-8-4 -> 0-08-4, na-1 -> na-2)
 RedirectMatch 301 ^/klemma-wago-2773-2401-prozrachnaya-na-1-provod-450v-32a-0-75-4-mm-awg-18-12/?$ /klemma-wago-2773-2401-prozrachnaya-na-2-provoda-450v-32a-0-75-4-mm-awg-18-12
 RedirectMatch 301 ^/uk/klema-wago-2773-2401-prozora-na-1-provid-450v-32a-0-75-4-mm-awg-18-12/?$ /uk/klema-wago-2773-2401-prozora-na-2-droty-450v-32a-0-75-4-mm-awg-18-12
@@ -1317,6 +1320,9 @@ Redirect 301 /kompyuternye-aksessuary /
 # SEO part 9 (2026-12-16): uk category 104 keyword changed
 RedirectMatch 301 ^/uk/(payalne-obladnannya/)?olovootsosy(/.*)?$ /uk/$1olovovidsmoktuvachi$2
 Redirect 301 /uk/resyver-t2-goldstar-metallycheskyj-korpus /uk/resyver-t2-goldstar-gs8855hd-metalevyj-korpus
+# WAGO 221-2411 product card 2026-12-19: slug corrected (was "221 ... na-1-provod")
+Redirect 301 /klemma-wago-221-prozrachnaya-s-rychagami-na-1-provod-450v-32a-0-2-4-mm-awg-18-14 /klemma-wago-221-2411-prozrachnaya-prohodnaya-s-rychagami-na-2-provoda-450v-32a-0-2-4-mm-awg-18-14
+Redirect 301 /uk/klema-wago-221-prozora-z-vazhelyamy-na-1-provid-450v-32a-0-2-4-mm-awg-18-14 /uk/klema-wago-221-2411-prozora-prohidna-z-vazhelyamy-na-2-droty-450v-32a-0-2-4-mm-awg-18-14
 # WAGO 222/2773 product cards 2026-12-19: slugs corrected (0-8-4 -> 0-08-4, na-1 -> na-2)
 Redirect 301 /klemma-wago-2773-2401-prozrachnaya-na-1-provod-450v-32a-0-75-4-mm-awg-18-12 /klemma-wago-2773-2401-prozrachnaya-na-2-provoda-450v-32a-0-75-4-mm-awg-18-12
 Redirect 301 /uk/klema-wago-2773-2401-prozora-na-1-provid-450v-32a-0-75-4-mm-awg-18-12 /uk/klema-wago-2773-2401-prozora-na-2-droty-450v-32a-0-75-4-mm-awg-18-12

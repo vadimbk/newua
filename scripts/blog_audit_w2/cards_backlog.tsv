@@ -15,5 +15,5 @@ found_in_art	issue	proposal	status
 296	LUKEY 852D+FAN 470 card: 'for soldering plastic pipes' (not in Lukey text) and attribute pump=turbine vs distributor sheet diaphragm pump	remove pipes claim, check pump type	open
 296	BAKU BK-878L 3369 / BK-878L2 3370 cards: 'auto-off at 100 C' (means end of hot-air cool-down) and iron range 100-450 C without source; BK-878L card says iron by knob+LED but 'digital regulation'	rephrase from a maker document	open
 165	WAGO 222-415 7816218 sku "0.975" - neighbours 7816217=66556, 7816219=66558, 66557 unused	set sku 66557 after checking the internal number at the source (SalesDrive)	done 2026-12-19 ls+prod sku=66557
-165	WAGO 221 7816212 name "na 1 provod" - no item number in the name; check which 221 item it is against the WAGO catalogue	check model, fix name	open
--	7 Intertool cards 903964-903970 (INT-PR-5017, INT-PT-23xx): sku has trailing tab characters	trim sku	open
+165	WAGO 221 7816212 name "na 1 provod" - no item number in the name; check which 221 item it is against the WAGO catalogue	check model, fix name	done 2026-12-19 ls+prod: it is 221-2411 (inline, 2 conductors; card photo); name, description, URL with 301
+-	7 Intertool cards 903964-903970 (INT-PR-5017, INT-PT-23xx): sku has trailing tab characters	trim sku	done 2026-12-19 ls+prod (tabs removed)
