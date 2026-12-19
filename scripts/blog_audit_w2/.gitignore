@@ -1,0 +1,6 @@
+a[0-9]*/
+vw1/
+*.log
+__pycache__/
+bf_img/
+norms/*.html

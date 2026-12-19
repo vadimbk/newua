@@ -1,0 +1,49 @@
+# Blog audit tails. bucket: A fix in write pass (status backfill until done), B owner decision, C product card -> also cards_backlog.tsv, D waiting for primary source, E urgent. Policy: KB.md "RULES: tails policy".
+art	lang	bucket	issue	proposal	status
+323+337	-	B	duplicate articles (clamp meters)	301 weaker->stronger + merge unique content, or canonical; do not audit until decided	open
+262+344	-	B	duplicate/overlapping articles	same	open
+233+295	-	B	duplicate/overlapping articles	same	open
+128+127	-	B	duplicate/overlapping articles	same	open
+250	-	B	possible overlap with /kakoj-avtomobilnyj-invertor-vybrat and /kakoj-preobrazovatel-napryazheniya-s-12-na-220-vybrat-dlya-doma	compare with the duplicate pairs	open
+51	2,3	B	H1/slug with the word "pytalnyka"	"Remont pytaniia protsessora..." - core is the owner's call	open
+275	2,3	B	slug "vibrati"	leave or 301 to a correct slug	open
+193	2,3	B	all 3 reviewed models out of stock (UT58D 104 q=0, YT-73087 879973 q=0, DT9208A 192 stale q=100)	rewrite the TOP-3 on in-stock models or drop the TOP format	open
+229	2,3	B	key phrase "prybor dlia izmereniia elektricheskogo toka" used as a synonym of wattmeter (wrong)	reword around the key phrase or drop it	open
+165	-	C	WAGO 222 card "0.8-4 mm2" (datasheet 0.08); 2773-2401 card "for 1 wire" (actually 2)	card fix by order - customer-visible error	open
+290	-	C	duplicate UNI-T UT673A 7793977 (q=100 2026-11-25) next to 7788848	merge/disable duplicate	open
+290	-	C	14 cards from 2017-2018 (incl. UT251C 869264, 7 in stock): UK attributes shifted by column (SEO text in warranty, HTML in screen), RU attributes garbage	cards only by order	open
+240	-	C	duplicate UNI-T UT107+ 7790519 (q=10) and 7788834 (q=19)	merge	open
+240	-	C	panel ammeters WP 174-183 q=100 since 2023	check stock	open
+229	-	C	duplicate UT230B-EU 869561 (q=100 2026-08-27) next to 879258; EC-05 898104 q=100 2026-08-27	merge / check stock	open
+297	-	C	card 7809683 "Nabor zhal HOEGERT Ot 1000 C" odd name; Goot ST-70 7804414 card does not say what it is	fix name/description	open
+250	-	C	SAA-500W 7790769 no description; YT-81480 modified sine not in the name; SUS-500VA 7790090 q=100 since 2026-01-27	fill card / check stock	open
+51	-	C	Wood alloy 871131 q=100 since 2025	check stock	open
+284	-	C	ProFix VRLA-AGM NP* and gel 7Ah 2196 q=100 stale	check stock	open
+165	2,3	D	links to PUE 2017 and DBN V.2.5-23:2010	recheck against PUE:2026 and DBN 2025 when the text is found	open
+337	2,3	D	status of NPAOP 40.1-1.07-01 not confirmed	check on zakon.rada / dnop registry	open
+99	2,3	D	Littelfuse AN9773 and DSTU number for SPD not confirmed	find primary source, else neutralise (A7)	open
+240	2,3	D	VIM2 definitions (integrating/recording) and status of DSTU 2681-94 not confirmed	same	open
+275	3	A	UK alt in Russian; UK anchor "dlia domu,</a>" with comma; images (starter batteries "Standard Duty", drill charger) contradict the text; "karbonovye" without source	A1, A3, delete/replace images, A7	done 2026-12-19: UK alts, anchor comma, image 0 deleted, image 2 -> GXQC LiFePO4 card photo; A7: carbon (lead-carbon) list item deleted. DONE
+90	3	A	UK H2 as <p>; UK alt in Russian	A2, A1	done 2026-12-19 (UK alt, H2 restored, art-products moved)
+318	3	A	UK H2 "paiky" typo	A4	done 2026-12-19 (5 UK H2 pajky -> paiannia)
+272,293,279	3	A	UK alt in Russian	A1	done 2026-12-19
+279	2	A	link inside the word "k<a>atalog"	A3	done 2026-12-19
+312	2,3	A	intro links to soldering irons/solder off-topic	A5: UPS / batteries / inverters	done 2026-12-19 (list -> UPS, batteries, AKB chargers)
+169	2,3	A	subheading "Rasschityvaem moshchnost..." as <p> (UK via <br>); art-products inside a table	H3; move art-products out of the table	done 2026-12-19 (H3 in RU+UK, art-products moved out of the table)
+290	3	A	UK alt of image 2 in Russian; UK anchor "Uni-T" shorter than RU "multimetry Uni-T"	A1, A3	done 2026-12-19
+277	2,3	A	UK link /uk/strumovymiryuvalni-klishi on anchor "katalog vymiriuvalnykh pryladiv" (RU: clamp meters catalog); RU anchor typo "druge"; 3 UK alt in Russian; H2 "Sopostavleniia" typo	A3, A4, A1	done 2026-12-19
+291	2,3	A	3 UK alt in Russian; paragraph under H2 "Kakie priznaki..." links to soldering stations/irons/flux off-topic; rotor methods under "without removal"; rotor resistance without source	A1, A5 (clamps/battery testers/inverters), new H3 "Proverka pri sniatom generatore", A7	done 2026-12-19: UK alts, off-topic links -> clamps/AKB chargers/inverters; new H3 NOT added (rotor items already say the alternator is removed; the list also has the on-car diode test); A7: rotor example 3 Ohm / 4 A removed. DONE
+99	2,3	A	images 2,3 are ceramic capacitors; UK alt in Russian; UK H2 in <strong>; link to Tech DT830B 3199 (q=0)	delete/replace images, A1, A2, relink to a live card	done 2026-12-19: ceramic capacitor images deleted, UK H2 strong removed, DT830B link removed (text kept)
+240	3	A	3 UK alt in Russian; "laser Doppler" anemometers not named in WMO-8	A1, A7	done 2026-12-19: UK alts; A7: laser Doppler item deleted. DONE
+265	2,3	A	UK alt 1,3 in Russian; UK oscilloscope link /uk/oscylografy vs RU /oscillografy/tip/usb; hood switch advice (Gemini) without source; UT210E 2 A resolution only from resellers	A1, A3, delete advice, A7	done 2026-12-19: UK alts, UK oscilloscope link -> /uk/oscylografy/tip/usb; A7: hood step: Subaru TSB note added (doors/hood/trunk latched; open hood switch may keep modules awake); UT210E not in text. DONE
+297	2,3	A	UK H2 "z neobhornym zhalom" typo; art-products position RU vs UK; 900M material, LTI-120 class, zinc chloride maker position unconfirmed	A4, A2, A7	done 2026-12-19: UK H2 neobhoralnym, art-products moved; A7: 900M and Rexant LTI-120 "weakly active" removed; zinc chloride not in text. DONE
+229	2,3	A	image 2 alt "Tsyfrovoi vattmetr" = lab PSU Dazheng PS-1502DD; image 3 alt "Vattmetr professionalnyi" = hobby DC wattmeter; 3 UK alt in Russian; "works for 10 years" stale; electrodynamic wattmeter principle only from Wikipedia	A8, A1, A6, A7	done 2026-12-19: alts 2/3 rewritten to the photos, UK alts, "10 years" removed; electrodynamic principle kept (textbook physics)
+193	2,3	A	image 3 alt "UT58D" is a UT89X/UT89XD box; image 2 alt "any capacitors"; 5 UK alt in Russian; UK H2 "multymetry" typo; UK art-products between lead-in and steps; capacitance method, DT9208A version, YT-73087 limits, KMU 1067 scope unconfirmed	A8, A1, A4, A2, A7	done 2026-12-19: alt 2 rewritten (M890D), image 3 -> UT58D card photo, UK alts, UK H2, art-products moved; A7: no edit: all flagged claims already hedged or absent. DONE
+51	2,3	A	4 UK alt in Russian; UK list "Tsel pervaia..." as <p>; art-products position RU vs UK; link POS-61 871181 (q=0); Rose alloy melting point, Aseptolin composition, GOST 21931-76 unconfirmed	A1, A2, relink, A7	done 2026-12-19: UK alts, UK list restored, art-products moved, POS-61 link -> /pripoy; A7: Aseptolin brand removed; Rose temp and GOST 21931 not in text. DONE
+284	2,3	A	H3 "Svoistva sukhogo akkumulyatora" (gel is not dry); H3 "Resursy proizvoditelnosti"; alt "Rekombinatsiia gazov" on gelevyj-akkumulyator-caravan.jpg; UK alt 1-2 in Russian; filler phrases; unconfirmed: sticker recognition, DSNS battery page, lead-calcium grids	H3 "Svoistva zagushchennogo elektrolita", "Resurs tsiklov"; A8, A1, A6, A7	done 2026-12-19: both H3 fixed, alt 3 rewritten (Caravan GEL 120 Ah), UK alts, 2 filler phrases removed; A7: sticker claims reduced to case/passport; DSNS page and Exide/EnerSys grids not in text. DONE
+204	2,3	A	H3 "Dvigatel" over the mass section; filler "parametr massy dvigatelia - sereznaia slozhnost"; UK anchor longer than RU; unconfirmed: inductive CKP amplitude, MAF ~1 V, ignition primary voltage, Owon VDS3102 input limit, Hantek 1008C specs	H3 "Massa dvigatelia"; A6, A3, A7	done 2026-12-19: H3 Massa dvigatelia, filler removed, UK anchor mirrors RU; A7: no edit: all flagged claims already hedged or absent. DONE
+250	2,3	A	3 UK alt in Russian; UK anchor "mahazyni Radio-Shop" without "u Kyievi"; links to SAA-1000C 7790092 (q=0) and SUS-500VA (stale); cigarette socket 10/15 A and Suoer data secondary only	A1, A3, relink, A7	done 2026-12-19: UK alts, UK anchor, Suoer paragraphs (q=0 / stale) replaced by in-stock pointer; A7: no edit: 10/15 A not in text (Samlex manual used). DONE
+272,274	2,3	E	generator distances DSNS 6 m / 1 m instead of table 1417	fixed 2026-12-19 (fix_1417.py), ls+prod, pages checked	done
+51	3	E	prod UK 19722 vs ls 13070 chars before the write	not a loss: same text, prod had 136 inline <span style>; cause - vt.py lost, compare blind in 16 articles; prep_article fixed 2026-12-19	done
+296	-	B	outdated TOP selection: 4 of 10 linked models are stale q=100 (AOYUE 2703A+ 870195 and 2738A+ 870200 dated 2026-06-24, YIHUA 852D+ fan 895797 2026-09-03, YIHUA 852 895796 2026-05-31); 2738A+ has 0 orders in 2 years; no live successor cards for the AOYUE models	refresh the TOP from 2-year sales (YIHUA 878D 45, QUICK 202D 43, YIHUA 852D+ pump 43, ZD-915 30, Mechanic T12 Pro Max 28, YIHUA 858D 28) or keep as archive - owner decision	open
+296	-	D	BAKU BK-878L/BK-878L2, AIDA 858D++, Lukey 852D+/852D+FAN: no maker manual/spec online (bakutool.com has only BK-878; lukey.cn no page) - temperature ranges and BAKU cool-down behaviour removed from text	recheck when a maker document appears	open
