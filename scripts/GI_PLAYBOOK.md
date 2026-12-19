@@ -105,6 +105,8 @@ rm -rf /var/www/ls.radio-shop.com.ua/cache/*      # LSCache of staging; absolute
 Run every apply with `--dry-run` first. The fix must run before the import (the import needs new manufacturers such as Spin).
 A dry-run of the import reports fewer attribute rows than the real run, because new attributes are not created in a dry-run.
 `gi_attr_uk.php` translates only names present in `scripts/gi_attr_uk.json`; add the new names it reports as "no translation" (UK, by hand).
+Attribute VALUES: the feed has RU only; the import takes the UK text from `scripts/gi_attr_value_uk.tsv` (ru<TAB>uk, 1142 values,
+built 2026-12-19) and flags "attr uk: no translation" for new ones - add them to the TSV (UK, by hand) and re-run, else the UK page shows a blank value.
 Verify on `https://ls.radio-shop.com.ua:4443/`: 10 random new product pages, a category listing, search by article, admin product form.
 
 ### Step 7. Prod (`radioshop`), only after the go

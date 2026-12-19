@@ -136,6 +136,20 @@ function norm_code($s) {
     return preg_replace('/[^A-Z0-9\x{0400}-\x{04FF}]/u', '', $s);
 }
 function has_cyrillic($s) { return (bool)preg_match('/\p{Cyrillic}/u', $s); }
+/** UK text of a Cyrillic attribute value from scripts/gi_attr_value_uk.tsv (ru<TAB>uk, built 2026-12-19); '' when unknown.
+ *  Matches exactly, then ignoring case and yo/e; the first letter's case follows the source. */
+function uk_value($ru) {
+    static $D = null, $DL = null;
+    $fold = function ($s) { return str_replace('ё', 'е', mb_strtolower(trim($s))); };
+    if ($D === null) { $D = array(); $DL = array();
+        foreach (array_slice(file(__DIR__ . '/gi_attr_value_uk.tsv', FILE_IGNORE_NEW_LINES), 1) as $l) {
+            $c = explode("\t", $l); if (count($c) < 2 || $c[1] === '') continue; $D[$c[0]] = $c[1]; $DL[$fold($c[0])] = $c[1]; } }
+    $ru = str_replace(array("\t", "\n", "\r"), ' ', $ru);
+    if (isset($D[$ru])) return $D[$ru];
+    if (!isset($DL[$fold($ru)])) return '';
+    $v = $DL[$fold($ru)]; $f = mb_substr($ru, 0, 1); $v1 = mb_substr($v, 0, 1);
+    return (mb_strtoupper($f) === $f ? mb_strtoupper($v1) : mb_strtolower($v1)) . mb_substr($v, 1);
+}
 
 // ---------------------------------------------------------------- images
 
@@ -428,14 +442,16 @@ function cmd_build($o) {
         $imgs = array_values(array_unique($imgs));
         if (!$imgs) $flags[] = 'images: NONE';
 
-        // attributes: RU only in the feed; UK text = RU text when it has no Cyrillic
+        // attributes: RU only in the feed; UK text = RU text when it has no Cyrillic, else the dictionary scripts/gi_attr_value_uk.tsv
         $attrs = array(); $seen = array();
         foreach ($f['params'] as $p) {
             if ($p['value'] === '' || $p['name'] === '') continue;
             $nr = cut($p['name'] . ($p['unit'] !== '' ? ', ' . mb_strtolower($p['unit']) : ''), 64);
             if (isset($seen[mb_strtolower($nr)])) continue;
             $seen[mb_strtolower($nr)] = true;
-            $attrs[] = array('name_ru' => $nr, 'text_ru' => $p['value'], 'text_uk' => has_cyrillic($p['value']) ? '' : $p['value']);
+            $uk = has_cyrillic($p['value']) ? uk_value($p['value']) : $p['value'];
+            if ($uk === '') $flags[] = 'attr uk: no translation for "' . $p['value'] . '" (add it to scripts/gi_attr_value_uk.tsv)';
+            $attrs[] = array('name_ru' => $nr, 'text_ru' => $p['value'], 'text_uk' => $uk);
         }
 
         // seo keywords, unique across both DBs and this batch
