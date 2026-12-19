@@ -396,7 +396,7 @@ function cmd_build($o) {
         $attrs = array(); $weight = 0.0; $sk = 0;
         $triple = function ($p) { return array($p['name'], $p['unit'], $p['value']); };
         $targets = attr_int_targets(array_map($triple, $r['params']), array_map($triple, $f['params']), $sk);
-        if ($targets !== null) foreach ($targets as $ti => $tv) $targets[$ti] = attr_unit_fold($tv, $usib);  // "Гарантія" = "12 місяців" -> "Гарантія, міс." = "12"
+        if ($targets !== null) foreach ($targets as $ti => $tv) $targets[$ti] = attr_unit_fold($tv, $usib, oc_plain($cn_p[$cat][LANG_RU]['name'] ?? ''));  // "Гарантія" = "12 місяців" -> "Гарантія, міс." = "12"
         if ($targets === null) { $flags[] = 'attributes: ua/ru count differs, none imported'; $targets = array(); }
         foreach ($targets as $a) {
             if ($why = attr_row_defect($a)) { $flags[] = "attribute '{$a['name_uk']}': $why"; continue; }

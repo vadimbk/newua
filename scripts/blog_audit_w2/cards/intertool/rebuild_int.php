@@ -30,8 +30,10 @@ foreach ($P as $p) { $id = (int)$p['product_id']; $vc = substr($p['upc'], 4); $f
   if (count($f['ru']) !== count($f['ua'])) { $st['len_mismatch']++; continue; }
   $cur = []; $r = $db->query("select pa.attribute_id, pa.language_id, pa.text from oc_product_attribute pa join oc_attribute a on a.attribute_id=pa.attribute_id where a.attribute_group_id=8 and pa.product_id=$id and pa.language_id in (2,3)");
   while ($x = $r->fetch_assoc()) $cur[(int)$x['attribute_id']][(int)$x['language_id']] = $x['text'];
+  // category for the plain-number rules of attr_unit_fold: the first by RU name, as units_rest.php decided
+  $cat = $dec((string)($db->query("select min(cd.name) n from oc_product_to_category pc join oc_category_description cd on cd.category_id=pc.category_id and cd.language_id=2 where pc.product_id=$id")->fetch_assoc()['n'] ?? ''));
   $tgt = []; $sk = 0;
-  foreach (attr_int_targets($f['ru'], $f['ua'], $sk) as $t) { $t = attr_unit_fold($t, $US); $k = $t['key'];
+  foreach (attr_int_targets($f['ru'], $f['ua'], $sk) as $t) { $t = attr_unit_fold($t, $US, $cat); $k = $t['key'];
     if (!isset($A[$k])) { $newA[$k] = [$t['name_ru'], $t['name_uk']]; $aid = 'new:' . $k; } else { $aid = $A[$k][0]; foreach ($A[$k] as $c) if (isset($cur[$c])) { $aid = $c; break; } }
     if (isset($tgt[$aid])) continue;  // the same name twice in one offer: keep the first
     $tgt[$aid] = [2 => $t['text_ru'], 3 => $t['text_uk']]; }

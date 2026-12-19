@@ -563,7 +563,7 @@ function cmd_build($o) {
             $a['text_uk'] = attr_text_fix(ATTR_LANG_UK, $a['text_uk']);
             $a['text_uk'] = attr_uk_mt_fix($a['text_uk'], $a['text_ru']);
             if ($a['name_ru'] !== '' && $a['text_ru'] !== '') {  // unit-less param with a unit in the value -> the unit sibling
-                $f_ = attr_unit_fold($a, $usib);
+                $f_ = attr_unit_fold($a, $usib, oc_plain($cn_p[$cat][LANG_RU]['name'] ?? ''));
                 if ($f_['name_uk'] !== $a['name_uk']) { $a = $f_; $aid = attr_find($aidx, $a['name_ru'], $a['name_uk'], true, $how); }
             }
             $a['attribute_id'] = $aid;

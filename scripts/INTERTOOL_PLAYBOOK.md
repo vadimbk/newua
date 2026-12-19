@@ -40,6 +40,11 @@ all, so dev always drifts; it is realigned from prod (step 9), never from the fe
   pair or created with both names, values without `<br>`/markup, wrong-language supplier texts fixed from
   `scripts/attr_text_fix.tsv`, rows in both languages through oc(); apply refuses a row with one language missing.
   After apply, `rebuild_int.php <config> <params.json> <dir> --only=<new ids>` must report `unchanged` for all of them.
+  Units (`scripts/lib/attr_units.php`, `attr_unit_fold()` with the card category): a feed pair with a wrong unit
+  ("Рабочее давление" + "°С", "Материал" + "град") is renamed by `scripts/attr_pair_alias.tsv`; a unit-less param
+  goes to its unit sibling when the value carries the unit ("12 месяцев", "от -20 до +50 °С"), a plain number by
+  `scripts/attr_plain_rules.tsv` (attribute + category: "Размер" 17 in "Ключи" -> mm, shoe and glove sizes stay).
+  A new wrong-unit pair from the feed: add a row to attr_pair_alias.tsv, not a new attribute.
 - Attributes: group 8, unit folded into the name as "<name>, <unit>" (weight in kg becomes "<weight>, kg" in the shop language). Attribute ids differ between the two
   DBs, so they are resolved by name per DB.
 - Special: `round(price * 0.9, 2)` for customer groups 1 and 2, `product_special_group_id` 18

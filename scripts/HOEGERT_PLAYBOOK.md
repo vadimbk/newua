@@ -75,6 +75,8 @@ from the pages (the feed keeps only the first value). Attribute = existing pair,
 `"attr_rename": {"<feed uk name>": "<existing uk name>"}`. Apply refuses rows without one language or with
 wrong-language letters. Names are imported exactly as the feed gives them: the word between HOEGERT and (code) is part
 of the name ("HOEGERT 50", "HOEGERT Ліхтарі", "HOEGERT 1/4\"").
+Units: `attr_unit_fold()` (`scripts/lib/attr_units.php`) with the product category, the same rules as INTERTOOL
+(`scripts/attr_pair_alias.tsv`, `scripts/attr_plain_rules.tsv`, see INTERTOOL_PLAYBOOK.md).
 `--fix-data` makes the build count fixes that are not applied yet on a DB (otherwise released EANs look taken).
 Review `preview.csv`: category source (`override`, `sibling`, `vote <prefix> n/m`), flags, ru names. Wrong votes go to
 `overrides.json` as `{"<EAN>": {"category_id": N, "note": "..."}}`. Check `files.json` paths are jpeg/png/gif only.

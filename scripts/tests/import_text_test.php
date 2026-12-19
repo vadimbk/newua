@@ -9,6 +9,7 @@
 $ROOT = dirname(dirname(__DIR__));
 require_once "$ROOT/scripts/lib/import_common.php";
 require_once "$ROOT/scripts/lib/attr_common.php";
+require_once "$ROOT/scripts/lib/attr_units.php";
 $CONFIG = "$ROOT/html/config.php";
 $m = db_connect($CONFIG);
 if ($m->db_name !== 'ls') fail("staging only, config points to {$m->db_name}");
@@ -40,6 +41,16 @@ $sk = 0; $t = attr_int_targets(array(array('Сила тока', 'А', '5<br>6'),
 check(count($t) === 1 && $t[0]['name_uk'] === 'Сила струму, а' && $t[0]['text_ru'] === '5; 6' && $sk === 1 && attr_int_targets(array(1), array(), $sk) === null,
     'attr_int_targets(): missing UA name filled, price param and empty rows dropped, count mismatch refused', json_encode($t, JSON_UNESCAPED_UNICODE));
 check(attr_row_defect(array('name_ru' => 'Размер', 'name_uk' => 'Розмір', 'text_ru' => '', 'text_uk' => '5')) !== '' && attr_row_defect(array('name_ru' => 'Размер', 'name_uk' => 'Розмір', 'text_ru' => '5', 'text_uk' => '5')) === '', 'attr_row_defect(): one-language row refused');
+// unit rules (lib/attr_units.php): ranges with the unit after each number, wrong-unit feed pairs, plain numbers by category
+check(value_unit('от -30°С до + 60°С', 2) === array('от -30 до + 60', 'c') && value_unit('-10°C~55°C', 2) === array('-10~55', 'c') && value_unit('230 В / 50 Гц', 2) === null
+      && num_sig('від -20 до +50') === num_sig('от -20 до +50') && num_sig('50') === '50', 'value_unit()/num_sig(): ranges, two units refused, RU/UK numbers compared');
+$S_ = array(attr_key('Размер') . '|' . attr_loose_key('Розмір') => array('mm' => array('Размер, мм', 'Розмір, мм')),
+            attr_key('Хвостовик') . '|' . attr_loose_key('Хвостовик') => array('mm' => array('Хвостовик, мм (unused)', 'Хвостовик, мм (unused)')));
+$f1 = attr_unit_fold(array('name_ru' => 'Размер', 'name_uk' => 'Розмір', 'text_ru' => '17', 'text_uk' => '17'), $S_, 'Ключи');
+$f2 = attr_unit_fold(array('name_ru' => 'Размер', 'name_uk' => 'Розмір', 'text_ru' => '42', 'text_uk' => '42'), $S_, 'Обувь рабочая');
+$f3 = attr_unit_fold(array('name_ru' => 'Хвостовик, мм', 'name_uk' => 'Хвостовик, мм', 'text_ru' => 'цилиндрический 6', 'text_uk' => 'циліндричний 6'), $S_, 'Сверла');
+check($f1['name_ru'] === 'Размер, мм' && $f2['name_ru'] === 'Размер' && $f3['name_ru'] === 'Хвостовик' && $f3['text_uk'] === 'циліндричний 6 мм',
+      'attr_unit_fold(): wrench size to mm, shoe size stays, wrong-unit feed pair renamed with the unit in the value');
 
 // ---- admin form, rendered by the site's own template class
 define('DIR_CATALOG', "$ROOT/html/catalog/");
