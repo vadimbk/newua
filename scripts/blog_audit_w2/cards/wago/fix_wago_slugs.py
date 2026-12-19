@@ -29,16 +29,26 @@ SHT = {
  238914: ('', 'nabor-zhal-dlya-besprovodnogo-payalnika-hoegert-ot-1000-s-ht2c340', 'nabor-zhal-dlya-besprovodnogo-payalnika-hoegert-ht2c315-3-sht-ht2c340'),
  238915: ('/uk', 'nabir-zhal-dlya-bezdrotovogo-payalnyka-hoegert-vid-1000-s-ht2c340', 'nabir-zhal-dlya-bezdrotovogo-payalnyka-hoegert-ht2c315-3-sht-ht2c340'),
 }
+# fourth run (--set 1219b): YiHUA 947-III 7793063 slug said 947-ii; Mechanic MCN-8 7793529 RU slug was a broken transliteration
+S1219 = {
+ 194960: ('', 'payalnik-yihua-947-ii-s-podstavkoj-zhalom-900m-vyklyuchatelem-reg-t-220-480-gr-c-indikatorom-raboty-60w-220v', 'payalnik-yihua-947-iii-s-podstavkoj-zhalom-900m-vyklyuchatelem-reg-t-220-480-gr-c-indikatorom-raboty-60w-220v'),
+ 194961: ('/uk', 'payalnyk-yihua-947-ii-z-pidstavkoyu-zhalom-900m-vymykachem-reg-t-220-480-gr-c-indykatorom-roboty-60w-220v', 'payalnyk-yihua-947-iii-z-pidstavkoyu-zhalom-900m-vymykachem-reg-t-220-480-gr-c-indykatorom-roboty-60w-220v'),
+ 203820: ('', 'aktivator-v-dnovnik-payalnih-zhal-mechanic-mcn-8', 'aktivator-vosstanovitel-payalnyh-zhal-mechanic-mcn-8'),
+}
 _set = sys.argv[sys.argv.index('--set') + 1] if '--set' in sys.argv else ''
 if _set == '221':
     S = S221
 elif _set == 'ht2c340':
     S = SHT
+elif _set == '1219b':
+    S = S1219
 A1 = b'RedirectMatch 301 ^/uk/resyver-t2-goldstar-metallycheskyj-korpus/?$ /uk/resyver-t2-goldstar-gs8855hd-metalevyj-korpus'
 A2 = b'Redirect 301 /uk/resyver-t2-goldstar-metallycheskyj-korpus /uk/resyver-t2-goldstar-gs8855hd-metalevyj-korpus'
 COMMENT = b'# WAGO 222/2773 product cards 2026-12-19: slugs corrected (0-8-4 -> 0-08-4, na-1 -> na-2)'
 if S is S221:
     COMMENT = b'# WAGO 221-2411 product card 2026-12-19: slug corrected (was "221 ... na-1-provod")'
+if S is S1219:
+    COMMENT = b'# YiHUA 947-III and Mechanic MCN-8 product cards 2026-12-19: slugs corrected (947-ii -> 947-iii, v-dnovnik -> vosstanovitel)'
 if S is SHT:
     COMMENT = b'# HOEGERT HT2C340 product card 2026-12-19: slug corrected (was "ot-1000-s")'
 

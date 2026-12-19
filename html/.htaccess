@@ -496,6 +496,10 @@ RewriteRule ^index\.php$ / [R=301,L]
 RedirectMatch 301 ^/sitemap\.xml/?$ /sitemap_index.xml
 RedirectMatch 301 ^/kompyuternye-aksessuary/?$ /
 RedirectMatch 301 ^/uk/resyver-t2-goldstar-metallycheskyj-korpus/?$ /uk/resyver-t2-goldstar-gs8855hd-metalevyj-korpus
+# YiHUA 947-III and Mechanic MCN-8 product cards 2026-12-19: slugs corrected (947-ii -> 947-iii, v-dnovnik -> vosstanovitel)
+RedirectMatch 301 ^/payalnik-yihua-947-ii-s-podstavkoj-zhalom-900m-vyklyuchatelem-reg-t-220-480-gr-c-indikatorom-raboty-60w-220v/?$ /payalnik-yihua-947-iii-s-podstavkoj-zhalom-900m-vyklyuchatelem-reg-t-220-480-gr-c-indikatorom-raboty-60w-220v
+RedirectMatch 301 ^/uk/payalnyk-yihua-947-ii-z-pidstavkoyu-zhalom-900m-vymykachem-reg-t-220-480-gr-c-indykatorom-roboty-60w-220v/?$ /uk/payalnyk-yihua-947-iii-z-pidstavkoyu-zhalom-900m-vymykachem-reg-t-220-480-gr-c-indykatorom-roboty-60w-220v
+RedirectMatch 301 ^/aktivator-v-dnovnik-payalnih-zhal-mechanic-mcn-8/?$ /aktivator-vosstanovitel-payalnyh-zhal-mechanic-mcn-8
 # HOEGERT HT2C340 product card 2026-12-19: slug corrected (was "ot-1000-s")
 RedirectMatch 301 ^/nabor-zhal-dlya-besprovodnogo-payalnika-hoegert-ot-1000-s-ht2c340/?$ /nabor-zhal-dlya-besprovodnogo-payalnika-hoegert-ht2c315-3-sht-ht2c340
 RedirectMatch 301 ^/uk/nabir-zhal-dlya-bezdrotovogo-payalnyka-hoegert-vid-1000-s-ht2c340/?$ /uk/nabir-zhal-dlya-bezdrotovogo-payalnyka-hoegert-ht2c315-3-sht-ht2c340
@@ -1340,6 +1344,10 @@ Redirect 301 /kompyuternye-aksessuary /
 # SEO part 9 (2026-12-16): uk category 104 keyword changed
 RedirectMatch 301 ^/uk/(payalne-obladnannya/)?olovootsosy(/.*)?$ /uk/$1olovovidsmoktuvachi$2
 Redirect 301 /uk/resyver-t2-goldstar-metallycheskyj-korpus /uk/resyver-t2-goldstar-gs8855hd-metalevyj-korpus
+# YiHUA 947-III and Mechanic MCN-8 product cards 2026-12-19: slugs corrected (947-ii -> 947-iii, v-dnovnik -> vosstanovitel)
+Redirect 301 /payalnik-yihua-947-ii-s-podstavkoj-zhalom-900m-vyklyuchatelem-reg-t-220-480-gr-c-indikatorom-raboty-60w-220v /payalnik-yihua-947-iii-s-podstavkoj-zhalom-900m-vyklyuchatelem-reg-t-220-480-gr-c-indikatorom-raboty-60w-220v
+Redirect 301 /uk/payalnyk-yihua-947-ii-z-pidstavkoyu-zhalom-900m-vymykachem-reg-t-220-480-gr-c-indykatorom-roboty-60w-220v /uk/payalnyk-yihua-947-iii-z-pidstavkoyu-zhalom-900m-vymykachem-reg-t-220-480-gr-c-indykatorom-roboty-60w-220v
+Redirect 301 /aktivator-v-dnovnik-payalnih-zhal-mechanic-mcn-8 /aktivator-vosstanovitel-payalnyh-zhal-mechanic-mcn-8
 # HOEGERT HT2C340 product card 2026-12-19: slug corrected (was "ot-1000-s")
 Redirect 301 /nabor-zhal-dlya-besprovodnogo-payalnika-hoegert-ot-1000-s-ht2c340 /nabor-zhal-dlya-besprovodnogo-payalnika-hoegert-ht2c315-3-sht-ht2c340
 Redirect 301 /uk/nabir-zhal-dlya-bezdrotovogo-payalnyka-hoegert-vid-1000-s-ht2c340 /uk/nabir-zhal-dlya-bezdrotovogo-payalnyka-hoegert-ht2c315-3-sht-ht2c340
