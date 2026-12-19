@@ -4,3 +4,4 @@ vw1/
 __pycache__/
 bf_img/
 norms/*.html
+cards/**/*.pdf
