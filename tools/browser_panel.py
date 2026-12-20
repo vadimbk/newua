@@ -41,6 +41,7 @@ STABLE_POLLS = 2       # answer must stay unchanged this many polls after "done"
 # account already selected in the tab and switches to the next one only after "reached your rate limit".
 AISTUDIO_ACCOUNTS = ["vadim@dau.org.ua", "vadim@donetsk.biz", "vadim@donetsk.info", "private@webflyer.us",
                      "webflyer@webflyer.us", "info@bot-killer.com"]     # last two added by the owner 2026-12-20
+AISTUDIO_LEVEL = "Medium"   # owner 2026-12-20: "Thinking level" for every AI Studio prompt, never High
 CALL_TIMEOUT = 120     # seconds for one CDP call (the reply to one command)
 TRACE = os.environ.get("BP_TRACE")      # file path: log every completion poll of run_site (debugging)
 
@@ -254,9 +255,34 @@ AISTUDIO = {
                      'const own=[...document.querySelectorAll(".chat-turn-container.user")]'
                      '.reduce((n,e)=>n+((e.innerText||"").match(re)||[]).length,0);return all>own})()',
     "input": 'document.querySelector("textarea")',
-    # Owner 2026-12-08 turned "URL context" on; new_chat resets tools to defaults, so switch it back on.
-    "setup": '(()=>{const b=document.querySelector("button[aria-label=\'Browse the url context\']");'
-             'if(b&&b.getAttribute("aria-checked")!=="true")b.click();return true})()',
+    # "URL context" must be ON for every prompt (owner 2026-12-08, 2026-12-20). new_chat opens with it OFF and the
+    # panel may render late: wait for the switch, turn it on, return true only when it shows as on.
+    "setup": '(async()=>{const nap=ms=>new Promise(r=>setTimeout(r,ms));'
+             'const b=()=>document.querySelector("button[aria-label=\'Browse the url context\']");'
+             'const on=()=>!!b()&&b().getAttribute("aria-checked")==="true";'
+             'for(let i=0;i<40&&!b();i++)await nap(250);'
+             'if(b()&&!on())b().click();'
+             'for(let i=0;i<20&&!on();i++)await nap(150);'
+             'return on()})()',
+    "setup_err": "URL context is OFF in AI Studio",
+    # Read again right before sending: both settings must still be in place.
+    "ready": '(()=>{const u=document.querySelector("button[aria-label=\'Browse the url context\']");'
+             'const l=((document.querySelector("ms-thinking-level-setting mat-select")||{}).innerText||"").trim();'
+             'return !!u&&u.getAttribute("aria-checked")==="true"&&(!l||l===%s)})()' % json.dumps(AISTUDIO_LEVEL),
+    # A new chat may open with another thinking level: select AISTUDIO_LEVEL and return the level shown
+    # afterwards ("" = the model has no such control). _attempt refuses to send on any other level.
+    "level": AISTUDIO_LEVEL,
+    "level_js": '(async want=>{const nap=ms=>new Promise(r=>setTimeout(r,ms));'
+                'const sel=()=>document.querySelector("ms-thinking-level-setting mat-select");'
+                'const cur=()=>((sel()||{}).innerText||"").trim();'
+                'for(let i=0;i<20&&!cur();i++)await nap(250);'
+                'if(!sel()||cur()===want)return cur();'
+                '(sel().querySelector(".mat-mdc-select-trigger")||sel()).click();'
+                'let o;for(let i=0;i<20&&!o;i++){await nap(150);'
+                'o=[...document.querySelectorAll("mat-option,[role=option]")].find(e=>(e.innerText||"").trim()===want)}'
+                'if(o)o.click();'
+                'for(let i=0;i<20&&cur()!==want;i++)await nap(150);'
+                'return cur()})',
     "guard": '!!document.querySelector("ms-incognito-mode-indicator")',
     "guard_err": "Temporary chat is OFF in AI Studio - turn it on in the tab",
     "send": '(()=>{const b=[...document.querySelectorAll("button")].find(b=>/^Run/.test((b.innerText||"").trim()));'
@@ -389,21 +415,28 @@ def _attempt(cdp, site, prompt, timeout, account, t0):
             raise RuntimeError("input field did not appear (logged out?)")
         time.sleep(1)
     time.sleep(1)
-    if site.get("setup"):
-        cdp.js(site["setup"])
-        time.sleep(1)
     if account:
         on = cdp.js(site["account_js"])
         if on != account:
             raise RuntimeError("AI Studio opened as %r, not %s - prompt NOT sent" % (on, account))
         if cdp.js(site["rate_limit_js"]):
             raise RateLimited(account)
+    if site.get("level"):
+        level = cdp.js("%s(%s)" % (site["level_js"], json.dumps(site["level"])))
+        if level and level != site["level"]:
+            raise RuntimeError("AI Studio thinking level is %r, not %s - prompt NOT sent" % (level, site["level"]))
+    if site.get("setup"):
+        if not cdp.js(site["setup"]):
+            raise RuntimeError(site.get("setup_err", "chat setup failed") + " - prompt NOT sent")
+        time.sleep(1)
     if not cdp.js(site["guard"]):
         raise RuntimeError(site["guard_err"])
     cdp.js('(()=>{const e=%s;e.focus();document.execCommand("selectAll");'
            'document.execCommand("delete");return true})()' % site["input"])
     cdp.call("Input.insertText", text=prompt)
     time.sleep(1)
+    if site.get("ready") and not cdp.js(site["ready"]):
+        raise RuntimeError("AI Studio settings changed before sending (URL context / thinking level) - prompt NOT sent")
     if site["send"] == "ENTER":
         cdp.call("Input.dispatchKeyEvent", type="keyDown", key="Enter", code="Enter",
                  windowsVirtualKeyCode=13, text="\r")
