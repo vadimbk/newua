@@ -1197,7 +1197,7 @@ if ($this->config->get('config_language_id')==3){
      */
     if (in_array($_SERVER['REQUEST_URI'], $this->seoOptimizedPages) || $is_default_meta) {
         $title = $defaultTitle;
-        $description = isset($categoryInfo['name']) && mb_strtolower(trim($defaultDescription)) === mb_strtolower(trim($categoryInfo['name'])) ? $description : $defaultDescription; // a bare category name is not a description
+        $description = isset($categoryInfo['name']) && in_array(mb_strtolower(trim(str_replace(':', '', $defaultDescription))), array(mb_strtolower(trim($categoryInfo['name'])), mb_strtolower(trim(str_replace(':', '', $categoryInfo['name'] . '. ' . $this->getFiltersDataTitle(true))))), true) ? $description : $defaultDescription; // a bare category name, also with a filter value, is not a description
     }
 	
 	/* Для страниц у которых уже есть оптимизация в админ-панели и пагинация, не использовать формулы, но добавляем страница № */
