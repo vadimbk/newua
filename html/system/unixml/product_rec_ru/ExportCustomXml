@@ -1,4 +1,20 @@
 <?php
-//Этот файл - кастомный код модуля UniXML, фид product_rec_ru
-//info: https://unixml.pro
+// UniXML custom code, feed product_rec_ru (runs for every product of the feed).
 
+// eSputnik recommendation widgets stretch the card to the photo's aspect ratio,
+// so a tall original (e.g. YT-08558, 222x750) breaks the block. Use the square
+// 500x500 thumbnail (white padding, same cache path as model/tool/image) when it
+// exists and is not older than the original. Thumbnails are made beforehand by
+// scripts/esputnik_feed/make_thumbs.php (cron, before this feed), never here:
+// making them inside the request does not fit the web server timeout.
+$esp_prefix = HTTPS_SERVER . 'image/';
+if (!empty($product['image']) && strpos($product['image'], $esp_prefix) === 0) {
+  $esp_rel = str_replace('&amp;', '&', substr($product['image'], strlen($esp_prefix)));
+  $esp_dot = strrpos($esp_rel, '.');
+  if ($esp_dot !== false && is_file(DIR_IMAGE . $esp_rel)) {
+    $esp_new = 'cache/' . substr($esp_rel, 0, $esp_dot) . '-500x500' . substr($esp_rel, $esp_dot);
+    if (is_file(DIR_IMAGE . $esp_new) && filesize(DIR_IMAGE . $esp_new) > 0 && filemtime(DIR_IMAGE . $esp_new) >= filemtime(DIR_IMAGE . $esp_rel)) {
+      $product['image'] = $esp_prefix . str_replace('&', '&amp;', $esp_new);
+    }
+  }
+}
