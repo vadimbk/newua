@@ -79,8 +79,13 @@ function strip_supplier_ads($stored, $scope, &$removed = array()) {
     $parts = preg_split($block, $html, -1, PREG_SPLIT_DELIM_CAPTURE);
     if ($parts === false) throw new RuntimeException('block split failed');
     foreach ($parts as $i => $p) if ($i % 2 === 0 && $p !== '') $parts[$i] = supplier_ads_block($p, $scope, $removed);
-    if (!$removed) return $stored;
     $html = implode('', $parts);
+    // CKEditor "magic line" widget saved into the supplier's HTML: a hidden red "Insert paragraph here" button
+    $html = preg_replace('~<span contenteditable="false"[^>]*>(?:<span[^>]*>&(?:amp;)?nbsp;</span>){2}<span contenteditable="false"[^>]*'
+        . 'title="Insert paragraph here"[^>]*>&(?:amp;)?crarr;</span></span>~', "\x01", $html, -1, $mc);
+    if ($html === null) throw new RuntimeException('magic line cleanup failed');
+    if ($mc) $removed[] = array('cke_magicline', 'Insert paragraph here');
+    if (!$removed) return $stored;
     $sp = '(?:\s|&(?:amp;)?nbsp;)*';
     do {
         $html = preg_replace("~<(p|span|strong|b|em|i|u|li|h[1-6]|font)\\b[^>]*>$sp\x01(?:$sp\x01)*$sp</\\1>~i", "\x01", $html, -1, $n);

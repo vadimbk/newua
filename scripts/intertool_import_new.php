@@ -223,6 +223,7 @@ function clean_description($html, $root, &$files, &$warn, &$cache, &$stat) {
     $html = html_entity_decode($html, ENT_QUOTES, 'UTF-8');
     $html = preg_replace('#<style\b[^>]*>.*?</style>#is', '', $html);
     $html = strip_supplier_ads($html, 'INT'); // supplier advertising, rules in supplier_ads.tsv
+    $html = fix_desc_inches($html); // inch signs in the text, lib/name_quotes.php
     $html = preg_replace_callback('#(<img\b[^>]*?\bsrc=")([^"]+)(")#i', function ($m) use ($root, &$files, &$warn, &$cache, &$stat) {
         $rel = fetch_desc_image($m[2], $root, $files, $warn, $cache);
         if ($rel === null) { $stat['external_img']++; return $m[0]; }
@@ -403,6 +404,7 @@ function cmd_build($o) {
         if ($targets === null) { $flags[] = 'attributes: ua/ru count differs, none imported'; $targets = array(); }
         foreach ($targets as $a) {
             if ($why = attr_row_defect($a)) { $flags[] = "attribute '{$a['name_uk']}': $why"; continue; }
+            $a['text_ru'] = fix_name_quotes($a['text_ru']); $a['text_uk'] = fix_name_quotes($a['text_uk']); // inch signs
             $attrs[] = $a;
         }
         foreach ($f['params'] as $p) if ($p['name'] === 'Вага' && $p['value'] !== '') { $weight = to_float($p['value']); break; }

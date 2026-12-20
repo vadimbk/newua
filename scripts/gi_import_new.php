@@ -253,6 +253,7 @@ function clean_description($html, $root, &$files, &$warn, &$cache, &$stat) {
     $html = html_entity_decode($html, ENT_QUOTES, 'UTF-8');
     $html = preg_replace('#<style\b[^>]*>.*?</style>#is', '', $html);
     $html = strip_supplier_ads($html, 'GI'); // supplier advertising, rules in supplier_ads.tsv
+    $html = fix_desc_inches($html); // inch signs in the text, lib/name_quotes.php
     $html = preg_replace('#\s+data-(?:start|end)="[^"]*"#i', '', $html);
     // Prom editor leftovers: empty hidden spans carrying a background image, inside otherwise empty positioned divs
     $html = preg_replace('#<span\b[^>]*display\s*:\s*none[^>]*>\s*</span>#i', '', $html);
@@ -455,7 +456,7 @@ function cmd_build($o) {
             $seen[mb_strtolower($nr)] = true;
             $uk = has_cyrillic($p['value']) ? uk_value($p['value']) : $p['value'];
             if ($uk === '') $flags[] = 'attr uk: no translation for "' . $p['value'] . '" (add it to scripts/gi_attr_value_uk.tsv)';
-            $attrs[] = array('name_ru' => $nr, 'text_ru' => $p['value'], 'text_uk' => $uk);
+            $attrs[] = array('name_ru' => $nr, 'text_ru' => fix_name_quotes($p['value']), 'text_uk' => fix_name_quotes($uk)); // inch signs
         }
 
         // seo keywords, unique across both DBs and this batch
