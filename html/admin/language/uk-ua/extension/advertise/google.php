@@ -88,7 +88,7 @@ $_['text_checklist_acknowledge_1'] = '<h4> Безпечний процес пе�
 $_['text_checklist_acknowledge_2'] = '<h4> Політика повернення </h4> <p> Я підтверджую, що веб-сайт надає користувачам чітку та помітну політику повернення. </p>';
 $_['text_checklist_acknowledge_3'] = '<h4> Умови оплати </h4> <p> Я підтверджую, що мій веб-сайт надає чіткі та помітні умови та умови оплати. </p>';
 $_['text_checklist_acknowledge_4'] = '<h4> Точна контактна інформація </h4> <p> Я підтверджую, що мій веб-сайт відображає достатню та точну контактну інформацію з <em> принаймні двома </em> з наступного: номер телефону, фізична адреса, адреса електронної пошти. </p> ';
-$_['text_checklist_intro'] = '<h3> Важливо </h3> Перш ніж розміщувати оголошення на Google, веб-магазин <em> повинен </em> відповідати вимогам Google Merchant Center. Повний перелік усіх вимог і рекомендацій можна знайти <a href="https://support.google.com/merchants/answer/6363310?hl=uk" target="_blank"> <strong> тут </ strong > </a>. ';
+$_['text_checklist_intro'] = '<h3> Важливо </h3> Перш ніж розміщувати оголошення на Google, веб-магазин <em> має </em> відповідати вимогам Google Merchant Center. Повний перелік усіх вимог і рекомендацій можна знайти <a href="https://support.google.com/merchants/answer/6363310?hl=uk" target="_blank"> <strong> тут </ strong > </a>. ';
 $_['text_clicks'] = 'Кліки';
 $_['text_color'] = 'Колір';
 $_['text_condition_new'] = 'Новий';

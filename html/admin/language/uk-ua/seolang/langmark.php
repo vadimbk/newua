@@ -61,7 +61,7 @@ $_['entry_load_template_new'] = 'Завантажити змінений шаб�
 
 $_['html_help_adapter'] = <<<EOF
 Приберіть зайві теги & Lt; form ...&gt; &lt;/form&gt; &lt;input ...&gt;<br>
-Додайте або змініть тегам&lt;a&gt; атрибут href, він повинен бути href=" & lt;?php echo \$language[<strong style="color: green;">'url'</strong>]; ?&gt;"<br>
+Додайте або змініть тегам&lt;a&gt; атрибут href, він має бути href=" & lt;?php echo \$language[<strong style="color: green;">'url'</strong>]; ?&gt;"<br>
 Внизу, то що знайшов ШІ і спробує замінити
 
 EOF;
