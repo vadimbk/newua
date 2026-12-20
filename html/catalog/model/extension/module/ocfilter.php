@@ -153,7 +153,7 @@ class ModelExtensionModuleOCFilter extends Model {
       if ($query->num_rows) {
         $result = new stdClass();
 
-        $result->path = $query->row['path'];
+        $result->path = CategorySlug::resolvePath($query->row['path']);
         $result->keywords = explode('/', $query->row['keywords']);
 
         return $result;

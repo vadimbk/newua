@@ -691,7 +691,7 @@ RedirectMatch 301 ^/uk/bloky-zhyvlennya/laboratorni-bloky-zhyvlennya/?$ /uk/labo
 RedirectMatch 301 ^/rashodnye-materialy/himiya/payalnaya-pasta/?$ /payalnaya-pasta
 RedirectMatch 301 ^/uk/vytratni-materialy/himiya/payalna-pasta/?$ /uk/payalna-pasta
 RedirectMatch 301 ^/instrumenty/akkumuljatornyj-instrument/akkum-nozhovki/?$ /akkum-nozhovki
-RedirectMatch 301 ^/uk/instrumenty/akumulyatornyj-instrument/nozhivky/?$ /uk/nozhivky
+RedirectMatch 301 ^/uk/instrumenty/akumulyatornyj-instrument/nozhivky/?$ /uk/akumulyatornyj-instrument/nozhivky
 RedirectMatch 301 ^/razemy/razemy-interfeysnye/?$ /razemy-interfeysnye
 RedirectMatch 301 ^/uk/roz-yemy/roz-yemy-interfejsni/?$ /uk/roz-yemy-interfejsni
 RedirectMatch 301 ^/akustika-i-zvuk/usiliteli/?$ /usiliteli
@@ -840,7 +840,7 @@ RedirectMatch 301 ^/uk/instrumenty/pnevmoinstrument/zubyla-pnevmatychni/?$ /uk/z
 RedirectMatch 301 ^/instrumenty/elektroinstrument/pylesosy-stroitelnye/?$ /pylesosy-stroitelnye
 RedirectMatch 301 ^/uk/instrumenty/elektroinstrument/pylososy-dlya-budivnyctva/?$ /uk/pylososy-dlya-budivnyctva
 RedirectMatch 301 ^/instrumenty/akkumuljatornyj-instrument/zarjadnye-ustrojstva/?$ /zarjadnye-ustrojstva
-RedirectMatch 301 ^/uk/instrumenty/akumulyatornyj-instrument/zaryadni-prystroyi/?$ /uk/zaryadni-prystroyi
+RedirectMatch 301 ^/uk/instrumenty/akumulyatornyj-instrument/zaryadni-prystroyi/?$ /uk/akumulyatornyj-instrument/zaryadni-prystroyi
 RedirectMatch 301 ^/svetodiody-i-led-produkciya/svetilniki/?$ /svetilniki
 RedirectMatch 301 ^/uk/svitlodiody-ta-led-produkciya/led-svitylnyky/?$ /uk/led-svitylnyky
 RedirectMatch 301 ^/instrumenty/akkumuljatornyj-instrument/perforatory/?$ /perforatory
@@ -1580,7 +1580,7 @@ Redirect 301 /uk/bloky-zhyvlennya/laboratorni-bloky-zhyvlennya /uk/laboratorni-b
 Redirect 301 /rashodnye-materialy/himiya/payalnaya-pasta /payalnaya-pasta
 Redirect 301 /uk/vytratni-materialy/himiya/payalna-pasta /uk/payalna-pasta
 Redirect 301 /instrumenty/akkumuljatornyj-instrument/akkum-nozhovki /akkum-nozhovki
-Redirect 301 /uk/instrumenty/akumulyatornyj-instrument/nozhivky /uk/nozhivky
+Redirect 301 /uk/instrumenty/akumulyatornyj-instrument/nozhivky /uk/akumulyatornyj-instrument/nozhivky
 Redirect 301 /razemy/razemy-interfeysnye /razemy-interfeysnye
 Redirect 301 /uk/roz-yemy/roz-yemy-interfejsni /uk/roz-yemy-interfejsni
 Redirect 301 /chasy?page=0 /chasy
@@ -1735,7 +1735,7 @@ Redirect 301 /uk/instrumenty/pnevmoinstrument/zubyla-pnevmatychni /uk/zubyla-pne
 Redirect 301 /instrumenty/elektroinstrument/pylesosy-stroitelnye /pylesosy-stroitelnye
 Redirect 301 /uk/instrumenty/elektroinstrument/pylososy-dlya-budivnyctva /uk/pylososy-dlya-budivnyctva
 Redirect 301 /instrumenty/akkumuljatornyj-instrument/zarjadnye-ustrojstva /zarjadnye-ustrojstva
-Redirect 301 /uk/instrumenty/akumulyatornyj-instrument/zaryadni-prystroyi /uk/zaryadni-prystroyi
+Redirect 301 /uk/instrumenty/akumulyatornyj-instrument/zaryadni-prystroyi /uk/akumulyatornyj-instrument/zaryadni-prystroyi
 Redirect 301 /svetodiody-i-led-produkciya/svetilniki /svetilniki
 Redirect 301 /uk/svitlodiody-ta-led-produkciya/led-svitylnyky /uk/led-svitylnyky
 Redirect 301 /instrumenty/akkumuljatornyj-instrument/perforatory /perforatory

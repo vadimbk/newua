@@ -612,7 +612,7 @@ if (!empty($this->request->get['path'])) {
             or $this->request->get['path'] == '446'
             and $this->request->get['path'] !== '445'
         ) {
-            $h1 = 'Аккумуляторные ' . $h1 . ' ' . $this->getFiltersDataTitle(true);
+            $h1 = ($this->config->get('config_language_id') == 3 ? 'Акумуляторні ' : 'Аккумуляторные ') . $h1 . ' ' . $this->getFiltersDataTitle(true);
         }
 
         /**

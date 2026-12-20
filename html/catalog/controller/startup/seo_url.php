@@ -17,6 +17,7 @@ class ControllerStartupSeoUrl extends Controller {
 
 			foreach ($parts as $part) {
 				$query = $this->db->query("SELECT * FROM " . DB_PREFIX . "seo_url WHERE keyword = '" . $this->db->escape($part) . "' AND store_id = '" . (int)$this->config->get('config_store_id') . "'");
+				CategorySlug::decode($query, $this->request->get); // two categories may share one slug, see system/library/categoryslug.php
 
 				if ($query->num_rows) {
 					$url = explode('=', $query->row['query']);
@@ -86,6 +87,7 @@ class ControllerStartupSeoUrl extends Controller {
 					}
 				} elseif ($key == 'path') {
 					$categories = explode('_', $value);
+					$categories = CategorySlug::expand($categories, $this->config->get('config_language_id'), $data['route']);
 
 					foreach ($categories as $category) {
 						$query = $this->db->query("SELECT * FROM " . DB_PREFIX . "seo_url WHERE `query` = 'category_id=" . (int)$category . "' AND store_id = '" . (int)$this->config->get('config_store_id') . "' AND language_id = '" . (int)$this->config->get('config_language_id') . "'");

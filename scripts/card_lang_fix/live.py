@@ -5,7 +5,8 @@ from lang import *
 site, base, host, n = sys.argv[1], sys.argv[2], sys.argv[3], int(sys.argv[4])
 import os
 O = json.load(open(D + os.environ.get('LIVE_FILE', 'out.json'))); cfg = '/var/www/%sradio-shop.com.ua/html/config.php' % ('ls.' if site == 'ls' else '')
-on = {l.split('"i":"')[1].split('"')[0] for l in open(D + 'all_prod.jsonl') if '"s":"1"' in l[:60]}
+dump = D + 'all_prod.jsonl'  # enabled products; without a dump every card of the json is checked
+on = {l.split('"i":"')[1].split('"')[0] for l in open(dump) if '"s":"1"' in l[:60]} if os.path.exists(dump) else {k.split('/')[0] for k in O}
 import os
 rep = D + 'rep_%s.txt' % site  # fields the writer skipped on purpose are not expected on the page
 for k, f in re.findall(r'^  skip (\S+) (\w+) ', open(rep).read(), re.M) if os.path.exists(rep) else []:
