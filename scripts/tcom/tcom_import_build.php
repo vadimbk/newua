@@ -17,7 +17,7 @@ require_once __DIR__ . '/../lib/import_common.php';
 require_once __DIR__ . '/../lib/attr_common.php';
 error_reporting(E_ALL);
 mb_internal_encoding('UTF-8');
-const LANG_RU = 2, LANG_UK = 3, IMG_DIR = 'catalog/product/Tcom/new/';
+const LANG_RU = 2, LANG_UK = 3, IMG_DIR = 'catalog/product/Tcom/2026/';
 require dirname(__DIR__, 2) . '/html/system/library/seo_url_generator/translit/ukr.php';
 require dirname(__DIR__, 2) . '/html/system/library/seo_url_generator/translit/rus.php';
 
@@ -49,7 +49,7 @@ function put_photo($src, $code, $n, $root, &$files) {
     imagefill($dst, 0, 0, imagecolorallocate($dst, 255, 255, 255));
     imagecopy($dst, $im, 0, 0, 0, 0, $w, $h);
     ob_start(); imagejpeg($dst, null, 92); $blob = ob_get_clean();
-    $rel = IMG_DIR . strtolower(preg_replace('/[^A-Za-z0-9]+/', '-', $code)) . ($n ? "-$n" : '') . '.jpg';
+    $rel = IMG_DIR . strtolower(preg_replace('/[^A-Za-z0-9]+/', '-', $code)) . ($n ? "_$n" : '') . '.jpg';
     $abs = "$root/image/$rel";
     if (!is_dir(dirname($abs)) && !mkdir(dirname($abs), 0755, true)) fail('mkdir ' . dirname($abs));
     if (file_put_contents("$abs.tmp", $blob) !== strlen($blob) || !rename("$abs.tmp", $abs)) fail("write $abs");
