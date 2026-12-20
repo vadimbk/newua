@@ -496,6 +496,9 @@ RewriteRule ^index\.php$ / [R=301,L]
 RedirectMatch 301 ^/sitemap\.xml/?$ /sitemap_index.xml
 RedirectMatch 301 ^/kompyuternye-aksessuary/?$ /
 RedirectMatch 301 ^/uk/resyver-t2-goldstar-metallycheskyj-korpus/?$ /uk/resyver-t2-goldstar-gs8855hd-metalevyj-korpus
+RedirectMatch 301 ^/generator-elektricheskogo-toka-benzinovyj-yato-w-2-kvt-u-230-v-rasxod-0-6-l-ch-bak-3-6-l/?$ /generator-elektricheskogo-toka-benzinovyj-yato-yt-85451-2-kvt-230-v
+RedirectMatch 301 ^/uk/generator-elektrychnogo-strumu-benzynovyj-yato-yt-85451-w-2-kvt-u-230-v-vytrata-0-6-l-god-bak-3-6-l/?$ /uk/generator-elektrychnogo-strumu-benzynovyj-yato-yt-85451-2-kvt-230-v
+RedirectMatch 301 ^/uk/generator-benzinovij-gazovij-28-3-kvt-220-v-15-l-ruchnij-start-m[^/]{1,2}dna-obmotka-storm-intertool-dt-1136/?$ /uk/generator-benzinovij-gazovij-28-3-kvt-220-v-15-l-ruchnij-start-midna-obmotka-storm-intertool-dt-1133
 # YiHUA 947-III and Mechanic MCN-8 product cards 2026-12-19: slugs corrected (947-ii -> 947-iii, v-dnovnik -> vosstanovitel)
 RedirectMatch 301 ^/payalnik-yihua-947-ii-s-podstavkoj-zhalom-900m-vyklyuchatelem-reg-t-220-480-gr-c-indikatorom-raboty-60w-220v/?$ /payalnik-yihua-947-iii-s-podstavkoj-zhalom-900m-vyklyuchatelem-reg-t-220-480-gr-c-indikatorom-raboty-60w-220v
 RedirectMatch 301 ^/uk/payalnyk-yihua-947-ii-z-pidstavkoyu-zhalom-900m-vymykachem-reg-t-220-480-gr-c-indykatorom-roboty-60w-220v/?$ /uk/payalnyk-yihua-947-iii-z-pidstavkoyu-zhalom-900m-vymykachem-reg-t-220-480-gr-c-indykatorom-roboty-60w-220v
