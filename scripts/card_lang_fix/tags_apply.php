@@ -11,7 +11,7 @@ require rtrim($o['root'], '/') . '/html/config.php';
 $plan = json_decode(file_get_contents(__DIR__ . '/data/tags/plan.json'), true);
 if (!$plan) { fwrite(STDERR, "no plan\n"); exit(1); }
 $db = new mysqli(DB_HOSTNAME, DB_USERNAME, DB_PASSWORD, DB_DATABASE);
-$db->set_charset('utf8');
+$db->set_charset('utf8mb4');
 $now = array();
 foreach ($db->query("SELECT product_id, language_id, tag FROM " . DB_PREFIX . "product_description WHERE language_id IN (2, 3)") as $r) { $now[$r['product_id'] . '/' . $r['language_id']] = (string)$r['tag']; }
 $upd = array(); $done = 0; $other = array();
