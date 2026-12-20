@@ -7286,7 +7286,7 @@ display: inline-block;
 .rect span{
 width: 16px;
 height: 14px;
-font-family: Roboto;
+font-family: Roboto, sans-serif;
 font-style: normal;
 font-size: 12px;
 line-height: 14px;
@@ -7303,7 +7303,7 @@ top: 2px;
 position: relative;
 width: 87px;
 height: 30px;
-font-family: Roboto Condensed;
+font-family: Roboto, sans-serif;
 font-style: normal;
 font-weight: 300;
 font-size: 14px;
@@ -7417,7 +7417,7 @@ color: #5872B5;
 }
 
 .adv-desc{
-font-family: Roboto Condensed;
+font-family: Roboto, sans-serif;
 font-style: normal;
 font-weight: 300;
 font-size: 15px;
@@ -7501,7 +7501,7 @@ display: inline-block;
 
 .ad-title
 {
-font-family: Roboto Condensed;
+font-family: Roboto, sans-serif;
 font-style: normal;
 font-weight: normal;
 font-size: 14px;
@@ -7517,7 +7517,7 @@ margin-left: 5px;
 .ad-desc
 {
 display: block;
-font-family: Roboto Condensed;
+font-family: Roboto, sans-serif;
 font-style: normal;
 font-weight: 300;
 font-size: 14px;
