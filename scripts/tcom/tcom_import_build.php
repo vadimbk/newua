@@ -3,7 +3,7 @@
  * Build the import payload for new Technocom cards (upc EMT-<code>). Reads both DBs read-only, writes files only.
  * The payload is applied by scripts/masterclub/mc_import_new.php (apply / rollback / sync-files), which is payload-driven.
  *
- * Inputs: --list=<json: code -> {cat, brand, ru, uk}>; --attrs=<attrs_new.json of tcom_attrs_build.py>;
+ * Inputs: --list=<json: code -> {cat, brand ("" = none), ru, uk}>; --attrs=<attrs_new.json of tcom_attrs_build.py>;
  *         --desc=<desc_data.json of tcom_desc_merge.py>; --photos=<json: code -> [local file or "catalog/..." path already on the site]>;
  *         --prices=<tcom.tsv: code, group, name, usd, unit>; --stock=<stock.tsv>; --extra=<json: code -> [[ru name, uk name, ru, uk], ...]> (optional).
  * Price (Vadym 2026-12-20): price list USD x1.5, x1.4 above 30 USD, never below 30 x 1.5 there; rounded up to 0.01 USD.
@@ -94,14 +94,15 @@ foreach ($list as $code => $c) {
     $code = (string)$code;
     $err = function ($s) use (&$errors, $code) { $errors[] = "$code: $s"; };
     if (isset($linked[mb_strtoupper($code)])) { $err('already on a site'); continue; }
-    $usd = isset($prices[$code]) ? (float)$prices[$code][3] : 0;
+    $latin = strtr($code, array("\u{0410}" => 'A', "\u{0412}" => 'B', "\u{0421}" => 'C'));          // the site spells some codes with Cyrillic letters
+    $usd = isset($prices[$code]) ? (float)$prices[$code][3] : (isset($prices[$latin]) ? (float)$prices[$latin][3] : 0);
     if ($usd <= 0) { $err('no price'); continue; }
     if (!isset($stock[$code])) { $err('no stock row'); continue; }
     $cid = (int)$c['cat'];
     foreach (array($prod, $dev) as $m) if (empty($cats[$m->db_name][$cid][LANG_RU][1])) $err("category $cid missing or disabled on {$m->db_name}");
     $b = mb_strtolower($c['brand']);
     $mid = isset($manuf[$dev->db_name][$b]) ? $manuf[$dev->db_name][$b] : 0;
-    if (!$mid || !isset($manuf[$prod->db_name][$b]) || $manuf[$prod->db_name][$b] !== $mid) $err("manufacturer {$c['brand']} missing or different");
+    if ($b !== '' && (!$mid || !isset($manuf[$prod->db_name][$b]) || $manuf[$prod->db_name][$b] !== $mid)) $err("manufacturer {$c['brand']} missing or different");
     $d = isset($desc[$code]) ? $desc[$code] : array('2' => '', '3' => '');
     foreach (array($c['ru'], $c['uk'], $d['2'], $d['3']) as $t) foreach (text_problems($t) as $x) $err($x);
     if (preg_match('/[\x{0456}\x{0457}\x{0454}\x{0491}]/u', $c['ru'] . strip_tags($d['2']))) $err('Ukrainian letters in the RU text');
