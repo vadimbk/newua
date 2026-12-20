@@ -27,6 +27,9 @@ save/
 
 # --- Odoo project documents (access data, customer data) ---
 docs/odoo/
+
+# --- Supplier price lists (root only) ---
+/price/
 *.bak
 *.bak-*
 *.orig
