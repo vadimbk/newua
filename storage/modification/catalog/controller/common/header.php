@@ -1,7 +1,8 @@
 <?php
 class ControllerCommonHeader extends Controller {
-private $seoOptimizedPages = ["/dreli-shurupoverty","/tokovye-kleshchi","/analizatory-spektra","/betonosmesiteli/obem/140-l","/akkum-nozhovki","/ruchnoj-instrument","/otvertki","/kraskopulty-elektricheskie","/akkumuljatornyj-pylesos","/lobziki","/betonosmesiteli","/elektropily/tip/pila-po-metallu","/oscillografy","/specialnye","/akkumuljatory","/akkumuljatornyj-instrument","/instrumenty","/elektroinstrument","/multimetry-1/peaktech","/multymetry/peaktech","/nabory-instrumentov","/detektory","/tiski","/anemometry","/svarochnoe-oborudovanie","/kleevye-pistolety","/pirometry","/teplovizory","/gajkoverty","/izmeritelnye-pribory","/mashiny-shlifovalnye-polirovalnye","/steplery-mexanicheskie","/elektropily","/frezery","/obzhimnoy-instrument","/dozimetry","/otbojnye-molotki","/ampermetry","/generatory-signalov","/miksery-elektricheskie","/cable-tester","/perforatory","/dreli-perforatory","/steplery","/dlya-snyatiya-izolyacii","/pily","/shlifmashiny","/zarjadnye-ustrojstva","/pylesosy-stroitelnye","/megaommetry","/multymetry","/multimetry-1"];
+private $seoOptimizedPages = ["/dreli-shurupoverty","/tokovye-kleshchi","/analizatory-spektra","/betonosmesiteli/obem/140-l","/akkum-nozhovki","/ruchnoj-instrument","/otvertki","/kraskopulty-elektricheskie","/akkumuljatornyj-pylesos","/lobziki","/betonosmesiteli","/elektropily/tip/pila-po-metallu","/oscillografy","/specialnye","/akkumuljatory","/akkumuljatornyj-instrument","/instrumenty","/elektroinstrument","/multimetry-1/peaktech","/multymetry/peaktech","/nabory-instrumentov","/detektory","/tiski","/anemometry","/svarochnoe-oborudovanie","/kleevye-pistolety","/pirometry","/teplovizory","/gajkoverty","/izmeritelnye-pribory","/mashiny-shlifovalnye-polirovalnye","/steplery-mexanicheskie","/elektropily","/frezery","/obzhimnoy-instrument","/dozimetry","/otbojnye-molotki","/ampermetry","/generatory-signalov","/miksery-elektricheskie","/cable-tester","/perforatory","/dreli-perforatory","/steplery","/dlya-snyatiya-izolyacii","/pily","/shlifmashiny","/zarjadnye-ustrojstva","/pylesosy-stroitelnye","/megaommetry","/multymetry","/multimetry-1","/uk/dryli-shurupokruty","/uk/perforatory","/uk/lobzyky","/uk/akumulyatornyj-instrument/nozhivky","/uk/shlifmashyny","/uk/akumulyatornyj-pylosos","/uk/akumulyatory","/uk/akumulyatornyj-instrument/zaryadni-prystroyi"];
 
+private $seoRootAccusative = ['Техніка для дому та саду' => 'Техніку для дому та саду', 'Акустика' => 'Акустику', 'Оптика' => 'Оптику', 'Світлодіоди та LED-продукція' => 'Світлодіоди та LED-продукцію', 'Техника для дома и сада' => 'Технику для дома и сада', 'Светодиоды и LED-продукция' => 'Светодиоды и LED-продукцию'];
 private $seoTitleCities = [
     'Харькове',
     'Одессе',
@@ -46,11 +47,11 @@ private $seoTitleCitiesUkr = [
     'Сумах',
     'Житомирі',
     'Чернівцях',
-    'Рівно',
-    'Каменському',
+    'Рівному',
+    "Кам'янському",
     'Кропивницькому',
     'Івано-Франківську',
-    'Кременчузі',
+    'Кременчуці',
     'Тернополі',
     'Луцьку',
     'Ужгороді',
@@ -58,16 +59,16 @@ private $seoTitleCitiesUkr = [
 
 private $seoDescriptionCities = [
     'Харьков',
-    'Одесса',
+    'Одессу',
     'Днепр',
     'Запорожье',
     'Львов',
     'Кривой Рог',
     'Николаев',
-    'Винница',
+    'Винницу',
     'Херсон',
     'Чернигов',
-    'Полтава',
+    'Полтаву',
     'Черкассы',
     'Хмельницкий',
     'Сумы',
@@ -84,30 +85,30 @@ private $seoDescriptionCities = [
 ];
 
 private $seoDescriptionCitiesUkr = [
-    'Харків',
-    'Одеса',
-    'Дніпро',
+    'Харкова',
+    'Одеси',
+    'Дніпра',
     'Запоріжжя',
-    'Львів',
-    'Кривий Ріг',
-    'Миколаїв',
-    'Вінниця',
-    'Херсон',
-    'Чернігів',
-    'Полтава',
-    'Черкаси',
-    'Хмельницький',
-    'Суми',
-    'Житомир',
-    'Чернівці',
-    'Рівно',
-    'Каменське',
-    'Кропивницький',
-    'Івано-Франківськ',
-    'Кременчуг',
-    'Тернопіль',
-    'Луцьк',
-    'Ужгород',
+    'Львова',
+    'Кривого Рогу',
+    'Миколаєва',
+    'Вінниці',
+    'Херсона',
+    'Чернігова',
+    'Полтави',
+    'Черкас',
+    'Хмельницького',
+    'Сум',
+    'Житомира',
+    'Чернівців',
+    'Рівного',
+    "Кам'янського",
+    'Кропивницького',
+    'Івано-Франківська',
+    'Кременчука',
+    'Тернополя',
+    'Луцька',
+    'Ужгорода',
 ];
 
 private function seoMeta($whatReturn = 'title')
@@ -222,7 +223,7 @@ if ($this->config->get('config_language_id')==2){
                         $title .= " - радиомагазин Radio-Shop | Код товара: {$producInfo['sku']}";
 
                         $description .= " ⭐ Быстрая доставка ✓ Обмен/Возврат ✓ Переходите!";
-                        //$description .= "продажа в интернет магазине Radio-Shop | {$producInfo['sku']}";
+                        //$description .= "продажа в интернет-магазине Radio-Shop | {$producInfo['sku']}";
 }
 if ($this->config->get('config_language_id')==3){
                         if (
@@ -239,7 +240,7 @@ if ($this->config->get('config_language_id')==3){
                         $title .= " - радіомагазин Radio-Shop | Код товару: {$producInfo['sku']}";
 
                         $description .= " ⭐ Швидка доставка ✓ Обмін/Повернення ✓ Переходьте! ";
-                        //$description .= "продаж в інтернет магазині Radio-Shop | {$producInfo['sku']}";
+                        //$description .= "продаж в інтернет-магазині Radio-Shop | {$producInfo['sku']}";
 }
 					}					
                 }
@@ -871,12 +872,12 @@ if ($this->config->get('config_language_id')==3){
                      */
                     if (!empty($this->request->get['page']) and $this->config->get('config_language_id')==2) {
                         $h1 = $h1 . " - страница №{$this->request->get['page']}";
-                        $title = $h1 . " - купить электротехнику в Киеве, {$cityTitle} и по Украине, цена в интернет магазине Radio-Shop";
+                        $title = $h1 . " - купить электротехнику в Киеве, {$cityTitle} и по Украине, цена в интернет-магазине Radio-Shop";
                         $description = null;
                     }
 					if (!empty($this->request->get['page']) and $this->config->get('config_language_id')==3) {
 					    $h1 = $h1 . " - сторінка №{$this->request->get['page']}";                        
-						$title = $h1 . " - купити електротехніку в Києві, {$cityTitleUkr} і по Україні, ціна в інтернет магазині Radio-Shop";
+						$title = $h1 . " - купити електротехніку у Києві, {$cityTitleUkr} та в усій Україні, ціна в інтернет-магазині Radio-Shop";
                         $description = null;
 					}
                     $h1 = trim($h1);
@@ -893,14 +894,14 @@ if ($this->config->get('config_language_id')==3){
                      *
                      * [H1 страницы] - купить в Киеве,
                      * [2 случайных города в родительном падеже] и по Украине,
-                     * цена в интернет магазине радиоэлектроники Radio-Shop
+                     * цена в интернет-магазине радиоэлектроники Radio-Shop
                      */
                     if (
                         empty($this->request->get['page'])
                         and $categoryInfo['parent_id'] == '0'
 						and $this->config->get('config_language_id')==2
                     ) {
-                        $title = $h1 . " - купить в Киеве, {$citiesTitle} и по Украине, цена в интернет магазине радиоэлектроники Radio-Shop";
+                        $title = $h1 . " - купить в Киеве, {$citiesTitle} и по Украине, цена в интернет-магазине радиоэлектроники Radio-Shop";
                     }
 					
 					if (
@@ -908,7 +909,7 @@ if ($this->config->get('config_language_id')==3){
                         and $categoryInfo['parent_id'] == '0'
 						and $this->config->get('config_language_id')==3
                     ) {
-                        $title = $h1 . " - купити в Києві, {$citiesTitleUkr} і по Україні, ціна в інтернет магазині радіоелектроніки Radio-Shop";
+                        $title = $h1 . " - купити у Києві, {$citiesTitleUkr} та в усій Україні, ціна в інтернет-магазині радіоелектроніки Radio-Shop";
                     }
 
                     /**
@@ -924,15 +925,15 @@ if ($this->config->get('config_language_id')==3){
                      * [H1 страницы] - купить в Киеве,
                      * [2 случайных города в родительном падеже] и по Украине,
                      * выгодная цена на [название категории] (главной)
-                     * в интернет магазине радиотоваров Radio-Shop
+                     * в интернет-магазине радиотоваров Radio-Shop
                      */
                     if (
                         empty($this->request->get['page'])
                         and $categoryInfo['parent_id'] !== '0'
 						and $this->config->get('config_language_id')==2
                     ) {
-                        $rootCategory = $this->getRootCategoryName($categoryInfo['category_id']);
-						$title = $h1 . " - купить в Киеве, {$citiesTitle} и по Украине, выгодная цена на {$rootCategory} в интернет магазине радиоэлектроники Radio-Shop";
+                        $rootCategory = strtr($this->getRootCategoryName($categoryInfo['category_id']), $this->seoRootAccusative);
+						$title = $h1 . " - купить в Киеве, {$citiesTitle} и по Украине, выгодная цена на {$rootCategory} в интернет-магазине радиоэлектроники Radio-Shop";
                     }
 					
 					if (
@@ -940,8 +941,8 @@ if ($this->config->get('config_language_id')==3){
                         and $categoryInfo['parent_id'] !== '0'
 						and $this->config->get('config_language_id')==3
                     ) {
-                        $rootCategory = $this->getRootCategoryName($categoryInfo['category_id']);
-						$title = $h1 . " - купити в Києві, {$citiesTitleUkr} і по Україні, вигідна ціна на {$rootCategory} в інтернет магазині радіоелектроніки Radio-Shop";
+                        $rootCategory = strtr($this->getRootCategoryName($categoryInfo['category_id']), $this->seoRootAccusative);
+						$title = $h1 . " - купити у Києві, {$citiesTitleUkr} та в усій Україні, вигідна ціна на {$rootCategory} в інтернет-магазині радіоелектроніки Radio-Shop";
                         
                     }
 
@@ -957,21 +958,21 @@ if ($this->config->get('config_language_id')==3){
                      * [H1 страницы] по лучшей цене, 
                      * купить радиотовары в Киеве, 
                      * доставка в [2-3 случайных города] и вся Украина, 
-                     * заказать (название категории) в интернет магазине Radio-Shop
+                     * заказать (название категории) в интернет-магазине Radio-Shop
                      */
                     if (
                         empty($this->request->get['page'])
                         and $categoryInfo['parent_id'] !== '0'
 						and $this->config->get('config_language_id')==2
                     ) {
-                        $rootCategory = $this->getRootCategoryName($categoryInfo['category_id']);
-                        $description = $h1 . " по лучшей цене, купить радиотовары в Киеве, доставка в {$citiesDescription} и вся Украина, заказать {$rootCategory} в интернет магазине Radio-Shop";
+                        $rootCategory = strtr($this->getRootCategoryName($categoryInfo['category_id']), $this->seoRootAccusative);
+                        $description = $h1 . " по лучшей цене, купить радиотовары в Киеве, доставка в {$citiesDescription} и по всей Украине, заказать {$rootCategory} в интернет-магазине Radio-Shop";
                     } elseif (
                         empty($this->request->get['page'])
                         and $categoryInfo['parent_id'] == '0'
 						and $this->config->get('config_language_id')==2
                     ) {
-                        $description = $h1 . " по лучшей цене, купить радиотовары в Киеве, доставка в {$citiesDescription} и вся Украина, заказать в интернет магазине Radio-Shop";
+                        $description = $h1 . " по лучшей цене, купить радиотовары в Киеве, доставка в {$citiesDescription} и по всей Украине, заказать в интернет-магазине Radio-Shop";
                     }
 					
 					
@@ -980,14 +981,14 @@ if ($this->config->get('config_language_id')==3){
                         and $categoryInfo['parent_id'] !== '0'
 						and $this->config->get('config_language_id')==3
                     ) {
-                        $rootCategory = $this->getRootCategoryName($categoryInfo['category_id']);
-                        $description = $h1 . " за найкращою ціною, купити радіотовари в Києві, доставка в {$citiesDescriptionUkr} і вся Україна, замовити {$rootCategory} в інтернет магазині Radio-Shop";
+                        $rootCategory = strtr($this->getRootCategoryName($categoryInfo['category_id']), $this->seoRootAccusative);
+                        $description = $h1 . " за найкращою ціною, купити радіотовари у Києві, доставка до {$citiesDescriptionUkr} та по всій Україні, замовити {$rootCategory} в інтернет-магазині Radio-Shop";
                     } elseif (
                         empty($this->request->get['page'])
                         and $categoryInfo['parent_id'] == '0'
 						and $this->config->get('config_language_id')==3
                     ) {
-                        $description = $h1 . " за найкращою ціною, купити радіотовари в Києві, доставка в {$citiesDescriptionUkr} і вся Україна, замовити в інтернет магазині Radio-Shop";
+                        $description = $h1 . " за найкращою ціною, купити радіотовари у Києві, доставка до {$citiesDescriptionUkr} та по всій Україні, замовити в інтернет-магазині Radio-Shop";
                     }
 
                     /**
@@ -1055,12 +1056,12 @@ if ($this->config->get('config_language_id')==3){
         ) {
 		
 			if ($this->config->get('config_language_id')==2){
-            $title = $defaultTitle . ' - интернет магазин электротехнических товаров Radio-Shop';
+            $title = $defaultTitle . ' - интернет-магазин электротехнических товаров Radio-Shop';
             $description = null;
 			}	
 		
 			if ($this->config->get('config_language_id')==3){
-            $title = $defaultTitle . ' - інтернет магазин електротехнічних товарів Radio-Shop';
+            $title = $defaultTitle . ' - інтернет-магазин електротехнічних товарів Radio-Shop';
             $description = null;
 			}			
         }
@@ -1068,23 +1069,23 @@ if ($this->config->get('config_language_id')==3){
 		/* Title для страниц Блога и пагинации */
 			elseif ($route == 'octemplates/blog/oct_bloglatest' and empty($this->request->get['page'])){
 				if ($this->config->get('config_language_id')==2){
-				$title = $defaultTitle . ' - интернет магазин электротехнических товаров Radio-Shop';
-				$description = $defaultTitle . ' - интернет магазин электротехнических товаров Radio-Shop';
+				$title = $defaultTitle . ' - интернет-магазин электротехнических товаров Radio-Shop';
+				$description = $defaultTitle . ' - интернет-магазин электротехнических товаров Radio-Shop';
 				}
 				if ($this->config->get('config_language_id')==3){
-				$title = $defaultTitle . ' - інтернет магазин електротехнічних товарів Radio-Shop';
-				$description = $defaultTitle . ' - інтернет магазин електротехнічних товарів Radio-Shop';
+				$title = $defaultTitle . ' - інтернет-магазин електротехнічних товарів Radio-Shop';
+				$description = $defaultTitle . ' - інтернет-магазин електротехнічних товарів Radio-Shop';
 				}
 			}	
 			
 			elseif ($route == 'octemplates/blog/oct_bloglatest' and !empty($this->request->get['page'])){
 				if ($this->config->get('config_language_id')==2){
-				$title = $defaultTitle . ' - страница № ' . $this->request->get['page'] . ' - интернет магазин электротехнических товаров Radio-Shop';
-				$description = $defaultTitle . ' - страница № ' . $this->request->get['page'] . ' - интернет магазин электротехнических товаров Radio-Shop';
+				$title = $defaultTitle . ' - страница № ' . $this->request->get['page'] . ' - интернет-магазин электротехнических товаров Radio-Shop';
+				$description = $defaultTitle . ' - страница № ' . $this->request->get['page'] . ' - интернет-магазин электротехнических товаров Radio-Shop';
 				}
 				if ($this->config->get('config_language_id')==3){
-				$title = $defaultTitle . ' - сторінка № ' . $this->request->get['page'] . ' - інтернет магазин електротехнічних товарів Radio-Shop';
-				$description = $defaultTitle . ' - сторінка № ' . $this->request->get['page'] . ' - інтернет магазин електротехнічних товарів Radio-Shop';
+				$title = $defaultTitle . ' - сторінка № ' . $this->request->get['page'] . ' - інтернет-магазин електротехнічних товарів Radio-Shop';
+				$description = $defaultTitle . ' - сторінка № ' . $this->request->get['page'] . ' - інтернет-магазин електротехнічних товарів Radio-Shop';
 				}
 			}	
 											
@@ -1094,22 +1095,22 @@ if ($this->config->get('config_language_id')==3){
 		/* Title для страниц Акции и пагинации */
 			elseif ($route == 'product/special' and empty($this->request->get['page'])){
 				if ($this->config->get('config_language_id')==2){
-				$title = $defaultTitle . ' - интернет магазин электротехнических товаров Radio-Shop';
+				$title = $defaultTitle . ' - интернет-магазин электротехнических товаров Radio-Shop';
 				//$description = null;
 				}
 				if ($this->config->get('config_language_id')==3){
-				$title = $defaultTitle . ' - інтернет магазин електротехнічних товарів Radio-Shop';
+				$title = $defaultTitle . ' - інтернет-магазин електротехнічних товарів Radio-Shop';
 				//$description = null;
 				}
 			}	
 			
 			elseif ($route == 'product/special' and !empty($this->request->get['page'])){
 				if ($this->config->get('config_language_id')==2){
-				$title = $defaultTitle . ' - страница № ' . $this->request->get['page'] . ' - интернет магазин электротехнических товаров Radio-Shop';
+				$title = $defaultTitle . ' - страница № ' . $this->request->get['page'] . ' - интернет-магазин электротехнических товаров Radio-Shop';
 				//$description = null;
 				}
 				if ($this->config->get('config_language_id')==3){
-				$title = $defaultTitle . ' - сторінка № ' . $this->request->get['page'] . ' - інтернет магазин електротехнічних товарів Radio-Shop';
+				$title = $defaultTitle . ' - сторінка № ' . $this->request->get['page'] . ' - інтернет-магазин електротехнічних товарів Radio-Shop';
 				//$description = null;
 				}
 			}	
@@ -1119,11 +1120,11 @@ if ($this->config->get('config_language_id')==3){
 		/* Title для страницы Оформления заказа */
 			elseif ($route == 'checkout/simplecheckout'){
 				if ($this->config->get('config_language_id')==2){
-				$title = $defaultTitle . ' - интернет магазин электротехнических товаров Radio-Shop';
+				$title = $defaultTitle . ' - интернет-магазин электротехнических товаров Radio-Shop';
 				//$description = null;
 				}
 				if ($this->config->get('config_language_id')==3){
-				$title = $defaultTitle . ' - інтернет магазин електротехнічних товарів Radio-Shop';
+				$title = $defaultTitle . ' - інтернет-магазин електротехнічних товарів Radio-Shop';
 				//$description = null;
 				}
 			}	
@@ -1134,11 +1135,11 @@ if ($this->config->get('config_language_id')==3){
 		/* Title для страницы Карты сайта */
 			elseif ($route == 'information/sitemap'){
 				if ($this->config->get('config_language_id')==2){
-				$title = $defaultTitle . ' - интернет магазин электротехнических товаров Radio-Shop';
+				$title = $defaultTitle . ' - интернет-магазин электротехнических товаров Radio-Shop';
 				//$description = null;
 				}
 				if ($this->config->get('config_language_id')==3){
-				$title = $defaultTitle . ' - інтернет магазин електротехнічних товарів Radio-Shop';
+				$title = $defaultTitle . ' - інтернет-магазин електротехнічних товарів Radio-Shop';
 				//$description = null;
 				}
 			}	
@@ -1149,11 +1150,11 @@ if ($this->config->get('config_language_id')==3){
 				/* Title для страниц Производителей */
 			elseif ($route == 'product/manufacturer/info'){
 				if ($this->config->get('config_language_id')==2){
-				$title = $defaultTitle . ' - интернет магазин электротехнических товаров Radio-Shop';
+				$title = $defaultTitle . ' - интернет-магазин электротехнических товаров Radio-Shop';
 				//$description = null;
 				}
 				if ($this->config->get('config_language_id')==3){
-				$title = $defaultTitle . ' - інтернет магазин електротехнічних товарів Radio-Shop';
+				$title = $defaultTitle . ' - інтернет-магазин електротехнічних товарів Radio-Shop';
 				//$description = null;
 				}
 			}	
@@ -1170,12 +1171,12 @@ if ($this->config->get('config_language_id')==3){
         ) {
 		
 			if ($this->config->get('config_language_id')==2){		
-            $title = $defaultTitle . ' - интернет магазин электротехнических товаров Radio-Shop';
+            $title = $defaultTitle . ' - интернет-магазин электротехнических товаров Radio-Shop';
             $description = $defaultDescription;
 			}
 
 			if ($this->config->get('config_language_id')==3){		
-            $title = $defaultTitle . ' - інтернет магазин електротехнічних товарів Radio-Shop';
+            $title = $defaultTitle . ' - інтернет-магазин електротехнічних товарів Radio-Shop';
             $description = $defaultDescription;
 			}			
         }
@@ -1184,7 +1185,7 @@ if ($this->config->get('config_language_id')==3){
          * 404 error/not_found
          */
         elseif ($route == 'error/not_found') {
-            $title = $defaultTitle . ' - интернет магазин электротехники Radio-Shop';
+            $title = $defaultTitle . ' - интернет-магазин электротехники Radio-Shop';
             $description = null;
         }
     }
@@ -1196,7 +1197,7 @@ if ($this->config->get('config_language_id')==3){
      */
     if (in_array($_SERVER['REQUEST_URI'], $this->seoOptimizedPages) || $is_default_meta) {
         $title = $defaultTitle;
-        $description = $defaultDescription;
+        $description = $this->config->get('config_language_id') == 3 && isset($categoryInfo['name']) && mb_strtolower(trim($defaultDescription)) === mb_strtolower(trim($categoryInfo['name'])) ? $description : $defaultDescription; // UK: a bare category name is not a description
     }
 	
 	/* Для страниц у которых уже есть оптимизация в админ-панели и пагинация, не использовать формулы, но добавляем страница № */

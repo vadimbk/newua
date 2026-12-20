@@ -1,7 +1,7 @@
 <?php
 // Heading
 $_['heading_title']     = 'Поиск';
-$_['heading_title_second']     = 'Поиск - интернет магазин электротехнических товаров Radio-Shop';
+$_['heading_title_second']     = 'Поиск - интернет-магазин электротехнических товаров Radio-Shop';
 $_['heading_tag']		= 'По тегу - ';
 
 // Text
