@@ -46,7 +46,7 @@ $_['text_mail_good']	= 'Хорошо:';
 $_['text_mail_bad']	= 'Плохо:';
 $_['text_request_mail_subject'] = '%s - Оставьте свой отзыв о магазине.';
 $_['text_request_mail_text'] = '
-    <h4>[customer_name]! Благодарим Вас за покупку в нашем интернет магазине [store_name_link].</h4>
+    <h4>[customer_name]! Благодарим Вас за покупку в нашем интернет-магазине [store_name_link].</h4>
     <p>Вы можете оставить отзыв и оценить нашу работу здесь [ratings_link].</p>
     <p>С Уважением к Вам, [store_name_link].</p>';
 
