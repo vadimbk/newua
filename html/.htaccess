@@ -507,15 +507,20 @@ RewriteRule ^index\.php$ / [R=301,L]
 RedirectMatch 301 ^/sitemap\.xml/?$ /sitemap_index.xml
 RedirectMatch 301 ^/kompyuternye-aksessuary/?$ /
 RedirectMatch 301 ^/uk/resyver-t2-goldstar-metallycheskyj-korpus/?$ /uk/resyver-t2-goldstar-gs8855hd-metalevyj-korpus
+RedirectMatch 301 ^/uk/dzherelo-bezperebijnogo-zhyvlennya-kemot-prosinus-2600-24-lfp4-24-v-230-v-2600-va-1800-vt-1/?$ /uk/dzherelo-bezperebijnogo-zhyvlennya-kemot-prosinus-2000-24-lfp4-24-v-230-v-2000-va-1400-vt
+RedirectMatch 301 ^/pasta-bga-legkoplavkaya-mechanic-bs458-b80-60-gr-sn-42-bi-58/?$ /pasta-bga-legkoplavkaya-mechanic-bs458-b30-20-gr-sn-42-bi-58
 RedirectMatch 301 ^/generator-elektricheskogo-toka-benzinovyj-yato-w-2-kvt-u-230-v-rasxod-0-6-l-ch-bak-3-6-l/?$ /generator-elektricheskogo-toka-benzinovyj-yato-yt-85451-2-kvt-230-v
 RedirectMatch 301 ^/uk/generator-elektrychnogo-strumu-benzynovyj-yato-yt-85451-w-2-kvt-u-230-v-vytrata-0-6-l-god-bak-3-6-l/?$ /uk/generator-elektrychnogo-strumu-benzynovyj-yato-yt-85451-2-kvt-230-v
 RedirectMatch 301 ^/uk/generator-benzinovij-gazovij-28-3-kvt-220-v-15-l-ruchnij-start-m[^/]{1,2}dna-obmotka-storm-intertool-dt-1136/?$ /uk/generator-benzinovij-gazovij-28-3-kvt-220-v-15-l-ruchnij-start-midna-obmotka-storm-intertool-dt-1133
+RedirectMatch 301 ^/uk/generator-benzinovij-8-85-kvt-380-220-v-25-l-elektro-ruchnij-start-m[^/]{1,2}dna-obmotka-storm-intertool-dt-1189/?$ /uk/generator-benzinovij-8-8-5-kvt-380-220-v-25-l-elektro-ruchnij-start-midna-obmotka-storm-intertool-dt-1186
+RedirectMatch 301 ^/uk/generator-benzinovij-[^/]{1,2}nvertornij-3-33-kvt-220-v-11-l-ruchnij-start-m[^/]{1,2}dna-obmotka-storm-intertool-dt-1336/?$ /uk/generator-benzinovij-invertornij-3-3-3-kvt-220-v-11-l-ruchnij-start-midna-obmotka-storm-intertool-dt-1333
 # YiHUA 947-III and Mechanic MCN-8 product cards 2026-12-19: slugs corrected (947-ii -> 947-iii, v-dnovnik -> vosstanovitel)
 RedirectMatch 301 ^/payalnik-yihua-947-ii-s-podstavkoj-zhalom-900m-vyklyuchatelem-reg-t-220-480-gr-c-indikatorom-raboty-60w-220v/?$ /payalnik-yihua-947-iii-s-podstavkoj-zhalom-900m-vyklyuchatelem-reg-t-220-480-gr-c-indikatorom-raboty-60w-220v
 RedirectMatch 301 ^/uk/payalnyk-yihua-947-ii-z-pidstavkoyu-zhalom-900m-vymykachem-reg-t-220-480-gr-c-indykatorom-roboty-60w-220v/?$ /uk/payalnyk-yihua-947-iii-z-pidstavkoyu-zhalom-900m-vymykachem-reg-t-220-480-gr-c-indykatorom-roboty-60w-220v
 RedirectMatch 301 ^/aktivator-v-dnovnik-payalnih-zhal-mechanic-mcn-8/?$ /aktivator-vosstanovitel-payalnyh-zhal-mechanic-mcn-8
 # HOEGERT HT2C340 product card 2026-12-19: slug corrected (was "ot-1000-s")
 RedirectMatch 301 ^/nabor-zhal-dlya-besprovodnogo-payalnika-hoegert-ot-1000-s-ht2c340/?$ /nabor-zhal-dlya-besprovodnogo-payalnika-hoegert-ht2c315-3-sht-ht2c340
+RedirectMatch 301 ^/komplekt-bespilotnoj-pily-s-batareyami-2x4-a-ch-i-zaryadnym-ustrojstvom-duo-hoegert-ht2e290-0cs218vpromo2xa40/?$ /komplekt-besshchetochnoj-cepnoj-pily-s-batareyami-2x4-a-ch-i-zaryadnym-ustrojstvom-duo-hoegert-ht2e290-0cs218vpromo2xa40
 RedirectMatch 301 ^/uk/nabir-zhal-dlya-bezdrotovogo-payalnyka-hoegert-vid-1000-s-ht2c340/?$ /uk/nabir-zhal-dlya-bezdrotovogo-payalnyka-hoegert-ht2c315-3-sht-ht2c340
 # blog 275 slug corrected (2026-12-19)
 RedirectMatch 301 ^/uk/yak-vibrati-akumulyator-dlya-invertora-z-12-na-220-volt/?$ /uk/yak-vybraty-akumuliator-dlia-invertora-z-12-na-220-volt
