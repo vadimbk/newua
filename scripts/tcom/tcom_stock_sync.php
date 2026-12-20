@@ -17,7 +17,8 @@
  * Options of plan/apply: --low (only codes the supplier shows with 0-2 bars, for the runs between the daily ones),
  *   --max-zero=<n> (default 100: abort if more cards would go to 0;
  *   the first run on a site needs more, see plan),
- *   --max-age-hours=<n> (default 12, age of stock.tsv).
+ *   --max-age-hours=<n> (default 12, age of stock.tsv),
+ *   --hold=<file> (product_ids, one per line: never set to 0, a positive supplier stock is still written).
  */
 require __DIR__ . '/../lib/import_common.php';
 
@@ -64,9 +65,9 @@ function read_stock($base, $max_age) {
     return $s;
 }
 
-function make_plan($m, $stock, $low) {
+function make_plan($m, $stock, $low, $hold = array()) {
     $cards = emt_cards($m);
-    $n = array('composite' => 0, 'link' => 0, 'unknown' => 0, 'same' => 0, 'not_low' => 0);
+    $n = array('composite' => 0, 'link' => 0, 'unknown' => 0, 'same' => 0, 'not_low' => 0, 'hold' => 0);
     $todo = array(); $report = array();
     foreach ($cards as $id => $c) {
         $old = (int)$c['quantity']; $s = null; $new = null;
@@ -77,6 +78,7 @@ function make_plan($m, $stock, $low) {
             $s = $stock[$c['code']]; $new = $s['qty'];
             if ($low && (int)$s['bars'] > 2) $why = 'not_low';
             elseif ($old === $new) $why = 'same';
+            elseif ($new === 0 && isset($hold[$id])) $why = 'hold';
             else $why = 'write';
         }
         if ($why === 'write') $todo[$id] = array('upc' => $c['upc'], 'old' => $old, 'new' => $new);
@@ -134,7 +136,13 @@ if ($cmd === 'codes') {
     $base = rtrim(need($o, 'base'), '/');
     $m = db_connect(need($o, 'config'), $cmd === 'plan');
     $stock = read_stock($base, isset($o['max-age-hours']) ? (float)$o['max-age-hours'] : 12);
-    list($todo, $zero, $report) = make_plan($m, $stock, isset($o['low']));
+    $hold = array();
+    if (isset($o['hold'])) {
+        $l = is_file((string)$o['hold']) ? file($o['hold'], FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) : array();
+        if (!$l || preg_grep('/^\d+$/', $l, PREG_GREP_INVERT)) fail('--hold: file missing, empty or not a list of ids');
+        $hold = array_flip(array_map('intval', $l));
+    }
+    list($todo, $zero, $report) = make_plan($m, $stock, isset($o['low']), $hold);
     $run = "$base/runs/stock_{$cmd}_{$m->db_name}_" . date('Ymd_His') . '_' . getmypid();
     if (!mkdir($run, 0775, true)) fail("cannot create $run");
     save_report("$run/report.tsv", $report);
