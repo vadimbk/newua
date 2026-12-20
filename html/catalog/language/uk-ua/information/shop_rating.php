@@ -47,6 +47,6 @@ $_['text_mail_bad']	= 'Пагано:';
 $_['text_request_mail_subject'] = '%s - Залиште свій відгук про магазин.';
 $_['text_request_mail_text'] = '
     <h4>[customer_name]! Дякуємо Вам за покупку в нашому інтернет-магазині [store_name_link].</h4>
-    <p>Ви можете Залишити відгук і оцінити нашу роботу тут [ratings_link].</p>
-    <p>З Повагою до Вас, [store_name_link].</p>';
+    <p>Ви можете залишити відгук і оцінити нашу роботу тут: [ratings_link].</p>
+    <p>З повагою, [store_name_link].</p>';
 

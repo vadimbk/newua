@@ -454,6 +454,12 @@ RedirectMatch 301 ^/uk/chto-takoe-invertor-toka-12-220-v/?$ /uk/shcho-take-inver
 RedirectMatch 301 ^/uk/sravnitelnyj-obzor-payalnyh-stantsij-lukey-852d-i-lukey-852d-fan/?$ /uk/porivnyalnyy-oglyad-payalnyh-stanciy-lukey-852d-i-lukey-852d-fan
 RedirectMatch 301 ^/uk/remont-naushnikov-podklyuchaem-razem-jack-3-5/?$ /uk/remont-navushnykiv-pidklyuchayemo-rozyem-jack-3-5
 RedirectMatch 301 ^/uk/chto-takoe-voltmetr-blog/?$ /uk/shcho-take-voltmetr
+RedirectMatch 301 ^/chto-takoe-voltmetr/?$ /chto-takoe-voltmetr-blog
+RedirectMatch 301 ^/invertor/?$ /chto-takoe-invertor-toka-12-220-v
+RedirectMatch 301 ^/lykey852dplus-vs-lykey852dplusfan/?$ /sravnitelnyj-obzor-payalnyh-stantsij-lukey-852d-i-lukey-852d-fan
+RedirectMatch 301 ^/remont-nayshnikov/?$ /remont-naushnikov-podklyuchaem-razem-jack-3-5
+RedirectMatch 301 ^/novi4ky-dla-paiki/?$ /chto-nuzhno-dlya-pajki-novichku
+RedirectMatch 301 ^/kolonki-svoimi-rykami/?$ /samodelnye-kolonki-dlya-doma-s-ispolzovaniem-avtomobilnyh-dinamikov
 RedirectMatch 301 ^/uk/displej-tsifrovogo-multimetra/?$ /uk/dyspley-cyfrovogo-multymetra
 RedirectMatch 301 ^/uk/izmerenie-toka-beskontaktnymi-metodami/?$ /uk/vymiryuvannya-strumu-bezkontaktnymy-metodamy
 RedirectMatch 301 ^/uk/sravnitelnyj-obzor-multimetrov-ut-105-106-i-107/?$ /uk/porivnyalnyy-oglyad-multymetriv-ut-105-106-i-107

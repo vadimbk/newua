@@ -39,7 +39,8 @@ POLL = 3               # seconds between completion checks
 STABLE_POLLS = 2       # answer must stay unchanged this many polls after "done"
 # Owner 2026-12-18: the only Google accounts allowed in AI Studio, in rotation order. A run starts on the
 # account already selected in the tab and switches to the next one only after "reached your rate limit".
-AISTUDIO_ACCOUNTS = ["vadim@dau.org.ua", "vadim@donetsk.biz", "vadim@donetsk.info", "private@webflyer.us"]
+AISTUDIO_ACCOUNTS = ["vadim@dau.org.ua", "vadim@donetsk.biz", "vadim@donetsk.info", "private@webflyer.us",
+                     "webflyer@webflyer.us", "info@bot-killer.com"]     # last two added by the owner 2026-12-20
 CALL_TIMEOUT = 120     # seconds for one CDP call (the reply to one command)
 TRACE = os.environ.get("BP_TRACE")      # file path: log every completion poll of run_site (debugging)
 
