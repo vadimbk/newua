@@ -44,6 +44,7 @@
  *              Small guarded fixes on existing cards (see the functions below).
  */
 require_once __DIR__ . '/lib/import_common.php';
+require_once __DIR__ . '/lib/supplier_ads.php';
 require_once __DIR__ . '/lib/attr_common.php';
 require_once __DIR__ . '/lib/attr_units.php';
 
@@ -220,6 +221,7 @@ function fetch_desc_image($url, $root, &$files, &$warn, &$cache) {
 function clean_description($html, $root, &$files, &$warn, &$cache, &$stat) {
     $html = html_entity_decode($html, ENT_QUOTES, 'UTF-8');
     $html = preg_replace('#<style\b[^>]*>.*?</style>#is', '', $html);
+    $html = strip_supplier_ads($html, 'INT'); // supplier advertising, rules in supplier_ads.tsv
     $html = preg_replace_callback('#(<img\b[^>]*?\bsrc=")([^"]+)(")#i', function ($m) use ($root, &$files, &$warn, &$cache, &$stat) {
         $rel = fetch_desc_image($m[2], $root, $files, $warn, $cache);
         if ($rel === null) { $stat['external_img']++; return $m[0]; }

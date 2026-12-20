@@ -34,6 +34,7 @@
  *              Deletes exactly what apply inserted.
  */
 require_once __DIR__ . '/lib/import_common.php';
+require_once __DIR__ . '/lib/supplier_ads.php';
 
 error_reporting(E_ALL);
 ini_set('memory_limit', '3072M');
@@ -250,6 +251,7 @@ function fetch_image($url, $dir, $root, &$files, &$warn, &$cache) {
 function clean_description($html, $root, &$files, &$warn, &$cache, &$stat) {
     $html = html_entity_decode($html, ENT_QUOTES, 'UTF-8');
     $html = preg_replace('#<style\b[^>]*>.*?</style>#is', '', $html);
+    $html = strip_supplier_ads($html, 'GI'); // supplier advertising, rules in supplier_ads.tsv
     $html = preg_replace('#\s+data-(?:start|end)="[^"]*"#i', '', $html);
     // Prom editor leftovers: empty hidden spans carrying a background image, inside otherwise empty positioned divs
     $html = preg_replace('#<span\b[^>]*display\s*:\s*none[^>]*>\s*</span>#i', '', $html);
