@@ -18,7 +18,7 @@ $_['oct_call_phone']						= 'Замовити дзвінок';
 $_['oct_text_checkout']						= 'Зробити замовлення';
 $_['oct_menu']								= 'Меню';
 $_['text_oct_terms']						= 'Я прочитав <a href="%s" target="_blank">%s</a> і згоден з вимогами';
-$_['error_oct_terms']						= 'Ви повинні прочитати і погодитися з %s!';
+$_['error_oct_terms']						= 'Ви маєте прочитати і погодитися з %s!';
 $_['entry_oct_all_categories']				= 'Всі категорії';
 $_['text_oct_all_categories']				= 'Всі категорії товарів';
 $_['text_blog_home']			        = 'Блог';

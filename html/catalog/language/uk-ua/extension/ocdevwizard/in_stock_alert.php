@@ -28,7 +28,7 @@ $_['button_delete']                    = 'Видалити';
 $_['text_are_you_sure']                = 'Ви впевнені?';
 
 // Error
-$_['error_require_information']        = 'Увага! Ви повинні погодитися з %s!';
+$_['error_require_information']        = 'Увага! Ви маєте погодитися з %s!';
 $_['error_recaptcha']                  = 'Увага! Captcha не дійсна!';
 $_['error_banned_record_by_email']     = 'Увага! Ваш Email або IP-адреса заблоковані в системі для відправки повідомлень з метою безпеки!';
 $_['error_banned_record_by_telephone'] = 'Увага! Ваш номер телефону або IP-адреса заблоковані в системі для відправки повідомлень з метою безпеки!';

@@ -49,5 +49,5 @@ $_['column_processed']   			      = 'Опрацьовано';
 
 // Error
 $_['error_permission']                    = 'У вас немає прав для редагування модуля!';
-$_['error_notify_email']                  = 'Поле Пошта не повинно бути порожнім!';
+$_['error_notify_email']                  = 'Поле Пошта не має бути порожнім!';
 $_['error_add_processed']				  = 'Дію виконано!';

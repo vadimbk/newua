@@ -82,7 +82,7 @@ EOF;
 
 /* Add 25/08/2022 */
 $_['entry_seolang_langswitch_replace'] = 'Замінити стандартний перемикач мов';
-$_['entry_seolang_autoredirect'] = 'Перенаправлення на головну мову<br><b>автоматично</b><br><span class="vhelp">(повинне бути вимкнуте налаштування<br>"Замінити стандартний перемикач мов")</span>';
+$_['entry_seolang_autoredirect'] = 'Перенаправлення на головну мову<br><b>автоматично</b><br><span class="vhelp">(має бути вимкнуте налаштування<br>"Замінити стандартний перемикач мов")</span>';
 $_['entry_seolang_bots_status'] = 'Статус пошукових роботів на яких не діє перенаправлення<br><span class="vhelp">(перелік пошукових роботів, в глобальних налаштуваннях віджету)</span>';
 $_['entry_seolang_redirect'] = 'Перенаправлення на головну мову при закритті popup вікна<br><span class="vhelp">(якщо вибраний шаблон langpopup)</span>';
 $_['entry_seolang_autoredirect_langs_ex'] = 'Мови на яких не діє перенаправлення чи popup вікно';

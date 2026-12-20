@@ -27,7 +27,7 @@ $_['entry_bank_account_name']   = 'Account Name';
 $_['entry_bank_account_number'] = 'Account Number';
 
 // Error
-$_['error_agree']               = 'Попередження: Ви повинні погодитись на %s!';
+$_['error_agree']               = 'Попередження: Ви маєте погодитись на %s!';
 $_['error_cheque']              = 'Потрібно перевірити імя одержувача платежу!';
 $_['error_paypal']              = 'PayPal Email Address не видається дійсним!';
 $_['error_bank_account_name']   = 'Потрібна назва облікового запису!';
