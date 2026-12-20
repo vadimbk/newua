@@ -324,6 +324,7 @@ function cmd_apply($o) {
         $linked = mc_linked_codes($m);
         foreach ($P['products'] as $p) {
             if (isset($linked[$p['code']])) throw new RuntimeException("{$p['code']} is already linked on this site");
+            if (rows($m, 'SELECT 1 FROM oc_product WHERE upc=' . e($m, $p['upc']))) throw new RuntimeException("upc {$p['upc']} already exists on this site");
             if (rows($m, 'SELECT 1 FROM oc_product WHERE sku=' . e($m, $p['sku']))) throw new RuntimeException("sku {$p['sku']} taken");
             foreach (array_unique(array($p['keyword_uk'], $p['keyword_ru'])) as $k)
                 if (rows($m, 'SELECT seo_url_id FROM oc_seo_url WHERE keyword=' . e($m, $k))) throw new RuntimeException("seo keyword taken: $k");
