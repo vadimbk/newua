@@ -8157,3 +8157,21 @@ display: inline-block;
 .category-sticker .text.oval {
     border-radius: 20px;
 }
+
+/* eSputnik recommendation widget: square photo box, whole photo fitted inside.
+   Feed photos come in any aspect ratio; without this a tall photo stretches its card. */
+.es-productsContainer .es-productsContainer--img {
+    height: auto !important;
+}
+.es-productsContainer .es-productsContainer--photoLINK {
+    display: block !important;
+}
+.es-productsContainer img.es-productsContainer--photoImg,
+.es-recom-container .us-module-img img {
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    max-height: none !important;
+    aspect-ratio: 1 / 1 !important;
+    object-fit: contain !important;
+}
