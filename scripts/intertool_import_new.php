@@ -45,6 +45,7 @@
  */
 require_once __DIR__ . '/lib/import_common.php';
 require_once __DIR__ . '/lib/supplier_ads.php';
+require_once __DIR__ . '/lib/name_quotes.php';
 require_once __DIR__ . '/lib/attr_common.php';
 require_once __DIR__ . '/lib/attr_units.php';
 
@@ -117,7 +118,7 @@ function make_tags($name, $category) {
 }
 function cut($s, $n) { return mb_substr($s, 0, $n); }
 function full_name($feed_name, $sku, $brand) {
-    $name = trim(preg_replace('/\s+/u', ' ', $feed_name));
+    $name = fix_name_quotes(trim(preg_replace('/\s+/u', ' ', $feed_name)));  // inch signs and quotes, lib/name_quotes.php
     return $brand === 'NONAME (INTERTOOL)' ? "$name $sku" : "$name INTERTOOL $sku";
 }
 function meta_title($name, $sku, $lang) {

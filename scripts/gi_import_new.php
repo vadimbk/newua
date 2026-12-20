@@ -35,6 +35,7 @@
  */
 require_once __DIR__ . '/lib/import_common.php';
 require_once __DIR__ . '/lib/supplier_ads.php';
+require_once __DIR__ . '/lib/name_quotes.php';
 
 error_reporting(E_ALL);
 ini_set('memory_limit', '3072M');
@@ -426,8 +427,9 @@ function cmd_build($o) {
             if (empty($cn[$cat][LANG_UK]) || !$cn[$cat][LANG_UK]['status']) fail("$code: category $cat missing or disabled on $env");
 
         // names
-        $name_ru = cut($f['name_ru'], 255);
-        $name_uk = cut($f['name_uk'] !== '' ? $f['name_uk'] : $f['name_ru'], 255);
+        // inch signs and quotes, lib/name_quotes.php
+        $name_ru = cut(fix_name_quotes($f['name_ru']), 255);
+        $name_uk = cut(fix_name_quotes($f['name_uk'] !== '' ? $f['name_uk'] : $f['name_ru']), 255);
         if ($f['name_uk'] === '') $flags[] = 'name uk: EMPTY in feed, ru used';
         foreach (array('ru' => $name_ru, 'uk' => $name_uk) as $l => $nm)
             if (preg_match('/\p{Cyrillic}[A-Za-z]|[A-Za-z]\p{Cyrillic}/u', $nm)) $flags[] = "name $l: mixed Latin/Cyrillic letters";
