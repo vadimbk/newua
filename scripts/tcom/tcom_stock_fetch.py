@@ -10,7 +10,8 @@ Technocom (Tcom, our upc EMT-<code>) stock from the two supplier sites. Writes f
                    emptied at the end. If the exact number cannot be read, a 1-bar code gets 1.
 
 Result <base>/stock/stock.tsv: code, bars, pack, qty, source (bars | cart | fallback | none) and stock_meta.json.
-The files are replaced only when every sanity check passed.
+The files are replaced only when every category page was read and the stock bars are readable. There are no numeric
+limits (Vadym 2026-12-20: no limits without grounds). A code missing from the site is left out, its card is not touched.
 
 Run: python3 -I scripts/tcom/tcom_stock_fetch.py --base=save/tcom [--codes=<file>] [--no-cart]
   --codes   file with one code per line: only these 1-bar codes are asked from the cart (see tcom_stock_sync.php codes)
@@ -28,10 +29,8 @@ from urllib.parse import urlencode
 CABLES = 'https://cables.kiev.ua/'
 TG = 'https://tcom-group.com/'
 UA = 'Mozilla/5.0'
-MIN_CODES, MIN_IN_STOCK, MIN_CATEGORIES = 6000, 1500, 24   # 7038 / 2502 / 28 on 2026-12-20
 BAR_PACKS = {2: 10, 3: 100, 4: 500, 5: 1000}
 CART_SIZE = 200
-ID_CACHE_HOURS = 20
 KOD = '\u041a\u043e\u0434'                                       # "Kod" label
 PACK = '\u0412 \u0443\u043f\u0430\u043a\u043e\u0432\u043a\u0435'  # "V upakovke" label
 SKIP_TG = r'about|delivery|brands|compare|cooperation|kontakt|blog|news|special|login|account|cart|checkout|wishlist|register|sitemap|^ua$'
@@ -82,8 +81,8 @@ def fetch_bars():
     if not menu:
         raise RuntimeError('cables.kiev.ua: menu not found')
     tops = sorted(set(re.findall(r'href="(https://cables\.kiev\.ua/[^"/?]+)"', menu.group(0))))
-    if len(tops) < MIN_CATEGORIES:
-        raise RuntimeError('cables.kiev.ua: only %d top categories' % len(tops))
+    if not tops:
+        raise RuntimeError('cables.kiev.ua: no categories in the menu')
     out, clash = {}, set()
     for url in tops:
         rows = list(parse_listing(curl(url + '?limit=3000')))
@@ -99,26 +98,9 @@ def fetch_bars():
         log('code used for different goods, skipped: ' + ', '.join(sorted(clash)))
     in_stock = sum(1 for b, _ in out.values() if b)
     log('cables.kiev.ua: %d categories, %d codes, %d in stock' % (len(tops), len(out), in_stock))
-    if len(out) < MIN_CODES or in_stock < MIN_IN_STOCK:
-        raise RuntimeError('too few codes, the site layout or the session changed')
+    if not in_stock:
+        raise RuntimeError('nothing at all is in stock: the stock bars cannot be read')
     return out
-
-
-def tg_ids(base, codes):
-    """Product ids from the cache when it is under ID_CACHE_HOURS old and has every code, otherwise from the site."""
-    path = os.path.join(base, 'stock', 'tg_ids.json')
-    try:
-        if time.time() - os.path.getmtime(path) < ID_CACHE_HOURS * 3600:
-            with open(path, encoding='utf-8') as f:
-                ids = json.load(f)
-            # a few codes exist on cables.kiev.ua only, they must not force a download every time
-            if sum(1 for c in codes if c not in ids) <= 5:
-                return ids
-    except (OSError, ValueError):
-        pass
-    ids = fetch_tg_ids()
-    write_atomic(path, json.dumps(ids, ensure_ascii=False))
-    return ids
 
 
 def fetch_tg_ids():
@@ -137,8 +119,8 @@ def fetch_tg_ids():
                 ids[html.unescape(c.group(1)).strip().upper()] = i.group(1)
         time.sleep(1)
     log('tcom-group.com: %d categories, %d codes in stock' % (len(tops), len(ids)))
-    if len(ids) < MIN_IN_STOCK:
-        raise RuntimeError('tcom-group.com: too few codes')
+    if not ids:
+        raise RuntimeError('tcom-group.com: no goods in stock found')
     return ids
 
 
@@ -230,7 +212,7 @@ def main():
     exact, errors = {}, []
     if one and 'no-cart' not in args:
         try:
-            ids = tg_ids(base, one)
+            ids = fetch_tg_ids()
             ask = [c for c in one if c in ids]
             log('1-bar codes: %d, found on tcom-group.com: %d' % (len(one), len(ask)))
             for n in range(0, len(ask), CART_SIZE):

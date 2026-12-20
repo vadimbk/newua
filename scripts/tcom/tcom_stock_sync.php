@@ -15,15 +15,11 @@
  *   apply    --config=<cfg> --base=save/tcom                  plan + write, journal.json in the run dir
  *   rollback --config=<cfg> --journal=<journal.json>          restores quantity where nobody changed it since
  * Options of plan/apply: --low (only codes the supplier shows with 0-2 bars, for the runs between the daily ones),
- *   --max-zero=<n> (default 100: abort if more cards would go to 0;
- *   the first run on a site needs more, see plan),
- *   --max-age-hours=<n> (default 12, age of stock.tsv),
+ *   --max-zero=<n> and --max-age-hours=<n>: optional stops, off unless given (no limits without grounds, Vadym 2026-12-20),
  *   --hold=<file> (product_ids, one per line: never set to 0, a positive supplier stock is still written).
  */
 require __DIR__ . '/../lib/import_common.php';
 
-const MIN_CODES = 6000;        // stock.tsv normally has ~7040 codes
-const MIN_IN_STOCK = 1500;     // ~2500 of them in stock
 // code => what our card really is (checked 2026-12-20)
 const WRONG_LINKS = array(
     '28-3863' => 'card: T5 lamp, supplier: LED panel',
@@ -51,7 +47,7 @@ function read_stock($base, $max_age) {
     $meta = json_decode((string)@file_get_contents("$base/stock/stock_meta.json"), true);
     if (!$meta) fail("$base/stock/stock_meta.json missing, run tcom_stock_fetch.py first");
     $age = (time() - $meta['fetched']) / 3600;
-    if ($age > $max_age) fail(sprintf('stock.tsv is %.1f h old, limit %s', $age, $max_age));
+    if ($max_age !== null && $age > $max_age) fail(sprintf('stock.tsv is %.1f h old, limit %s', $age, $max_age));
     $s = array(); $in = 0;
     foreach (file("$base/stock/stock.tsv", FILE_IGNORE_NEW_LINES) as $i => $l) {
         $p = explode("\t", $l);
@@ -60,7 +56,7 @@ function read_stock($base, $max_age) {
         $s[$p[0]] = array('bars' => $p[1], 'qty' => $p[3] === '' ? null : (int)$p[3], 'source' => $p[4]);
         if ((int)$p[3] > 0) $in++;
     }
-    if (count($s) < MIN_CODES || $in < MIN_IN_STOCK) fail('stock.tsv too short: ' . count($s) . " codes, $in in stock");
+    if (!$in) fail('stock.tsv has nothing in stock, it was not read properly');
     say(sprintf('stock.tsv: %d codes, %d in stock, %.1f h old', count($s), $in, $age));
     return $s;
 }
@@ -135,7 +131,7 @@ if ($cmd === 'codes') {
 } elseif ($cmd === 'plan' || $cmd === 'apply') {
     $base = rtrim(need($o, 'base'), '/');
     $m = db_connect(need($o, 'config'), $cmd === 'plan');
-    $stock = read_stock($base, isset($o['max-age-hours']) ? (float)$o['max-age-hours'] : 12);
+    $stock = read_stock($base, isset($o['max-age-hours']) ? (float)$o['max-age-hours'] : null);
     $hold = array();
     if (isset($o['hold'])) {
         $l = is_file((string)$o['hold']) ? file($o['hold'], FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) : array();
@@ -147,8 +143,8 @@ if ($cmd === 'codes') {
     if (!mkdir($run, 0775, true)) fail("cannot create $run");
     save_report("$run/report.tsv", $report);
     say("report: $run/report.tsv");
-    $max = isset($o['max-zero']) ? (int)$o['max-zero'] : 100;
-    if ($zero > $max) fail("$zero cards would go to 0, limit $max");
+    $max = isset($o['max-zero']) ? (int)$o['max-zero'] : null;                          // no limit unless it is asked for
+    if ($max !== null && $zero > $max) fail("$zero cards would go to 0, limit $max");
     if ($cmd === 'plan' || !$todo) { say('nothing written'); exit(0); }
     $journal = array('db' => $m->db_name, 'time' => date('c'), 'items' => $todo);
     if (file_put_contents("$run/journal.json", json_encode($journal, JSON_UNESCAPED_UNICODE)) === false) fail('cannot write the journal');

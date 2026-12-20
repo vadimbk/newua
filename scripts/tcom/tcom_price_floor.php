@@ -8,7 +8,7 @@
  *
  * Commands (/usr/local/lsws/lsphp74/bin/php):
  *   plan     --config=<cfg> --prices=<tcom.tsv: code, group, name, usd, unit> [--out=<tsv>]
- *   apply    --config=<cfg> --prices=<tsv> --journal=<json> [--max=200]   refuses more than --max changes
+ *   apply    --config=<cfg> --prices=<tsv> --journal=<json> [--max=<n>]   optional stop, off unless given
  *   rollback --config=<cfg> --journal=<json>                              only rows that still hold our value
  */
 require_once __DIR__ . '/../lib/import_common.php';
@@ -18,7 +18,7 @@ const SKIP = '/^(7-08\d\d\w*|40-0805|40-0807|28-3863|40-0018|13-0475|50-0352)$/i
 function plan($m, $file) {
     $P = array();
     foreach (file($file, FILE_IGNORE_NEW_LINES) as $l) { $r = explode("\t", $l); if (count($r) >= 5 && (float)$r[3] > 0) $P[mb_strtoupper($r[0])] = $r; }
-    if (count($P) < 5000) fail('price list too short: ' . count($P));
+    if (!$P) fail('no prices in the list');
     $out = array('raise' => array(), 'skip' => array(), 'composite' => array());
     $special = array_column(rows($m, "SELECT product_id, COUNT(*) n FROM oc_product_special GROUP BY product_id"), 'n', 'product_id');
     foreach (rows($m, "SELECT p.product_id, p.upc, p.price, p.quantity, d.name FROM oc_product p
@@ -52,7 +52,7 @@ if ($o['_cmd'] === 'plan' || $o['_cmd'] === 'apply') {
     if ($o['_cmd'] === 'plan') exit;
     $j = need($o, 'journal');
     if (file_exists($j)) fail("journal $j already exists");
-    if (count($p['raise']) > (isset($o['max']) ? (int)$o['max'] : 200)) fail('too many changes');
+    if (isset($o['max']) && count($p['raise']) > (int)$o['max']) fail('too many changes');
     if (!$p['raise']) { say('nothing to do'); exit; }
     q($m, 'START TRANSACTION');
     foreach ($p['raise'] as $r) {

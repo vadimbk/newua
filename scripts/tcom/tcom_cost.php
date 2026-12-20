@@ -18,7 +18,7 @@ function supplier_rate() {
     curl_close($ch);
     if (!preg_match('/tcom-curenly"[^>]*>[^<]*1\$\s*=\s*([\d.,]+)/u', $h, $m)) fail('the rate is not on tcom-group.com');
     $r = (float)str_replace(',', '.', $m[1]);
-    if ($r < 35 || $r > 80) fail("strange rate $r");
+    if ($r <= 0) fail("bad rate $r");
     return $r;
 }
 
