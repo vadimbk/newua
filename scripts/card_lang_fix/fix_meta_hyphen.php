@@ -3,7 +3,8 @@
  * "интернет-магазин" / "інтернет-магазин" with a hyphen in the stored texts: meta_title, meta_description and
  * description of categories and OCFilter landing pages (RU and UK), and the shop rating request letter (oc_setting +
  * language files). The page description matters too: it becomes the meta description when that one is empty.
- * The formulas are handled by fix_seo_formulas.php. Product metas are not touched: the storefront does not show them.
+ * Product descriptions and the public offer (information 22) are covered too. Product metas are not touched: the storefront does not show them.
+ * The formulas are handled by fix_seo_formulas.php.
  * The script is idempotent.
  *
  * Usage: lsphp74 fix_meta_hyphen.php --root=/var/www/ls.radio-shop.com.ua [--show] [--apply]
@@ -33,6 +34,16 @@ foreach (array('category_description' => 'category_id', 'ocfilter_page_descripti
             $todo[] = array($table, "$key = " . (int)$r['id'] . " AND language_id = " . (int)$r['language_id'], $f, $r[$f], $new);
         }
     }
+}
+foreach ($db->query("SELECT product_id AS id, language_id, description FROM " . DB_PREFIX . "product_description WHERE description LIKE '%нтернет%магазин%'")->fetch_all(MYSQLI_ASSOC) as $r) {
+    $new = fix($r['description']);
+    if ($new === null) { fwrite(STDERR, "bad utf-8: product {$r['id']}\n"); exit(1); }
+    if ($new !== $r['description']) { $todo[] = array('product_description', 'product_id = ' . (int)$r['id'] . ' AND language_id = ' . (int)$r['language_id'], 'description', $r['description'], $new); }
+}
+foreach ($db->query("SELECT language_id, description FROM " . DB_PREFIX . "information_description WHERE information_id = 22")->fetch_all(MYSQLI_ASSOC) as $r) {
+    $new = fix(preg_replace('/([ИиІі]нтернет) - (?=магазин)/u', '$1-', $r['description'])); // the RU text has "интернет - магазина"
+    if ($new === null || $new === '') { fwrite(STDERR, "bad text: information 22\n"); exit(1); }
+    if ($new !== $r['description']) { $todo[] = array('information_description', 'information_id = 22 AND language_id = ' . (int)$r['language_id'], 'description', $r['description'], $new); }
 }
 foreach ($db->query("SELECT setting_id, value FROM " . DB_PREFIX . "setting WHERE code = 'shop_rating' AND `key` = 'shop_rating_request_text' AND serialized = 0")->fetch_all(MYSQLI_ASSOC) as $r) {
     $new = fix($r['value']);
