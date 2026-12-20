@@ -7,9 +7,10 @@ Technocom (Tcom, our upc EMT-<code>) stock from the two supplier sites. Writes f
                    For 2-5 bars the stock written is the lower bound: 10 / 100 / 500 / 1000 packs x pack size.
   tcom-group.com   exact stock for 1-bar codes only: the guest cart marks a row *** when the quantity is above the
                    stock, so bisection finds the number for a whole cart at once. No order is placed, the cart is
-                   emptied at the end. If the exact number cannot be read, a 1-bar code gets 1.
+                   emptied at the end. A 1-bar code whose number cannot be read gets no
+                   stock (empty), so its card is not touched.
 
-Result <base>/stock/stock.tsv: code, bars, pack, qty, source (bars | cart | fallback | none) and stock_meta.json.
+Result <base>/stock/stock.tsv: code, bars, pack, qty, source (bars | cart | none) and stock_meta.json.
 The files are replaced only when every category page was read and the stock bars are readable. There are no numeric
 limits (Vadym 2026-12-20: no limits without grounds). A code missing from the site is left out, its card is not touched.
 
@@ -224,14 +225,14 @@ def main():
         except Exception as ex:
             errors.append(str(ex))
     for ex in errors:
-        log('WARNING: exact stock failed, 1-bar codes fall back to 1: ' + ex)
+        log('ERROR: the exact stock of goods that are running out was not read: ' + ex)
     lines, src = [], {}
     for code in sorted(bars):
         b, pack = bars[code]
         if b is None:
             qty, s = '', 'none'
         elif b == 1:
-            qty, s = (exact[code], 'cart') if code in exact else (1, 'fallback')
+            qty, s = (exact[code], 'cart') if code in exact else ('', 'none')
         else:
             qty, s = BAR_PACKS.get(b, 0) * pack, 'bars'
         src[s] = src.get(s, 0) + 1

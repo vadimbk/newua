@@ -34,7 +34,6 @@ SOURCES = {
     'mc500.xml': 'https://masterclub.com.ua/mc500.xml',
 }
 UA = 'Mozilla/5.0'  # the full Chrome UA string gets 403 on the xls files (checked 2026-12-19)
-MIN_CODES = 10000          # a full price list has ~13400 codes
 HEADER_ROW = 6             # 0-based row: code | product | quality | price | availability | order
 # Sheet header labels, written as escapes to keep the source ASCII (Russian text of the price list)
 H_CODE, H_NAME, H_QUALITY, H_AVAIL = '\u041a\u043e\u0434', '\u0422\u043e\u0432\u0430\u0440', '\u041a\u0430\u0447\u0435\u0441\u0442\u0432\u043e', '\u041d\u0430\u043b\u0438\u0447\u0438\u0435'
@@ -177,7 +176,7 @@ def main():
         try:
             lm = curl(url, head=True, timeout=60)[0].get('last-modified', '')
         except Exception as e:
-            log(base, '%s HEAD failed: %s' % (name, e))
+            log(base, 'ERROR %s HEAD failed: %s' % (name, e))
             continue
         if not args.get('force') and lm and state.get(name) == lm and os.path.exists(os.path.join(base, 'src', name)):
             log(base, '%s unchanged (Last-Modified %s)' % (name, lm))
@@ -185,7 +184,7 @@ def main():
         try:
             data = curl(url)[1]
         except Exception as e:
-            log(base, '%s download failed: %s' % (name, e))
+            log(base, 'ERROR %s download failed: %s' % (name, e))
             continue
         tmp = os.path.join(base, 'src', name + '.new')
         write_atomic(tmp, data, 'wb')
@@ -196,10 +195,10 @@ def main():
                 rows, rate, _ = parse_xml(tmp)
                 if not rate:
                     raise ValueError('no USD rate')
-            if len(rows) < MIN_CODES:
-                raise ValueError('only %d codes' % len(rows))
+            if not rows:
+                raise ValueError('no codes in the file')
         except Exception as e:
-            log(base, '%s REJECTED (Last-Modified %s): %s' % (name, lm, e))
+            log(base, 'ERROR %s REJECTED (Last-Modified %s): %s' % (name, lm, e))
             os.remove(tmp)
             continue
         os.replace(tmp, os.path.join(base, 'src', name))
@@ -215,7 +214,7 @@ def main():
 
     src = lambda n: os.path.join(base, 'src', n)
     if not all(os.path.exists(src(n)) for n in SOURCES):
-        log(base, 'conversion skipped: not all sources are present')
+        log(base, 'ERROR conversion skipped: not all sources are present')
         sys.exit(1)
     p500, st500 = parse_xls(src('price500.xls'), TS500)
     p2000, st2000 = parse_xls(src('price2000.xls'), TS2000)

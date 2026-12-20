@@ -8,22 +8,32 @@
  *   - upc NOT in feed -> quantity = 0           (out of stock)
  * Scope is strictly the Intertool group: upc LIKE 'INT-%'.
  *
- * Safe + idempotent: only rows whose quantity actually differs are updated,
- * and a sanity guard aborts the whole run if the feed looks broken/short so a
- * bad fetch can never zero the whole catalogue.
+ * Only rows whose quantity actually differs are updated. When the feed cannot be
+ * read or has no goods, or the database fails, nothing more is written and the
+ * managers get a letter (scripts/lib/fail_mail.php, Vadym 2026-12-20).
  *
  * Run from CLI / cron:  php /var/www/radio-shop.com.ua/scripts/intertool_stock_sync.php
  */
 
 require '/var/www/radio-shop.com.ua/html/config.php';
+require __DIR__ . '/lib/fail_mail.php';
 
 const FEED_URL     = 'http://10.100.0.124:8001/feeds/2_intertool.csv';
 const PREFIX       = 'INT-';
 const IN_STOCK_QTY = 100;          // standard "available" quantity for Intertool
-const MIN_FEED_ROWS = 2000;        // guard: feed normally has ~3000 rows
 const LOG_FILE     = '/var/www/radio-shop.com.ua/scripts/intertool_stock_sync.log';
 
+$done = false;
+$last = '';
+register_shutdown_function(function () {
+    global $done, $last;
+    if ($done) return;
+    $e = error_get_last();
+    fail_mail('/var/www/radio-shop.com.ua/html/config.php', 'intertool', $last . ($e ? "\n" . $e['message'] : ''));
+});
+
 function logline($msg) {
+    $GLOBALS['last'] = $msg;
     $line = date('Y-m-d H:i:s') . ' ' . $msg . "\n";
     file_put_contents(LOG_FILE, $line, FILE_APPEND);
     echo $line;
@@ -54,8 +64,8 @@ foreach ($lines as $l) {
     if ($sku !== '') $feed_upc[PREFIX . $sku] = true;
 }
 
-if (count($feed_upc) < MIN_FEED_ROWS) {
-    logline('ABORT: feed has only ' . count($feed_upc) . ' rows (< ' . MIN_FEED_ROWS . '). Looks broken. No changes made.');
+if (!$feed_upc) {
+    logline('ABORT: the feed has no goods. No changes made.');
     exit(1);
 }
 
@@ -67,6 +77,10 @@ if ($mysqli->connect_errno) {
 }
 
 $res = $mysqli->query("SELECT product_id, upc, quantity FROM " . DB_PREFIX . "product WHERE upc LIKE '" . PREFIX . "%'");
+if (!$res) {
+    logline('ABORT: DB read failed: ' . $mysqli->error);
+    exit(1);
+}
 $to_zero = array();   // not in feed, currently qty != 0
 $to_avail = array();  // in feed, currently qty != IN_STOCK_QTY
 $group_total = 0;
@@ -85,7 +99,11 @@ function bulk_update($mysqli, $ids, $qty) {
     $changed = 0;
     foreach (array_chunk($ids, 1000) as $chunk) {
         $in = implode(',', $chunk);
-        $mysqli->query("UPDATE " . DB_PREFIX . "product SET quantity = $qty, date_modified = NOW() WHERE product_id IN ($in)");
+        $ok = $mysqli->query("UPDATE " . DB_PREFIX . "product SET quantity = $qty, date_modified = NOW() WHERE product_id IN ($in)");
+        if (!$ok) {
+            logline('ABORT: DB write failed: ' . $mysqli->error);
+            exit(1);
+        }
         $changed += $mysqli->affected_rows;
     }
     return $changed;
@@ -96,3 +114,4 @@ $restored = bulk_update($mysqli, $to_avail, IN_STOCK_QTY);
 
 logline("OK: group(INT-)=$group_total feed=" . count($feed_upc) . " -> set 0: $zeroed, set " . IN_STOCK_QTY . ": $restored");
 $mysqli->close();
+$done = true;

@@ -457,13 +457,6 @@ function cmd_build($o) {
         $cat = 0; $cat_src = '';
         if (!empty($o_['category_id'])) { $cat = (int)$o_['category_id']; $cat_src = 'override'; }
         elseif ($sib && $sib['category']) { $cat = $sib['category']; $cat_src = 'sibling'; }
-        else {
-            $v = prefix_vote($cards, $f['code']);
-            if ($v) {
-                $share = reset($v['votes']) / array_sum($v['votes']);
-                if ($share >= 0.7) { $cat = (int)key($v['votes']); $cat_src = sprintf('vote %s %d/%d', $v['prefix'], reset($v['votes']), array_sum($v['votes'])); }
-            }
-        }
         if (!$cat) {
             $v = prefix_vote($cards, $f['code']); $vs = array();
             if ($v) foreach (array_slice($v['votes'], 0, 3, true) as $cid => $n) $vs[] = "$cid " . category_path($cn_p, $cid, LANG_UK) . ": $n";

@@ -58,7 +58,7 @@ function parse_csv($file) {
     if ($h !== array('sku', 'price', 'stock', 'purchase', 'vat')) fail('unexpected CSV header: ' . implode(';', (array)$h));
     $out = array();
     while ($r = fgetcsv($f, 0, ';')) if (count($r) >= 3) $out[trim($r[0])] = array('price' => (float)$r[1], 'stock' => (int)$r[2]);
-    if (count($out) < 1000) fail('CSV has only ' . count($out) . ' rows');
+    if (!$out) fail('no rows in the CSV');
     return $out;
 }
 /** What the cron would write for this EAN. */

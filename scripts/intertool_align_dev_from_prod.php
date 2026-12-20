@@ -59,7 +59,7 @@ $dst = db_connect($o['target-config'], false, 'ls');
 $FIELDS = array('upc', 'sku', 'quantity', 'price', 'status', 'stock_status_id');
 $prod = array();
 foreach (rows($src, "SELECT product_id, " . implode(', ', $FIELDS) . " FROM oc_product WHERE upc LIKE '%INT-%'") as $r) $prod[(int)$r['product_id']] = $r;
-if (count($prod) < 5000) fail('prod group has only ' . count($prod) . ' products, looks wrong');
+if (!$prod) fail('no products in the prod group');
 $ids = array_keys($prod);
 $in = implode(',', $ids);
 

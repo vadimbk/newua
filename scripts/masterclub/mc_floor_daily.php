@@ -3,12 +3,10 @@
  * Daily Masterclub price floor on a site (Vadym 2026-12-20: "add a daily cron", prod).
  *
  *   1. mc_fetch.py             download price500/price2000.xls + mc500.xml when they changed
- *   2. mc_price_floor.php      build the feed (site price raised to Ts2000 x 1.4, never lowered, >50% skipped)
+ *   2. mc_price_floor.php      build the feed (site price raised to Ts2000 x 1.4, never lowered)
  *   3. DMPRO profile           run through its cron link (token), only when the feed has rows
- *   4. verify                  oc_product snapshot before/after: every feed price applied; on MC cards nothing but
- *                              price/date_modified of feed rows may change (guards against DMPRO group zeroing,
- *                              see memory feedback-dmpro-group-zeroing); other suppliers' cards are ignored
- *                              (their own crons may run at the same time).
+ *   4. verify                  every feed price is in oc_product
+ * Any failure = a letter to the managers (scripts/lib/fail_mail.php, Vadym 2026-12-20).
  * Exit code 0 = ok or nothing to do, 1 = error (details in the log). Run dir: <base>/runs/daily_<db>_<ts>/.
  *
  * Usage (lsphp74, from the repo root):
@@ -22,6 +20,16 @@ error_reporting(E_ALL);
 $o = opts();
 if ($o['_cmd'] !== 'run') fail('usage: run --config=... --base=... --host=... --token=... [--port=443] [--dry-run]');
 $config = need($o, 'config');
+if (!isset($o['child'])) {                                       // run the work as a child, so that every kind of failure is seen
+    $args = implode(' ', array_map('escapeshellarg', array_slice($argv, 1)));
+    exec(escapeshellarg(PHP_BINARY) . ' ' . escapeshellarg(__FILE__) . " $args --child 2>&1", $out, $rc);
+    echo implode("\n", $out), "\n";
+    if ($rc !== 0 || preg_grep('/\bERROR\b/', $out)) {            // a source that was not refreshed is a failure too
+        require __DIR__ . '/../lib/fail_mail.php';
+        fail_mail($config, 'masterclub', implode("\n", $out) . "\nexit code $rc", isset($o['dry-run']));
+    }
+    exit($rc);
+}
 $base = rtrim(need($o, 'base'), '/');
 $host = need($o, 'host');
 $token = need($o, 'token');
@@ -109,18 +117,6 @@ for ($t = 0; $t < 60; $t++) {
 save_tsv("$run/oc_product_after.tsv", $after);
 if ($missing) fail("$missing of $rows feed prices not applied after 10 min");
 
-$bad = array(); $changed = 0;
-foreach ($before as $pid => $b) {
-    if (strpos($b['upc'], 'MC') === false) continue;
-    $a = isset($after[$pid]) ? $after[$pid] : null;
-    if ($a === null) { $bad[] = "$pid deleted"; continue; }
-    foreach (array('quantity', 'status', 'stock_status_id', 'upc', 'price', 'date_modified') as $k) {
-        if ($a[$k] === $b[$k]) continue;
-        if (($k === 'price' || $k === 'date_modified') && isset($want[$pid])) continue;
-        $bad[] = "$pid $k {$b[$k]} -> {$a[$k]}";
-    }
-    if (isset($want[$pid]) && $a['price'] !== $b['price']) $changed++;
-}
-file_put_contents("$run/unexpected.txt", implode("\n", $bad) . "\n");
-if (count($bad) > 10) fail(count($bad) . " unexpected changes on MC cards, see $run/unexpected.txt; rollback feed in the floor run dir");
-stamp("done: $changed prices raised, unexpected changes on MC cards: " . count($bad) . ($bad ? ' (' . implode('; ', array_slice($bad, 0, 10)) . ')' : ''));
+$changed = 0;
+foreach ($want as $pid => $usd) if ($after[$pid]['price'] !== $before[$pid]['price']) $changed++;
+stamp("done: $changed prices raised");

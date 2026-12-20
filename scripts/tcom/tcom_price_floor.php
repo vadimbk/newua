@@ -8,7 +8,7 @@
  *
  * Commands (/usr/local/lsws/lsphp74/bin/php):
  *   plan     --config=<cfg> --prices=<tcom.tsv: code, group, name, usd, unit> [--out=<tsv>]
- *   apply    --config=<cfg> --prices=<tsv> --journal=<json> [--max=<n>]   optional stop, off unless given
+ *   apply    --config=<cfg> --prices=<tsv> --journal=<json>
  *   rollback --config=<cfg> --journal=<json>                              only rows that still hold our value
  */
 require_once __DIR__ . '/../lib/import_common.php';
@@ -52,7 +52,6 @@ if ($o['_cmd'] === 'plan' || $o['_cmd'] === 'apply') {
     if ($o['_cmd'] === 'plan') exit;
     $j = need($o, 'journal');
     if (file_exists($j)) fail("journal $j already exists");
-    if (isset($o['max']) && count($p['raise']) > (int)$o['max']) fail('too many changes');
     if (!$p['raise']) { say('nothing to do'); exit; }
     q($m, 'START TRANSACTION');
     foreach ($p['raise'] as $r) {

@@ -14,11 +14,12 @@
  *   dup_code   the code sits on 2+ cards (DMPRO matches only a single exact upc)
  *   no_p2000   code missing in price2000.xls or no price there
  *   no_price   the card has price 0
- *   too_big    the raise exceeds --max-raise (price list error or a card that needs a look)
+ *
+ * No limits on the raise, the age of the price list or the rate (Vadym 2026-12-20: no limits without grounds).
  *
  * Usage (lsphp74):
  *   php scripts/masterclub/mc_price_floor.php build --config=html/config.php --base=save/masterclub
- *       [--coef=1.4] [--max-raise=0.5] [--max-age-days=4] [--write-feed]
+ *       [--coef=1.4] [--write-feed]
  */
 require __DIR__ . '/../lib/import_common.php';
 
@@ -26,17 +27,13 @@ $o = opts();
 if ($o['_cmd'] !== 'build') fail('usage: build --config=... --base=... [--write-feed]');
 $base = rtrim(need($o, 'base'), '/');
 $coef = isset($o['coef']) ? (float)$o['coef'] : 1.4;
-$max_raise = isset($o['max-raise']) ? (float)$o['max-raise'] : 0.5;
-$max_age = isset($o['max-age-days']) ? (float)$o['max-age-days'] : 4;
-if ($coef < 1.05 || $coef > 3) fail("suspicious --coef=$coef");
+if ($coef <= 0) fail("bad --coef=$coef");
 
 // --- price list -----------------------------------------------------------------------------------
 $meta = json_decode((string)@file_get_contents("$base/current/meta.json"), true);
 if (!$meta) fail("$base/current/meta.json missing, run mc_fetch.py first");
 $rate = (float)$meta['usd_rate'];
-if ($rate < 30 || $rate > 80) fail("suspicious USD rate $rate in meta.json");
-$age = (time() - strtotime($meta['price2000_generated'])) / 86400;
-if ($age > $max_age) fail(sprintf('price2000.xls is %.1f days old (generated %s), limit %s', $age, $meta['price2000_generated'], $max_age));
+if ($rate <= 0) fail('no USD rate in meta.json');
 
 $plist = array();
 $fh = fopen("$base/current/prices.tsv", 'r');
@@ -46,13 +43,13 @@ while (($r = fgetcsv($fh, 0, "\t", "\0")) !== false) {
     $plist[$r['code']] = $r;
 }
 fclose($fh);
-if (count($plist) < 10000) fail('prices.tsv has only ' . count($plist) . ' codes');
+if (!$plist) fail('prices.tsv is empty');
 
 // --- site ----------------------------------------------------------------------------------------
 $m = db_connect(need($o, 'config'), true);
 $uah = (float)rows($m, "SELECT value FROM oc_currency WHERE code='UAH'")[0]['value'];
 $usd = (float)rows($m, "SELECT value FROM oc_currency WHERE code='USD'")[0]['value'];
-if ($usd != 1.0 || $uah < 30 || $uah > 80) fail("unexpected currencies USD=$usd UAH=$uah");
+if ($usd != 1.0 || $uah <= 0) fail("unexpected currencies USD=$usd UAH=$uah");
 
 $cards = rows($m, "SELECT p.product_id, TRIM(p.upc) upc, p.price, p.status, p.quantity, p.date_modified, IFNULL(d.name,'') name
                    FROM oc_product p LEFT JOIN oc_product_description d ON d.product_id=p.product_id AND d.language_id=2
@@ -96,12 +93,9 @@ foreach ($by_code as $code => $list) {
             $row['raise_pct'] = round($raise * 100, 1);
             $row['new_usd'] = sprintf('%.4f', $new_usd);
             $row['new_uah'] = round($new_usd * $uah, 2);
-            if ($raise > $max_raise) $row['action'] = 'too_big';
-            else {
-                $row['action'] = 'raise';
-                $feed[$code] = $row['new_usd'];
-                $rollback[$code] = $c['price'];   // exact DB value, restores the old price through the same profile
-            }
+            $row['action'] = 'raise';
+            $feed[$code] = $row['new_usd'];
+            $rollback[$code] = $c['price'];   // exact DB value, restores the old price through the same profile
         } else $row['action'] = 'ok';
         // specials are never changed here, only flagged for a manager
         if ($row['special_uah'] !== '' && $row['special_uah'] < $floor_uah) $row['action'] .= '+special_below_floor';
@@ -111,7 +105,7 @@ foreach ($by_code as $code => $list) {
 }
 
 // loss first, then in stock, then the biggest raise
-$order = array('too_big' => 0, 'raise' => 1, 'dup_code' => 2, 'no_price' => 3, 'no_p2000' => 4, 'ok' => 5);
+$order = array('raise' => 1, 'dup_code' => 2, 'no_price' => 3, 'no_p2000' => 4, 'ok' => 5);
 usort($report, function ($a, $b) use ($order) {
     $ka = $order[explode('+', $a['action'])[0]];
     $kb = $order[explode('+', $b['action'])[0]];
@@ -149,8 +143,8 @@ if (isset($o['write-feed'])) {
 }
 
 ksort($count);
-say(sprintf('DB %s, UAH %.2f, Masterclub USD rate %.2f, price2000 generated %s, coef %.2f, max raise %d%%',
-    $m->db_name, $uah, $rate, $meta['price2000_generated'], $coef, $max_raise * 100));
+say(sprintf('DB %s, UAH %.2f, Masterclub USD rate %.2f, price2000 generated %s, coef %.2f',
+    $m->db_name, $uah, $rate, $meta['price2000_generated'], $coef));
 say('cards ' . count($cards) . ', codes ' . count($by_code));
 foreach ($count as $k => $n) say("  $k: $n");
 say("report: $run/report.tsv, rollback feed: $run/rollback.csv, snapshot: $run/snapshot.tsv");

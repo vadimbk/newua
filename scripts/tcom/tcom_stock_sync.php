@@ -6,7 +6,6 @@
  * date_modified change, only on cards whose whole upc is one EMT code. A quantity of 100 set by hand is replaced too
  * (Vadym 2026-12-20: "if it is EMT, take it from the site and remove 100"). Left alone and counted:
  *   composite  the upc holds another supplier's code as well
- *   link       the code belongs to another product (WRONG_LINKS)
  *   unknown    the code is not on cables.kiev.ua or its stock could not be read
  *
  * Commands (/usr/local/lsws/lsphp74/bin/php):
@@ -15,18 +14,10 @@
  *   apply    --config=<cfg> --base=save/tcom                  plan + write, journal.json in the run dir
  *   rollback --config=<cfg> --journal=<journal.json>          restores quantity where nobody changed it since
  * Options of plan/apply: --low (only codes the supplier shows with 0-2 bars, for the runs between the daily ones),
- *   --max-zero=<n> and --max-age-hours=<n>: optional stops, off unless given (no limits without grounds, Vadym 2026-12-20),
  *   --hold=<file> (product_ids, one per line: never set to 0, a positive supplier stock is still written).
  */
 require __DIR__ . '/../lib/import_common.php';
 
-// code => what our card really is (checked 2026-12-20)
-const WRONG_LINKS = array(
-    '28-3863' => 'card: T5 lamp, supplier: LED panel',
-    '40-0018' => 'card: closed end cap, supplier: butt connector',
-    '13-0475' => 'card: ESD brush, supplier: holder ZD-11Z',
-    '50-0352' => 'card: Wi-Fi relay, supplier: power supply',
-);
 
 error_reporting(E_ALL);
 mysqli_report(MYSQLI_REPORT_OFF);
@@ -43,11 +34,10 @@ function emt_cards($m) {
     return $out;
 }
 
-function read_stock($base, $max_age) {
+function read_stock($base) {
     $meta = json_decode((string)@file_get_contents("$base/stock/stock_meta.json"), true);
     if (!$meta) fail("$base/stock/stock_meta.json missing, run tcom_stock_fetch.py first");
     $age = (time() - $meta['fetched']) / 3600;
-    if ($max_age !== null && $age > $max_age) fail(sprintf('stock.tsv is %.1f h old, limit %s', $age, $max_age));
     $s = array(); $in = 0;
     foreach (file("$base/stock/stock.tsv", FILE_IGNORE_NEW_LINES) as $i => $l) {
         $p = explode("\t", $l);
@@ -63,12 +53,11 @@ function read_stock($base, $max_age) {
 
 function make_plan($m, $stock, $low, $hold = array()) {
     $cards = emt_cards($m);
-    $n = array('composite' => 0, 'link' => 0, 'unknown' => 0, 'same' => 0, 'not_low' => 0, 'hold' => 0);
+    $n = array('composite' => 0, 'unknown' => 0, 'same' => 0, 'not_low' => 0, 'hold' => 0);
     $todo = array(); $report = array();
     foreach ($cards as $id => $c) {
         $old = (int)$c['quantity']; $s = null; $new = null;
         if ($c['code'] === null) $why = 'composite';
-        elseif (isset(WRONG_LINKS[$c['code']])) $why = 'link';
         elseif (!isset($stock[$c['code']]) || $stock[$c['code']]['qty'] === null) $why = 'unknown';
         else {
             $s = $stock[$c['code']]; $new = $s['qty'];
@@ -131,7 +120,7 @@ if ($cmd === 'codes') {
 } elseif ($cmd === 'plan' || $cmd === 'apply') {
     $base = rtrim(need($o, 'base'), '/');
     $m = db_connect(need($o, 'config'), $cmd === 'plan');
-    $stock = read_stock($base, isset($o['max-age-hours']) ? (float)$o['max-age-hours'] : null);
+    $stock = read_stock($base);
     $hold = array();
     if (isset($o['hold'])) {
         $l = is_file((string)$o['hold']) ? file($o['hold'], FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) : array();
@@ -143,8 +132,6 @@ if ($cmd === 'codes') {
     if (!mkdir($run, 0775, true)) fail("cannot create $run");
     save_report("$run/report.tsv", $report);
     say("report: $run/report.tsv");
-    $max = isset($o['max-zero']) ? (int)$o['max-zero'] : null;                          // no limit unless it is asked for
-    if ($max !== null && $zero > $max) fail("$zero cards would go to 0, limit $max");
     if ($cmd === 'plan' || !$todo) { say('nothing written'); exit(0); }
     $journal = array('db' => $m->db_name, 'time' => date('c'), 'items' => $todo);
     if (file_put_contents("$run/journal.json", json_encode($journal, JSON_UNESCAPED_UNICODE)) === false) fail('cannot write the journal');

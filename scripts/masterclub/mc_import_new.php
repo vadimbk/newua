@@ -175,7 +175,7 @@ function cmd_build($o) {
 
     $meta = json_decode(file_get_contents("$base/current/meta.json"), true);
     $rate = (float)$meta['usd_rate'];
-    if ($rate < 30 || $rate > 80) fail("bad usd rate $rate");
+    if ($rate <= 0) fail("bad usd rate $rate");
     $plist = array(); foreach (load_tsv("$base/current/prices.tsv") as $r) $plist[$r['code']] = $r;
     $xml = array(); foreach (load_tsv("$base/current/xml.tsv") as $r) $xml[$r['code']] = $r;
 
