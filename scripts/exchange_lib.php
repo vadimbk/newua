@@ -3,7 +3,7 @@
  * Shared code of the Odoo exchange scripts (exchange_backfill.php, exchange_writer.php).
  *
  * Builds order, order history and product rows in the format of schema `exchange`
- * (see exchange_schema_draft.sql) from the OpenCart DB. Rows are returned as PHP
+ * (see docs/odoo/exchange_schema_draft.sql) from the OpenCart DB. Rows are returned as PHP
  * values keyed by column name; the caller turns them into SQL text (backfill) or
  * binds them to prepared statements (writer).
  *

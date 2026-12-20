@@ -47,7 +47,7 @@ if (!is_file($config)) {
 
 require $config;
 
-$map_file = $root . '/localize_desc_images_map.csv';
+$map_file = $root . '/scripts/localize_desc_images/localize_desc_images_map.csv';
 
 if (!is_file($map_file)) {
     fwrite(STDERR, "ERROR: map not found: $map_file\n");

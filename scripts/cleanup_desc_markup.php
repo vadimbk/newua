@@ -70,7 +70,7 @@ $own_host_re = '#^https?://(?:www\.)?(?:ls\.)?radio-shop\.com\.ua(/.*)$#i';
 $dead = array();
 
 if ($do_dead) {
-    $map_file = $root . '/localize_desc_images_map.csv';
+    $map_file = $root . '/scripts/localize_desc_images/localize_desc_images_map.csv';
 
     if (!is_file($map_file)) {
         fwrite(STDERR, "ERROR: map not found: $map_file\n");

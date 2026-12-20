@@ -94,7 +94,7 @@ all, so dev always drifts; it is realigned from prod (step 9), never from the fe
 ## 5. Check: feed vs prod vs dev
 
 Compare the feed with each DB and put the result into an xlsx for Vadym (2026-11-20:
-`intertool_check_20261120.xlsx`, sheet names in Ukrainian). Metrics, per site:
+`save/reports/intertool_check_20261120.xlsx`, sheet names in Ukrainian). Metrics, per site:
 
 | # | Metric | How |
 |---|---|---|
@@ -146,7 +146,7 @@ Ask once, with numbers from the check. Defaults from 2026-11-20:
    ```
 3. Review `$J/preview.csv` and the warnings: `category: weak vote` (under 70 %), products
    without images, attributes or description, skipped SKUs. Fix via overrides and rebuild.
-4. Turn the preview into the xlsx for Vadym (2026-11-20: `intertool_import_preview_20261120.xlsx`)
+4. Turn the preview into the xlsx for Vadym (2026-11-20: `save/reports/intertool_import_preview_20261120.xlsx`)
    and wait for the go.
 
 ## 8. Apply: dev, then prod

@@ -17,7 +17,7 @@ W = os.path.dirname(os.path.abspath(__file__))
 PHP = '/usr/local/lsws/lsphp74/bin/php'
 SITES = {'ls': ('/var/www/ls.radio-shop.com.ua/html/config.php', 'ls.radio-shop.com.ua', 4443),
          'prod': ('/var/www/radio-shop.com.ua/html/config.php', 'radio-shop.com.ua', 443)}
-XLSX = '/var/www/ls.radio-shop.com.ua/blog_audit_wave1_20261217.xlsx'
+XLSX = '/var/www/ls.radio-shop.com.ua/save/reports/blog_audit_wave1_20261217.xlsx'
 
 aid = sys.argv[1]
 A = os.path.join(W, 'a' + aid)

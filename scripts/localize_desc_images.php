@@ -44,8 +44,13 @@ if (!is_file($config)) {
 // stays free of secrets and works unchanged on either webroot.
 require $config;
 
-$map_file = $root . '/localize_desc_images_map.csv';
-$log_file = $root . '/localize_desc_images_failed.log';
+$map_file = $root . '/scripts/localize_desc_images/localize_desc_images_map.csv';
+$log_file = $root . '/scripts/localize_desc_images/localize_desc_images_failed.log';
+
+if (!is_dir(dirname($map_file)) && !mkdir(dirname($map_file), 0755, true)) {
+    fwrite(STDERR, 'ERROR: cannot create ' . dirname($map_file) . "\n");
+    exit(1);
+}
 
 // Hosts that are ours: those files are already local, so they are never
 // downloaded. Removing the host from them is a job for the rewrite step.

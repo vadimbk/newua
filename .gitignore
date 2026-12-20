@@ -24,6 +24,9 @@ storage/logs/
 
 # --- Backups, dumps, archives ---
 save/
+
+# --- Odoo project documents (access data, customer data) ---
+docs/odoo/
 *.bak
 *.bak-*
 *.orig

@@ -1,7 +1,7 @@
 <?php
 /**
  * Exchange backfill: one-off export of a date window from the site DB into the
- * Odoo exchange DB format (schema `exchange`, see exchange_schema_draft.sql).
+ * Odoo exchange DB format (schema `exchange`, see docs/odoo/exchange_schema_draft.sql).
  *
  * Read-only on MariaDB. Writes a PostgreSQL SQL file that replaces the content
  * of orders, order_status, products, suppliers, supplier_feeds, leads
@@ -21,7 +21,7 @@
  *   - payer.company and payer.edrpou only for type 2: for type 1 a value left
  *     in the hidden form field means nothing;
  *   - UAH amounts are rounded like the storefront (oc_currency.decimal_place);
- *   - leads: the two sample payloads from lead_examples.json (forms are not
+ *   - leads: the two sample payloads from docs/odoo/lead_examples.json (forms are not
  *     stored in the site DB), marked "_example": true.
  * Site DB timestamps are written as they are (UTC).
  *
@@ -159,7 +159,7 @@ foreach ($SUPPLIERS as $prefix => $s) {
 
 // --- Leads (samples) -------------------------------------------------------
 $lead_rows = array();
-$le = json_decode(file_get_contents('/var/www/ls.radio-shop.com.ua/lead_examples.json'), true);
+$le = json_decode(file_get_contents('/var/www/ls.radio-shop.com.ua/docs/odoo/lead_examples.json'), true);
 foreach ($le['leads'] as $l) {
     $l['_example'] = true;
     $lead_rows[] = array(

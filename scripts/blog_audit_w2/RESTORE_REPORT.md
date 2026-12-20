@@ -73,4 +73,4 @@ python ast.parse on 49 .py, `bash -n` on 10 .sh, `lsphp74 -l` on 23 .php: all pa
 - a118/dump.php was missing (prep_article.py depends on it). Restored from the heredoc in session 240eafd3 (2026-12-17 20:00); no later writes to it. Matches the `head -15` output of session d3f3f8e0 except one blank line the output did not show. Status: EXACT (whitespace).
 - KB.md: header lines 3 14 19 32 41 49 58 69 88 equal the pre-reboot grep; no duplicate lines; a169 and a337 lines present.
 - End-to-end on article 337 (read-only): prep_article.py OK; write_site.sh dry-run -> every field "same" vs DB; check_article.py with the pre-write text from save/blog_337_before_20261218_122156.json -> the same 4 "ok" lines as before the reboot.
-- vw1/result.tsv stays MISSING (wave-1 model findings per article). The queue order is in the handoff prompt; per-article findings must be re-read from blog_audit_wave1_20261217.xlsx or regenerated with verify_w1.py.
+- vw1/result.tsv stays MISSING (wave-1 model findings per article). The queue order is in the handoff prompt; per-article findings must be re-read from save/reports/blog_audit_wave1_20261217.xlsx or regenerated with verify_w1.py.

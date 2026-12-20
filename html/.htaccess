@@ -61,6 +61,11 @@ Options -Indexes
 # Deny from all
 </FilesMatch>
 
+# Project notes, not for visitors
+<Files "CLAUDE.md">
+ Require all denied
+</Files>
+
 # X-Frame-Options
 <IfModule mod_headers.c>
 	Header always append X-Frame-Options SAMEORIGIN

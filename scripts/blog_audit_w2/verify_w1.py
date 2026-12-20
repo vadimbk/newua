@@ -6,7 +6,7 @@ import sys, os, re, html, json, zipfile, time
 sys.path.insert(0, "/var/www/ls.radio-shop.com.ua/tools")
 import browser_panel as bp
 
-XLSX = "/var/www/ls.radio-shop.com.ua/blog_audit_wave1_20261217.xlsx"
+XLSX = "/var/www/ls.radio-shop.com.ua/save/reports/blog_audit_wave1_20261217.xlsx"
 DONE = {267, 266, 244, 80, 273, 216, 173, 248, 207, 107, 278, 235, 9, 232, 118}
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "vw1")
 BS = int(sys.argv[1]) if len(sys.argv) > 1 else 30
