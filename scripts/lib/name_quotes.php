@@ -9,12 +9,17 @@
  * Used by intertool_import_new.php and gi_import_new.php; meta_title, meta_description and tag are built from the name.
  */
 function fix_name_quotes($s) {
+    return preg_replace('~^[\s\x{00a0}]+|[\s\x{00a0}]+$~u', '', fix_text_quotes($s));
+}
+
+/** fix_name_quotes() without trimming the edges (product tags keep their stored separators). */
+function fix_text_quotes($s) {
     $d = '[\d\x{00bc}\x{00bd}\x{00be}]';
     // typographic inch signs after a number -> straight; low/high double quote pairs -> straight
     $s = preg_replace("~($d) ?[\x{201c}\x{201d}\x{2033}](?=[\p{L}\d])~u", '$1" ', $s);
     $s = preg_replace("~($d) ?[\x{201c}\x{201d}\x{2033}]~u", '$1"', $s);
     $s = preg_replace('~[\x{201e}\x{201c}]([^\x{201e}\x{201c}\x{201d}]{1,60})\x{201d}~u', '"$1"', $s);
-    return preg_replace('~^[\s\x{00a0}]+|[\s\x{00a0}]+$~u', '', fix_inch_marks($s));
+    return fix_inch_marks($s);
 }
 
 /** Inch signs written with apostrophes or detached by a space (plain text; typographic signs are kept). */
