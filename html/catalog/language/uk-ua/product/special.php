@@ -22,3 +22,6 @@ $_['text_rating_desc'] = 'Рейтинг (починаючи з високого
 $_['text_model_asc'] = 'Модель (А - Я)';
 $_['text_model_desc'] = 'Модель (Я - А)';
 $_['text_limit'] = 'Показати';
+$_['text_special'] = 'Товари з акціями';
+$_['text_review'] = 'Товари з відгуками';
+$_['text_bestseller'] = 'Хіти продаж';
