@@ -507,6 +507,7 @@ RewriteRule ^index\.php$ / [R=301,L]
 RedirectMatch 301 ^/sitemap\.xml/?$ /sitemap_index.xml
 RedirectMatch 301 ^/kompyuternye-aksessuary/?$ /
 RedirectMatch 301 ^/uk/resyver-t2-goldstar-metallycheskyj-korpus/?$ /uk/resyver-t2-goldstar-gs8855hd-metalevyj-korpus
+RedirectMatch 301 ^/shpatel-iz-nerzhaveyushei-ctali-150mm-c-zubom-8x8mm-intertool-kt-2158/?$ /shchupy-dlya-multimetra-intertool-md-0102
 RedirectMatch 301 ^/uk/dzherelo-bezperebijnogo-zhyvlennya-kemot-prosinus-2600-24-lfp4-24-v-230-v-2600-va-1800-vt-1/?$ /uk/dzherelo-bezperebijnogo-zhyvlennya-kemot-prosinus-2000-24-lfp4-24-v-230-v-2000-va-1400-vt
 RedirectMatch 301 ^/pasta-bga-legkoplavkaya-mechanic-bs458-b80-60-gr-sn-42-bi-58/?$ /pasta-bga-legkoplavkaya-mechanic-bs458-b30-20-gr-sn-42-bi-58
 RedirectMatch 301 ^/generator-elektricheskogo-toka-benzinovyj-yato-w-2-kvt-u-230-v-rasxod-0-6-l-ch-bak-3-6-l/?$ /generator-elektricheskogo-toka-benzinovyj-yato-yt-85451-2-kvt-230-v
