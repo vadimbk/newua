@@ -1,0 +1,23 @@
+op	pid	file	note
+main	2492	Sn60Pb40-05-250g.jpg	exact 0,50 mm 250 g; the old 320x373 photo stays as extra
+main	7807064	Sn60Pb40-25-100g.jpg	exact 2,50 mm 100 g; old photo label says 2,00 mm
+main	7807063	Sn60Pb40_uni.jpg	range photo; old photo label says 2,00 mm
+main	7807065	Sn60Pb40_uni.jpg	range photo; old photo label says 2,00 mm
+main	7807066	Sn60Pb40_uni.jpg	range photo; old photo label says 2,00 mm
+main	897454	Sn60Pb40_uni.jpg	range photo; old photo label says SW26 flux, the card is without flux
+main	7792439	Sn60Pb40_uni.jpg	range photo; old photo label says SW26 flux 1,00 mm
+main	7806918	Sn60Pb40_uni.jpg	range photo; old photos show the 500 g label
+main	7798640	Sn60Pb40_uni.jpg	no photo before
+main	7798982	Sn60Pb40_uni.jpg	no photo before
+main	7805903	Sn63Pb37_uni.jpg	no photo before
+extra	1001	sn60pb40-sw26-16g-890x640.png	exact
+extra	2801	sn60pb40-sw26-10g-890x640.png	exact
+extra	1017	sn60pb40-sw26-100g-890-640.png	exact
+extra	1002	sn60pb40-sw26-250g-890-640.png	exact
+extra	1003	sn60pb40-sw26-500g-890-640.png	exact
+extra	871180	Sn993Cu07-07-113-500g-h640.jpg	exact
+extra	901614	sn993cu07sw26_100_100.jpg	exact
+extra	901615	sn993cu07sw26_100_250.jpg	exact
+extra	901618	Sn993Cu07-20-100g.jpg	exact
+extra	1035	kalafonia-lutownicza.jpg	the rosin itself
+main	7810574	sn993cu07-113-2-00mm-1kg.png	same photo under a plain name: spaces in the old name broke the WebP version
