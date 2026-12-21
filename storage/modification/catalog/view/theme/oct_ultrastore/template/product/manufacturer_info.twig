@@ -18,6 +18,9 @@
 			{% set class = 'col-sm-12' %}
 			{% endif %}
 			<div id="content" class="{{ class }}">
+			{% if brand_logo %}
+			<img src="{{ brand_logo.src }}" alt="{{ brand_logo.name }}" width="{{ brand_logo.width }}" height="{{ brand_logo.height }}" style="display:block;margin-bottom:12px;" />
+			{% endif %}
 			{% if fx_span %}
         		{{ fx_span }}
         	{% else %}

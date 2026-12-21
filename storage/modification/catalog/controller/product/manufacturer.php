@@ -263,6 +263,21 @@ class ControllerProductManufacturer extends Controller {
 			}
 
 			$data['category_tree'] = $this->getCategoryTree($category_rows, $manufacturer_id, $brand_category_id);
+			// Brand logo above the heading, fitted into 200x56
+			$data['brand_logo'] = array();
+			$logo_size = $manufacturer_info['image'] && is_file(DIR_IMAGE . $manufacturer_info['image']) ? getimagesize(DIR_IMAGE . $manufacturer_info['image']) : false;
+
+			if ($logo_size) {
+				$logo_scale = min(200 / $logo_size[0], 56 / $logo_size[1], 1);
+
+				$data['brand_logo'] = array(
+					'src'    => 'image/' . str_replace(' ', '%20', $manufacturer_info['image']),
+					'name'   => $manufacturer_info['name'],
+					'width'  => round($logo_size[0] * $logo_scale),
+					'height' => round($logo_size[1] * $logo_scale)
+				);
+			}
+
 			$data['category_reset'] = $brand_category_id ? $this->url->link('product/manufacturer/info', 'manufacturer_id=' . $manufacturer_id, true) : '';
 
 			
