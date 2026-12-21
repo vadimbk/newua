@@ -1,0 +1,98 @@
+You prepare product cards for Radio-Shop, a Ukrainian online shop of electronics and soldering equipment. The brand is Zhongdi (ZD), China. The reader is a buyer: repair engineer, radio amateur, jeweller, hobbyist.
+
+For EVERY product below return one block, same order, inside ONE ```text code block, exactly in this format (fields divided by " | ", one record per line):
+@@ id
+A | attribute name in Russian | value in Russian | value in Ukrainian
+A | ...
+R1 | Russian paragraph 1
+R2 | Russian paragraph 2
+U1 | Ukrainian paragraph 1
+U2 | Ukrainian paragraph 2
+No other lines, no HTML, no markdown, no product left out.
+
+SOURCES in each block: SITE = the manufacturer's present site; SPARE = rows of the manufacturer's spare-part tables with this code (model of the tool, table head, row); OLD SITE = the manufacturer's former site; SHOPS = suppliers and distributors; NOW = the attributes of our card; TEXT = the present text of our card.
+Order of trust: SITE, SPARE, OLD SITE, then SHOPS, NOW, TEXT. SITE may describe a series: take only the rows of this very model, power and voltage. We sell the 220-240 V version: never mention 110-130 V.  Where SITE says "similar model" in the block head, the page is of another version: take from it only what is surely common (heater type, purpose), never sizes, power or kit.
+
+ATTRIBUTES (A):
+- Only names from the list ATTRIBUTE NAMES, each at most once per product. Every hard fact of the sources goes here: power, voltage, temperature, heater, sizes, weight, tip codes, lens, light, kit and so on.
+- Rows of NOW keep their names; correct a value when a more trusted source contradicts it, and tidy its form. Never drop a fact that stands in NOW. A row "Дополнительные характеристики" that is a mixture must be split into the proper names.
+- When the unit is in the name ("Мощность, Вт"), the value has no unit. Otherwise units are Cyrillic: мм, см, г, кг, В, Вт, °C, мАч (UK: мА·год -> write мАг), м. Decimal comma. Sizes as 129 x 86 x 160 мм (Latin x). Range as 160-480 °C. Magnification as 2,5x.
+- Yes/no facts: "есть" / "є", "нет" / "немає".
+- "Комплектация": what is in the box, items divided by "; ", with quantity when given. Only for products where a kit is known. Not the packing (blister, carton, box size).
+- "Сменные жала": codes or series of the tips that fit (from "Spare tips"). "Совместимость": for tips, heaters, nozzles, filters, spare irons - the models they fit.
+- "Дополнительные характеристики": facts for which no other name exists, as "name: value; name: value", at most 5.
+- "Особенности": short features without numbers (stand with sponge, power switch, silicone cable...), at most 5, divided by "; ".
+- Do not output: price, article or order codes of the voltage version (88-....), country, warranty, carton sizes, quantity per carton, minimum order.
+
+TEXT (R1, R2, U1, U2):
+- R1: what the product is, for what jobs, who uses it, in which typical situations it helps. R2: which features matter in work and what they give the user.
+- Keep every useful idea of TEXT that is not a specification (advice, purpose, how to use). Normal length of R1+R2 is 420-700 characters; when TEXT has more useful prose, up to 1200. A small part (tip, sponge, heater, filter) 280-420.
+- The specifications stand in a table under the text: do not retell it. At most two key numbers in the text, exactly as in the attributes. No kit list, no list of codes.
+- Only facts of the sources; do not invent functions, standards, materials, limits or compatible models. If the sources are poor, explain the use of such a product in general words. No comparison with other models.
+- Name the product once in the first sentence in natural words: type, Zhongdi, model from NAME. A product with another brand in NAME (Bourya) keeps that brand.
+- Similar products (one iron in several powers, tips of one series, magnifiers) must have clearly different texts: say what work this very power, tip shape or magnification is for. Vary the beginning.
+- Plain, lively, literate language. No advertising cliches ("незаменимый помощник", "идеальный", "станет отличным выбором", "высочайшее качество", "широкий спектр"), no superlatives, no calls to buy, nothing about the shop, price, delivery, warranty, CE marks or factories.
+- Russian terms: паяльник, жало, припой, оловоотсос, термофен, лупа, третья рука, канифоль, флюс, разъем (letter "е", never "ё").
+- Ukrainian is natural literary Ukrainian, not a word-for-word copy: no "являється", "повинен", "на протязі", "при роботі", "наступний" in the sense "такий"; use "є", "має", "потрібно", "протягом", "під час роботи". Terms: паяльник, жало, припій, оловосмок = write "олововідсмоктувач", термофен, лупа, збільшувач, третя рука, каніфоль, флюс, роз'єм, дріт (solder wire), провід (cable), рукоятка, нагрівальний елемент, змінне жало, підставка, губка, пінцет, випалювання по дереву, клейовий пістолет, клейовий стрижень.
+- Only straight quotes ("), plain hyphen (-), no characters < > &.
+
+ATTRIBUTE NAMES (use exactly):
+- Мощность, Вт
+- Напряжение питания, В
+- Тип нагревательного элемента
+- Температурный диапазон паяльника
+- Диапазон рабочих температур
+- Температурный диапазон термофена
+- Воздушный поток, л/мин
+- Форма жала
+- Материал жала
+- Диаметр, мм
+- Внутренний диаметр, мм
+- Длина, мм
+- Вес, г
+- Габариты
+- Комплектация
+- Совместимость
+- Материал рукоятки
+- Материал
+- Материал корпуса
+- Цвет
+- Кратность увеличения
+- Диаметр линзы
+- Количество диоптрий
+- Дополнительная линза
+- Кратность дополнительной линзы
+- Размеры дополнительной линзы
+- Подсветка
+- Количество диодов
+- Материал линзы
+- Питание
+- Тип крепления
+- Способ крепления/установки
+- Диаметр стержня, мм
+- Состав
+- Длина ленты, м
+- Ширина ленты, мм
+- Дисплей
+- Дополнительные характеристики
+- Особенности
+- Назначение
+- Тип вилки
+- Длина кабеля, м
+- Сертификация
+- Время заряда аккумулятора
+- Емкость аккумулятора, мАч
+- Время работы от батареи
+- Антистатическое покрытие
+- Тип насоса
+- Температура плавления
+- Содержание флюса, %
+- Материал ленты
+- Время нагрева
+- Сменные жала
+- Вид
+- Тип
+- Цветовая температура, К
+
+PRODUCTS:
+
