@@ -479,7 +479,7 @@ class ControllerExtensionModuleYaTranslate extends Controller{
 		// The provider answers in HTML (&quot; &#39;). These fields are plain inputs and are encoded again on save.
 		if (isset($results['text'])) {
 			foreach ($results['text'] as $field => $value) {
-				if (preg_match('/(^|\[)(name|title|meta_title|meta_h1|meta_description|meta_keyword|tag)\]?$/', rawurldecode($field))) {
+				if (preg_match('/(^|\[)(name|title|meta_title|meta_h1|meta_description|meta_keyword|tag)\]?$|\[product_attribute_description\]\[\d+\]\[text\]$/', rawurldecode($field))) {
 					$results['text'][$field] = html_entity_decode($value, ENT_QUOTES, 'UTF-8');
 				}
 			}

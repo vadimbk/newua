@@ -162,7 +162,7 @@ class ModelExtensionModuleYaTranslate extends Model {
 
 	public function updateAttribute($data = array()) {
 		foreach ($data['value'] as $index_key=>$value) {
-			$value = str_replace('&#39',"'",$value);
+			$value = str_replace(array('&#39;', '&#039;'), "'", $value);
 			$keys = json_decode($index_key,true);
 			foreach ($keys as $fields) {
 				list($attribute_id, $md5_text, $language_id) = explode('_',$fields);
