@@ -1,0 +1,61 @@
+# pattern (EN name, lower case)	attribute ids on ls, the first is the default	mode
+^product (size|dimension)|^dimension|^size \(	24,1573,273,580,1291	size
+^(product )?(net )?weight|^product net weight	1714,622,2376,1868	weight
+^power$|^battery$|^power supply|^batteries|^power source	23,646,296	value
+^standard accessories|^accessories|^standard accessory	3824,2056,3627	value
+^display count	2663	value
+^dc voltage( \(m?v\))?$|^dcv range	12,2664	value
+^ac voltage( \(m?v\))?$|^acv range	13	value
+^dc current( \(m?a\))?$|^dci range	16,2667	value
+^ac current( \(m?a\))?$	17	value
+^resistance( \(ω\))?$	18,660	value
+^capacitance( \(f\))?$|^capacitor$	19	value
+^frequency( \(hz\))?$	20,2666	value
+^temperature( \(°c(/°f)?\))?$|^temperatue$	22,453	value
+^inductance( \(h\))?$	21	value
+^duty cycle	51	value
+^jaw (opening|size|capacity)|^clamp size	2677	mm
+^bandwidth( \(hz\))?$	82	value
+^(analog )?channels$	92	value
+^real-time sample rate|^sample rate$	2680,2224	value
+^max\. memory depth	86,719	value
+^waveform capture rate	3211	value
+^output voltage$	67,2346	value
+^output current$	2348	value
+^total power	2986,1183	watt
+^resolution$	NEW:Дискретность установки|Дискретність встановлення	psu
+^connectivity	1197,88,1770	value
+^display$|^display type	2676,15	display
+^storage temp	1650,721	value
+^operat\w+ temp|^working temp	4423,1649	value
+^laser class|^laser level	576	value
+^laser type	2763	value
+^laser wavelength|^wavelength	1648	nm
+^ip (rating|degree)|^ip protection|^waterproof	2272,3722	value
+^emissivity	NEW:Коэффициент излучения|Коефіцієнт випромінювання	value
+^d:s ratio|^distance.spot	NEW:Оптическое разрешение (D:S)|Оптична роздільна здатність (D:S)	value
+^response time	NEW:Время отклика|Час відгуку	value
+^spectral response	NEW:Спектральный диапазон|Спектральний діапазон	value
+^(safety|category) ratings?$|^safety$|^overvoltage category	NEW:Категория безопасности|Категорія безпеки	value
+^thermal sensitivity|^netd	NEW:Температурная чувствительность (NETD)|Температурна чутливість (NETD)	value
+^ir resolution|^thermal image resolution|^infrared resolution|^detector resolution	NEW:Разрешение тепловизора|Роздільна здатність тепловізора	value
+^input impedance( for dcv)?$	58	value
+^setting accuracy	NEW:Погрешность установки|Похибка встановлення	value
+^phase noise	NEW:Фазовый шум|Фазовий шум	value
+^frequency range	2377	value
+^max\. output frequency	2705	value
+^vertical resolution	2227	value
+^range selection	36	range
+auto range	36	yes_auto
+continuity	26	yes
+diode	27	yes
+^transistor|transistor$|hfe	28	yes
+low battery|low voltage indication	33	yes
+auto power off	34	yes
+backlight	35,336	yes
+data hold|display hold	30	yes
+true rms	48	yes
+^ncv|ncv test|ncv$	2675	yes
+^relative mode|^rel$|relative mode \(rel\)	47	yes
+^max/min$|^max/min/	38,50	yes
+^analog bar	37,2673	yes

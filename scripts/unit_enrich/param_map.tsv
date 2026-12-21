@@ -1,0 +1,187 @@
+# EN name of the maker (lower case, unit in brackets removed) -> name RU, name UK. First match wins. "-" = not taken. Used by norm.py after attr_map.tsv
+^(spq|units? ?(selection|switch|conversion|setting)?|color|parameter|general characteristics|display unit selection)$	-	-
+^usb interface/pc data	Хранение данных	Зберігання даних
+^(voltage )?\(?(dcv|dc voltage|voltage ?\(?dcv?\)?)( \(6\d+ count\))?\)?$|^dc voltage( measurement)?$|^voltage ?\(dc( mv)?\)$|^dc mv$	Постоянное напряжение (DC)	Постійна напруга (DC)
+^acv$|^voltage ?\(acv?\)$|^ac voltage( measurement)?$	Переменное напряжение (AC)	Змінна напруга (AC)
+^current ?\(dca?\)$|^dc( \(a\))?$|^dc current$	Постоянный ток (DC)	Постійний струм (DC)
+^current ?\(aca?\)$|^ac( \(a\))?$|^aca( current)?$|^ac current$|^test range$|^ac current \(frequency response.*$	Переменный ток (AC)	Змінний струм (AC)
+^ac\+dc current|^ac\+dc \(a\)	Ток AC+DC	Струм AC+DC
+^aca ?;? ?with flex	Переменный ток с гибким датчиком	Змінний струм з гнучким датчиком
+^aca ?\(with lpf\)(: flex.*)?$|^current \(lpf|^lpf aca	Переменный ток с фильтром НЧ (LPF)	Змінний струм з фільтром НЧ (LPF)
+^acv ?\(with lpf\)$|^lpf( voltage)?( ?\(?acv\)?)?$|^low pas+ filter( ?\((lpf ?)?acv\)| ?\(lpf\))?$|^acv lpf$|^lpf function$|^lpf measurement$	Переменное напряжение с фильтром НЧ (LPF)	Змінна напруга з фільтром НЧ (LPF)
+^(auto ?-?v? )?loz( acv)?( ?\(acv\))?$|^loz acv|^auto-v loz	Переменное напряжение с низким импедансом (LoZ)	Змінна напруга з низьким імпедансом (LoZ)
+^vf[cd]( ?\((acv|voltage)\))?$|^v\.f\.c\.?$|^variable frequency voltage	Напряжение частотно-регулируемого привода (VFD/VFC)	Напруга частотно-регульованого приводу (VFD/VFC)
+^acv ?\+ ?dcv$|^ac\+dc$|^voltage range \(acv\+dcv\)|^auto ac/dc voltage$|^voltage ?\(ac/dc\)	Переменное + постоянное напряжение (AC+DC)	Змінна + постійна напруга (AC+DC)
+^(ac voltage|acv) freq(uency|\.) resp|^freq\. response \(acv\)|^ac voltage frequency response	Частотный диапазон переменного напряжения	Частотний діапазон змінної напруги
+^(ac current|aca) freq(uency|\.) resp|^ac current frequency response	Частотный диапазон переменного тока	Частотний діапазон змінного струму
+^(ac voltage|acv) frequency$|^frequency ?\(acv\)|^low voltage frequency	Частота переменного напряжения	Частота змінної напруги
+^(ac current|aca) frequency$|^frequency ?\(aca\)	Частота переменного тока	Частота змінного струму
+^fequency$|^frequency ?\(a&v\)|^frequency ?\(ac\)|^power frequency$	Частота	Частота
+^inrush( current)?	Пусковой ток (INRUSH)	Пусковий струм (INRUSH)
+^cpacitance|^capacitance test	Емкость	Ємність
+^external ?(current|clamp) ?\((dca?)\).*|^external clamp \(dca\)	Постоянный ток с внешними клещами	Постійний струм із зовнішніми кліщами
+^external ?(current|clamp) ?\((aca?)\).*|^external clamp \(aca\)	Переменный ток с внешними клещами	Змінний струм із зовнішніми кліщами
+^flexible current probe|^flexi?able clamp comp|^flex (coil|clamp) size|^external current clamp	Гибкий токовый датчик	Гнучкий струмовий датчик
+^conductance|^admittance	Проводимость	Провідність
+^diode( ?test)?$|^diode ?[/&] ?|^diode test	Тестирование диодов	Тестування діодів
+^continuity( ?test| buzzer)?$|^continuity ?[/&]	Прозвонка цепи (со звуковым сигналом)	Продзвонювання ланцюга (зі звуковим сигналом)
+^battery test$|^12v battery test	Тестирование батарей	Тестування батарей
+^dwell angle|^\d cylinders?	Угол замкнутого состояния контактов	Кут замкненого стану контактів
+^rpm( range| measurement)?$	Частота вращения	Частота обертання
+^input imep?dance for dcv|^input impedance	Входной импеданс при измерении постоянного (DC) напряжения	Вхідний імпеданс при вимірюванні постійної (DC) напруги
+^analog(ue)? bar sampling rate	Частота обновления графической шкалы	Частота оновлення графічної шкали
+^analog(ue)? bar( graph)?$|^simulation bar	Аналоговая графическая шкала	Аналогова графічна шкала
+^earth ground resistance$|^earth resistance( \(re\))?$|^ground resistance$	Сопротивление заземления	Опір заземлення
+^3 or 4-wire method	Сопротивление заземления (3- и 4-проводный метод)	Опір заземлення (3- і 4-провідний метод)
+^soil resistivity( \(.*\))?$	Удельное сопротивление грунта	Питомий опір ґрунту
+^soil resistivity test dist	Расстояние между электродами при измерении грунта	Відстань між електродами під час вимірювання ґрунту
+^(ac earth|ground) voltage|^disturbance voltage	Напряжение заземления	Напруга заземлення
+^disturbance frequency	Частота помех	Частота завад
+^leakage current	Ток утечки	Струм витоку
+^current limit alarm	Порог сигнализации по току	Поріг сигналізації за струмом
+^resistance measurement$|^earth resistance test freq	Частота измерения сопротивления	Частота вимірювання опору
+^single measurement time|^measurement time$|^measuring (time|speed)	Время одного измерения	Час одного вимірювання
+^insulation resistance( measurement)?$	Сопротивление изоляции	Опір ізоляції
+^load current	Ток нагрузки	Струм навантаження
+^short[- ]circuit current	Ток короткого замыкания	Струм короткого замикання
+^(test|output) voltage ?\(rating\)|^step voltage|^voltage step	Ступенчатое напряжение	Ступінчаста напруга
+^low[- ]res(istance|istor)( ?test)?$|^low[- ]resistance continuity	Низкое сопротивление	Низький опір
+^general resistance	Общее сопротивление	Загальний опір
+^(dar( test)?|dielectric absorption ratio.*)$	Коэффициент абсорбции (DAR)	Коефіцієнт абсорбції (DAR)
+^(pi( test)?|polarization index.*|pi/timing.*)$	Индекс поляризации (PI)	Індекс поляризації (PI)
+^(timing measurement|timer testing|scheduled measurement|time measurement)	Измерение по таймеру	Вимірювання за таймером
+^(puncture test|withstand voltage|dielectric strength|insulation intensity)	Электрическая прочность изоляции	Електрична міцність ізоляції
+^rcd( test| measurement| test function)?$|^ramp rcd|^auto ramp	Тестирование УЗО (RCD)	Тестування ПЗВ (RCD)
+^(non-trip )?loop impedance	Сопротивление петли	Опір петлі
+^line impedance	Сопротивление линии	Опір лінії
+^phase (sequence|rotation)( test)?$|^3-phase motor	Проверка чередования фаз	Перевірка чергування фаз
+^phase angle|^phase range	Фазовый угол	Фазовий кут
+^active power	Активная мощность	Активна потужність
+^reactive power	Реактивная мощность	Реактивна потужність
+^apparent power	Полная мощность	Повна потужність
+^power factor|^phase shift of power	Коэффициент мощности	Коефіцієнт потужності
+^harmonic measurement|^harm measurement|^harmonic$	Измерение гармоник	Вимірювання гармонік
+^single lead	Определение напряжения одним щупом (L2)	Визначення напруги одним щупом (L2)
+^(led ac/dc voltage indication|voltage indication \(v ac/dc\)|voltage indication|lcd ac/dc voltage display|lcd \(voltage\))	Индикация напряжения	Індикація напруги
+^lcd \(frequency\)	Индикация частоты	Індикація частоти
+^exceed voltage	Превышение напряжения	Перевищення напруги
+^(accuracy|measurement accuracy|measuring accuracy|uncertainty|current accuracy)$	Погрешность измерения	Похибка вимірювання
+^(measur\w+ ?range|measure range|range|distance range|measurement range.*|co measure range|resistance range|voltage range|current measurement range|current range.*|capacitance range|range/resolution)$	Диапазон измерения	Діапазон вимірювання
+^(resolution|min\. display unit|display resolution|reading resolution)$	Дискретность измерения	Дискретність вимірювання
+^repeatab	Повторяемость	Повторюваність
+^infrared (temperature )?measurement$	Инфракрасное измерение	Інфрачервоне вимірювання
+^probe measurement	Измерение щупом	Вимірювання щупом
+^d(ia)?stance (to spot|ratio)|^distance to spot size	Оптическое разрешение (D:S)	Оптична роздільна здатність (D:S)
+^(environment|ambient) temp|^temperature measurement|^temperature range$|^temp\. range$|^temperature$|^wind temperature measurement|^contact temperature	Диапазон измерения температуры	Діапазон вимірювання температури
+^temperature accuracy$	Погрешность измерения температуры	Похибка вимірювання температури
+^temperature resolution$	Дискретность измерения температуры	Дискретність вимірювання температури
+^humidity( range)?$|^relative humidity$	Диапазон измерения влажности	Діапазон вимірювання вологості
+^humidity accuracy$	Погрешность измерения влажности	Похибка вимірювання вологості
+^humidity resolution$	Дискретность измерения влажности	Дискретність вимірювання вологості
+^atmospheric pressure	Атмосферное давление	Атмосферний тиск
+^thermocouples?$|^thermocouple types	Термопары	Термопари
+^rtds?$	Термометры сопротивления (RTD)	Термометри опору (RTD)
+^illumin(ance|ation)( measurement)?.*$	Диапазон измерения освещенности	Діапазон вимірювання освітленості
+^noise|^sound level	Диапазон измерения уровня звука	Діапазон вимірювання рівня звуку
+^(wind speed( measurement)?|wind velocity measurement)$	Скорость ветра	Швидкість вітру
+^wind (flow|count measurement).*	Расход воздуха	Витрата повітря
+^(sampling|sample) (rate|time|interval)$|^measurement sampling rate|^refresh rate|^storage interval|^record interval|^data record interval	Частота измерений	Частота вимірювань
+^(fastest|max\.) test rate|^scanning speed	Максимальная скорость измерений	Максимальна швидкість вимірювань
+^max\. (dynamic|test) frequency	Максимальная частота измерений	Максимальна частота вимірювань
+^data (storage|logging|record|recall)( with.*)?$|^storage$|^date storage|^storage capacity	Хранение данных	Зберігання даних
+^(data (transmission|interface|export|communication.*)|usb (interface|ingerface|data transmission|data upload).*|interface|data communication.*|rs-232)$	Интерфейсы	Інтерфейси
+^charging (interface|specification)|^charging$	Зарядка	Заряджання
+^(battery (life|duration|operation time)|operating time.*|working (hours|time)|continuous working time)$	Время работы от батареи	Час роботи від батареї
+^charging time	Время зарядки	Час заряджання
+^battery type$	Источник питания	Джерело живлення
+^power consumption	Потребляемая мощность	Споживана потужність
+^(drop (test|height|protection|proof).*|drop-proof|\dm drop test.*)$	Устойчивость к падению	Стійкість до падіння
+^(lcd|display|screen) size.*$|^lcd screen( size)?$|^screen$|^lcd type|^screen type|^lcd display$|^screen display$	Экран	Екран
+^display (interface.*|mode)$	Режим отображения	Режим відображення
+^(operating|working|work|application) environment|^operati?ng (temperature (and|&|/) ?humidity|humidity)$|^working conditions	Условия эксплуатации	Умови експлуатації
+^(storage|transport and storage) environment|^storage humidity|^storage temperature (and|&) humidity	Условия хранения	Умови зберігання
+^(altitude|work at an altitude|highest operating altitude|working height)	Рабочая высота над уровнем моря	Робоча висота над рівнем моря
+^accuracy guaranteed	Условия гарантированной погрешности	Умови гарантованої похибки
+^(ip|ip\d\d|water-?proof.*|water proof|ip protection level)$	Степень защиты IP	Ступінь захисту IP
+^(cat rating|safety standard level|over ?voltage category|over voltage category|safety standards?|suitable for safety.*|applicable safety.*|compliance standard)$	Категория безопасности	Категорія безпеки
+^pollution (level|rating|degree)	Степень загрязнения	Ступінь забруднення
+^meets iec 61557	Соответствует IEC 61557	Відповідає IEC 61557
+^external magnetic field	Внешнее магнитное поле	Зовнішнє магнітне поле
+^external electric field	Внешнее электрическое поле	Зовнішнє електричне поле
+^auto (power off|shutdown).*|^automatic (power off|shut-down)|^silent operation|^apo$	#34	#34
+^auto laser (off|cutting off)|^automatic laser shutdown	Автоотключение лазера	Автовимкнення лазера
+^auto backlight off|^back light$	Автоотключение подсветки	Автовимкнення підсвічування
+^low battery.*|^low voltage indication	Индикация низкого заряда батареи	Індикація низького заряду батареї
+^over-?(load|range)( |-)?(display|indication|alarm|warning|indicator)?( \(.*)?$|^over range.*	Индикация перегрузки	Індикація перевантаження
+^input protection|^transmitter input voltage prot|^over-?voltage protection	Защита входа	Захист входу
+^(jaw|clamp) (size|opening|capacity|\(max).*	Диаметр обхвата, мм	Діаметр обхвату, мм
+^lead length|^wire length$|^cable length|^length of (test|current).*|^lenth|^signal wire	Длина провода	Довжина проводу
+^(hose|probe|flexible probe) length	Длина зонда	Довжина зонда
+^hose material	Материал зонда	Матеріал зонда
+^rotational angle	Угол поворота	Кут повороту
+^lens diameter	Диаметр объектива	Діаметр об'єктива
+^light sensor chip|^detector type|^sensor( type)?$	Тип датчика	Тип датчика
+^field of view( \(fov\))?$	Поле зрения	Поле зору
+^depth of field( \(dof\))?$	Глубина резкости	Глибина різкості
+^(adjustable led lights?|light source)$	Подсветка	Підсвічування
+^pixels$	Разрешение камеры	Роздільна здатність камери
+^screen pixels	Разрешение экрана	Роздільна здатність екрана
+^(image|video) pixels	Разрешение фото и видео	Роздільна здатність фото та відео
+^(system languages|menu language|language setting)$	Языки меню	Мови меню
+^basic functions$|^main functions|^measurement functions|^system functions	Функции прибора	Функції приладу
+^lens temperature	Рабочая температура объектива	Робоча температура об'єктива
+^(laser (power|output power))$	Мощность лазера	Потужність лазера
+^(laser lines|number of lasers|laser (tube|point|mode)|laser)$	Лазер	Лазер
+^(laser|vertical|horizontal|h/v) accuracy	Погрешность лазерных линий	Похибка лазерних ліній
+^(self-?leveling|leveling) range	Диапазон самовыравнивания	Діапазон самовирівнювання
+^(self-?leveling|leveling) time	Время самовыравнивания	Час самовирівнювання
+^leveling modes	Способ выравнивания	Спосіб вирівнювання
+^(operating distance|operating range|working distance.*)$	Рабочее расстояние	Робоча відстань
+^laser linewidth	Толщина лазерной линии	Товщина лазерної лінії
+^(emission|expanded) angle	Угол развертки линии	Кут розгортання лінії
+^minimum distance to wall	Минимальное расстояние до стены и пола	Мінімальна відстань до стіни та підлоги
+^brightness adjustment	Регулировка яркости	Регулювання яскравості
+^magnification	Кратность увеличения	Кратність збільшення
+^(speed|velocity) range	Диапазон измерения скорости	Діапазон вимірювання швидкості
+^height( measurement)?$	Измерение высоты	Вимірювання висоти
+^(eyepiece (aperture|diameter))	Диаметр окуляра	Діаметр окуляра
+^(objective (aperture|caliber)|object lens diameter)	Диаметр объектива	Діаметр об'єктива
+^exit pupil	Диаметр выходного зрачка	Діаметр вихідної зіниці
+^diopter	Диоптрийная настройка	Діоптрійне налаштування
+^(measurement|measuring) basis	Точка отсчета измерения	Точка відліку вимірювання
+^measur(ement|ing) units?$	Единицы измерения	Одиниці вимірювання
+^(angle|angle range|angle measurement)$	Измерение угла	Вимірювання кута
+^(angle (accuracy|error)|tilt angle acc.*|gyroscope angle.*)	Погрешность измерения угла	Похибка вимірювання кута
+^materials$	Материал	Матеріал
+^magnetic base|^magnet base	Магнитное основание	Магнітна основа
+^(pressure range/resolution)	Диапазон измерения давления	Діапазон вимірювання тиску
+^pressure accuracy	Погрешность измерения давления	Похибка вимірювання тиску
+^refrigerant types?	Типы хладагентов	Типи холодоагентів
+^bluetooth.*distance|^wireless range|^transfer mode	Дальность беспроводной связи	Дальність бездротового зв'язку
+^battery internal resistance( range)?$	Внутреннее сопротивление батареи	Внутрішній опір батареї
+^battery voltage range	Диапазон напряжения батареи	Діапазон напруги батареї
+^battery types$	Типы тестируемых батарей	Типи батарей для тестування
+^measurement methods?$|^measuring method	Метод измерения	Метод вимірювання
+^wire (tracking features|tracing|tracking)$|^tracing depth	Трассировка кабеля	Трасування кабелю
+^length testing	Измерение длины кабеля	Вимірювання довжини кабелю
+^port testing	Проверка портов	Перевірка портів
+^wire mapping	Проверка схемы соединений	Перевірка схеми з'єднань
+^poe testing	Тестирование PoE	Тестування PoE
+^crimping test	Проверка обжима	Перевірка обтискання
+^test function	Функция тестирования	Функція тестування
+^wood moisture|^wood & building|^moisture content	Измерение влажности материалов	Вимірювання вологості матеріалів
+^type$	Тип	Тип
+^size$	Габариты	Габарити
+^(max\.? )?display( count)?s?$	Разрядность	Розрядність
+^voltage$|^voltage measurement|^voltage test|^conductor voltage	Измерение напряжения	Вимірювання напруги
+^current measurement$	Частота измеряемого тока	Частота вимірюваного струму
+^test voltages?$	Испытательное напряжение	Випробувальна напруга
+^current$|^current measurement	Измерение тока	Вимірювання струму
+^digital channels	Цифровые каналы	Цифрові канали
+^waveform generator	Генератор сигналов	Генератор сигналів
+^arbitrary wave length	Длина сигнала произвольной формы	Довжина сигналу довільної форми
+^frequency resolution	Дискретность установки частоты	Дискретність встановлення частоти
+^level range	Диапазон уровня	Діапазон рівня
+^frequency response	Частотная характеристика	Частотна характеристика
+^current slew rate	Скорость нарастания тока	Швидкість наростання струму
+^dc voltage accuracy in a year	Погрешность измерения постоянного напряжения за год	Похибка вимірювання постійної напруги за рік

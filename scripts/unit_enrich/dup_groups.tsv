@@ -1,0 +1,25 @@
+# attributes with the same meaning (ids of ls): one of them stays on a card, the first id is the preferred name
+24,1573,273,580,1291	size
+1714,622,2376,1868	weight
+23,646	power
+15,2676	display
+12,2664	dc volt
+16,2667	dc amp
+18,660	ohm
+20,2666	hz
+22,453	temp
+1197,88,1770	ports
+86,719	memory
+4423,1649	work temp
+1650,721	storage temp
+67,2346	out volt
+2348	out amp
+2986,1183	watt
+37,2673	bar graph
+38,50	max min
+35,336	backlight
+2680,2224	sample rate
+2272,3722	ip
+3824,2056,3627	kit
+61,62	rpm
+82,347	bandwidth

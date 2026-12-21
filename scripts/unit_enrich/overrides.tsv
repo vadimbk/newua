@@ -1,0 +1,74 @@
+pid	attribute (RU)	decision	why
+2666	Объем памяти	keep	the page is the CL+ series, the card is UTD2052CL
+7808655	Количество каналов	keep	same, written in words
+7808656	Количество каналов	keep	same, written in words
+7806895	Количество каналов	keep	same, written in words
+7808656	Максимальная мощность, Вт	maker	2 x 30 V x 5 A + 5 V x 3 A = 315 W
+7804394	Мощность, Вт	maker	328 W by the channels
+7817252	Количество каналов	maker	multi-channel series
+7817253	Количество каналов	maker	multi-channel series
+7817250	Количество каналов	maker	multi-channel series
+7817251	Количество каналов	maker	multi-channel series
+7817254	Количество каналов	maker	multi-channel series
+7817252	Выходной ток	maker	0-8 A per channel
+2969	Переменное напряжение (AC)	maker	spec table
+3056	Частота	maker	spec table
+3056	Емкость	maker	spec table
+7805642	Переменное напряжение (AC)	maker	1000 V
+7805632	Переменное напряжение (AC)	maker	1000 V
+7805642	Вес, г	maker	net weight
+7816043	Относительная скважность импульсов	maker	the maker lists duty cycle
+7805915	Относительная скважность импульсов	maker	the maker lists duty cycle
+7806612	Емкость	keep	same limit, 100 mF
+7806612	Разрядность	maker	6199
+7806612	Питание	keep	versions with a built-in accumulator and with AAA cells
+7790080	Вес, г	maker	net weight
+869205	Переменное напряжение (AC)	maker	spec table
+7790082	Сопротивление	maker	spec table
+7790082	Емкость	maker	spec table
+7806590	Функция True RMS (истинное среднеквадратическое значение)	maker	the maker lists True RMS
+7804186	Частота дискретизации	maker	2 GSa/s
+7804187	Частота дискретизации	maker	2 GSa/s
+7804188	Частота дискретизации	maker	2 GSa/s
+7817163	Полоса пропускания	maker	model table
+7817164	Полоса пропускания	maker	model table
+7809000	Полоса пропускания	maker	model table
+7808999	Полоса пропускания	maker	model table
+7817169	Полоса пропускания	maker	model table
+7817163	Количество каналов	maker	4 channels
+7817164	Количество каналов	maker	4 channels
+897583	Вес, г	maker	net weight
+111	Экран	maker	61 x 32 mm
+172	Экран	maker	61 x 32 mm
+869267	Экран	maker	size
+3057	Экран	maker	size
+3367	Экран	maker	size
+869247	Габаритные размеры, мм	maker	size
+869274	Габаритные размеры, мм	maker	size
+7804192	Вес, г	maker	net weight
+7807098	Частота	maker	45-65 Hz
+869229	Постоянное напряжение (DC)	maker	1000 V
+869180	Постоянное напряжение (DC)	maker	1000 V
+869229	Габариты	maker	size
+869180	Габариты	maker	size
+2832	Габариты	maker	size
+2833	Габариты	maker	size
+2834	Габариты	maker	size
+869180	Экран	maker	size
+7806876	Подсветка дисплея	maker	listed by the maker
+2978	Переменное напряжение (AC)	maker	AC and DC limits were swapped
+2978	Постоянное напряжение (DC)	maker	AC and DC limits were swapped
+7804182	Диапазон температур	maker	the card had the working temperature here
+869329	Источник питания	keep	ER14250
+163	Температура	keep	list of thermocouple types
+2816	Источник питания	maker	2000 mAh
+869198	Источник питания	maker	2000 mAh
+7816043	Емкость	maker	ranges and accuracy
+7816044	Емкость	maker	ranges and accuracy
+7805915	Емкость	maker	ranges and accuracy
+7805916	Емкость	maker	ranges and accuracy
+869595	Емкость	maker	ranges and accuracy
+869561	Экран	maker	size
+892361	Рабочая температура °C	maker	-10-40
+7806876	Частота	maker	the maker lists frequency 45-65 Hz
+7808675	Температура хранения, °С	maker	the card had the measuring range here
