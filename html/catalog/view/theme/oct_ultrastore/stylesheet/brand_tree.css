@@ -1,0 +1,37 @@
+/* Category tree on brand pages (product/partial/brand_tree.twig) */
+.brand-tree { margin-bottom: 20px; }
+.brand-tree-title { margin-bottom: 8px; font-size: 16px; font-weight: 700; }
+.brand-tree-list { margin: 0; }
+.brand-tree-list .brand-tree-list { display: none; margin-left: 14px; }
+.brand-tree-item.is-open > .brand-tree-list { display: block; }
+.brand-tree-row { display: flex; align-items: flex-start; border-bottom: 1px solid rgba(0, 0, 0, .06); }
+.brand-tree-link { flex: 1 1 auto; min-width: 0; padding: 7px 0; font-size: 14px; line-height: 20px; color: #444; overflow-wrap: anywhere; }
+.brand-tree-list .brand-tree-list .brand-tree-link { font-size: 13px; }
+.brand-tree-link:hover, .brand-tree-item.is-active > .brand-tree-row > .brand-tree-link { color: #71be00; }
+.brand-tree-item.is-active > .brand-tree-row > .brand-tree-link { font-weight: 700; }
+.brand-tree-total { flex: none; order: 2; padding: 7px 0 7px 8px; font-size: 12px; line-height: 20px; color: #888; }
+.brand-tree-toggle { flex: none; order: 3; width: 34px; height: 34px; margin: 0 -8px 0 2px; padding: 0; border: 0; background: none; color: #666; cursor: pointer; }
+/* Rows without a toggle keep its width, so the totals stay in one column */
+.brand-tree-link:first-child + .brand-tree-total { margin-right: 28px; }
+.brand-tree-toggle:hover { color: #71be00; }
+.brand-tree-toggle i, .brand-tree-open i { font-size: 11px; transition: transform .2s; }
+.brand-tree-item.is-open > .brand-tree-row > .brand-tree-toggle i, .brand-tree.is-shown .brand-tree-open i { transform: rotate(180deg); }
+.brand-tree-item.is-extra { display: none; }
+.brand-tree-list.is-full > .brand-tree-item.is-extra { display: block; }
+.brand-tree-list.is-full > .brand-tree-more { display: none; }
+.brand-tree-more button { padding: 8px 0; border: 0; background: none; font-size: 13px; color: #71be00; cursor: pointer; }
+.brand-tree-reset { display: inline-block; margin-bottom: 6px; font-size: 13px; color: #71be00; }
+.brand-tree-open { display: none; }
+
+/* responsive.css hides #column-left up to 991px; brand pages show it above the products as a closed panel */
+@media (max-width: 991px) {
+	#product-manufacturer #column-left { display: block; flex: 0 0 100%; max-width: 100%; }
+	.brand-tree { padding: 0 15px; }
+	.brand-tree-title { display: none; }
+	.brand-tree-open { display: flex; justify-content: space-between; align-items: center; width: 100%; height: 44px; padding: 0; border: 0; background: none; font-size: 15px; font-weight: 700; cursor: pointer; }
+	.brand-tree-body { display: none; padding-bottom: 12px; }
+	.brand-tree.is-shown .brand-tree-body { display: block; }
+	.brand-tree-link, .brand-tree-total { padding-top: 11px; padding-bottom: 11px; }
+	.brand-tree-toggle { width: 44px; height: 42px; margin-right: -14px; }
+	.brand-tree-link:first-child + .brand-tree-total { margin-right: 32px; }
+}

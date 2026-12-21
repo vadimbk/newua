@@ -1,0 +1,37 @@
+{% macro branch(list, text_more, text_toggle) %}
+{% import _self as tree %}
+<ul class="brand-tree-list list-unstyled">
+	{% for item in list.nodes %}
+	<li class="brand-tree-item{% if item.open %} is-open{% endif %}{% if item.active %} is-active{% endif %}{% if item.extra %} is-extra{% endif %}">
+		<div class="brand-tree-row">
+			{% if item.children %}
+			<button type="button" class="brand-tree-toggle" aria-label="{{ text_toggle }}: {{ item.name|striptags|escape('html_attr') }}" aria-expanded="{{ item.open ? 'true' : 'false' }}"><i class="fas fa-chevron-down"></i></button>
+			{% endif %}
+			<a class="brand-tree-link" href="{{ item.href }}"{% if item.active %} aria-current="page"{% endif %}>{{ item.name }}</a>
+			<span class="brand-tree-total">{{ item.total }}</span>
+		</div>
+		{% if item.children %}
+		{{ tree.branch(item.children, text_more, text_toggle) }}
+		{% endif %}
+	</li>
+	{% endfor %}
+	{% if list.more %}
+	<li class="brand-tree-more"><button type="button">{{ text_more|format(list.more) }}</button></li>
+	{% endif %}
+</ul>
+{% endmacro %}
+{% import _self as tree %}
+<link href="catalog/view/theme/oct_ultrastore/stylesheet/brand_tree.css?v=2" type="text/css" rel="stylesheet" media="screen" />
+<aside{% if not column_left %} id="column-left"{% endif %} class="col-md-3">
+	<nav class="brand-tree us-categories-box" id="brand-tree" aria-label="{{ text_brand_categories }}">
+		<button type="button" class="brand-tree-open" aria-expanded="false">{{ text_brand_categories }} <i class="fas fa-chevron-down"></i></button>
+		<div class="brand-tree-title">{{ text_brand_categories }}</div>
+		<div class="brand-tree-body">
+			{% if category_reset %}
+			<a class="brand-tree-reset" href="{{ category_reset }}"><i class="fas fa-times"></i> {{ text_brand_all }}</a>
+			{% endif %}
+			{{ tree.branch(category_tree, text_brand_more, text_brand_toggle) }}
+		</div>
+	</nav>
+</aside>
+<script src="catalog/view/theme/oct_ultrastore/js/brand_tree.js?v=1"></script>

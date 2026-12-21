@@ -7,10 +7,13 @@
 	<div class="us-category-content">
 		<div class="row">
 			{{ column_left }}
-			{% if column_left and column_right %}
-			{% set class = 'col-sm-6' %}
-			{% elseif column_left or column_right %}
-			{% set class = 'col-sm-9' %}
+			{% if category_tree %}
+			{% include 'oct_ultrastore/template/product/partial/brand_tree.twig' %}
+			{% endif %}
+			{% if (column_left or category_tree) and column_right %}
+			{% set class = 'col-md-6' %}
+			{% elseif column_left or category_tree or column_right %}
+			{% set class = 'col-md-9' %}
 			{% else %}
 			{% set class = 'col-sm-12' %}
 			{% endif %}
@@ -21,18 +24,6 @@
 				<h1 class="us-main-shop-title">{{ heading_title }}</h1>
         	{% endif %}
 				{% if products %}
-				
-				{% if manufacturer_categories %}
-				<div class="manufacturer_categories">
-				{% for category in manufacturer_categories %}
-				
-					<div style="display:inline-block;float:left;padding:3px 12px;border:1px solid #ccc;margin:0 15px 10px 0;">
-						<a href="{{ category.href }}"> {{ category.name }}</a>
-					</div>
-				{% endfor %}
-				</div>
-				<div class="clearfix man"></div>
-			{% endif %}
 				
 				{% if oct_ultrastore_data.category_view_sort_oder is defined and (oct_ultrastore_data.category_view_sort_oder or oct_ultrastore_data.category_view_sort_oder == 'on') %}
 				<div class="us-category-sort-block d-flex justify-content-between">

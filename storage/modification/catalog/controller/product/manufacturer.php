@@ -253,6 +253,18 @@ class ControllerProductManufacturer extends Controller {
 					$categories[$category['category_id']] = $category['name'];
 				}
 			
+			// Category tree of the brand; the selected category is kept in sort, limit and page links
+			$brand_category_id = isset($this->request->get['category_id']) ? (int)$this->request->get['category_id'] : 0;
+			$category_url = $brand_category_id ? '&category_id=' . $brand_category_id : '';
+			$category_rows = $this->model_catalog_manufacturer->getManufacturerCategoryTotals($manufacturer_id);
+
+			foreach ($category_rows as $category_row) {
+				$categories[$category_row['category_id']] = $category_row['name'];
+			}
+
+			$data['category_tree'] = $this->getCategoryTree($category_rows, $manufacturer_id, $brand_category_id);
+			$data['category_reset'] = $brand_category_id ? $this->url->link('product/manufacturer/info', 'manufacturer_id=' . $manufacturer_id, true) : '';
+
 			
 
 			if (
@@ -601,6 +613,8 @@ class ControllerProductManufacturer extends Controller {
 				$url .= '&limit=' . $this->request->get['limit'];
 			}
 
+			$url .= $category_url;
+
 			$data['sorts'] = array();
 
 			/*$data['sorts'][] = array(
@@ -716,6 +730,8 @@ class ControllerProductManufacturer extends Controller {
 				$url .= '&order=' . $this->request->get['order'];
 			}*/
 
+			$url .= $category_url;
+
 			$data['limits'] = array();
 
 			$limits = array_unique(array($this->config->get('theme_' . $this->config->get('config_theme') . '_product_limit'), 25, 50, 75, 100));
@@ -764,7 +780,7 @@ class ControllerProductManufacturer extends Controller {
 			$pagination->total = $product_total;
 			$pagination->page = $page;
 			$pagination->limit = $limit;
-			$pagination->url = $this->url->link('product/manufacturer/info', 'manufacturer_id=' . $this->request->get['manufacturer_id'] .  $url . '&page={page}');
+			$pagination->url = $this->url->link('product/manufacturer/info', 'manufacturer_id=' . $this->request->get['manufacturer_id'] . $category_url . $url . '&page={page}');
 
 
 		if ($this->config->get('sp_auto_seo_faq_status')) {
@@ -1028,5 +1044,65 @@ class ControllerProductManufacturer extends Controller {
 
 			$this->response->setOutput($this->load->view('error/not_found', $data));
 		}
+	}
+
+	private function getCategoryTree($rows, $manufacturer_id, $active_id) {
+		$parents = array_column($rows, 'parent_id', 'category_id');
+		$children = array();
+
+		foreach ($rows as $row) {
+			// A category whose parent is disabled becomes a top-level one
+			$parent_id = isset($parents[$row['parent_id']]) ? $row['parent_id'] : 0;
+
+			$children[$parent_id][] = $row;
+		}
+
+		$leaves = array_diff(array_keys($parents), array_keys($children));
+
+		// One chain of categories with the same products gives nothing to choose from
+		if (count($leaves) < 2 && count(array_unique(array_column($rows, 'total'))) < 2) {
+			return array();
+		}
+
+		// Expanded: the selected category with its parents, or the only top-level section
+		$open = array();
+
+		for ($id = $active_id; isset($parents[$id]) && !isset($open[$id]); $id = $parents[$id]) {
+			$open[$id] = true;
+		}
+
+		if (count($children[0]) == 1) {
+			$open[$children[0][0]['category_id']] = true;
+		}
+
+		return $this->getCategoryBranch($children, 0, $open, $manufacturer_id, $active_id);
+	}
+
+	private function getCategoryBranch($children, $parent_id, $open, $manufacturer_id, $active_id) {
+		$branch = array('nodes' => array(), 'more' => 0);
+
+		// Lists longer than 12 show the first 10, the rest goes under the "more" button
+		$visible = count($children[$parent_id]) > 12 ? 10 : 12;
+
+		foreach ($children[$parent_id] as $index => $row) {
+			$id = $row['category_id'];
+			$extra = $index >= $visible && !isset($open[$id]);
+
+			if ($extra) {
+				$branch['more']++;
+			}
+
+			$branch['nodes'][] = array(
+				'name'     => $row['name'],
+				'total'    => $row['total'],
+				'href'     => $this->url->link('product/manufacturer/info', 'manufacturer_id=' . $manufacturer_id . '&category_id=' . $id, true),
+				'active'   => $id == $active_id,
+				'open'     => isset($open[$id]),
+				'extra'    => $extra,
+				'children' => isset($children[$id]) ? $this->getCategoryBranch($children, $id, $open, $manufacturer_id, $active_id) : array()
+			);
+		}
+
+		return $branch;
 	}
 }

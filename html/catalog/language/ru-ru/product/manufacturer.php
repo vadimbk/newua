@@ -28,3 +28,7 @@ $_['text_limit']        = 'Показать:';
 $_['text_special'] = 'Товары с акциями';
 $_['text_review'] = 'Товары с отзывами';
 $_['text_bestseller'] = 'Хиты продаж';
+$_['text_brand_categories'] = 'Категории';
+$_['text_brand_all'] = 'Все товары бренда';
+$_['text_brand_more'] = 'Еще %s';
+$_['text_brand_toggle'] = 'Показать подкатегории';
