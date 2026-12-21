@@ -1,3 +1,3 @@
 <?php
 // Heading
-$_['heading_title']            = 'Продукти з категорій';
+$_['heading_title']            = 'Товари з категорій';

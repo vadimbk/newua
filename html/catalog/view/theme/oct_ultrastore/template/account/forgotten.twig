@@ -32,7 +32,7 @@
 		        </fieldset>
 		        <div class="btn-group d-flex justify-content-between">
 		          <a href="{{ back }}" class="us-module-btn">{{ button_back }}</a>
-		          <input type="submit" value="Вперед" class="us-module-btn us-module-btn-green" />
+		          <input type="submit" value="{% if code == 'uk' %}Далі{% else %}Вперед{% endif %}" class="us-module-btn us-module-btn-green" />
 		        </div>
 		      </form>
 		    </div>

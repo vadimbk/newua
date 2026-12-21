@@ -20,6 +20,8 @@
 			  <div class="row">
 	
 <div class="col-lg-6 col-md-6 about-info">
+{% if code == 'uk' %}{{ company_text_1 }}
+{% else %}
 <p><h1>Добро пожаловать в интернет-магазин Radio Shop!</h1></p>
 
 <p>Для наших Клиентов &ndash; юридических лиц и физических лиц-предпринимателей мы предлагаем особые условия обслуживания на постоянной основе.</p>
@@ -33,7 +35,7 @@
 <p>Отправляйте Ваши запросы по адресу: sales@radio-shop.com.ua. Максимальное время обработки запроса - 2 часа.</p>
 
 
-<img alt="Radio Shop" src="image/data/design/company2.jpg" />
+{% endif %}<img alt="Radio Shop" src="image/data/design/company2.jpg" />
 <p>&nbsp;</p>
 </div>
 
@@ -52,6 +54,8 @@
 		
 <!--<div class="col-lg-5 col-md-5 about-image"><img alt="Radio Shop" src="image/data/design/company2.jpg" /></div>-->
 </div>
+{% if code == 'uk' %}{{ company_text_2 }}
+{% else %}
 <h2 style="color:#3399cc; font-size:18px"><strong>Варианты сотрудничества</strong></h2>
 
 <div class="row" style="margin-left:0px;">
@@ -98,7 +102,7 @@
 
 <p>&nbsp;</p>
 
-<h3 style="text-align:center"><strong>Отзыв нашего Клиента</strong></h3>
+{% endif %}{% if code == 'uk' %}<h3 style="text-align:center"><strong>Відгук нашого клієнта</strong></h3>{% else %}<h3 style="text-align:center"><strong>Отзыв нашего Клиента</strong></h3>{% endif %}
 
 <p>&nbsp;</p>
 

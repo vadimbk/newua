@@ -1,0 +1,3357 @@
+{
+ "checkout/simplecheckout.php#button_next": {
+  "sec": "A",
+  "old": "Вперед",
+  "new": "Далі"
+ },
+ "checkout/simplecheckout.php#text_checkout_shipping_address": {
+  "sec": "A",
+  "old": "Адрес доставки",
+  "new": "Адреса доставки"
+ },
+ "checkout/simplecheckout.php#text_city": {
+  "sec": "A",
+  "old": "Начните набирать Ваш город и выберите его из списка",
+  "new": "Почніть вводити назву міста й виберіть його зі списку"
+ },
+ "checkout/simplecheckout.php#text_shipping_address": {
+  "sec": "A",
+  "old": "Введите Ваш адрес для получения полной информации по доставке",
+  "new": "Введіть адресу, щоб побачити всі умови доставки"
+ },
+ "checkout/simplecheckout.php#text_payment_address": {
+  "sec": "A",
+  "old": "Введите Ваш адрес для получения полной информации по оплате",
+  "new": "Введіть адресу, щоб побачити всі умови оплати"
+ },
+ "checkout/simplecheckout.php#text_login": {
+  "sec": "A",
+  "old": "Необходимо войти в <a href=\"%s\">личный кабинет</a> или создать <a href=\"%s\">учетную запись</a> чтобы видеть цены!",
+  "new": "Щоб бачити ціни, увійдіть в <a href=\"%s\">особистий кабінет</a> або створіть <a href=\"%s\">обліковий запис</a>."
+ },
+ "checkout/simplecheckout.php#text_private": {
+  "sec": "A",
+  "old": "Физ. лицо",
+  "new": "Фізична особа"
+ },
+ "checkout/simplecheckout.php#text_company": {
+  "sec": "A",
+  "old": "Юр. лицо",
+  "new": "Юридична особа"
+ },
+ "checkout/simplecheckout.php#text_add_new": {
+  "sec": "A",
+  "old": "Добавить новый адрес",
+  "new": "Додати нову адресу"
+ },
+ "checkout/simplecheckout.php#text_your_company": {
+  "sec": "A",
+  "old": "Данные организации",
+  "new": "Дані організації"
+ },
+ "checkout/simplecheckout.php#text_select_address": {
+  "sec": "A",
+  "old": "Выберите адрес",
+  "new": "Виберіть адресу"
+ },
+ "checkout/simplecheckout.php#text_proceed_payment": {
+  "sec": "A",
+  "old": "Подождите... Происходит переход к оплате",
+  "new": "Зачекайте... Переходимо до оплати"
+ },
+ "checkout/simplecheckout.php#text_account_created": {
+  "sec": "A",
+  "old": "Ваш аккаунт создан! Вы можете перейти к оплате заказа!",
+  "new": "Обліковий запис створено! Можете переходити до оплати замовлення."
+ },
+ "checkout/simplecheckout.php#text_need_save_changes": {
+  "sec": "A",
+  "old": "Необходимо сохранить изменения перед оплатой!",
+  "new": "Збережіть зміни перед оплатою!"
+ },
+ "checkout/simplecheckout.php#text_saving_changes": {
+  "sec": "A",
+  "old": "Сохранение изменений...",
+  "new": "Зберігаємо зміни..."
+ },
+ "checkout/simplecheckout.php#text_you_will_be_registered": {
+  "sec": "A",
+  "old": "Вы будете зарегистрированы!",
+  "new": "Ми створимо для вас обліковий запис."
+ },
+ "checkout/simplecheckout.php#text_please_confirm": {
+  "sec": "A",
+  "old": "Заказ не подтвержден и может быть потерян!",
+  "new": "Замовлення не підтверджено, його може бути втрачено!"
+ },
+ "checkout/simplecheckout.php#entry_password_confirm": {
+  "sec": "A",
+  "old": "Подтвердите пароль:",
+  "new": "Підтвердьте пароль:"
+ },
+ "checkout/simplecheckout.php#entry_register": {
+  "sec": "A",
+  "old": "Зарегистрироваться на сайте:",
+  "new": "Зареєструватися на сайті:"
+ },
+ "checkout/simplecheckout.php#entry_reward": {
+  "sec": "A",
+  "old": "Использовать баллов (не более %s):",
+  "new": "Використати бали (не більше %s):"
+ },
+ "checkout/simplecheckout.php#entry_voucher": {
+  "sec": "A",
+  "old": "Подарочный сертификат:",
+  "new": "Подарунковий сертифікат:"
+ },
+ "checkout/simplecheckout.php#entry_newsletter": {
+  "sec": "A",
+  "old": "Подписаться на новости:",
+  "new": "Підписатися на новини:"
+ },
+ "checkout/simplecheckout.php#entry_address_same": {
+  "sec": "A",
+  "old": "Адрес доставки совпадает с адресом плательщика",
+  "new": "Адреса доставки збігається з адресою платника"
+ },
+ "checkout/simplecheckout.php#entry_customer_type": {
+  "sec": "A",
+  "old": "Тип покупателя",
+  "new": "Тип покупця"
+ },
+ "checkout/simplecheckout.php#error_login": {
+  "sec": "A",
+  "old": "Ошибка: Неверный E-Mail или пароль!",
+  "new": "Неправильний E-mail або пароль!"
+ },
+ "checkout/simplecheckout.php#error_exists": {
+  "sec": "A",
+  "old": "E-Mail уже зарегистрирован! Выполните вход для совершения заказа!",
+  "new": "Цей E-mail уже зареєстровано! Увійдіть, щоб оформити замовлення."
+ },
+ "checkout/simplecheckout.php#error_no_shipping": {
+  "sec": "A",
+  "old": "Доставка по данному адресу невозможна! Обратитесь к <a href=\"%s\">Администрации</a>!",
+  "new": "Доставка за цією адресою неможлива! Зверніться до <a href=\"%s\">адміністрації</a>!"
+ },
+ "checkout/simplecheckout.php#error_no_payment": {
+  "sec": "A",
+  "old": "Оплата по данному адресу невозможна! Обратитесь к <a href=\"%s\">Администрации</a>!",
+  "new": "Оплата за цією адресою неможлива! Зверніться до <a href=\"%s\">адміністрації</a>!"
+ },
+ "checkout/simplecheckout.php#error_stock": {
+  "sec": "A",
+  "old": "Товары, отмеченные ***, недоступны в нужном количестве или их нет на складе!",
+  "new": "Товарів, позначених ***, немає на складі або немає в потрібній кількості!"
+ },
+ "checkout/simplecheckout.php#error_minimum": {
+  "sec": "A",
+  "old": "Минимальное количество для заказа товара %s составляет %s!",
+  "new": "Мінімальна кількість товару %s для замовлення - %s!"
+ },
+ "checkout/simplecheckout.php#error_agree": {
+  "sec": "A",
+  "old": "Вы должны согласиться с условиями соглашения \"%s\"!",
+  "new": "Щоб продовжити, прийміть умови документа \"%s\"!"
+ },
+ "checkout/simplecheckout.php#error_password": {
+  "sec": "A",
+  "old": "В пароле должно быть от 4 до 20 символов!",
+  "new": "Пароль має містити від 4 до 20 символів!"
+ },
+ "checkout/simplecheckout.php#error_password_confirm": {
+  "sec": "A",
+  "old": "Пароль и подтверждение пароля должны совпадать!",
+  "new": "Паролі не збігаються!"
+ },
+ "checkout/simplecheckout.php#error_voucher": {
+  "sec": "A",
+  "old": "Неверно указан код Подарочного Сертификата, либо он уже использован, либо истёк срок действия!",
+  "new": "Код подарункового сертифіката неправильний, уже використаний або строк його дії минув!"
+ },
+ "checkout/simplecheckout.php#error_reward": {
+  "sec": "A",
+  "old": "Пожалуйста введите количество бонусных баллов, которые Вы хотите использовать!",
+  "new": "Введіть кількість бонусних балів, яку хочете використати!"
+ },
+ "checkout/simplecheckout.php#error_points": {
+  "sec": "A",
+  "old": "У вас нет столько бонусных баллов!",
+  "new": "У вас немає стільки бонусних балів!"
+ },
+ "checkout/simplecheckout.php#error_maximum": {
+  "sec": "A",
+  "old": "Можно потратить не более %s бонусных баллов!",
+  "new": "Можна використати не більше %s бонусних балів!"
+ },
+ "checkout/simplecheckout.php#error_shipping": {
+  "sec": "A",
+  "old": "Вы должны выбрать способ доставки!",
+  "new": "Виберіть спосіб доставки!"
+ },
+ "checkout/simplecheckout.php#error_payment": {
+  "sec": "A",
+  "old": "Вы должны выбрать способ оплаты!",
+  "new": "Виберіть спосіб оплати!"
+ },
+ "checkout/simplecheckout.php#error_max_amount": {
+  "sec": "A",
+  "old": "Винмание: Максимальная сумма для заказа %s!",
+  "new": "Увага: максимальна сума замовлення - %s!"
+ },
+ "checkout/simplecheckout.php#error_min_quantity": {
+  "sec": "A",
+  "old": "Внимание: Минимальное количество для заказа %s!",
+  "new": "Увага: мінімальна кількість для замовлення - %s!"
+ },
+ "checkout/simplecheckout.php#error_max_quantity": {
+  "sec": "A",
+  "old": "Внимание: Максимальное количество для заказа %s!",
+  "new": "Увага: максимальна кількість для замовлення - %s!"
+ },
+ "checkout/simplecheckout.php#error_min_weight": {
+  "sec": "A",
+  "old": "Внимание: Минимальный вес для заказа %s!",
+  "new": "Увага: мінімальна вага замовлення - %s!"
+ },
+ "checkout/simplecheckout.php#error_max_weight": {
+  "sec": "A",
+  "old": "Внимание: Максимальный вес для заказа %s!",
+  "new": "Увага: максимальна вага замовлення - %s!"
+ },
+ "checkout/simplecheckout.php#error_filename": {
+  "sec": "A",
+  "old": "Имя файла должно быть от 3 до 64 знаков!",
+  "new": "Назва файлу має містити від 3 до 64 символів!"
+ },
+ "checkout/simplecheckout.php#error_filetype": {
+  "sec": "A",
+  "old": "Недопустимый тип файла!",
+  "new": "Недопустимий тип файлу!"
+ },
+ "checkout/simplecheckout.php#error_attempts": {
+  "sec": "A",
+  "old": "Внимание: Вы превысили допустимое количество попыток входа в систему. Пожалуйста, попробуйте через час.",
+  "new": "Увага: забагато спроб входу. Спробуйте ще раз за годину."
+ },
+ "checkout/simplecheckout.php#text_summary": {
+  "sec": "A",
+  "old": "Общая информация по заказу",
+  "new": "Ваше замовлення"
+ },
+ "checkout/simplecheckout.php#text_summary_comment": {
+  "sec": "A",
+  "old": "Комментарий",
+  "new": "Коментар"
+ },
+ "checkout/simplecheckout.php#text_summary_payment_address": {
+  "sec": "A",
+  "old": "Адрес оплаты",
+  "new": "Адреса оплати"
+ },
+ "extension/payment/liqpayplus_allmet.php#text_title": {
+  "sec": "A",
+  "old": "LiqPay (Все варианты оплаты)",
+  "new": "LiqPay (усі способи оплати)"
+ },
+ "extension/shipping/pickup.php#text_title": {
+  "sec": "A",
+  "old": "Продам",
+  "new": "Самовивіз у Києві"
+ },
+ "extension/shipping/pickup.php#text_description": {
+  "sec": "A",
+  "old": "Самовивіз із магазину",
+  "new": "Самовивіз у Києві"
+ },
+ "extension/module/promotion.php#text_error": {
+  "sec": "A",
+  "old": "Акция не найдена!",
+  "new": "Акцію не знайдено!"
+ },
+ "extension/module/promotion.php#text_promotions": {
+  "sec": "A",
+  "old": "Акции",
+  "new": "Акції"
+ },
+ "extension/module/promotion.php#text_empty": {
+  "sec": "A",
+  "old": "Акции не найдены!",
+  "new": "Акцій не знайдено!"
+ },
+ "extension/module/promotion.php#text_products_title": {
+  "sec": "A",
+  "old": "Товары акции",
+  "new": "Акційні товари"
+ },
+ "extension/module/promotion.php#text_tax": {
+  "sec": "A",
+  "old": "Без НДС:",
+  "new": "Без ПДВ:"
+ },
+ "extension/module/promotion.php#promotion_total_products": {
+  "sec": "A",
+  "old": "Всего товаров: ",
+  "new": "Усього товарів:"
+ },
+ "extension/module/promotion.php#promotion_see_all": {
+  "sec": "A",
+  "old": "Посмотреть все",
+  "new": "Переглянути всі"
+ },
+ "extension/module/promotion.php#promotion_gifts_left": {
+  "sec": "A",
+  "old": "Осталось подарков: ",
+  "new": "Залишилося подарунків:"
+ },
+ "extension/module/promotion.php#promotion_time_left_start": {
+  "sec": "A",
+  "old": "До начала",
+  "new": "До початку"
+ },
+ "extension/module/promotion.php#promotion_time_left_end": {
+  "sec": "A",
+  "old": "Осталось",
+  "new": "Залишилося"
+ },
+ "extension/module/promotion.php#promotion_period": {
+  "sec": "A",
+  "old": "C %d %s по %d %s",
+  "new": "з %d %s до %d %s"
+ },
+ "octemplates/blog/oct_blogauthor.php#text_note": {
+  "sec": "A",
+  "old": "<span style=\"color: #FF0000;\">Примечание:</span> HTML разметка не поддерживается! Используйте обычный текст.",
+  "new": "<span style=\"color: #FF0000;\">Примітка:</span> HTML не підтримується! Використовуйте звичайний текст."
+ },
+ "octemplates/blog/oct_blogauthor.php#entry_rating": {
+  "sec": "A",
+  "old": "Оценка:",
+  "new": "Оцінка:"
+ },
+ "octemplates/blog/oct_blogauthor.php#text_write": {
+  "sec": "A",
+  "old": "Написать комментарий",
+  "new": "Написати коментар"
+ },
+ "octemplates/blog/oct_blogauthor.php#entry_name": {
+  "sec": "A",
+  "old": "Ваше имя:",
+  "new": "Ваше ім'я:"
+ },
+ "octemplates/blog/oct_blogauthor.php#oct_article_your_comment": {
+  "sec": "A",
+  "old": "Ваш комментарий",
+  "new": "Ваш коментар"
+ },
+ "octemplates/blog/oct_blogauthor.php#text_comments": {
+  "sec": "A",
+  "old": "Комментарии",
+  "new": "Коментарі"
+ },
+ "octemplates/blog/oct_blogauthor.php#text_reviews": {
+  "sec": "A",
+  "old": "Комментарии: %s",
+  "new": "Коментарі: %s"
+ },
+ "octemplates/blog/oct_blogauthor.php#text_viewed": {
+  "sec": "A",
+  "old": "Просмотры: %s",
+  "new": "Перегляди: %s"
+ },
+ "octemplates/blog/oct_blogauthor.php#entry_dop_photo": {
+  "sec": "A",
+  "old": "Фотографии",
+  "new": "Фотографії"
+ },
+ "octemplates/blog/oct_blogauthor.php#text_related_articles": {
+  "sec": "A",
+  "old": "Похожие статьи",
+  "new": "Схожі статті"
+ },
+ "octemplates/blog/oct_blogauthor.php#text_related_products": {
+  "sec": "A",
+  "old": "Рекомендуемые товары",
+  "new": "Рекомендовані товари"
+ },
+ "octemplates/blog/oct_blogauthor.php#entry_empty_comments": {
+  "sec": "A",
+  "old": "Нет комментариев",
+  "new": "Коментарів ще немає"
+ },
+ "octemplates/blog/oct_blogauthor.php#text_success": {
+  "sec": "A",
+  "old": "Комментарий успешно отправлен!",
+  "new": "Коментар надіслано!"
+ },
+ "octemplates/blog/oct_blogauthor.php#text_admin_title": {
+  "sec": "A",
+  "old": "Ответ администратора",
+  "new": "Відповідь адміністратора"
+ },
+ "octemplates/blog/oct_blogauthor.php#error_name": {
+  "sec": "A",
+  "old": "Поле \"Имя\" обязатлеьно для заполнения!",
+  "new": "Заповніть поле \"Ім'я\"!"
+ },
+ "octemplates/blog/oct_blogauthor.php#error_text": {
+  "sec": "A",
+  "old": "Комментарий должен быть от 25 до 1000 символов!",
+  "new": "Коментар має містити від 25 до 1000 символів!"
+ },
+ "octemplates/blog/oct_blogauthor.php#error_rating": {
+  "sec": "A",
+  "old": "Необходимо поставить оценку статье!",
+  "new": "Поставте оцінку статті!"
+ },
+ "uk-ua.php#text_in_stock": {
+  "sec": "S",
+  "old": "Є в наявності",
+  "new": "Є в продажу"
+ },
+ "uk-ua.php#text_out_stock": {
+  "sec": "S",
+  "old": "Немає в наяності",
+  "new": "Немає в продажу"
+ },
+ "uk-ua.php#text_pod_zakaz": {
+  "sec": "S",
+  "old": "Під замовлення",
+  "new": "На замовлення"
+ },
+ "uk-ua.php#text_utoch": {
+  "sec": "S",
+  "old": "Уточнюйте",
+  "new": "Уточнюйте в менеджера"
+ },
+ "uk-ua.php#text_snyat": {
+  "sec": "S",
+  "old": "Знятий з виробництва",
+  "new": "Знято з виробництва"
+ },
+ "product/product.php#text_instock": {
+  "sec": "S",
+  "old": "Є в наявності",
+  "new": "Є в продажу"
+ },
+ "product/product.php#text_stock": {
+  "sec": "S",
+  "old": "Наявність:",
+  "new": ""
+ },
+ "product/compare.php#text_availability": {
+  "sec": "S",
+  "old": "Наявність",
+  "new": "Чи є в продажу"
+ },
+ "product/compare.php#text_instock": {
+  "sec": "S",
+  "old": "Є на складі",
+  "new": "Є в продажу"
+ },
+ "octemplates/module/oct_popup_view.php#text_stock": {
+  "sec": "S",
+  "old": "Наявність:",
+  "new": ""
+ },
+ "octemplates/module/oct_popup_view.php#text_instock": {
+  "sec": "S",
+  "old": "Є в наявності",
+  "new": "Є в продажу"
+ },
+ "octemplates/blog/oct_blogarticle.php#text_art_products_instock": {
+  "sec": "S",
+  "old": "В наявності",
+  "new": "Є в продажу"
+ },
+ "extension/module/ocfilter.php#text_stock": {
+  "sec": "S",
+  "old": "Наявність",
+  "new": "Чи є в продажу"
+ },
+ "extension/module/ocfilter.php#text_stock_description": {
+  "sec": "S",
+  "old": "Вкажіть бажаний статус наявності товару",
+  "new": "Показати лише те, що є"
+ },
+ "extension/module/ocfilter.php#text_in_stock": {
+  "sec": "S",
+  "old": "В наявності",
+  "new": "Є в продажу"
+ },
+ "extension/module/ocfilter.php#text_out_of_stock": {
+  "sec": "S",
+  "old": "Немає в наявності",
+  "new": "Немає в продажу"
+ },
+ "account/wishlist.php#text_instock": {
+  "sec": "S",
+  "old": "наявності",
+  "new": "Є в продажу"
+ },
+ "account/wishlist.php#column_stock": {
+  "sec": "S",
+  "old": "Наявність",
+  "new": "Товар"
+ },
+ "extension/module/avail.php#heading_title": {
+  "sec": "S",
+  "old": "Повідомити про наявність",
+  "new": "Повідомити, коли з'явиться"
+ },
+ "extension/module/avail.php#mail_title": {
+  "sec": "S",
+  "old": "Повідомлення про наявність!",
+  "new": "Товар знову в продажу!"
+ },
+ "extension/module/avail.php#mail_notify": {
+  "sec": "S",
+  "old": "Дякую за заявку. Ми обов'язково повідомимо вам, як тільки товар з'явиться в наявності!",
+  "new": "Дякуємо за заявку! Повідомимо вас, щойно товар з'явиться в продажу."
+ },
+ "extension/module/avail.php#admin_mail_notify": {
+  "sec": "S",
+  "old": "Ви отримали нову заявку на повідомлення про наявність.",
+  "new": "Нова заявка: покупець чекає, коли з'явиться товар."
+ },
+ "extension/module/avail.php#admin_mail_title_subject": {
+  "sec": "S",
+  "old": "Нове повідомлення про наявність!",
+  "new": "Нова заявка на повідомлення про товар"
+ },
+ "extension/ocdevwizard/in_stock_alert.php#heading_title_page": {
+  "sec": "S",
+  "old": "Повідомлення - коли товар з&#39;явиться в наявності",
+  "new": "Повідомити, коли товар з'явиться в продажу"
+ },
+ "information/company.php#company_but_3": {
+  "sec": "S",
+  "old": "Дізнатися ціни, наявність і терміни поставки",
+  "new": "Дізнатися, чи є товар, ціну та строки постачання"
+ },
+ "information/company.php#company_val_3": {
+  "sec": "S",
+  "old": "Доброго дня! Хочемо дізнатися ціни, наявність і терміни поставки на наступні товари:",
+  "new": "Доброго дня! Хочемо дізнатися, чи є в продажу, ціну та строки постачання таких товарів:"
+ },
+ "information/company.php#company_text_2": {
+  "sec": "S",
+  "old": "<h2 style = \"color:#3399cc; font-size:18px\"> <strong> Варіанти співпраці </strong> </h2>\r\n\r\n<div class = \"row\" style = \"margin-left: 0px;\">\r\n\r\n<strong> Разова закупівля </strong>\r\n<p>Отримуємо від вас запит - Виставляємо рахунок - Відправляємо після оплати - Забезпечуємо гарантійне обслуговування - Інформуємо про акції та новинки - Очікуємо чергове замовлення :)</p>\r\n<strong> Регулярні закупівлі </strong>\r\n<p> Обговорюємо вигідні умови співпраці - Укладаємо договір поставки - Заздалегідь готуємо ваше замовлення (Товар завжди буде в наявності) - Підтверджуємо ваш запит - Виставляємо рахунок - Відправляємо в день оплати - Забезпечуємо гарантійне обслуговування - Продовжуємо роботу за договором - Інформуємо про акції та новинки.</strong>\r\n<p>Обговорюємо розмір знижки в залежності від замовлення - Укладаємо договір - Виставляємо рахунок - Отримуємо передплату за умовами договору - Замовляємо товар (при відсутності необхідного кол-ва на складі) - Відправляємо замовлення - Забезпечуємо гарантійне обслуговування - Інформуємо про акції та новинки - Очікуємо чергове замовлення: )</p>\r\n<strong> Оптові закупівлі </strong>\r\n\r\n<p> Оптовим клієнтам і партнерам пропонуємо індивідуальні умови цінової політики і обслуговування. Просто зв&#39;яжіться з нами будь-яким зручним способом!</p>\r\n</div>\r\n\r\n<h2 style = \"text-align: center; color:#3399cc; font-size:18px\"> <strong>Гарантуємо кожному Клієнту</strong> </h2>\r\n<div class = \"row\" style = \"margin-left: 0px; margin-top: 20px;\">\r\n\r\n\r\n <ul class=\"spisok\">\r\n    <li>Оперативна обробка запитів</li>\r\n    <li>Консультування та інформаційний супровід по товарах</li>\r\n    <li>Спеціальні ціни для великих замовлень</li>\r\n    <li>Вигідні ціни для наших постійних клієнтів</li>\r\n    <li>Акційні пропозиції на різні групи товарів</li>\r\n    <li>Оновлення та розширення асортименту для ефективного вирішення Ваших завдань</li>\r\n    <li>Доставка будь-яким зручним способом</li>\r\n    <li>Особливі умови для постійних клієнтів: тестовий період, підбір товару, який не входить в асортимент магазину для комплектації замовлення; різні варіанти оплати, бонуси і подарунки</li>\r\n    <li>Оформлення всіх необхідних документів</li>\r\n  </ul>\r\n\r\n</div>\r\n<h2 style = \"text-align: center\"> <strong> Наші Клієнти </strong> </h2>\r\n\r\n<p><p>Нашими постійними клієнтами є компанії різного профілю: виробничі підприємства, заводи, автотранспортні компанії, сервісні центри з ремонту та обслуговування техніки, торгові підприємства, інтернет-провайдери та телекомунікаційні компанії, а також багато інших.</p>\r\n\r\n",
+  "new": "<h2 style = \"color:#3399cc; font-size:18px\"> <strong> Варіанти співпраці </strong> </h2>\r\n\r\n<div class = \"row\" style = \"margin-left: 0px;\">\r\n\r\n<strong> Разова закупівля </strong>\r\n<p>Отримуємо від вас запит - Виставляємо рахунок - Відправляємо після оплати - Забезпечуємо гарантійне обслуговування - Інформуємо про акції та новинки - Чекаємо на наступне замовлення :)</p>\r\n<strong> Регулярні закупівлі </strong>\r\n<p> Обговорюємо вигідні умови співпраці - Укладаємо договір постачання - Заздалегідь готуємо ваше замовлення (товар завжди буде на складі) - Підтверджуємо ваш запит - Виставляємо рахунок - Відправляємо в день оплати - Забезпечуємо гарантійне обслуговування - Продовжуємо роботу за договором - Інформуємо про акції та новинки.</strong>\r\n<p>Обговорюємо розмір знижки залежно від замовлення - Укладаємо договір - Виставляємо рахунок - Отримуємо передплату за умовами договору - Замовляємо товар (якщо на складі немає потрібної кількості) - Відправляємо замовлення - Забезпечуємо гарантійне обслуговування - Інформуємо про акції та новинки - Чекаємо на наступне замовлення: )</p>\r\n<strong> Оптові закупівлі </strong>\r\n\r\n<p> Оптовим клієнтам і партнерам пропонуємо індивідуальні умови цінової політики і обслуговування. Просто зв'яжіться з нами будь-яким зручним способом!</p>\r\n</div>\r\n\r\n<h2 style = \"text-align: center; color:#3399cc; font-size:18px\"> <strong>Гарантуємо кожному Клієнту</strong> </h2>\r\n<div class = \"row\" style = \"margin-left: 0px; margin-top: 20px;\">\r\n\r\n\r\n <ul class=\"spisok\">\r\n    <li>Оперативна обробка запитів</li>\r\n    <li>Консультування та інформаційний супровід щодо товарів</li>\r\n    <li>Спеціальні ціни для великих замовлень</li>\r\n    <li>Вигідні ціни для наших постійних клієнтів</li>\r\n    <li>Акційні пропозиції на різні групи товарів</li>\r\n    <li>Оновлення та розширення асортименту для ефективного вирішення Ваших завдань</li>\r\n    <li>Доставка будь-яким зручним способом</li>\r\n    <li>Особливі умови для постійних клієнтів: тестовий період, підбір товару, який не входить в асортимент магазину для комплектації замовлення; різні варіанти оплати, бонуси і подарунки</li>\r\n    <li>Оформлення всіх необхідних документів</li>\r\n  </ul>\r\n\r\n</div>\r\n<h2 style = \"text-align: center\"> <strong> Наші Клієнти </strong> </h2>\r\n\r\n<p><p>Нашими постійними клієнтами є компанії різного профілю: виробничі підприємства, заводи, автотранспортні компанії, сервісні центри з ремонту та обслуговування техніки, торгові підприємства, інтернет-провайдери та телекомунікаційні компанії, а також багато інших.</p>\r\n\r\n"
+ },
+ "uk-ua.php#text_pagination": {
+  "sec": "B",
+  "old": "Показано з %d по %d із %d (%d сторінок)",
+  "new": "Показано з %d по %d із %d (сторінок: %d)"
+ },
+ "uk-ua.php#text_no_results": {
+  "sec": "B",
+  "old": "Немає даних!",
+  "new": "Нічого не знайдено"
+ },
+ "uk-ua.php#text_preorder_cart": {
+  "sec": "B",
+  "old": "У замовленні є товари на передзамовлення. Їх немає на складі, ми привеземо їх під ваше замовлення, термін постачання уточнить менеджер.",
+  "new": "У замовленні є товари на передзамовлення. Їх немає на складі, ми привеземо їх під ваше замовлення, строк постачання уточнить менеджер."
+ },
+ "uk-ua.php#button_compare": {
+  "sec": "B",
+  "old": "В порівняння",
+  "new": "Порівняти"
+ },
+ "uk-ua.php#button_wishlist": {
+  "sec": "B",
+  "old": "В закладки",
+  "new": "До закладок"
+ },
+ "uk-ua.php#button_checkout": {
+  "sec": "B",
+  "old": "Оформлення замовлення",
+  "new": "Оформити замовлення"
+ },
+ "uk-ua.php#button_confirm": {
+  "sec": "B",
+  "old": "Підтвердження замовлення",
+  "new": "Підтвердити замовлення"
+ },
+ "uk-ua.php#button_coupon": {
+  "sec": "B",
+  "old": "Застосування купона",
+  "new": "Застосувати купон"
+ },
+ "uk-ua.php#button_new_address": {
+  "sec": "B",
+  "old": "Новий адресу",
+  "new": "Нова адреса"
+ },
+ "uk-ua.php#button_reorder": {
+  "sec": "B",
+  "old": "Додаткове замовлення",
+  "new": "Замовити ще раз"
+ },
+ "uk-ua.php#button_shipping": {
+  "sec": "B",
+  "old": "Застосувати Доставку",
+  "new": "Застосувати доставку"
+ },
+ "uk-ua.php#button_guest": {
+  "sec": "B",
+  "old": "Оформлення замовлення без реєстрації",
+  "new": "Оформити без реєстрації"
+ },
+ "uk-ua.php#error_upload_2": {
+  "sec": "B",
+  "old": "Попередження: Завантажений файл перевищує MAX_FILE_SIZE значення, яка була вказана в налаштуваннях!",
+  "new": "Попередження: розмір файлу перевищує значення MAX_FILE_SIZE, указане в налаштуваннях!"
+ },
+ "uk-ua.php#error_upload_3": {
+  "sec": "B",
+  "old": "Попередження: Завантажені файли були завантажені лише частково!",
+  "new": "Попередження: файл завантажено лише частково!"
+ },
+ "uk-ua.php#error_upload_4": {
+  "sec": "B",
+  "old": "Попередження: Немає файлів для завантаження!",
+  "new": "Попередження: файл не завантажено!"
+ },
+ "uk-ua.php#error_upload_6": {
+  "sec": "B",
+  "old": "Попередження: Тимчасова папка!",
+  "new": "Попередження: немає тимчасової папки!"
+ },
+ "uk-ua.php#error_upload_8": {
+  "sec": "B",
+  "old": "Попередження: Заборонено завантажувати файл з даними розширенням!",
+  "new": "Попередження: файли з таким розширенням завантажувати заборонено!"
+ },
+ "uk-ua.php#text_sposoby": {
+  "sec": "B",
+  "old": "<div class=\"sposob\">\n\t\t\t\t\t\t\t<div class=\"imgbox-7\"></div>\n\t\t\t\t\t\t\t<div class=\"ad-title\">Способи оплати</div>\n\t\t\t\t\t\t\t\t<div class=\"ad-desc\">\n\t\t\t\t\t\t\t\t<span class=\"str qwe\" style=\"color: #c24d44;\">Мінімальне замовлення - 1000 грн</span>\n\t\t\t\t\t\t\t\t<ul class=\"spisok3\">\n\t\t\t\t\t\t\t\t\t<li>Готівкою</li> \n\t\t\t\t\t\t\t\t\t<li>Карта Visa/Mastercard</li> \n\t\t\t\t\t\t\t\t\t<li>Накладений платіж</li> \n\t\t\t\t\t\t\t\t\t<li>Безготівкова оплата на рахунок (з ПДВ, без ПДВ)</li> \n\t\t\t\t\t\t\t\t</ul>\n\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t</div>\n\n\t\t\t\t\t\t\t<div class=\"imgbox-9\"></div>\n\t\t\t\t\t\t\t<div class=\"ad-title\">Повернення/Обмін товару</div>\n\t\t\t\t\t\t\t\t<div class=\"ad-desc\" style=\"width:249px;\">\n\t\t\t\t\t\t\t\t\tПротягом 14 днів з моменту покупки\n\t\t\t\t\t\t\t</div>\t\n\t\t\t\t\t\t\t</div>\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t<div class=\"sposob\">\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t<div class=\"imgbox-8\"></div>\n\t\t\t\t\t\t\t<div class=\"ad-title\">Способи доставки</div>\n\t\t\t\t\t\t\t\t<div class=\"ad-desc\">\n\t\t\t\t\t\t\t\t<span class=\"str\" style=\"color: #c24d44;\">Безкоштовна доставка від 5000 грн для неакційних товарів (тільки онлайн оплата, на карту)</span>\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t<ul class=\"spisok3\">\n\t\t\t\t\t\t\t\t\t<li>Самовивіз для Києва</li> \n\t\t\t\t\t\t\t\t\t<li>Доставка службою \"Нова Пошта\"</li>\n\t\t\t\t\t\t\t\t\t<!--<li>Доставка службою \"Укрпошта\"</li>-->\n\t\t\t\t\t\t\t\t<li>Кур&#39;єрська доставка \"Нова Пошта\"</li>\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t</ul>\n\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t</div>",
+  "new": "<div class=\"sposob\">\n\t\t\t\t\t\t\t<div class=\"imgbox-7\"></div>\n\t\t\t\t\t\t\t<div class=\"ad-title\">Способи оплати</div>\n\t\t\t\t\t\t\t\t<div class=\"ad-desc\">\n\t\t\t\t\t\t\t\t<span class=\"str qwe\" style=\"color: #c24d44;\">Мінімальне замовлення - 1000 грн</span>\n\t\t\t\t\t\t\t\t<ul class=\"spisok3\">\n\t\t\t\t\t\t\t\t\t<li>Готівка</li> \n\t\t\t\t\t\t\t\t\t<li>Картка Visa/Mastercard</li> \n\t\t\t\t\t\t\t\t\t<li>Накладений платіж</li> \n\t\t\t\t\t\t\t\t\t<li>Безготівкова оплата на рахунок (з ПДВ, без ПДВ)</li> \n\t\t\t\t\t\t\t\t</ul>\n\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t</div>\n\n\t\t\t\t\t\t\t<div class=\"imgbox-9\"></div>\n\t\t\t\t\t\t\t<div class=\"ad-title\">Повернення/Обмін товару</div>\n\t\t\t\t\t\t\t\t<div class=\"ad-desc\" style=\"width:249px;\">\n\t\t\t\t\t\t\t\t\tПротягом 14 днів від дня покупки\n\t\t\t\t\t\t\t</div>\t\n\t\t\t\t\t\t\t</div>\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t<div class=\"sposob\">\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t<div class=\"imgbox-8\"></div>\n\t\t\t\t\t\t\t<div class=\"ad-title\">Способи доставки</div>\n\t\t\t\t\t\t\t\t<div class=\"ad-desc\">\n\t\t\t\t\t\t\t\t<span class=\"str\" style=\"color: #c24d44;\">Безкоштовна доставка від 5000 грн для неакційних товарів (лише за онлайн-оплати або оплати на картку)</span>\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t<ul class=\"spisok3\">\n\t\t\t\t\t\t\t\t\t<li>Самовивіз у Києві</li> \n\t\t\t\t\t\t\t\t\t<li>Доставка службою \"Нова Пошта\"</li>\n\t\t\t\t\t\t\t\t\t<!--<li>Доставка службою \"Укрпошта\"</li>-->\n\t\t\t\t\t\t\t\t<li>Кур'єрська доставка \"Нова Пошта\"</li>\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t</ul>\n\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t</div>"
+ },
+ "uk-ua.php#text_contetn_inform": {
+  "sec": "B",
+  "old": "\n<div class=\"row skidki\">\n\t\t\t<div class=\"col-md-6 col-sk-5\">\n\t\t\t<div class=\"rect\"><span>1%</span></div>\n\t\t\t<div class=\"desc-sk\"><span>знижка<br> від 1000 грн</span></div>\n\t\t\t</div>\n\t\t\t\t\t\t<div class=\"col-md-6 col-sk-5\">\n\t\t\t<div class=\"rect\"><span>3%</span></div>\n\t\t\t<div class=\"desc-sk\"><span>знижка<br> від 5000 грн</span></div>\n\t\t\t</div>\n\t\t\t\t\t\t<div class=\"col-md-6 col-sk-5\">\n\t\t\t<div class=\"rect\"><span>4%</span></div>\n\t\t\t<div class=\"desc-sk\"><span>знижка<br> від 10 000 грн</span></div>\n\t\t\t</div>\n\t\t\t\t\t\t<div class=\"col-md-6 col-sk-5\">\n\t\t\t<div class=\"rect\"><span>5%</span></div>\n\t\t\t<div class=\"desc-sk\"><span>знижка<br> від 20 000 грн</span></div>\n\t\t\t</div>\n\t\t\t\t\t\t<div class=\"col-md-6 col-sk-5\">\n\t\t\t<div class=\"rect\"><span style=\"left:2px;\">10%</span></div>\n\t\t\t<div class=\"desc-sk\"><span>знижка<br> від 30 000 грн</span></div>\n\t\t\t</div>\n\t\t\t</div>\n\t\t\t\n\t\t\t<div class=\"row advantage desktop-advantage\">\n\t\t\t<div class=\"col-md-6 col-lg-4 adv-item\">\n\t\t\t<div class=\"imgbox-1\"></div>\n\t\t\t<div class=\"adv-title\">Великий вибір</div>\n\t\t\t<div class=\"avd-desc\">Обирайте з понад 40 000 <br>товарів</div>\n\t\t\t</div>\n\t\t\t<div class=\"col-md-6 col-lg-4 adv-item\">\n\t\t\t<div class=\"imgbox-2\"></div>\n\t\t\t<div class=\"adv-title\">Система знижок</div>\n\t\t\t<div class=\"avd-desc\">Постійна знижка до 10% для<br>лояльних Покупців</div>\n\t\t\t</div>\n\t\t\t<div class=\"col-md-6 col-lg-4 adv-item\">\n\t\t\t<div class=\"imgbox-3\"></div>\n\t\t\t<div class=\"adv-title\">Доставка 1-3 дні</div>\n\t\t\t<div class=\"avd-desc\">99% наших Клієнтів зазначають <br>швидку доставку</div>\n\t\t\t</div>\n\t\t\t</div>\n\n\t\t\t\n\t\t\t<div class=\"row advantage desktop-advantage\">\n\t\t\t<div class=\"col-md-6 col-lg-4 adv-item\">\n\t\t\t<div class=\"imgbox-4\"></div>\n\t\t\t<div class=\"adv-title\">Підбір товару</div>\n\t\t\t<div class=\"avd-desc\">Не знаєте що обрати? Наш <br>фахівець допоможе</div>\n\t\t\t</div>\n\t\t\t<div class=\"col-md-6 col-lg-4 adv-item\">\n\t\t\t<div class=\"imgbox-5\"></div>\n\t\t\t<div class=\"adv-title\">100% гарантія якості</div>\n\t\t\t<div class=\"avd-desc\">Видаємо гарантійні талони. <br> Повернення до 14 днів без проблем</div>\n\t\t\t</div>\n\t\t\t<div class=\"col-md-6 col-lg-4 adv-item\">\n\t\t\t<div class=\"imgbox-6\"></div>\n\t\t\t<div class=\"adv-title\">Працюємо з фіз. та юр. особами</div>\n\t\t\t<div class=\"avd-desc\">Необхідна закупівля на <br>підприємство? - Це до нас!</div>\n\t\t\t</div>\n\t\t\t</div>\n",
+  "new": "\n<div class=\"row skidki\">\n\t\t\t<div class=\"col-md-6 col-sk-5\">\n\t\t\t<div class=\"rect\"><span>1%</span></div>\n\t\t\t<div class=\"desc-sk\"><span>знижка<br> від 1000 грн</span></div>\n\t\t\t</div>\n\t\t\t\t\t\t<div class=\"col-md-6 col-sk-5\">\n\t\t\t<div class=\"rect\"><span>3%</span></div>\n\t\t\t<div class=\"desc-sk\"><span>знижка<br> від 5000 грн</span></div>\n\t\t\t</div>\n\t\t\t\t\t\t<div class=\"col-md-6 col-sk-5\">\n\t\t\t<div class=\"rect\"><span>4%</span></div>\n\t\t\t<div class=\"desc-sk\"><span>знижка<br> від 10 000 грн</span></div>\n\t\t\t</div>\n\t\t\t\t\t\t<div class=\"col-md-6 col-sk-5\">\n\t\t\t<div class=\"rect\"><span>5%</span></div>\n\t\t\t<div class=\"desc-sk\"><span>знижка<br> від 20 000 грн</span></div>\n\t\t\t</div>\n\t\t\t\t\t\t<div class=\"col-md-6 col-sk-5\">\n\t\t\t<div class=\"rect\"><span style=\"left:2px;\">10%</span></div>\n\t\t\t<div class=\"desc-sk\"><span>знижка<br> від 30 000 грн</span></div>\n\t\t\t</div>\n\t\t\t</div>\n\t\t\t\n\t\t\t<div class=\"row advantage desktop-advantage\">\n\t\t\t<div class=\"col-md-6 col-lg-4 adv-item\">\n\t\t\t<div class=\"imgbox-1\"></div>\n\t\t\t<div class=\"adv-title\">Великий вибір</div>\n\t\t\t<div class=\"avd-desc\">Обирайте з понад 40 000 <br>товарів</div>\n\t\t\t</div>\n\t\t\t<div class=\"col-md-6 col-lg-4 adv-item\">\n\t\t\t<div class=\"imgbox-2\"></div>\n\t\t\t<div class=\"adv-title\">Система знижок</div>\n\t\t\t<div class=\"avd-desc\">Постійна знижка до 10% для<br>постійних покупців</div>\n\t\t\t</div>\n\t\t\t<div class=\"col-md-6 col-lg-4 adv-item\">\n\t\t\t<div class=\"imgbox-3\"></div>\n\t\t\t<div class=\"adv-title\">Доставка 1-3 дні</div>\n\t\t\t<div class=\"avd-desc\">99% наших клієнтів відзначають <br>швидку доставку</div>\n\t\t\t</div>\n\t\t\t</div>\n\n\t\t\t\n\t\t\t<div class=\"row advantage desktop-advantage\">\n\t\t\t<div class=\"col-md-6 col-lg-4 adv-item\">\n\t\t\t<div class=\"imgbox-4\"></div>\n\t\t\t<div class=\"adv-title\">Підбір товару</div>\n\t\t\t<div class=\"avd-desc\">Не знаєте, що обрати? Наш <br>фахівець допоможе</div>\n\t\t\t</div>\n\t\t\t<div class=\"col-md-6 col-lg-4 adv-item\">\n\t\t\t<div class=\"imgbox-5\"></div>\n\t\t\t<div class=\"adv-title\">100% гарантія якості</div>\n\t\t\t<div class=\"avd-desc\">Видаємо гарантійні талони. <br> Повернення до 14 днів без проблем</div>\n\t\t\t</div>\n\t\t\t<div class=\"col-md-6 col-lg-4 adv-item\">\n\t\t\t<div class=\"imgbox-6\"></div>\n\t\t\t<div class=\"adv-title\">Працюємо з фіз. та юр. особами</div>\n\t\t\t<div class=\"avd-desc\">Потрібна закупівля для <br>підприємства? - Це до нас!</div>\n\t\t\t</div>\n\t\t\t</div>\n"
+ },
+ "uk-ua.php#text_contetn_inform2": {
+  "sec": "B",
+  "old": "\t\t\t<div class=\"row advantage mob-advantage\">\n\t\t\t<div class=\"col-md-6 col-lg-4 adv-item\">\n\t\t\t<div class=\"imgbox-1\"></div>\n\t\t\t<div class=\"adv-title\">Великий вибір</div>\n\t\t\t<div class=\"avd-desc\">Обирайте з понад 40 000 <br>товарів</div>\n\t\t\t</div>\n\t\t\t<div class=\"col-md-6 col-lg-4 adv-item\">\n\t\t\t<div class=\"imgbox-2\"></div>\n\t\t\t<div class=\"adv-title\">Система знижок</div>\n\t\t\t<div class=\"avd-desc\">Постійна знижка до 10% для<br>лояльних Покупців</div>\n\t\t\t</div>\n\t\t\t<div class=\"col-md-6 col-lg-4 adv-item\">\n\t\t\t<div class=\"imgbox-3\"></div>\n\t\t\t<div class=\"adv-title\">Доставка 1-3 дні</div>\n\t\t\t<div class=\"avd-desc\">99% наших Клієнтів зазначають <br>швидку доставку</div>\n\t\t\t</div>\n\t\t\t</div>\n\n\t\t\t\n\t\t\t<div class=\"row advantage mob-advantage\">\n\t\t\t<div class=\"col-md-6 col-lg-4 adv-item\">\n\t\t\t<div class=\"imgbox-4\"></div>\n\t\t\t<div class=\"adv-title\">Підбір товару</div>\n\t\t\t<div class=\"avd-desc\">Не знаєте що обрати? Наш <br>фахівець допоможе</div>\n\t\t\t</div>\n\t\t\t<div class=\"col-md-6 col-lg-4 adv-item\">\n\t\t\t<div class=\"imgbox-5\"></div>\n\t\t\t<div class=\"adv-title\">100% гарантія якості</div>\n\t\t\t<div class=\"avd-desc\">Видаємо гарантійні талони. <br> Повернення до 14 днів без проблем</div>\n\t\t\t</div>\n\t\t\t<div class=\"col-md-6 col-lg-4 adv-item\">\n\t\t\t<div class=\"imgbox-6\"></div>\n\t\t\t<div class=\"adv-title\">Працюємо з фіз. та юр. особами</div>\n\t\t\t<div class=\"avd-desc\">Необхідна закупівля на <br>підприємство? - Це до нас!</div>\n\t\t\t</div>\n\t\t\t</div>",
+  "new": "\t\t\t<div class=\"row advantage mob-advantage\">\n\t\t\t<div class=\"col-md-6 col-lg-4 adv-item\">\n\t\t\t<div class=\"imgbox-1\"></div>\n\t\t\t<div class=\"adv-title\">Великий вибір</div>\n\t\t\t<div class=\"avd-desc\">Обирайте з понад 40 000 <br>товарів</div>\n\t\t\t</div>\n\t\t\t<div class=\"col-md-6 col-lg-4 adv-item\">\n\t\t\t<div class=\"imgbox-2\"></div>\n\t\t\t<div class=\"adv-title\">Система знижок</div>\n\t\t\t<div class=\"avd-desc\">Постійна знижка до 10% для<br>постійних покупців</div>\n\t\t\t</div>\n\t\t\t<div class=\"col-md-6 col-lg-4 adv-item\">\n\t\t\t<div class=\"imgbox-3\"></div>\n\t\t\t<div class=\"adv-title\">Доставка 1-3 дні</div>\n\t\t\t<div class=\"avd-desc\">99% наших клієнтів відзначають <br>швидку доставку</div>\n\t\t\t</div>\n\t\t\t</div>\n\n\t\t\t\n\t\t\t<div class=\"row advantage mob-advantage\">\n\t\t\t<div class=\"col-md-6 col-lg-4 adv-item\">\n\t\t\t<div class=\"imgbox-4\"></div>\n\t\t\t<div class=\"adv-title\">Підбір товару</div>\n\t\t\t<div class=\"avd-desc\">Не знаєте, що обрати? Наш <br>фахівець допоможе</div>\n\t\t\t</div>\n\t\t\t<div class=\"col-md-6 col-lg-4 adv-item\">\n\t\t\t<div class=\"imgbox-5\"></div>\n\t\t\t<div class=\"adv-title\">100% гарантія якості</div>\n\t\t\t<div class=\"avd-desc\">Видаємо гарантійні талони. <br> Повернення до 14 днів без проблем</div>\n\t\t\t</div>\n\t\t\t<div class=\"col-md-6 col-lg-4 adv-item\">\n\t\t\t<div class=\"imgbox-6\"></div>\n\t\t\t<div class=\"adv-title\">Працюємо з фіз. та юр. особами</div>\n\t\t\t<div class=\"avd-desc\">Потрібна закупівля для <br>підприємства? - Це до нас!</div>\n\t\t\t</div>\n\t\t\t</div>"
+ },
+ "common/cart.php#text_items": {
+  "sec": "B",
+  "old": "%s товар(ів) - %s",
+  "new": "Товарів: %s - %s"
+ },
+ "common/cart.php#text_cart": {
+  "sec": "B",
+  "old": "Перейти до кошику",
+  "new": "Перейти до кошика"
+ },
+ "common/header.php#text_login": {
+  "sec": "B",
+  "old": "Авторизація",
+  "new": "Увійти"
+ },
+ "common/header.php#text_all": {
+  "sec": "B",
+  "old": "Дивитися всі",
+  "new": "Дивитися все"
+ },
+ "common/header.php#time_work_submenu": {
+  "sec": "B",
+  "old": "\n\n<!--<li class=\"dropdown-item us-dropdown-item\"><strong><span style=\"color:red;\">31.12</span> - 9.00-16.00</strong></li>\n<li class=\"dropdown-item us-dropdown-item\"><strong><span style=\"color:red;\">01.01</span> - вихідний</strong></li>\n<li class=\"dropdown-item us-dropdown-item\"><strong><span style=\"color:red;\">02.01</span> - 9.00-16.00</strong></li>-->\n\t\t\t\t\t\t\t\t\t\t<li class=\"dropdown-item us-dropdown-item\">пн-пт 9:00-18:00</li>\n\t\t\t\t\t<li class=\"dropdown-item us-dropdown-item\">сб, нд - вихідний</li>\n\t\t\t\t\t<li class=\"dropdown-item us-dropdown-item\">Прийом онлайн замовлень - 24/7</li>",
+  "new": "\n\n<!--<li class=\"dropdown-item us-dropdown-item\"><strong><span style=\"color:red;\">31.12</span> - 9.00-16.00</strong></li>\n<li class=\"dropdown-item us-dropdown-item\"><strong><span style=\"color:red;\">01.01</span> - вихідний</strong></li>\n<li class=\"dropdown-item us-dropdown-item\"><strong><span style=\"color:red;\">02.01</span> - 9.00-16.00</strong></li>-->\n\t\t\t\t\t\t\t\t\t\t<li class=\"dropdown-item us-dropdown-item\">пн-пт 9:00-18:00</li>\n\t\t\t\t\t<li class=\"dropdown-item us-dropdown-item\">сб, нд - вихідний</li>\n\t\t\t\t\t<li class=\"dropdown-item us-dropdown-item\">Приймаємо онлайн-замовлення - 24/7</li>"
+ },
+ "common/maintenance.php#text_message": {
+  "sec": "B",
+  "old": "<h1 style=\"text-align:center;\">Магазин тимчасово закритий. Ми виконуємо профілактичні роботи.<br />Незабаром магазин буде доступний. Будь ласка, завітайте пізніше.</h1>",
+  "new": "<h1 style=\"text-align:center;\">Магазин тимчасово зачинено. Ми виконуємо профілактичні роботи.<br />Невдовзі магазин запрацює. Будь ласка, завітайте пізніше.</h1>"
+ },
+ "common/maintenance.php#text_maintenance": {
+  "sec": "B",
+  "old": "Магазин тимчасово закрито",
+  "new": "Магазин тимчасово зачинено"
+ },
+ "common/menu.php#text_all": {
+  "sec": "B",
+  "old": "Показати усі",
+  "new": "Показати всі"
+ },
+ "product/category.php#text_empty": {
+  "sec": "B",
+  "old": "У даній категорії немає товарів.",
+  "new": "У цій категорії немає товарів."
+ },
+ "product/category.php#text_bestseller": {
+  "sec": "B",
+  "old": "Хіти продаж",
+  "new": "Хіти продажу"
+ },
+ "product/compare.php#text_weight": {
+  "sec": "B",
+  "old": "Вагу",
+  "new": "Вага"
+ },
+ "product/compare.php#text_reviews": {
+  "sec": "B",
+  "old": "Всього відгуків: %s",
+  "new": "Усього відгуків: %s"
+ },
+ "product/compare.php#text_remove": {
+  "sec": "B",
+  "old": "Видалено зі списку порівнянь",
+  "new": "Видалено зі списку порівняння"
+ },
+ "product/compare.php#text_success": {
+  "sec": "B",
+  "old": "Товар <a href=\"%s\">%s</a> доданий у ваш <a href=\"%s\">список порівняння</a>!",
+  "new": "Товар <a href=\"%s\">%s</a> додано до вашого <a href=\"%s\">списку порівняння</a>!"
+ },
+ "product/manufacturer.php#text_empty": {
+  "sec": "B",
+  "old": "Немає жодного товару даного виробника.",
+  "new": "Немає жодного товару цього виробника."
+ },
+ "product/product.php#text_points": {
+  "sec": "B",
+  "old": "Ціна в бонусних бали:",
+  "new": "Ціна в бонусних балах:"
+ },
+ "product/product.php#text_login": {
+  "sec": "B",
+  "old": "будь Ласка <a href=\"%s\">авторизуйтесь</a> або <a href=\"%s\">створити обліковий запис</a> перед тим як написати відгук",
+  "new": "Будь ласка, <a href=\"%s\">увійдіть</a> або <a href=\"%s\">створіть обліковий запис</a>, щоб написати відгук"
+ },
+ "product/product.php#text_reviews": {
+  "sec": "B",
+  "old": "%s відгуків",
+  "new": "Відгуків: %s"
+ },
+ "product/product.php#text_success": {
+  "sec": "B",
+  "old": "Спасибі за ваш відгук. Він вступив адміністратору для перевірки на спам і незабаром буде опублікований.",
+  "new": "Дякуємо за ваш відгук. Його передано адміністратору на перевірку й невдовзі буде опубліковано."
+ },
+ "product/product.php#text_week": {
+  "sec": "B",
+  "old": "тижня",
+  "new": "тиждень"
+ },
+ "product/product.php#text_optom": {
+  "sec": "B",
+  "old": "Оптом дешевше",
+  "new": "Гуртом дешевше"
+ },
+ "product/product.php#text_price_nds_1": {
+  "sec": "B",
+  "old": "Ціна для організацій-платників ПДВ",
+  "new": "Ціна для організацій - платників ПДВ"
+ },
+ "product/product.php#entry_name": {
+  "sec": "B",
+  "old": "ім&#39;я",
+  "new": "Ваше ім'я"
+ },
+ "product/product.php#entry_captcha": {
+  "sec": "B",
+  "old": "Введіть код, зазначений на картинці:",
+  "new": "Введіть код із картинки:"
+ },
+ "product/product.php#tab_review": {
+  "sec": "B",
+  "old": "Відгуків (%s)",
+  "new": "Відгуки (%s)"
+ },
+ "product/product.php#error_captcha": {
+  "sec": "B",
+  "old": "Код, зазначений на картинці, введено невірно!",
+  "new": "Код із картинки введено неправильно!"
+ },
+ "product/search.php#heading_tag": {
+  "sec": "B",
+  "old": "По тегу - ",
+  "new": "За тегом -"
+ },
+ "product/search.php#text_category": {
+  "sec": "B",
+  "old": "категорії",
+  "new": "Усі категорії"
+ },
+ "product/special.php#text_empty": {
+  "sec": "B",
+  "old": "Немає товарів за акції.",
+  "new": "Акційних товарів немає."
+ },
+ "checkout/cart.php#heading_title": {
+  "sec": "B",
+  "old": "Кошик для покупок",
+  "new": "Кошик"
+ },
+ "checkout/cart.php#text_success": {
+  "sec": "B",
+  "old": "<a href=\"%s\">%s</a> доданий <a href=\"%s\">в кошик</a>!",
+  "new": "<a href=\"%s\">%s</a> додано <a href=\"%s\">до кошика</a>!"
+ },
+ "checkout/cart.php#text_remove": {
+  "sec": "B",
+  "old": "Кошик для покупок змінена!",
+  "new": "Кошик оновлено!"
+ },
+ "checkout/cart.php#text_login": {
+  "sec": "B",
+  "old": "Необхідно <a href=\"%s\">авторизуватися</a> або <a href=\"%s\">створити обліковий запис</a> для перегляду цін!",
+  "new": "Щоб бачити ціни, <a href=\"%s\">увійдіть</a> або <a href=\"%s\">створіть обліковий запис</a>!"
+ },
+ "checkout/cart.php#text_next_choice": {
+  "sec": "B",
+  "old": "Якщо у вас є код купона на знижку або бонусні бали, які ви хочете використовувати, вибрати відповідний пункт нижче. А також, Ви можете приблизно дізнатися вартість доставки в ваш регіон.",
+  "new": "Якщо у вас є код купона на знижку або бонусні бали, виберіть відповідний пункт нижче. Також можна приблизно розрахувати вартість доставки у ваш регіон."
+ },
+ "checkout/cart.php#error_stock": {
+  "sec": "B",
+  "old": "Товари відмічені *** відсутні в потрібній кількості або їх немає на складі!",
+  "new": "Товарів, позначених ***, немає на складі або немає в потрібній кількості!"
+ },
+ "checkout/cart.php#error_minimum": {
+  "sec": "B",
+  "old": "Мінімальна кількість для замовлення товару %s %s!",
+  "new": "Мінімальна кількість товару %s для замовлення - %s!"
+ },
+ "checkout/cart.php#text_empty": {
+  "sec": "B",
+  "old": "Кошик порожній!",
+  "new": "Кошик порожній"
+ },
+ "checkout/checkout.php#text_checkout": {
+  "sec": "B",
+  "old": "Варіанти Оформлення замовлення",
+  "new": "Варіанти оформлення замовлення"
+ },
+ "checkout/checkout.php#text_i_am_returning_customer": {
+  "sec": "B",
+  "old": "Я робив тут покупки і раніше реєструвався",
+  "new": "Я вже купував тут і маю обліковий запис"
+ },
+ "checkout/checkout.php#text_register_account": {
+  "sec": "B",
+  "old": "Створення облікового запису допоможе робити покупки швидше і зручніше, а так само отримувати знижки як постійний покупець.",
+  "new": "Обліковий запис допоможе купувати швидше й зручніше, а також отримувати знижки постійного покупця."
+ },
+ "checkout/checkout.php#text_address_existing": {
+  "sec": "B",
+  "old": "Я хочу використовувати існуючий адресу",
+  "new": "Я хочу використати збережену адресу"
+ },
+ "checkout/checkout.php#text_address_new": {
+  "sec": "B",
+  "old": "Я хочу використовувати нову адресу",
+  "new": "Я хочу вказати нову адресу"
+ },
+ "checkout/checkout.php#text_shipping_method": {
+  "sec": "B",
+  "old": "Оберіть зручний спосіб доставки для даного замовлення",
+  "new": "Виберіть зручний спосіб доставки"
+ },
+ "checkout/checkout.php#text_payment_method": {
+  "sec": "B",
+  "old": "Виберіть спосіб оплати для даного замовлення",
+  "new": "Виберіть спосіб оплати"
+ },
+ "checkout/checkout.php#text_comments": {
+  "sec": "B",
+  "old": "Ви можете додати свій коментар до своїм замовленням",
+  "new": "Можете додати коментар до замовлення"
+ },
+ "checkout/checkout.php#text_agree": {
+  "sec": "B",
+  "old": "Я прочитав <a href=\"%s\" class=\"agree\"><b>%s</b></a> і згоден з умовами",
+  "new": "Приймаю умови документа <a href=\"%s\" class=\"agree\"><b>%s</b></a>"
+ },
+ "checkout/checkout.php#entry_newsletter": {
+  "sec": "B",
+  "old": "Я хочу підписатися на Новини %s .",
+  "new": "Я хочу підписатися на новини %s."
+ },
+ "checkout/checkout.php#entry_shipping": {
+  "sec": "B",
+  "old": "Мою адресу доставки збігається з платіжним.",
+  "new": "Адреса доставки збігається з платіжною."
+ },
+ "checkout/checkout.php#error_warning": {
+  "sec": "B",
+  "old": "Виникла проблема при обробці Вашого замовлення! Якщо проблема виникає знову, виберіть інший спосіб оплати або <a href=\"%s\">зв&#39;яжіться з адміністратором магазину</a>.",
+  "new": "Виникла проблема під час обробки вашого замовлення! Якщо проблема виникає знову, виберіть інший спосіб оплати або <a href=\"%s\">зв'яжіться з адміністратором магазину</a>."
+ },
+ "checkout/checkout.php#error_login": {
+  "sec": "B",
+  "old": "Помилка: Неправильний E-Mail і/або пароль.",
+  "new": "Помилка: неправильний E-mail або пароль."
+ },
+ "checkout/checkout.php#error_attempts": {
+  "sec": "B",
+  "old": "Ви перевищили максимальна кількість спроб авторизації. Повторіть спробу авторизації на сайті через 1 годину",
+  "new": "Ви перевищили максимальну кількість спроб входу. Спробуйте ще раз за годину."
+ },
+ "checkout/checkout.php#error_approved": {
+  "sec": "B",
+  "old": "Перш ніж Ви зможете увійти, адміністрація має схвалити Ваш обліковий запис.",
+  "new": "Увійти можна буде після того, як адміністрація схвалить ваш обліковий запис."
+ },
+ "checkout/checkout.php#error_exists": {
+  "sec": "B",
+  "old": "Помилка: цей E-Mail адреса вже зареєстрований!",
+  "new": "Помилка: цей E-mail уже зареєстровано!"
+ },
+ "checkout/checkout.php#error_agree": {
+  "sec": "B",
+  "old": "Ви мусите прочитати і погодитися з %s!",
+  "new": "Щоб продовжити, прийміть умови документа \"%s\"!"
+ },
+ "checkout/checkout.php#error_custom_field_validate": {
+  "sec": "B",
+  "old": "%s не коректне!",
+  "new": "Поле \"%s\" заповнено неправильно!"
+ },
+ "checkout/failure.php#text_message": {
+  "sec": "B",
+  "old": "<p>В процесі оплати виникла помилка. З-за помилки не вдалося завершити оформлення замовлення</p><p>Можливі причини:</p><ul><li>Недостатньо коштів</li><li>Помилка перевірки</li></ul> <p>будь Ласка, повторіть спробу, обравши інший спосіб оплати.</p><p>Якщо помилка не повторилася, будь ласка <a href=\"%s\">зв&#39;яжіться з адміністрацією</a> і повідомте подробиці замовлення.</p>",
+  "new": "<p>Під час оплати сталася помилка, тому не вдалося завершити оформлення замовлення</p><p>Можливі причини:</p><ul><li>Недостатньо коштів</li><li>Помилка перевірки</li></ul> <p>Будь ласка, повторіть спробу, обравши інший спосіб оплати.</p><p>Якщо помилка повториться, будь ласка, <a href=\"%s\">зв'яжіться з адміністрацією</a> і повідомте подробиці замовлення.</p>"
+ },
+ "checkout/simplecheckout.php#button_login": {
+  "sec": "B",
+  "old": "Вхід",
+  "new": "Увійти"
+ },
+ "checkout/simplecheckout.php#text_checkout_customer_login": {
+  "sec": "B",
+  "old": "Зареєстрований",
+  "new": "Я вже зареєстрований"
+ },
+ "checkout/simplecheckout.php#text_checkout_customer_cancel": {
+  "sec": "B",
+  "old": "Відміна",
+  "new": "Скасувати"
+ },
+ "checkout/simplecheckout.php#text_empty": {
+  "sec": "B",
+  "old": "Ваш кошик пустий!",
+  "new": "Ваш кошик порожній!"
+ },
+ "checkout/simplecheckout.php#text_agree": {
+  "sec": "B",
+  "old": "Я прочитав і згоден з правилами <a class=\"colorbox fancybox agree\" href=\"%s\" alt=\"%s\"><b>%s</b></a>",
+  "new": "Приймаю умови документа <a class=\"colorbox fancybox agree\" href=\"%s\" alt=\"%s\"><b>%s</b></a>"
+ },
+ "checkout/simplecheckout.php#column_quantity": {
+  "sec": "B",
+  "old": "<span title=\"Кількість\">Кіл-сть</span>",
+  "new": "<span title=\"Кількість\">К-сть</span>"
+ },
+ "checkout/simplecheckout.php#error_coupon": {
+  "sec": "B",
+  "old": "Помилка: купон або недійсний, або недостатня сума замовлення, або минув термін його дії, або досягнуто межу його використання!",
+  "new": "Помилка: купон недійсний, сума замовлення замала, строк дії купона минув або його вже використано максимальну кількість разів!"
+ },
+ "checkout/simplecheckout.php#error_min_amount": {
+  "sec": "B",
+  "old": "Увага: Мінімальна сума замовлення %s!",
+  "new": "Увага: мінімальна сума замовлення - %s!"
+ },
+ "checkout/simplecheckout.php#text_besp": {
+  "sec": "B",
+  "old": "<strong>БЕЗКОШТОВНА ДОСТАВКА</strong> оплачених замовлень НЕАКЦІЙНИХ ТОВАРІВ ДО 30 КГ:<br>\r\n<strong>Нова Пошта - від 5000 грн.</strong><br>\r\nОнлайн-оплата або Передплата на розрахунковий рахунок\r\n\r\n<!--<strong>БЕЗКОШТОВНА ДОСТАВКА</strong> оплачених замовлень НЕАКЦІЙНИХ ТОВАРІВ:<br>\r\n<strong>УкрПошта - від 2000 грн.</strong><br>\r\n<strong>Нова Пошта - від 3000 грн.</strong><br>\r\nПередплата на картку або онлайн-оплата..-->",
+  "new": "<strong>БЕЗКОШТОВНА ДОСТАВКА</strong> оплачених замовлень НЕАКЦІЙНИХ ТОВАРІВ ДО 30 КГ:<br>\r\n<strong>Нова Пошта - від 5000 грн.</strong><br>\r\nОнлайн-оплата або передплата на розрахунковий рахунок\r\n\r\n<!--<strong>БЕЗКОШТОВНА ДОСТАВКА</strong> оплачених замовлень НЕАКЦІЙНИХ ТОВАРІВ:<br>\r\n<strong>УкрПошта - від 2000 грн.</strong><br>\r\n<strong>Нова Пошта - від 3000 грн.</strong><br>\r\nПередплата на картку або онлайн-оплата..-->"
+ },
+ "checkout/success.php#heading_title": {
+  "sec": "B",
+  "old": "Ваше замовлення прийняте!",
+  "new": "Ваше замовлення прийнято!"
+ },
+ "checkout/success.php#text_customer": {
+  "sec": "B",
+  "old": "<p>Ваше замовлення прийняте!</p>",
+  "new": "<p>Ваше замовлення прийнято!</p>"
+ },
+ "checkout/success.php#text_guest": {
+  "sec": "B",
+  "old": "<p>Ваше замовлення прийняте</p>",
+  "new": "<p>Ваше замовлення прийнято</p>"
+ },
+ "checkout/success.php#text_message_2": {
+  "sec": "B",
+  "old": "<p>Підтвердження відправлено на вказану Вами адресу електронної пошти. Найближчим часом чекайте дзвінка менеджера для підтвердження замовлення. <br> Якщо Ви залишили побажання не передзвонювати, то замовлення буде оброблено без дзвінка. <br> Ви зробили правильний вибір, що звернулися до нас! Якщо залишилися якісь питання - сміливо задавайте. <br> Дякуємо за покупку в Radio Shop!</p>",
+  "new": "<p>Підтвердження надіслано на вашу електронну пошту. Невдовзі менеджер зателефонує, щоб підтвердити замовлення. <br> Якщо ви просили не передзвонювати, обробимо замовлення без дзвінка. <br> Дякуємо, що обрали нас! Маєте запитання - сміливо ставте. <br> Дякуємо за покупку в Radio Shop!</p>"
+ },
+ "octemplates/blog/oct_blogarticle.php#text_note": {
+  "sec": "B",
+  "old": "<span style=\"color: #FF0000;\">Примітка: </span> HTML теги не дозволені! Використовуйте звичайний текст. ",
+  "new": "<span style=\"color: #FF0000;\">Примітка: </span> HTML-теги не дозволено! Використовуйте звичайний текст. "
+ },
+ "octemplates/blog/oct_blogarticle.php#error_name": {
+  "sec": "B",
+  "old": "Поле \"Ім'я\" обязатлеьно для заповнення!",
+  "new": "Заповніть поле \"Ім'я\"!"
+ },
+ "octemplates/blog/oct_blogarticle.php#text_success": {
+  "sec": "B",
+  "old": "Коментар успішно відправлений!",
+  "new": "Коментар надіслано!"
+ },
+ "octemplates/blog/oct_blogarticle.php#text_error": {
+  "sec": "B",
+  "old": "Сторінка не знайдена",
+  "new": "Сторінку не знайдено"
+ },
+ "octemplates/blog/oct_blogcategory.php#text_empty": {
+  "sec": "B",
+  "old": "В категорії поки немає статей",
+  "new": "У категорії поки немає статей"
+ },
+ "octemplates/blog/oct_blogsearch.php#heading_title": {
+  "sec": "B",
+  "old": "Пошук по Блогу",
+  "new": "Пошук у блозі"
+ },
+ "octemplates/module/oct_blogcategory.php#heading_title": {
+  "sec": "B",
+  "old": "Категорії Блогу",
+  "new": "Категорії блогу"
+ },
+ "octemplates/module/oct_blogcategory.php#search_title": {
+  "sec": "B",
+  "old": "Пошук по блогу",
+  "new": "Пошук у блозі"
+ },
+ "octemplates/module/oct_category_wall.php#text_see_more": {
+  "sec": "B",
+  "old": "Дивитись всі",
+  "new": "Дивитися все"
+ },
+ "octemplates/module/oct_popup_call_phone.php#heading_title": {
+  "sec": "B",
+  "old": "Зворотній дзвінок",
+  "new": "Зворотний дзвінок"
+ },
+ "octemplates/module/oct_popup_call_phone.php#button_send": {
+  "sec": "B",
+  "old": "Відправити",
+  "new": "Надіслати"
+ },
+ "octemplates/module/oct_popup_call_phone.php#text_success_send": {
+  "sec": "B",
+  "old": "<p>Ваш запит успішно відправлений!</p>",
+  "new": "<p>Ваш запит надіслано!</p>"
+ },
+ "octemplates/module/oct_popup_call_phone.php#call_back": {
+  "sec": "B",
+  "old": "Чи бажаєте, щоби ми вам зателефонували?",
+  "new": "Хочете, щоб ми вам зателефонували?"
+ },
+ "octemplates/module/oct_popup_call_phone.php#text_oct_terms": {
+  "sec": "B",
+  "old": "Я прочитав <a href=\"%s\" target=\"_blank\">%s</a> і згоден з вимогами",
+  "new": "Приймаю умови документа <a href=\"%s\" target=\"_blank\">%s</a>"
+ },
+ "octemplates/module/oct_popup_call_phone.php#enter_time": {
+  "sec": "B",
+  "old": "Коли вам зателефонувати",
+  "new": "Коли вам зателефонувати?"
+ },
+ "octemplates/module/oct_popup_call_phone.php#error_telephone_mask": {
+  "sec": "B",
+  "old": "Введено невірний формат телефону",
+  "new": "Неправильний формат телефону"
+ },
+ "octemplates/module/oct_popup_cart.php#text_success": {
+  "sec": "B",
+  "old": "<a href=\"%s\">%s</a> додано <a href=\"%s\">в кошик покупок</a>!",
+  "new": "<a href=\"%s\">%s</a> додано <a href=\"%s\">до кошика</a>!"
+ },
+ "octemplates/module/oct_popup_cart.php#text_remove": {
+  "sec": "B",
+  "old": "Кошик покупок змінено!",
+  "new": "Кошик оновлено!"
+ },
+ "octemplates/module/oct_popup_cart.php#text_items": {
+  "sec": "B",
+  "old": "<p>В кошику <span>%s товарів</span> на суму <span>%s</span></p>",
+  "new": "<p>Товарів у кошику: <span>%s</span> на суму <span>%s</span></p>"
+ },
+ "octemplates/module/oct_popup_cart.php#text_until_cancelled": {
+  "sec": "B",
+  "old": "до відміни",
+  "new": "до скасування"
+ },
+ "octemplates/module/oct_popup_cart.php#error_stock": {
+  "sec": "B",
+  "old": "Товари відсутні в потрібній кількості або їх немає на складі!",
+  "new": "Товару немає на складі або немає в потрібній кількості!"
+ },
+ "octemplates/module/oct_popup_cart.php#error_required": {
+  "sec": "B",
+  "old": "%s обов'язково!",
+  "new": "Заповніть поле \"%s\"!"
+ },
+ "octemplates/module/oct_popup_found_cheaper.php#enter_link": {
+  "sec": "B",
+  "old": "Посилання на товар в інтернеті",
+  "new": "Посилання на товар в іншому магазині"
+ },
+ "octemplates/module/oct_popup_login.php#text_login": {
+  "sec": "B",
+  "old": "введіть логін і пароль",
+  "new": "Введіть логін і пароль"
+ },
+ "octemplates/module/oct_popup_login.php#error_login": {
+  "sec": "B",
+  "old": "Неправильно заповнені поля E-Mail і/або пароль!",
+  "new": "Неправильний E-mail або пароль!"
+ },
+ "octemplates/module/oct_popup_login.php#error_attempts": {
+  "sec": "B",
+  "old": "Увага: Ви перевищили допустиму кількість спроб входу в систему. Будь ласка, спробуйте через годину.",
+  "new": "Увага: забагато спроб входу. Спробуйте ще раз за годину."
+ },
+ "octemplates/module/oct_popup_login.php#error_approved": {
+  "sec": "B",
+  "old": "Необхідно підтвердити аккаунт перед авторизацією.",
+  "new": "Підтвердьте обліковий запис, щоб увійти."
+ },
+ "octemplates/module/oct_popup_purchase.php#text_select": {
+  "sec": "B",
+  "old": " --- Зробіть вибір --- ",
+  "new": "--- Виберіть ---"
+ },
+ "octemplates/module/oct_popup_purchase.php#text_success_order": {
+  "sec": "B",
+  "old": "<p>Ваше замовлення #%s успішно оформлено.</p><p>Наш менеджер зв'яжеться з Вами найближчим часом.</p><p>Дякуємо за покупки в нашому інтернет-магазині!</p>",
+  "new": "<p>Ваше замовлення #%s оформлено.</p><p>Наш менеджер невдовзі зв'яжеться з вами.</p><p>Дякуємо за покупку в нашому інтернет-магазині!</p>"
+ },
+ "octemplates/module/oct_popup_purchase.php#text_agree": {
+  "sec": "B",
+  "old": "Я прочитав <a href=\"%s\" target=\"_blank\">%s</a> і згоден з умовами безпеки і обробки персональних даних",
+  "new": "Приймаю умови документа <a href=\"%s\" target=\"_blank\">%s</a> та погоджуюся на обробку персональних даних"
+ },
+ "octemplates/module/oct_popup_purchase.php#enter_telephone": {
+  "sec": "B",
+  "old": "Введіть Телефон",
+  "new": "Введіть телефон"
+ },
+ "octemplates/module/oct_popup_purchase.php#entry_price": {
+  "sec": "B",
+  "old": "Цiна:",
+  "new": "Ціна:"
+ },
+ "octemplates/module/oct_popup_purchase.php#oct_product_oneclick_enter": {
+  "sec": "B",
+  "old": "Введіть номер телефону і ми вам зателефонуємо",
+  "new": "Введіть номер телефону, і ми вам зателефонуємо"
+ },
+ "octemplates/module/oct_popup_purchase.php#error_option_quantity_stock": {
+  "sec": "B",
+  "old": "%s \"%s\"немає на складі в такій кількості!",
+  "new": "%s \"%s\": немає на складі в такій кількості!"
+ },
+ "octemplates/module/oct_popup_view.php#button_cart": {
+  "sec": "B",
+  "old": "В кошик",
+  "new": "До кошика"
+ },
+ "octemplates/module/oct_popup_view.php#button_wishlist": {
+  "sec": "B",
+  "old": "У список бажань",
+  "new": "До закладок"
+ },
+ "octemplates/module/oct_popup_view.php#text_login": {
+  "sec": "B",
+  "old": "Будь ласка <a href=\"%s\">увійдіть</a> або <a href=\"%s\">зареєструйтесь</a> для написання відгуку",
+  "new": "Будь ласка, <a href=\"%s\">увійдіть</a> або <a href=\"%s\">зареєструйтесь</a>, щоб написати відгук"
+ },
+ "octemplates/module/oct_popup_view.php#text_success": {
+  "sec": "B",
+  "old": "Дякую за ваш відгук. Публікація з'явиться після перевірки адміністратором.",
+  "new": "Дякуємо за ваш відгук. Він з'явиться після перевірки адміністратором."
+ },
+ "octemplates/module/oct_popup_view.php#text_note": {
+  "sec": "B",
+  "old": "<span class=\"text-danger\">Увага:</span> HTML теги не підтримуються!",
+  "new": "<span class=\"text-danger\">Увага:</span> HTML-теги не підтримуються!"
+ },
+ "octemplates/module/oct_popup_view.php#error_option": {
+  "sec": "B",
+  "old": "%s обов'язкове!",
+  "new": "Виберіть \"%s\"!"
+ },
+ "octemplates/module/oct_products_from_category.php#heading_title": {
+  "sec": "B",
+  "old": "Продукти з категорій",
+  "new": "Товари з категорій"
+ },
+ "octemplates/module/oct_sreview_reviews.php#text_error": {
+  "sec": "B",
+  "old": "Сторінка не знайдена!",
+  "new": "Сторінку не знайдено!"
+ },
+ "octemplates/module/oct_sreview_reviews.php#text_waiting": {
+  "sec": "B",
+  "old": "В очікуванні новий відгук.",
+  "new": "Новий відгук чекає на перевірку."
+ },
+ "octemplates/module/oct_sreview_reviews.php#text_about_store_rating": {
+  "sec": "B",
+  "old": "Середня оцінка магазину заснована на відгуках користувачів.",
+  "new": "Середня оцінка магазину за відгуками покупців."
+ },
+ "octemplates/module/oct_sreview_reviews.php#admin_text": {
+  "sec": "B",
+  "old": "Відповідь Адміністратора",
+  "new": "Відповідь адміністратора"
+ },
+ "octemplates/module/oct_sreview_reviews.php#button_send_review": {
+  "sec": "B",
+  "old": "Відправити відгук",
+  "new": "Надіслати відгук"
+ },
+ "octemplates/module/oct_subscribe.php#button_close": {
+  "sec": "B",
+  "old": "на сайт",
+  "new": "На сайт"
+ },
+ "octemplates/module/oct_subscribe.php#text_success_subscribe": {
+  "sec": "B",
+  "old": "<p>Ви успішно здійснили підписку!</p><p>На Ваш E-mail відправлено лист з посиланням на підтвердження підписки.</p>",
+  "new": "<p>Ви підписалися!</p><p>Ми надіслали на ваш E-mail лист із посиланням для підтвердження.</p>"
+ },
+ "octemplates/module/oct_subscribe.php#text_approve_welcome": {
+  "sec": "B",
+  "old": "Вітаємо і дякуємо за підписку в %s!",
+  "new": "Вітаємо й дякуємо за підписку на новини %s!"
+ },
+ "octemplates/module/oct_subscribe.php#text_subscribe_services": {
+  "sec": "B",
+  "old": "Для підтвердження підписки Вам потрібно пройти за посиланням: %s",
+  "new": "Щоб підтвердити підписку, перейдіть за посиланням: %s"
+ },
+ "octemplates/module/oct_subscribe.php#text_unsubscribe_services": {
+  "sec": "B",
+  "old": "Ви можете скасувати підписку якщо пройдете за посиланням: %s",
+  "new": "Щоб скасувати підписку, перейдіть за посиланням: %s"
+ },
+ "octemplates/module/oct_subscribe.php#text_unsubscribe_subject": {
+  "sec": "B",
+  "old": "%s - Ваша підписка успішно підтверджена!",
+  "new": "%s - підписку підтверджено!"
+ },
+ "octemplates/module/oct_subscribe.php#text_message_approve": {
+  "sec": "B",
+  "old": "Ваша підписка успішно підтверджена!",
+  "new": "Підписку підтверджено!"
+ },
+ "octemplates/module/oct_subscribe.php#text_message_unsubscribe": {
+  "sec": "B",
+  "old": "Ви успішно скасували підписку!",
+  "new": "Підписку скасовано!"
+ },
+ "octemplates/module/oct_subscribe.php#error_valid_email": {
+  "sec": "B",
+  "old": "Email введений некоректно!",
+  "new": "E-mail введено неправильно!"
+ },
+ "octemplates/module/oct_subscribe.php#error_already_subscribed_email": {
+  "sec": "B",
+  "old": "Цей Email вже підписаний!",
+  "new": "Цей E-mail уже підписано!"
+ },
+ "octemplates/module/oct_subscribe.php#oct_footer_subscribe_promo": {
+  "sec": "B",
+  "old": "Хочете дізнаватися першим про акції і знижки?",
+  "new": "Хочете першими дізнаватися про акції та знижки?"
+ },
+ "octemplates/oct_ultrastore.php#oct_working_hours": {
+  "sec": "B",
+  "old": "Час роботи",
+  "new": "Графік роботи"
+ },
+ "octemplates/oct_ultrastore.php#fixed_bar_wishlist": {
+  "sec": "B",
+  "old": "Список бажань",
+  "new": "Закладки"
+ },
+ "octemplates/oct_ultrastore.php#oct_text_checkout": {
+  "sec": "B",
+  "old": "Зробити замовлення",
+  "new": "Оформити замовлення"
+ },
+ "octemplates/oct_ultrastore.php#oct_live_search_result_empty": {
+  "sec": "B",
+  "old": "По вашому запиту товари не знайдені!",
+  "new": "За вашим запитом нічого не знайдено!"
+ },
+ "octemplates/oct_ultrastore.php#oct_account_main_text": {
+  "sec": "B",
+  "old": "В особистому кабінеті ви можете подивитися історію ваших замовлень, змінити адресу електронної пошти, відредагувати і додати нову адресу доставки, управляти збереженими закладками, підписатися або скасувати підписку на нашу розсилку новин, роздрукувати рахунок і багато іншого.",
+  "new": "В особистому кабінеті можна переглянути історію замовлень, змінити електронну пошту, додати або змінити адресу доставки, керувати закладками, підписатися на розсилку чи скасувати її, роздрукувати рахунок тощо."
+ },
+ "octemplates/oct_ultrastore.php#oct_account_main_text_contact": {
+  "sec": "B",
+  "old": "Якщо у вас є питання до нас, заповніть форму зворотнього зв'язку на сторінці",
+  "new": "Маєте запитання? Заповніть форму зворотного зв'язку на сторінці"
+ },
+ "octemplates/oct_ultrastore.php#error_no_stock": {
+  "sec": "B",
+  "old": "Товар відсутній на складі!",
+  "new": "Товару немає на складі!"
+ },
+ "octemplates/oct_ultrastore.php#error_limited_stock": {
+  "sec": "B",
+  "old": "Увага! Кількість товару обмежена, залишилося всього <b>%s</b> шт.",
+  "new": "Увага! Кількість товару обмежена, залишилося лише <b>%s</b> шт."
+ },
+ "octemplates/oct_ultrastore.php#entry_sticker_bestseller": {
+  "sec": "B",
+  "old": "Хіт продажів",
+  "new": "Хіт продажу"
+ },
+ "extension/module/account.php#text_download": {
+  "sec": "B",
+  "old": "Файли для скачування",
+  "new": "Файли для завантаження"
+ },
+ "extension/module/avail.php#admin_mail_title": {
+  "sec": "B",
+  "old": "Прийшла нова заявка на повідомлення",
+  "new": "Надійшла нова заявка на повідомлення"
+ },
+ "extension/module/avail.php#success": {
+  "sec": "B",
+  "old": "Ваш запит прийнятий. Перевірте свою поштову скриньку.",
+  "new": "Ваш запит прийнято. Перевірте поштову скриньку."
+ },
+ "extension/module/avail.php#button_send": {
+  "sec": "B",
+  "old": "Відправить",
+  "new": "Надіслати"
+ },
+ "extension/module/avail.php#text_price": {
+  "sec": "B",
+  "old": "Вартість",
+  "new": "Ціна"
+ },
+ "extension/module/avail.php#text_mail_send": {
+  "sec": "B",
+  "old": "Ви замовили повідомлення по товару:",
+  "new": "Ви просили повідомити про товар:"
+ },
+ "extension/module/avail.php#text_agree": {
+  "sec": "B",
+  "old": "Я прочитав і згоден з умовами <a href=\"%s\" class=\"agree\"><b>%s</b></a>",
+  "new": "Приймаю умови документа <a href=\"%s\" class=\"agree\"><b>%s</b></a>"
+ },
+ "extension/module/avail.php#entry_price": {
+  "sec": "B",
+  "old": "Вартість",
+  "new": "Ціна"
+ },
+ "extension/module/avail.php#entry_enquiry": {
+  "sec": "B",
+  "old": "Додаткову информація:",
+  "new": "Додаткова інформація:"
+ },
+ "extension/module/avail.php#error": {
+  "sec": "B",
+  "old": "Помилка запиту! Спробуй пізніше!",
+  "new": "Помилка запиту! Спробуйте пізніше."
+ },
+ "extension/module/avail.php#error_send_motify": {
+  "sec": "B",
+  "old": "Немає заявок для відправки!",
+  "new": "Немає заявок для надсилання!"
+ },
+ "extension/module/avail.php#success_send_motify": {
+  "sec": "B",
+  "old": "Повідомлення віправлені!",
+  "new": "Повідомлення надіслано!"
+ },
+ "extension/module/avail.php#error_product": {
+  "sec": "B",
+  "old": "Неправильне найменування товару!",
+  "new": "Неправильна назва товару!"
+ },
+ "extension/module/avail.php#text_arbitrary_required": {
+  "sec": "B",
+  "old": "Дане поле обов'язково до заповнення",
+  "new": "Це поле обов'язкове"
+ },
+ "extension/module/avail.php#text_arbitrary_phone": {
+  "sec": "B",
+  "old": "Введіть коректний номер телефону (000)123-45-67",
+  "new": "Введіть правильний номер телефону (000)123-45-67"
+ },
+ "extension/module/avail.php#text_arbitrary_min_two": {
+  "sec": "B",
+  "old": "Введіть більше одного символу",
+  "new": "Введіть більше ніж один символ"
+ },
+ "extension/module/avail.php#text_arbitrary_number": {
+  "sec": "B",
+  "old": "Можна вводити тільки цифри",
+  "new": "Можна вводити лише цифри"
+ },
+ "extension/module/ocdepartment.php#heading_title": {
+  "sec": "B",
+  "old": "Фільтр по категоріям",
+  "new": "Фільтр за категоріями"
+ },
+ "extension/module/ocfilter.php#button_select": {
+  "sec": "B",
+  "old": "Зазначте параметри",
+  "new": "Виберіть параметри"
+ },
+ "extension/module/popular.php#heading_title": {
+  "sec": "B",
+  "old": "Популярні Товари",
+  "new": "Популярні товари"
+ },
+ "extension/module/promotion.php#promotion_time_left_minute_1": {
+  "sec": "B",
+  "old": "хвил",
+  "new": "хв"
+ },
+ "extension/module/promotion.php#promotion_time_left_second_1": {
+  "sec": "B",
+  "old": "сек",
+  "new": "с"
+ },
+ "extension/module/shop_rating.php#text_read_more": {
+  "sec": "B",
+  "old": "Подивитися інші оцінки та відгуки",
+  "new": "Переглянути інші оцінки та відгуки"
+ },
+ "extension/module/shop_rating.php#text_summary": {
+  "sec": "B",
+  "old": "Середня оцінка магазина",
+  "new": "Середня оцінка магазину"
+ },
+ "extension/module/timer.php#text_timer_ended": {
+  "sec": "B",
+  "old": "Акція вже закінчилась.",
+  "new": "Акція вже закінчилася."
+ },
+ "extension/ocdevwizard/in_stock_alert.php#text_require_information": {
+  "sec": "B",
+  "old": "Мною прочитані і я даю згоду з документом <a target=\"_blank\" href=\"%s\">%s</a>",
+  "new": "Приймаю умови документа <a target=\"_blank\" href=\"%s\">%s</a>"
+ },
+ "extension/ocdevwizard/in_stock_alert.php#text_account": {
+  "sec": "B",
+  "old": "Профыль",
+  "new": "Профіль"
+ },
+ "extension/ocdevwizard/in_stock_alert.php#text_no_results": {
+  "sec": "B",
+  "old": "Немає результатів!",
+  "new": "Нічого не знайдено!"
+ },
+ "extension/ocdevwizard/in_stock_alert.php#error_recaptcha": {
+  "sec": "B",
+  "old": "Увага! Captcha не дійсна!",
+  "new": "Увага! Неправильна Captcha!"
+ },
+ "extension/ocdevwizard/in_stock_alert.php#error_banned_record_by_email": {
+  "sec": "B",
+  "old": "Увага! Ваш Email або IP-адреса заблоковані в системі для відправки повідомлень з метою безпеки!",
+  "new": "Увага! Ваш E-mail або IP-адресу заблоковано з міркувань безпеки, надіслати повідомлення неможливо."
+ },
+ "extension/ocdevwizard/in_stock_alert.php#error_banned_record_by_telephone": {
+  "sec": "B",
+  "old": "Увага! Ваш номер телефону або IP-адреса заблоковані в системі для відправки повідомлень з метою безпеки!",
+  "new": "Увага! Ваш номер телефону або IP-адресу заблоковано з міркувань безпеки, надіслати повідомлення неможливо."
+ },
+ "extension/ocdevwizard/in_stock_alert.php#error_request_already_exists": {
+  "sec": "B",
+  "old": "Увага! Ви вже зробили цей запит!",
+  "new": "Увага! Ви вже надіслали цей запит!"
+ },
+ "extension/ocdevwizard/in_stock_alert.php#error_actions": {
+  "sec": "B",
+  "old": "Увага! Сторінка не знайдена!",
+  "new": "Увага! Сторінку не знайдено!"
+ },
+ "mail/customer.php#text_welcome": {
+  "sec": "B",
+  "old": "Ласкаво просимо до %s і дякуємо за реєстрацію!!",
+  "new": "Ласкаво просимо до %s! Дякуємо за реєстрацію!"
+ },
+ "mail/customer.php#text_approval": {
+  "sec": "B",
+  "old": "Ваш обліковий запис створено і чекає підтвердження. Після підтвердження, Ви зможете увійти в магазин, використовуючи E-Mail та пароль, за посиланням:",
+  "new": "Обліковий запис створено, він чекає на підтвердження. Після цього ви зможете увійти до магазину з вашим E-mail і паролем за посиланням:"
+ },
+ "mail/customer.php#text_services": {
+  "sec": "B",
+  "old": "Після входу в систему Ви зможете отримати доступ до різних сервісів Магазину, такі як огляд останніх замовлень, друк рахунку і редагування інформації про Вашого облікового запису.",
+  "new": "Після входу ви зможете переглядати останні замовлення, друкувати рахунки та змінювати дані облікового запису."
+ },
+ "mail/customer.php#text_signup": {
+  "sec": "B",
+  "old": "Зареєстрований новий клієнт:",
+  "new": "Зареєстровано нового клієнта:"
+ },
+ "mail/forgotten.php#text_greeting": {
+  "sec": "B",
+  "old": "Вами було запропоновано новий пароль в %s.",
+  "new": "Надійшов запит на новий пароль у %s."
+ },
+ "mail/forgotten.php#text_ip": {
+  "sec": "B",
+  "old": "З цього IP зроблений запит пароля: %s",
+  "new": "IP-адреса, з якої зроблено запит: %s"
+ },
+ "mail/order.php#text_new_greeting": {
+  "sec": "B",
+  "old": "Дякуємо за інтерес до товарів %s . Ваше замовлення отримано і надійде в обробку найближчим часом",
+  "new": "Дякуємо за інтерес до товарів %s. Ваше замовлення отримано, невдовзі ми почнемо його обробляти."
+ },
+ "mail/order.php#text_new_link": {
+  "sec": "B",
+  "old": "Для перегляду Вашого замовлення перейдіть за посиланням:",
+  "new": "Щоб переглянути замовлення, перейдіть за посиланням:"
+ },
+ "mail/order.php#text_new_order_detail": {
+  "sec": "B",
+  "old": "Деталізація замовлення",
+  "new": "Деталі замовлення"
+ },
+ "mail/order.php#text_new_order_total": {
+  "sec": "B",
+  "old": "Замовлення разом:",
+  "new": "Разом за замовлення:"
+ },
+ "mail/order.php#text_new_download": {
+  "sec": "B",
+  "old": "Після підтвердження оплати, завантажувані товари будуть доступні за посиланням:",
+  "new": "Після підтвердження оплати файли можна буде завантажити за посиланням:"
+ },
+ "mail/order.php#text_new_comment": {
+  "sec": "B",
+  "old": "Коментар до Вашого замовлення:",
+  "new": "Коментар до вашого замовлення:"
+ },
+ "mail/order.php#text_new_footer": {
+  "sec": "B",
+  "old": "Якщо у Вас є які-небудь питання, відповідайте на це повідомлення.",
+  "new": "Якщо у вас є запитання, дайте відповідь на цей лист."
+ },
+ "mail/order.php#text_update_subject": {
+  "sec": "B",
+  "old": "%s - Оновлення замовлення %s",
+  "new": "%s - замовлення %s оновлено"
+ },
+ "mail/order.php#text_update_order_status": {
+  "sec": "B",
+  "old": "Ваш Замовлення оновлено з таким статусом:",
+  "new": "Новий статус вашого замовлення:"
+ },
+ "mail/order.php#text_update_link": {
+  "sec": "B",
+  "old": "Для перегляду замовлення перейдіть по посиланню нижче:",
+  "new": "Щоб переглянути замовлення, перейдіть за посиланням:"
+ },
+ "mail/order_add.php#text_greeting": {
+  "sec": "B",
+  "old": "Дякую, що зацікавилися %s товарами нашого магазину.",
+  "new": "Дякуємо за інтерес до товарів %s. Ваше замовлення отримано, невдовзі ми почнемо його обробляти."
+ },
+ "mail/order_add.php#text_link": {
+  "sec": "B",
+  "old": "Для перегляду замовлення натисніть на посилання нижче::",
+  "new": "Щоб переглянути замовлення, перейдіть за посиланням:"
+ },
+ "mail/order_add.php#text_order_id": {
+  "sec": "B",
+  "old": "ID Для замовлення:",
+  "new": "№ замовлення:"
+ },
+ "mail/order_add.php#text_date_added": {
+  "sec": "B",
+  "old": "Додано створення:",
+  "new": "Дата замовлення:"
+ },
+ "mail/order_add.php#text_payment_method": {
+  "sec": "B",
+  "old": "Метод оплати:",
+  "new": "Спосіб оплати:"
+ },
+ "mail/order_add.php#text_shipping_method": {
+  "sec": "B",
+  "old": "Метод доставки:",
+  "new": "Спосіб доставки:"
+ },
+ "mail/order_add.php#text_ip": {
+  "sec": "B",
+  "old": "IP Адреса:",
+  "new": "IP-адреса:"
+ },
+ "mail/order_add.php#text_payment_address": {
+  "sec": "B",
+  "old": "Адреса платинка",
+  "new": "Адреса платника"
+ },
+ "mail/order_add.php#text_download": {
+  "sec": "B",
+  "old": "Як тільки ваш платіж буде підтверджено, ви можете натиснути наведене нижче посилання, щоб отримати доступ до завантажених продуктів:",
+  "new": "Після підтвердження оплати файли можна буде завантажити за посиланням:"
+ },
+ "mail/order_add.php#text_footer": {
+  "sec": "B",
+  "old": "Якщо у вас виникли запитання, дайте відповідь на це повідомлення електронної пошти.",
+  "new": "Якщо у вас є запитання, дайте відповідь на цей лист."
+ },
+ "mail/order_alert.php#text_order_id": {
+  "sec": "B",
+  "old": "ID Замовлення:",
+  "new": "№ замовлення:"
+ },
+ "mail/order_alert.php#text_date_added": {
+  "sec": "B",
+  "old": "Дата створення",
+  "new": "Дата замовлення:"
+ },
+ "mail/order_alert.php#text_comment": {
+  "sec": "B",
+  "old": "Коментар до ващого замовлення:",
+  "new": "Коментар до замовлення:"
+ },
+ "mail/order_edit.php#text_subject": {
+  "sec": "B",
+  "old": "%s - Замовлення оновлено  %s",
+  "new": "%s - замовлення %s оновлено"
+ },
+ "mail/order_edit.php#text_order_status": {
+  "sec": "B",
+  "old": "Ваше замовлення оновлено до наступного статусу:",
+  "new": "Новий статус вашого замовлення:"
+ },
+ "mail/order_edit.php#text_link": {
+  "sec": "B",
+  "old": "Для перегляду замовлення натисніть на посилання нижче:",
+  "new": "Щоб переглянути замовлення, перейдіть за посиланням:"
+ },
+ "mail/order_edit.php#text_footer": {
+  "sec": "B",
+  "old": "Якщо у вас виникли запитання напишіть відповідь на цей лист.",
+  "new": "Якщо у вас є запитання, дайте відповідь на цей лист."
+ },
+ "mail/review.php#text_waiting": {
+  "sec": "B",
+  "old": "Нові відгуки чекають вашої перевірки .",
+  "new": "Нові відгуки чекають на перевірку."
+ },
+ "mail/review.php#text_reviewer": {
+  "sec": "B",
+  "old": "залишив Відгук: %s",
+  "new": "Відгук залишив: %s"
+ },
+ "account/account.php#text_my_newsletter": {
+  "sec": "B",
+  "old": "Підписка на новити та розсилки",
+  "new": "Підписка на новини"
+ },
+ "account/account.php#text_newsletter": {
+  "sec": "B",
+  "old": "Підписатися або відмовитися від розсилки новин",
+  "new": "Підписатися на розсилку або відмовитися від неї"
+ },
+ "account/address.php#heading_title": {
+  "sec": "B",
+  "old": "Мої Адреси",
+  "new": "Мої адреси"
+ },
+ "account/address.php#text_add": {
+  "sec": "B",
+  "old": "Вашу адресу було успішно додано",
+  "new": "Адресу додано"
+ },
+ "account/address.php#text_edit": {
+  "sec": "B",
+  "old": "Вашу адресу було успішно змінено",
+  "new": "Адресу змінено"
+ },
+ "account/address.php#text_delete": {
+  "sec": "B",
+  "old": "Вашу адресу було успішно видалено",
+  "new": "Адресу видалено"
+ },
+ "account/address.php#text_empty": {
+  "sec": "B",
+  "old": "Список адрес в записі, порожній.",
+  "new": "У вас ще немає збережених адрес."
+ },
+ "account/address.php#entry_firstname": {
+  "sec": "B",
+  "old": "Ім&#39;я, по Батькові",
+  "new": "Ім'я, по батькові"
+ },
+ "account/address.php#entry_postcode": {
+  "sec": "B",
+  "old": "індекс",
+  "new": "Індекс"
+ },
+ "account/address.php#entry_default": {
+  "sec": "B",
+  "old": "Основний адресу",
+  "new": "Основна адреса"
+ },
+ "account/address.php#error_delete": {
+  "sec": "B",
+  "old": "Ви мусите додати не менше 1 адреси!",
+  "new": "Має залишитися щонайменше одна адреса!"
+ },
+ "account/address.php#error_default": {
+  "sec": "B",
+  "old": "Ви не можете видалити основний адресу!",
+  "new": "Основну адресу видалити не можна!"
+ },
+ "account/address.php#error_custom_field": {
+  "sec": "B",
+  "old": "%s необхідний!",
+  "new": "Заповніть поле \"%s\"!"
+ },
+ "account/address.php#error_custom_field_validate": {
+  "sec": "B",
+  "old": "%s невірний!",
+  "new": "Поле \"%s\" заповнено неправильно!"
+ },
+ "account/download.php#text_empty": {
+  "sec": "B",
+  "old": "У Вас немає замовлень з файлами для скачування!",
+  "new": "У вас немає замовлень із файлами для завантаження!"
+ },
+ "account/edit.php#text_success": {
+  "sec": "B",
+  "old": "Ваш обліковий запис було успішно оновлено!",
+  "new": "Обліковий запис оновлено!"
+ },
+ "account/edit.php#error_exists": {
+  "sec": "B",
+  "old": "Цей E-Mail вже зареєстрований!",
+  "new": "Цей E-mail уже зареєстровано!"
+ },
+ "account/forgotten.php#text_forgotten": {
+  "sec": "B",
+  "old": "Забутий пароль?",
+  "new": "Забули пароль?"
+ },
+ "account/forgotten.php#text_email": {
+  "sec": "B",
+  "old": "Введіть E-Mail Вашого облікового запису. Натисніть кнопку Вперед, щоб отримати пароль електронною поштою.",
+  "new": "Введіть E-mail вашого облікового запису й натисніть \"Далі\". Ми надішлемо вам лист для відновлення пароля."
+ },
+ "account/forgotten.php#text_success": {
+  "sec": "B",
+  "old": "Новий пароль було надіслано на Ваш E-Mail.",
+  "new": "Лист надіслано на ваш E-mail."
+ },
+ "account/forgotten.php#error_email": {
+  "sec": "B",
+  "old": "E-Mail адреса не знайдений, перевірте і спробуйте ще раз!",
+  "new": "Такого E-mail не знайдено. Перевірте й спробуйте ще раз!"
+ },
+ "account/forgotten.php#error_approved": {
+  "sec": "B",
+  "old": "Увага! Ваш аккаунт ще не активований.",
+  "new": "Увага! Ваш обліковий запис ще не активовано."
+ },
+ "account/forgotten.php#error_confirm": {
+  "sec": "B",
+  "old": "Пароль і підтвердження пароля рзличны!",
+  "new": "Паролі не збігаються!"
+ },
+ "account/login.php#text_register_account": {
+  "sec": "B",
+  "old": "Створення облікового запису допоможе купувати швидше. Ви зможете контролювати стан замовлення, а також переглядати замовлення зроблені раніше. Ви зможете накопичувати призові бали і отримувати знижкові купони. <BR>А постійним покупцям ми пропонуємо гнучку систему знижок і персональне обслуговування.<BR>",
+  "new": "Створення облікового запису допоможе купувати швидше. Ви зможете стежити за станом замовлення й переглядати попередні замовлення. Ви зможете накопичувати бонусні бали і отримувати знижкові купони. <BR>А постійним покупцям ми пропонуємо гнучку систему знижок і персональне обслуговування.<BR>"
+ },
+ "account/login.php#heading_title": {
+  "sec": "B",
+  "old": "Авторизація",
+  "new": "Вхід"
+ },
+ "account/login.php#text_i_am_returning_customer": {
+  "sec": "B",
+  "old": "Увійти в Особистий Кабінет",
+  "new": "Увійти в особистий кабінет"
+ },
+ "account/login.php#error_approved": {
+  "sec": "B",
+  "old": "Необхідно підтвердити акаунт перед авторизацією.",
+  "new": "Підтвердьте обліковий запис, щоб увійти."
+ },
+ "account/logout.php#text_message": {
+  "sec": "B",
+  "old": "<p>Ви вийшли з Особистого Кабінету.</p><p>Ваш кошик покупок був збережений. Він буде відновлений при наступному вході у Ваш Особистий Кабінет.</p>",
+  "new": "<p>Ви вийшли з особистого кабінету.</p><p>Ми зберегли ваш кошик. Він відновиться, коли ви увійдете наступного разу.</p>"
+ },
+ "account/newsletter.php#text_success": {
+  "sec": "B",
+  "old": "Ваша підписка успішно оновлена!",
+  "new": "Підписку оновлено!"
+ },
+ "account/order.php#text_invoice_no": {
+  "sec": "B",
+  "old": "№ Рахунку",
+  "new": "№ рахунку"
+ },
+ "account/order.php#text_payment_address": {
+  "sec": "B",
+  "old": "Платіжний адресу",
+  "new": "Платіжна адреса"
+ },
+ "account/order.php#text_success": {
+  "sec": "B",
+  "old": "Товари з замовлення <a href=\"%s\">%s</a> успішно додані <a href=\"%s\">у ваш кошик</a>!",
+  "new": "Товари з замовлення <a href=\"%s\">%s</a> додано <a href=\"%s\">до вашого кошика</a>!"
+ },
+ "account/order.php#text_empty": {
+  "sec": "B",
+  "old": "Ви ще не здійснювали покупок!",
+  "new": "Ви ще нічого не купували!"
+ },
+ "account/order.php#text_error": {
+  "sec": "B",
+  "old": "Запитаний замовлення не знайдено!",
+  "new": "Замовлення не знайдено!"
+ },
+ "account/order.php#error_reorder": {
+  "sec": "B",
+  "old": "%s в даний момент не доступний....",
+  "new": "Товару %s зараз немає в продажу."
+ },
+ "account/password.php#text_password": {
+  "sec": "B",
+  "old": "пароль",
+  "new": "Ваш пароль"
+ },
+ "account/password.php#text_success": {
+  "sec": "B",
+  "old": "Ваш пароль успішно змінено!",
+  "new": "Пароль змінено!"
+ },
+ "account/password.php#error_confirm": {
+  "sec": "B",
+  "old": "Паролі і пароль підтвердження не збігаються!",
+  "new": "Паролі не збігаються!"
+ },
+ "account/register.php#text_your_address": {
+  "sec": "B",
+  "old": "адреса",
+  "new": "Ваша адреса"
+ },
+ "account/register.php#error_custom_field": {
+  "sec": "B",
+  "old": "%s обов&#39;язково до заповнення!",
+  "new": "Заповніть поле \"%s\"!"
+ },
+ "account/reset.php#error_confirm": {
+  "sec": "B",
+  "old": "Пароль і підтвердження пароля різні!",
+  "new": "Паролі не збігаються!"
+ },
+ "account/reset.php#error_code": {
+  "sec": "B",
+  "old": "Код відновлення паролю помилковий!",
+  "new": "Код відновлення пароля неправильний!"
+ },
+ "account/return.php#text_description": {
+  "sec": "B",
+  "old": "<p>будь Ласка, заповніть форму запиту на повернення товару.</p>",
+  "new": "<p>Щоб повернути товар, заповніть форму.</p>"
+ },
+ "account/return.php#text_message": {
+  "sec": "B",
+  "old": "<p>Ви відправили запит на повернення.</p><p> Повідомлення про статус запиту ви отримаєте на ваш e-mail. Спасибі!</p>",
+  "new": "<p>Ви надіслали запит на повернення.</p><p> Про його статус ми повідомимо на ваш E-mail. Дякуємо!</p>"
+ },
+ "account/return.php#text_return_id": {
+  "sec": "B",
+  "old": "№ Запиту на повернення",
+  "new": "№ запиту на повернення"
+ },
+ "account/return.php#text_comment": {
+  "sec": "B",
+  "old": "Коментар по поверненню",
+  "new": "Коментар щодо повернення"
+ },
+ "account/return.php#text_empty": {
+  "sec": "B",
+  "old": "У Вас не було раніше повернень товарів!",
+  "new": "Ви ще не повертали товарів!"
+ },
+ "account/return.php#button_submit": {
+  "sec": "B",
+  "old": "Відправити запит",
+  "new": "Надіслати запит"
+ },
+ "account/return.php#entry_product": {
+  "sec": "B",
+  "old": "Найменування товару",
+  "new": "Назва товару"
+ },
+ "account/return.php#entry_opened": {
+  "sec": "B",
+  "old": "Товар розпакований",
+  "new": "Товар розпаковано"
+ },
+ "account/return.php#entry_captcha": {
+  "sec": "B",
+  "old": "Введіть зображення з картинки",
+  "new": "Введіть код із картинки"
+ },
+ "account/return.php#error_product": {
+  "sec": "B",
+  "old": "Найменування товару має бути від 3 до 255 символів!",
+  "new": "Назва товару має містити від 3 до 255 символів!"
+ },
+ "account/return.php#error_reason": {
+  "sec": "B",
+  "old": "Необхідно вказати причину повернення товару!",
+  "new": "Укажіть причину повернення!"
+ },
+ "account/return.php#error_captcha": {
+  "sec": "B",
+  "old": "Невірно введений код з картинки!",
+  "new": "Код із картинки введено неправильно!"
+ },
+ "account/success.php#text_message": {
+  "sec": "B",
+  "old": "<p>Вітаємо! Ваш Особистий Кабінет був успішно створений.</p><p>Тепер Ви можете скористатися додатковими можливостями: перегляд історії замовлень, друк рахунку, редагування своєї контактної інформації та адреси доставки та багато іншого.</p><p>Якщо у Вас є які-небудь питання, <a href=\"%s\">пишіть нам</a>.</p>",
+  "new": "<p>Вітаємо! Ваш особистий кабінет створено.</p><p>Тепер ви можете переглядати історію замовлень, друкувати рахунки, змінювати контактні дані й адресу доставки.</p><p>Якщо у вас є запитання, <a href=\"%s\">пишіть нам</a>.</p>"
+ },
+ "account/success.php#text_approval": {
+  "sec": "B",
+  "old": "<p>Дякуємо за реєстрацію на %s!</p><p>Ви будете повідомлені по електронній пошті, як тільки Ваш Особистий Кабінет буде активований адміністрацією магазину.</p><p>Якщо у Вас є якісь запитання, будь ласка <a href=\"%s\">пишіть нам</a>.</p>",
+  "new": "<p>Дякуємо за реєстрацію на %s!</p><p>Ми повідомимо вас електронною поштою, щойно активуємо ваш особистий кабінет.</p><p>Якщо у вас є запитання, <a href=\"%s\">пишіть нам</a>.</p>"
+ },
+ "account/transaction.php#text_empty": {
+  "sec": "B",
+  "old": "У Вас не було транзакцій!",
+  "new": "У вас ще не було транзакцій!"
+ },
+ "account/wishlist.php#text_login": {
+  "sec": "B",
+  "old": "Ви мусите <a href=\"%s \\ \">увійти</a> або <a href=\"%s\">створити обліковий запис</a>, щоб зберегти <a href=\"%s\">%s</a> ваш <a href=\"%s\">список закладок</a>!",
+  "new": "Щоб зберегти товар, <a href=\"%s \\ \">увійдіть</a> або <a href=\"%s\">створіть обліковий запис</a>. Товар <a href=\"%s\">%s</a> потрапить у ваш <a href=\"%s\">список закладок</a>!"
+ },
+ "account/wishlist.php#text_success": {
+  "sec": "B",
+  "old": "Ви додали <a href=\"%s\">%s</a> <a href=\"%s\">Закладки</a>!",
+  "new": "Товар <a href=\"%s\">%s</a> додано до <a href=\"%s\">закладок</a>!"
+ },
+ "account/wishlist.php#text_exists": {
+  "sec": "B",
+  "old": "<a href=\"%s\">%s</a> вже є <a href=\"%s\">закладки</a>!",
+  "new": "<a href=\"%s\">%s</a> уже є в <a href=\"%s\">закладках</a>!"
+ },
+ "account/wishlist.php#text_remove": {
+  "sec": "B",
+  "old": "Список закладок успішно змінено!",
+  "new": "Закладки оновлено!"
+ },
+ "information/company.php#text_success": {
+  "sec": "B",
+  "old": "<p> Дякуємо за інтерес до компанії Radio Shop! </p>\r\n<p> Ваш запит прийнятий і буде оброблений нами в мінімальні терміни. Протягом 2 годин з Вами зв&#39;яжеться наш менеджер.</p>\r\n<p> Зверніть увагу на наш режим роботи з обробки заявок: <b> понеділок-п&#39;ятниця з 9 до 19 </b>. </p>\r\n<p> Якщо заявка була відправлена після 18-30 або в неробочий час, то відповідь буде з 9 до 11 на наступний робочий день після відправки.\r\n</p>",
+  "new": "<p> Дякуємо за інтерес до компанії Radio Shop! </p>\r\n<p> Ваш запит прийнято, ми опрацюємо його якнайшвидше. Протягом 2 годин з Вами зв'яжеться наш менеджер.</p>\r\n<p> Зверніть увагу на наш режим роботи з обробки заявок: <b> понеділок-п'ятниця з 9 до 19 </b>. </p>\r\n<p> Якщо заявку надіслано після 18:30 або в неробочий час, відповімо наступного робочого дня з 9 до 11.\r\n</p>"
+ },
+ "information/company.php#thanks": {
+  "sec": "B",
+  "old": "<p> Дякуємо за інтерес до компанії Radio Shop! </p>\r\n<p> Ваш запит був прийнятий і відправлений в обробку. Будьте впевнені, що ми намагаємося відповісти Вам якомога швидше. Максимальний час відповіді - 2 години. </p>\r\n<p> Зверніть увагу на наш режим роботи з обробки заявок: <b> понеділок-п&#39;ятниця з 9 до 19 </b>. </p>\r\n<p> Якщо заявка була відправлена після 18-30 або в неробочий час, то відповідь буде з 9 до 11 на наступний робочий день після відправки. </p>\r\n<p> Якщо з яких-небудь причин з вами так і не зв&#39;язалися, повідомте нам: </p>\r\n(044) 337 58 00 <br>\r\n(097) 343 58 00 <br>\r\n(099) 604 38 65 <br>\r\n(093) 125 78 11 <br>\r\n<p> Viber: (097) 343 58 00 </p>\r\n<p> Хочете повідомити щось ще? - Дайте відповідь на цей лист. </p>\r\n<p> Гарного дня! </p>",
+  "new": "<p> Дякуємо за інтерес до компанії Radio Shop! </p>\r\n<p> Ваш запит прийнято. Ми намагаємося відповісти вам якомога швидше. Максимальний час відповіді - 2 години. </p>\r\n<p> Зверніть увагу на наш режим роботи з обробки заявок: <b> понеділок-п'ятниця з 9 до 19 </b>. </p>\r\n<p> Якщо заявку надіслано після 18:30 або в неробочий час, відповімо наступного робочого дня з 9 до 11. </p>\r\n<p> Якщо з якихось причин з вами так і не зв'язалися, повідомте нам: </p>\r\n(044) 337 58 00 <br>\r\n(097) 343 58 00 <br>\r\n(099) 604 38 65 <br>\r\n(093) 125 78 11 <br>\r\n<p> Viber: (097) 343 58 00 </p>\r\n<p> Хочете щось додати? Дайте відповідь на цей лист. </p>\r\n<p> Гарного дня! </p>"
+ },
+ "information/company.php#button_submit": {
+  "sec": "B",
+  "old": "Відправити повідомлення",
+  "new": "Надіслати повідомлення"
+ },
+ "information/company.php#entry_captcha": {
+  "sec": "B",
+  "old": "Введіть код, вказаний на зображенні",
+  "new": "Введіть код із картинки"
+ },
+ "information/company.php#you_send": {
+  "sec": "B",
+  "old": "Ви відправили такі дані",
+  "new": "Ви надіслали такі дані"
+ },
+ "information/company.php#email_time": {
+  "sec": "B",
+  "old": "Час відправлення запиту: ",
+  "new": "Час надсилання запиту:"
+ },
+ "information/company.php#error_phone": {
+  "sec": "B",
+  "old": "Телефон має бути від 3 до 13 символів і содеражть тільки цифри!",
+  "new": "Телефон має містити від 3 до 13 символів, лише цифри!"
+ },
+ "information/company.php#company_text_1": {
+  "sec": "B",
+  "old": "<p> <h1> Ласкаво просимо в інтернет-магазин Radio Shop! </h1> </p>\r\n\r\n<p> Для наших Клієнтів & ndash; юридичних осіб та фізичних осіб-підприємців ми пропонуємо особливі умови обслуговування на постійній основі. </p>\r\n\r\n<p> Ми працюємо за безготівковим розрахунком (з ПДВ, без ПДВ). Надаємо всі необхідні документи (на вимогу). Гарантуємо виконання термінів поставок і сервісного обслуговування. </p>\r\n\r\n<p> Ціни на сайті вказані без урахування ПДВ. </p>\r\n\r\n<p> Працюємо з державними організаціями! </p>\r\n\r\n<p> Надсилайте Ваші запити за адресою: sales@radio-shop.com.ua. Максимальний час обробки запиту - 2 години. </p>",
+  "new": "<p> <h1> Ласкаво просимо до інтернет-магазину Radio Shop! </h1> </p>\r\n\r\n<p> Для наших Клієнтів - юридичних осіб та фізичних осіб-підприємців ми пропонуємо особливі умови обслуговування на постійній основі. </p>\r\n\r\n<p> Працюємо за безготівковим розрахунком (з ПДВ, без ПДВ). Надаємо всі необхідні документи (на вимогу). Гарантуємо виконання строків постачання і сервісного обслуговування. </p>\r\n\r\n<p> Ціни на сайті вказані без урахування ПДВ. </p>\r\n\r\n<p> Працюємо з державними організаціями! </p>\r\n\r\n<p> Надсилайте Ваші запити за адресою: sales@radio-shop.com.ua. Максимальний час обробки запиту - 2 години. </p>"
+ },
+ "information/company.php#company_text_leg": {
+  "sec": "B",
+  "old": "Відправити запит в компанію Radio Shop <br> Отримайте відповідь на свій запит до 2 годин!",
+  "new": "Надіслати запит до компанії Radio Shop <br> Отримайте відповідь на свій запит протягом 2 годин!"
+ },
+ "information/company.php#company_val_1": {
+  "sec": "B",
+  "old": "Доброго дня! Хочемо отримати рахунок з ПДВ на наступні товари:",
+  "new": "Доброго дня! Хочемо отримати рахунок із ПДВ на такі товари:"
+ },
+ "information/company.php#company_val_2": {
+  "sec": "B",
+  "old": "Доброго дня! Хочемо отримати рахунок без ПДВ на наступні товари:",
+  "new": "Доброго дня! Хочемо отримати рахунок без ПДВ на такі товари:"
+ },
+ "information/company.php#company_val_4": {
+  "sec": "B",
+  "old": "Доброго дня! Пропонуємо співпрацю з питання...",
+  "new": "Доброго дня! Пропонуємо співпрацю щодо..."
+ },
+ "information/company.php#company_text_file_4": {
+  "sec": "B",
+  "old": "Відповісти по e-mail і передзвонити",
+  "new": "Відповісти на e-mail і зателефонувати"
+ },
+ "information/company.php#company_text_file_5": {
+  "sec": "B",
+  "old": "Відповісти тільки по e-mail",
+  "new": "Відповісти лише на e-mail"
+ },
+ "information/company.php#company_text_file_6": {
+  "sec": "B",
+  "old": "Тільки передзвонити",
+  "new": "Лише зателефонувати"
+ },
+ "information/contact.php#heading_title": {
+  "sec": "B",
+  "old": "Зворотній зв&#39;язок",
+  "new": "Зворотний зв'язок"
+ },
+ "information/contact.php#text_store": {
+  "sec": "B",
+  "old": "магазини",
+  "new": "Наші магазини"
+ },
+ "information/contact.php#text_contact": {
+  "sec": "B",
+  "old": "надіслати",
+  "new": "Написати нам"
+ },
+ "information/contact.php#text_success": {
+  "sec": "B",
+  "old": "<p>Ваше повідомлення успішно відправлено власнику магазину!</p>",
+  "new": "<p>Ваше повідомлення надіслано!</p>"
+ },
+ "information/contact.php#text_address_2": {
+  "sec": "B",
+  "old": "<strong>Режим роботи контакт-центру:</strong><br>\n\n<!--<strong><span style=\"color:red;\">31.12</span> - 9.00-16.00</strong><br>\n<strong><span style=\"color:red;\">01.01</span> - вихідний</strong><br>\n<strong><span style=\"color:red;\">02.01</span> - 9.00-16.00</strong><br>-->\nПонеділок п&#39;ятниця с 09:00 до 18:00,<br>\nСубота - вихідний,<br>\nНеділя - вихідний.",
+  "new": "<strong>Режим роботи контакт-центру:</strong><br>\n\n<!--<strong><span style=\"color:red;\">31.12</span> - 9.00-16.00</strong><br>\n<strong><span style=\"color:red;\">01.01</span> - вихідний</strong><br>\n<strong><span style=\"color:red;\">02.01</span> - 9.00-16.00</strong><br>-->\nПонеділок-п&#39;ятниця з 09:00 до 18:00,<br>\nСубота - вихідний,<br>\nНеділя - вихідний."
+ },
+ "information/contact.php#text_address_3": {
+  "sec": "B",
+  "old": "                        <div class=\"comment\"><strong>Прийом онлайн замовлень - 24/7</strong><br>\n                            Замовлення, зроблені в неробочий час, обробляються наступного дня.<br>\n                             Самовивіз здійснюється з магазину та з офісу. <br>Уточнюйте, будь ласка, по телефону.</div>",
+  "new": "                        <div class=\"comment\"><strong>Приймаємо онлайн-замовлення - 24/7</strong><br>\n                            Замовлення, зроблені в неробочий час, обробляються наступного дня.<br>\n                             Самовивіз здійснюється з магазину та з офісу. <br>Уточнюйте, будь ласка, телефоном.</div>"
+ },
+ "information/contact.php#text_name_store_1": {
+  "sec": "B",
+  "old": " <h3 style=\"color:#3399cc; font-size:18px; font-weight:bold;margin-bottom: 20px;text-transform: uppercase;\">Адреса магазину (пункт самовивезення): </h3> \n                    <p itemprop=\"address\" itemscope itemtype=\"http://schema.org/PostalAddress\"><span class=\"icon\"><i class=\"fa fa-home\"></i></span> Україна, <span itemprop=\"addressLocality\">Київ</span>,<span itemprop=\"streetAddress\"> вул. Ушинського, 4</span>, радіоринок, павільйон 9Б.</p>\n                    <p style=\"margin-top: 10px;\">Наш магазин знаходиться на території радіоринку «Караваєві Дачі». Вам не обов&#39;язково заходити в ринок, щоб потрапити до нашого павільйону.</p>\n                    <strong>Громадський транспорт до зупинки «Караваєві дачі»</strong><br>\n                    Метро: найближча ст. метро «Шулявська»<br>\n                    Автобуси: 69<br>\n                    Тролейбуси:  21,22, 42<br>\n                    Міська електричка<br>\n                    Маршрутка:  239 (17), 550, 205, 223, 227 (6+27), 401, 455, 463, 477 (17), 508, 517 (7+17), 565 (213)<br>\n                    <p style=\"margin-top: 10px;\">\n                        <strong>Графік роботи магазину (пункту самовивезення): </strong><br>\n                         вівторок-неділя: 10:00-16:00<br>\n                         понеділок: вихідний\n                    </p>",
+  "new": " <h3 style=\"color:#3399cc; font-size:18px; font-weight:bold;margin-bottom: 20px;text-transform: uppercase;\">Адреса магазину (пункт самовивозу): </h3> \n                    <p itemprop=\"address\" itemscope itemtype=\"http://schema.org/PostalAddress\"><span class=\"icon\"><i class=\"fa fa-home\"></i></span> Україна, <span itemprop=\"addressLocality\">Київ</span>,<span itemprop=\"streetAddress\"> вул. Ушинського, 4</span>, радіоринок, павільйон 9Б.</p>\n                    <p style=\"margin-top: 10px;\">Наш магазин знаходиться на території радіоринку «Караваєві Дачі». Вам не обов'язково заходити на ринок, щоб потрапити до нашого павільйону.</p>\n                    <strong>Громадський транспорт до зупинки «Караваєві дачі»</strong><br>\n                    Метро: найближча ст. метро «Шулявська»<br>\n                    Автобуси: 69<br>\n                    Тролейбуси:  21,22, 42<br>\n                    Міська електричка<br>\n                    Маршрутка:  239 (17), 550, 205, 223, 227 (6+27), 401, 455, 463, 477 (17), 508, 517 (7+17), 565 (213)<br>\n                    <p style=\"margin-top: 10px;\">\n                        <strong>Графік роботи магазину (пункту самовивозу): </strong><br>\n                         вівторок-неділя: 10:00-16:00<br>\n                         понеділок: вихідний\n                    </p>"
+ },
+ "information/contact.php#text_name_store_2": {
+  "sec": "B",
+  "old": "<h3>Схема проходу по ринку</h3>",
+  "new": "<h3>Як пройти ринком</h3>"
+ },
+ "information/contact.php#entry_enquiry": {
+  "sec": "B",
+  "old": "Ваш питання або повідомлення",
+  "new": "Ваше запитання або повідомлення"
+ },
+ "information/contact.php#entry_captcha": {
+  "sec": "B",
+  "old": "Введіть код, зазначений на картинці",
+  "new": "Введіть код із картинки"
+ },
+ "information/contact.php#error_captcha": {
+  "sec": "B",
+  "old": "код перевірки не співпадає із зображенням!",
+  "new": "Код не збігається із зображенням!"
+ },
+ "information/information.php#text_error": {
+  "sec": "B",
+  "old": "Інформаційна сторінка не знайдена!",
+  "new": "Сторінку не знайдено!"
+ },
+ "information/shop_rating.php#shop_rating_success_text_moderate": {
+  "sec": "B",
+  "old": "Спасибі за ваш відгук. Його надіслано адміністратору для перевірки на спам, і незабаром він буде опублікований.",
+  "new": "Дякуємо за ваш відгук. Його надіслано адміністратору на перевірку й невдовзі буде опубліковано."
+ },
+ "information/shop_rating.php#shop_rating_success_text": {
+  "sec": "B",
+  "old": "Спасибі. Ваш відгук прийнято.",
+  "new": "Дякуємо! Ваш відгук прийнято."
+ },
+ "information/shop_rating.php#error_email": {
+  "sec": "B",
+  "old": "E-mail адреса введена невірно!",
+  "new": "E-mail введено неправильно!"
+ },
+ "extension/total/coupon.php#heading_title": {
+  "sec": "B",
+  "old": "Використовувати купон",
+  "new": "Використати купон"
+ },
+ "extension/total/coupon.php#text_success": {
+  "sec": "B",
+  "old": "Купон на знижку успішно застосований!",
+  "new": "Купон на знижку застосовано!"
+ },
+ "extension/total/coupon.php#error_coupon": {
+  "sec": "B",
+  "old": "Помилка. Неправильний код Купона на знижку. Можливо, закінчився термін дії чи досягнуто ліміт використання!",
+  "new": "Помилка: код купона неправильний, строк його дії минув або його вже використано максимальну кількість разів!"
+ },
+ "extension/total/low_order_fee.php#text_low_order_fee": {
+  "sec": "B",
+  "old": "Додаткова оплата при мінімальному замовленні",
+  "new": "Доплата за мінімальне замовлення"
+ },
+ "extension/total/reward.php#heading_title": {
+  "sec": "B",
+  "old": "Використовувати Бонусні бали (доступно балів %s)",
+  "new": "Використати бонусні бали (доступно %s)"
+ },
+ "extension/total/reward.php#text_reward": {
+  "sec": "B",
+  "old": "Reward Points (%s)",
+  "new": "Бонусні бали (%s)"
+ },
+ "extension/total/reward.php#text_success": {
+  "sec": "B",
+  "old": "Бали успішно застосовані!",
+  "new": "Бали застосовано!"
+ },
+ "extension/total/reward.php#error_reward": {
+  "sec": "B",
+  "old": "Вкажіть будь-ласка кількість бонусних балів для оплати даного замовлення!",
+  "new": "Укажіть, скільки бонусних балів використати!"
+ },
+ "extension/total/reward.php#error_maximum": {
+  "sec": "B",
+  "old": "Максимально доступне кількість балів, яку можна застосувати: %s!",
+  "new": "Можна використати не більше %s балів!"
+ },
+ "extension/total/shipping.php#heading_title": {
+  "sec": "B",
+  "old": "Оцінки вартості доставки",
+  "new": "Вартість доставки"
+ },
+ "extension/total/shipping.php#text_success": {
+  "sec": "B",
+  "old": "Розрахунок успішно виконаний!",
+  "new": "Вартість доставки розраховано!"
+ },
+ "extension/total/shipping.php#text_shipping": {
+  "sec": "B",
+  "old": "Вкажіть ваш регіон для оцінки вартості доставки.",
+  "new": "Укажіть регіон, щоб розрахувати вартість доставки."
+ },
+ "extension/total/shipping.php#text_shipping_method": {
+  "sec": "B",
+  "old": "будь Ласка, виберіть бажаний спосіб доставки, для поточного замовлення.",
+  "new": "Виберіть спосіб доставки цього замовлення."
+ },
+ "extension/total/shipping.php#error_no_shipping": {
+  "sec": "B",
+  "old": "Доставка по даній адресі неможлива. Будь ласка <a href=\"%s\">зв&#39;яжіться з адміністрацією</a> магазину!",
+  "new": "Доставка за цією адресою неможлива. Будь ласка, <a href=\"%s\">зв'яжіться з адміністрацією</a> магазину!"
+ },
+ "extension/shipping/novaposhta.php#text_description_doors": {
+  "sec": "B",
+  "old": "Доставка кур`єром Нової пошти на адресу",
+  "new": "Доставка кур'єром Нової пошти на адресу"
+ },
+ "extension/shipping/novaposhta.php#text_period": {
+  "sec": "B",
+  "old": "Термін доставки - ",
+  "new": "Строк доставки -"
+ },
+ "extension/payment/bank_transfer.php#text_instruction": {
+  "sec": "B",
+  "old": "Інструкції по банківському переказу",
+  "new": "Інструкція з банківського переказу"
+ },
+ "error/not_found.php#heading_title": {
+  "sec": "B",
+  "old": "Запитувана сторінка не знайдена!",
+  "new": "Сторінку не знайдено!"
+ },
+ "error/not_found.php#text_error": {
+  "sec": "B",
+  "old": "На жаль, запитувана Вами сторінка не знайдена. Ймовірно, Ви вказали неіснуючу адресу, сторінка була вилучена, переміщена або зараз вона тимчасово недоступна!",
+  "new": "На жаль, такої сторінки немає. Можливо, адреса неправильна, сторінку видалено, переміщено або вона тимчасово недоступна."
+ },
+ "extension/captcha/basic_captcha.php#entry_captcha": {
+  "sec": "B",
+  "old": "Введіть код в поле нижче",
+  "new": "Введіть код у поле нижче"
+ },
+ "tool/upload.php#text_upload": {
+  "sec": "B",
+  "old": "Файл успішно завантажений!",
+  "new": "Файл завантажено!"
+ },
+ "tool/upload.php#error_filename": {
+  "sec": "B",
+  "old": "назва файлу має бути від 3 до 64 символів!",
+  "new": "Назва файлу має містити від 3 до 64 символів!"
+ },
+ "tool/upload.php#error_filetype": {
+  "sec": "B",
+  "old": "Неправильний тип файла!",
+  "new": "Неправильний тип файлу!"
+ },
+ "tool/upload.php#error_upload": {
+  "sec": "B",
+  "old": "Необхідно завантажити файл!",
+  "new": "Завантажте файл!"
+ },
+ "checkout/simplecheckout.php#text_agree_shoppica": {
+  "sec": "B",
+  "old": "Я прочитав і згоден з правилами <a class=\"s_main_color\" rel=\"prettyPhoto[ajax]\" href=\"%s&iframe=true\" alt=\"%s\"><b>%s</b></a>",
+  "new": "Приймаю умови документа <a class=\"s_main_color\" rel=\"prettyPhoto[ajax]\" href=\"%s&iframe=true\" alt=\"%s\"><b>%s</b></a>"
+ },
+ "information/company.php#error_enquiry": {
+  "sec": "B",
+  "old": "Довжина тексту має бути від 10 до 3000 символів!",
+  "new": "Текст має містити від 10 до 3000 символів!"
+ },
+ "api/payment.php#error_city": {
+  "sec": "B",
+  "old": "Місто має бути від 3 до 128 символів!",
+  "new": "Назва міста має містити від 3 до 128 символів!"
+ },
+ "octemplates/module/oct_popup_login.php#heading_title": {
+  "sec": "B",
+  "old": "Авторизація",
+  "new": "Вхід"
+ },
+ "extension/module/bestseller.php#heading_title": {
+  "sec": "B",
+  "old": "Хіт продажів",
+  "new": "Хіти продажу"
+ },
+ "extension/payment/bank_transfer.php#text_description": {
+  "sec": "B",
+  "old": "будь Ласка, переведіть загальну суму на наступний банківський рахунок: тут реквізити",
+  "new": "Будь ласка, перекажіть загальну суму на такий банківський рахунок: тут реквізити"
+ },
+ "extension/ocdevwizard/in_stock_alert.php#error_require_information": {
+  "sec": "B",
+  "old": "Увага! Ви мусите погодитися з %s!",
+  "new": "Увага! Щоб продовжити, прийміть умови документа \"%s\"!"
+ },
+ "api/cart.php#text_success": {
+  "sec": "M",
+  "old": "Ви змінили Ваш кошик!",
+  "new": "Кошик змінено!"
+ },
+ "api/cart.php#error_permission": {
+  "sec": "M",
+  "old": "попередження: Ви не маєте дозволу для доступу до API!",
+  "new": "Увага: немає доступу до API!"
+ },
+ "api/cart.php#error_stock": {
+  "sec": "M",
+  "old": "товари, відмічені *** не доступні в потрібній кількості або їх немає на складі!",
+  "new": "Товарів, позначених ***, немає на складі або немає в потрібній кількості!"
+ },
+ "api/cart.php#error_minimum": {
+  "sec": "M",
+  "old": "Мінімальна сума замовлення для %s є %s!",
+  "new": "Мінімальна кількість товару %s для замовлення - %s!"
+ },
+ "api/cart.php#error_store": {
+  "sec": "M",
+  "old": "товар не може бути куплений з магазину Ви не вибрали!",
+  "new": "Цей товар не можна купити у вибраному магазині!"
+ },
+ "api/cart.php#error_required": {
+  "sec": "M",
+  "old": "%s потрібно!",
+  "new": "Заповніть поле \"%s\"!"
+ },
+ "api/coupon.php#text_success": {
+  "sec": "M",
+  "old": "Задіяно: Ваш купон знижки!",
+  "new": "Купон на знижку застосовано!"
+ },
+ "api/coupon.php#error_coupon": {
+  "sec": "M",
+  "old": "Увага: купон або недійсний, прострочений або досягнуть його ліміт використання!",
+  "new": "Увага: купон недійсний, строк його дії минув або його вже використано максимальну кількість разів!"
+ },
+ "api/customer.php#text_success": {
+  "sec": "M",
+  "old": "Успішно змінен",
+  "new": "Дані клієнта змінено"
+ },
+ "api/customer.php#error_email": {
+  "sec": "M",
+  "old": "адреса електронної пошти не представляється допустимим!",
+  "new": "E-mail введено неправильно!"
+ },
+ "api/customer.php#error_custom_field": {
+  "sec": "M",
+  "old": "%s не потрібно!",
+  "new": "Заповніть поле \"%s\"!"
+ },
+ "api/order.php#error_payment_address": {
+  "sec": "M",
+  "old": "Необхідний адресу платника!",
+  "new": "Потрібна адреса платника!"
+ },
+ "api/order.php#error_shipping_address": {
+  "sec": "M",
+  "old": "Необхідний адресу доставки!",
+  "new": "Потрібна адреса доставки!"
+ },
+ "api/order.php#error_payment_method": {
+  "sec": "M",
+  "old": "Необхідний спосіб оплати!",
+  "new": "Потрібен спосіб оплати!"
+ },
+ "api/order.php#error_shipping_method": {
+  "sec": "M",
+  "old": "Необхідний спосіб доставки!",
+  "new": "Потрібен спосіб доставки!"
+ },
+ "api/order.php#error_customer": {
+  "sec": "M",
+  "old": "Необхідні дані про клієнта!",
+  "new": "Потрібні дані клієнта!"
+ },
+ "api/order.php#error_stock": {
+  "sec": "M",
+  "old": "Товари відмічені *** не доступні в потрібній кількості чи немає на складі!",
+  "new": "Товарів, позначених ***, немає на складі або немає в потрібній кількості!"
+ },
+ "api/order.php#error_minimum": {
+  "sec": "M",
+  "old": "Мінімальна кількість для замовлення %s is %s!",
+  "new": "Мінімальна кількість товару %s для замовлення - %s!"
+ },
+ "api/payment.php#text_address": {
+  "sec": "M",
+  "old": "успіх: адреса платежу був встановлений!",
+  "new": "Адресу платника збережено!"
+ },
+ "api/payment.php#text_method": {
+  "sec": "M",
+  "old": "успіху: спосіб оплати був встановлений!",
+  "new": "Спосіб оплати збережено!"
+ },
+ "api/payment.php#error_postcode": {
+  "sec": "M",
+  "old": "Поштовий індекс має бути між 2 і 10 персонажів для цієї країни!",
+  "new": "Для цієї країни індекс має містити від 2 до 10 символів!"
+ },
+ "api/payment.php#error_zone": {
+  "sec": "M",
+  "old": "будь Ласка, оберіть регіон / держава!",
+  "new": "Виберіть регіон / область!"
+ },
+ "api/payment.php#error_custom_field": {
+  "sec": "M",
+  "old": "%S не потрібно!",
+  "new": "Заповніть поле \"%s\"!"
+ },
+ "api/payment.php#error_address": {
+  "sec": "M",
+  "old": "попередження: адреса оплата не потрібна!",
+  "new": "Увага: потрібна адреса платника!"
+ },
+ "api/payment.php#error_method": {
+  "sec": "M",
+  "old": "попередження: спосіб оплати не потрібно!",
+  "new": "Увага: потрібен спосіб оплати!"
+ },
+ "api/payment.php#error_no_payment": {
+  "sec": "M",
+  "old": "попередження: немає способи оплати доступні!",
+  "new": "Увага: немає доступних способів оплати!"
+ },
+ "api/reward.php#text_success": {
+  "sec": "M",
+  "old": "Ваша знижка за бонісну бали застосована!",
+  "new": "Знижку за бонусні бали застосовано!"
+ },
+ "api/reward.php#error_permission": {
+  "sec": "M",
+  "old": "Уага: Ви не маєте дозволу для доступу до API!",
+  "new": "Увага: немає доступу до API!"
+ },
+ "api/reward.php#error_reward": {
+  "sec": "M",
+  "old": "Уага: будь ласка, введіть кількість балів для списання!",
+  "new": "Увага: введіть кількість балів для списання!"
+ },
+ "api/reward.php#error_points": {
+  "sec": "M",
+  "old": "Уага: Ви немаєте %s преміальних балів!",
+  "new": "Увага: у вас немає %s бонусних балів!"
+ },
+ "api/reward.php#error_maximum": {
+  "sec": "M",
+  "old": "Уага: максимальна кількість балів, яку може бути застосоване дорівнює %s!",
+  "new": "Увага: можна використати не більше %s балів!"
+ },
+ "api/shipping.php#text_address": {
+  "sec": "M",
+  "old": "успіх: адреса доставки був встановлений!",
+  "new": "Адресу доставки збережено!"
+ },
+ "api/shipping.php#text_method": {
+  "sec": "M",
+  "old": "успіху: спосіб доставки був встановлений!",
+  "new": "Спосіб доставки збережено!"
+ },
+ "api/shipping.php#error_address": {
+  "sec": "M",
+  "old": "Увага: адреса доставки не потрібно!",
+  "new": "Увага: потрібна адреса доставки!"
+ },
+ "api/shipping.php#error_method": {
+  "sec": "M",
+  "old": "Увага: спосіб доставки не потрібно!",
+  "new": "Увага: потрібен спосіб доставки!"
+ },
+ "api/shipping.php#error_no_shipping": {
+  "sec": "M",
+  "old": "Увага: немає варіанти доставки доступні!",
+  "new": "Увага: немає доступних способів доставки!"
+ },
+ "api/voucher.php#text_success": {
+  "sec": "M",
+  "old": "успіх: Ваш подарунок ваучер був застосований!",
+  "new": "Подарунковий сертифікат застосовано!"
+ },
+ "api/voucher.php#text_cart": {
+  "sec": "M",
+  "old": "успіх: Ви змінили Ваш кошик!",
+  "new": "Кошик змінено!"
+ },
+ "api/voucher.php#text_for": {
+  "sec": "M",
+  "old": "%s подарунковий сертифікат \"%S\"",
+  "new": "%s Подарунковий сертифікат для %s"
+ },
+ "api/voucher.php#error_voucher": {
+  "sec": "M",
+  "old": "Увага: подарунковий сертифікат є недійсним, або баланс був витрачений!",
+  "new": "Увага: подарунковий сертифікат недійсний або вже використаний!"
+ },
+ "api/voucher.php#error_to_name": {
+  "sec": "M",
+  "old": "\\ім&#39;я має бути від 1 до 64 символів!",
+  "new": "Ім'я одержувача має містити від 1 до 64 символів!"
+ },
+ "api/voucher.php#error_theme": {
+  "sec": "M",
+  "old": "Ви мусите вибрати тему!",
+  "new": "Виберіть тему!"
+ },
+ "api/voucher.php#error_amount": {
+  "sec": "M",
+  "old": "сума має бути між %S та %s!",
+  "new": "Сума має бути від %s до %s!"
+ },
+ "common/header.php#text_checkout": {
+  "sec": "B",
+  "old": "Оформлення замовлення",
+  "new": "Оформити замовлення"
+ },
+ "product/manufacturer.php#text_bestseller": {
+  "sec": "B",
+  "old": "Хіти продаж",
+  "new": "Хіти продажу"
+ },
+ "product/product.php#text_sposoby": {
+  "sec": "B",
+  "old": "<div class=\"sposob\">\n\t\t\t\t\t\t\t<div class=\"imgbox-7\"></div>\n\t\t\t\t\t\t\t<div class=\"ad-title\">Способи оплати</div>\n\t\t\t\t\t\t\t\t<div class=\"ad-desc\">\n\t\t\t\t\t\t\t\t<span class=\"str qwe\" style=\"color: #c24d44;\">Мінімальне замовлення - 1000 грн</span>\n\t\t\t\t\t\t\t\t<ul class=\"spisok3\">\n\t\t\t\t\t\t\t\t\t<li>Готівкою</li> \n\t\t\t\t\t\t\t\t\t<li>Карта Visa/Mastercard</li> \n\t\t\t\t\t\t\t\t\t<li>Накладений платіж</li> \n\t\t\t\t\t\t\t\t\t<li>Безготівкова оплата на рахунок (з ПДВ, без ПДВ)</li> \n\t\t\t\t\t\t\t\t</ul>\n\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t</div>\n\n\t\t\t\t\t\t\t<div class=\"imgbox-9\"></div>\n\t\t\t\t\t\t\t<div class=\"ad-title\">Повернення/Обмін товару</div>\n\t\t\t\t\t\t\t\t<div class=\"ad-desc\" style=\"width:249px;\">\n\t\t\t\t\t\t\t\t\tПротягом 14 днів з моменту покупки\n\t\t\t\t\t\t\t</div>\t\n\t\t\t\t\t\t\t</div>\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t<div class=\"sposob\">\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t<div class=\"imgbox-8\"></div>\n\t\t\t\t\t\t\t<div class=\"ad-title\">Способи доставки</div>\n\t\t\t\t\t\t\t\t<div class=\"ad-desc\">\n\t\t\t\t\t\t\t\t<span class=\"str\" style=\"color: #c24d44;\">Безкоштовна доставка від 5000 грн для неакційних товарів (тільки онлайн оплата, на карту)</span>\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t<ul class=\"spisok3\">\n\t\t\t\t\t\t\t\t\t<li>Самовивіз для Києва</li> \n\t\t\t\t\t\t\t\t\t<li>Доставка службою \"Нова Пошта\"</li>\n\t\t\t\t\t\t\t\t\t<!--<li>Доставка службою \"Укрпошта\"</li>-->\n\t\t\t\t\t\t\t\t<li>Кур&#39;єрська доставка \"Нова Пошта\"</li>\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t</ul>\n\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t</div>",
+  "new": "<div class=\"sposob\">\n\t\t\t\t\t\t\t<div class=\"imgbox-7\"></div>\n\t\t\t\t\t\t\t<div class=\"ad-title\">Способи оплати</div>\n\t\t\t\t\t\t\t\t<div class=\"ad-desc\">\n\t\t\t\t\t\t\t\t<span class=\"str qwe\" style=\"color: #c24d44;\">Мінімальне замовлення - 1000 грн</span>\n\t\t\t\t\t\t\t\t<ul class=\"spisok3\">\n\t\t\t\t\t\t\t\t\t<li>Готівка</li> \n\t\t\t\t\t\t\t\t\t<li>Картка Visa/Mastercard</li> \n\t\t\t\t\t\t\t\t\t<li>Накладений платіж</li> \n\t\t\t\t\t\t\t\t\t<li>Безготівкова оплата на рахунок (з ПДВ, без ПДВ)</li> \n\t\t\t\t\t\t\t\t</ul>\n\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t</div>\n\n\t\t\t\t\t\t\t<div class=\"imgbox-9\"></div>\n\t\t\t\t\t\t\t<div class=\"ad-title\">Повернення/Обмін товару</div>\n\t\t\t\t\t\t\t\t<div class=\"ad-desc\" style=\"width:249px;\">\n\t\t\t\t\t\t\t\t\tПротягом 14 днів від дня покупки\n\t\t\t\t\t\t\t</div>\t\n\t\t\t\t\t\t\t</div>\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t<div class=\"sposob\">\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t<div class=\"imgbox-8\"></div>\n\t\t\t\t\t\t\t<div class=\"ad-title\">Способи доставки</div>\n\t\t\t\t\t\t\t\t<div class=\"ad-desc\">\n\t\t\t\t\t\t\t\t<span class=\"str\" style=\"color: #c24d44;\">Безкоштовна доставка від 5000 грн для неакційних товарів (лише за онлайн-оплати або оплати на картку)</span>\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t<ul class=\"spisok3\">\n\t\t\t\t\t\t\t\t\t<li>Самовивіз у Києві</li> \n\t\t\t\t\t\t\t\t\t<li>Доставка службою \"Нова Пошта\"</li>\n\t\t\t\t\t\t\t\t\t<!--<li>Доставка службою \"Укрпошта\"</li>-->\n\t\t\t\t\t\t\t\t<li>Кур'єрська доставка \"Нова Пошта\"</li>\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t</ul>\n\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t</div>"
+ },
+ "product/search.php#text_reviews": {
+  "sec": "B",
+  "old": "Всього відгуків: %s",
+  "new": "Усього відгуків: %s"
+ },
+ "product/special.php#text_bestseller": {
+  "sec": "B",
+  "old": "Хіти продаж",
+  "new": "Хіти продажу"
+ },
+ "checkout/cart.php#text_items": {
+  "sec": "B",
+  "old": "%s товар(ів) - %s",
+  "new": "Товарів: %s - %s"
+ },
+ "checkout/checkout.php#text_cart": {
+  "sec": "B",
+  "old": "Кошик для покупок",
+  "new": "Кошик"
+ },
+ "checkout/failure.php#text_basket": {
+  "sec": "B",
+  "old": "Кошик для покупок",
+  "new": "Кошик"
+ },
+ "checkout/failure.php#text_checkout": {
+  "sec": "B",
+  "old": "Оформлення замовлення",
+  "new": "Оформити замовлення"
+ },
+ "checkout/simplecheckout.php#text_summary_shipping_address": {
+  "sec": "A",
+  "old": "Адрес доставки",
+  "new": "Адреса доставки"
+ },
+ "octemplates/blog/oct_blogauthor.php#text_add_comment": {
+  "sec": "A",
+  "old": "Написать комментарий",
+  "new": "Написати коментар"
+ },
+ "octemplates/blog/oct_blogsearch.php#heading_tag": {
+  "sec": "B",
+  "old": "По тегу - ",
+  "new": "За тегом -"
+ },
+ "octemplates/module/oct_megamenu.php#text_all_category": {
+  "sec": "B",
+  "old": "Дивитись всі",
+  "new": "Дивитися все"
+ },
+ "octemplates/module/oct_popup_call_phone.php#error_oct_terms": {
+  "sec": "B",
+  "old": "Ви мусите прочитати і погодитися з %s!",
+  "new": "Щоб продовжити, прийміть умови документа \"%s\"!"
+ },
+ "octemplates/module/oct_popup_cart.php#text_login": {
+  "sec": "B",
+  "old": "Необхідно <a href=\"%s\">авторизуватися</a> або <a href=\"%s\">створити обліковий запис</a> для перегляду цін!",
+  "new": "Щоб бачити ціни, <a href=\"%s\">увійдіть</a> або <a href=\"%s\">створіть обліковий запис</a>!"
+ },
+ "octemplates/module/oct_popup_cart.php#text_empty": {
+  "sec": "B",
+  "old": "Кошик порожній!",
+  "new": "Кошик порожній"
+ },
+ "octemplates/module/oct_popup_found_cheaper.php#button_send": {
+  "sec": "B",
+  "old": "Відправити",
+  "new": "Надіслати"
+ },
+ "octemplates/module/oct_popup_found_cheaper.php#text_success_send": {
+  "sec": "B",
+  "old": "<p>Ваш запит успішно відправлений!</p>",
+  "new": "<p>Ваш запит надіслано!</p>"
+ },
+ "octemplates/module/oct_popup_found_cheaper.php#text_oct_terms": {
+  "sec": "B",
+  "old": "Я прочитав <a href=\"%s\" target=\"_blank\">%s</a> і згоден з вимогами",
+  "new": "Приймаю умови документа <a href=\"%s\" target=\"_blank\">%s</a>"
+ },
+ "octemplates/module/oct_popup_found_cheaper.php#error_oct_terms": {
+  "sec": "B",
+  "old": "Ви мусите прочитати і погодитися з %s!",
+  "new": "Щоб продовжити, прийміть умови документа \"%s\"!"
+ },
+ "octemplates/module/oct_popup_found_cheaper.php#error_telephone_mask": {
+  "sec": "B",
+  "old": "Введено невірний формат телефону",
+  "new": "Неправильний формат телефону"
+ },
+ "octemplates/module/oct_popup_purchase.php#error_telephone_mask": {
+  "sec": "B",
+  "old": "Введено невірний формат телефону",
+  "new": "Неправильний формат телефону"
+ },
+ "octemplates/module/oct_popup_purchase.php#error_option": {
+  "sec": "B",
+  "old": "%s обов'язково!",
+  "new": "Заповніть поле \"%s\"!"
+ },
+ "octemplates/module/oct_popup_purchase.php#error_agree": {
+  "sec": "B",
+  "old": "Ви мусите прочитати і погодитися з %s!",
+  "new": "Щоб продовжити, прийміть умови документа \"%s\"!"
+ },
+ "octemplates/module/oct_popup_view.php#text_reviews": {
+  "sec": "B",
+  "old": "%s відгуків",
+  "new": "Відгуків: %s"
+ },
+ "octemplates/module/oct_popup_view.php#text_select": {
+  "sec": "B",
+  "old": " --- Зробіть вибір --- ",
+  "new": "--- Виберіть ---"
+ },
+ "octemplates/module/oct_sreview_reviews.php#text_oct_terms": {
+  "sec": "B",
+  "old": "Я прочитав <a href=\"%s\" target=\"_blank\">%s</a> і згоден з вимогами",
+  "new": "Приймаю умови документа <a href=\"%s\" target=\"_blank\">%s</a>"
+ },
+ "octemplates/module/oct_sreview_reviews.php#error_oct_terms": {
+  "sec": "B",
+  "old": "Ви мусите прочитати і погодитися з %s!",
+  "new": "Щоб продовжити, прийміть умови документа \"%s\"!"
+ },
+ "octemplates/module/oct_sreview_reviews.php#button_dismiss_write_review": {
+  "sec": "B",
+  "old": "Відміна",
+  "new": "Скасувати"
+ },
+ "octemplates/module/oct_subscribe.php#text_oct_terms": {
+  "sec": "B",
+  "old": "Я прочитав <a href=\"%s\" target=\"_blank\">%s</a> і згоден з вимогами",
+  "new": "Приймаю умови документа <a href=\"%s\" target=\"_blank\">%s</a>"
+ },
+ "octemplates/module/oct_subscribe.php#error_oct_terms": {
+  "sec": "B",
+  "old": "Ви мусите прочитати і погодитися з %s!",
+  "new": "Щоб продовжити, прийміть умови документа \"%s\"!"
+ },
+ "octemplates/module/oct_subscribe.php#text_unsubscribe_welcome": {
+  "sec": "B",
+  "old": "Вітаємо і дякуємо за підписку в %s!",
+  "new": "Вітаємо й дякуємо за підписку на новини %s!"
+ },
+ "octemplates/oct_ultrastore.php#text_oct_terms": {
+  "sec": "B",
+  "old": "Я прочитав <a href=\"%s\" target=\"_blank\">%s</a> і згоден з вимогами",
+  "new": "Приймаю умови документа <a href=\"%s\" target=\"_blank\">%s</a>"
+ },
+ "octemplates/oct_ultrastore.php#error_oct_terms": {
+  "sec": "B",
+  "old": "Ви мусите прочитати і погодитися з %s!",
+  "new": "Щоб продовжити, прийміть умови документа \"%s\"!"
+ },
+ "extension/module/account.php#text_login": {
+  "sec": "B",
+  "old": "Вхід",
+  "new": "Увійти"
+ },
+ "extension/module/promotion.php#text_meta_title": {
+  "sec": "A",
+  "old": "Акции",
+  "new": "Акції"
+ },
+ "extension/module/promotion.php#text_meta_description": {
+  "sec": "A",
+  "old": "Акции",
+  "new": "Акції"
+ },
+ "extension/module/promotion.php#text_meta_keyword": {
+  "sec": "A",
+  "old": "Акции",
+  "new": "Акції"
+ },
+ "extension/module/promotion.php#promotion_time_left_minute_2": {
+  "sec": "B",
+  "old": "хвил",
+  "new": "хв"
+ },
+ "extension/module/promotion.php#promotion_time_left_minute_3": {
+  "sec": "B",
+  "old": "хвил",
+  "new": "хв"
+ },
+ "extension/module/promotion.php#promotion_time_left_second_2": {
+  "sec": "B",
+  "old": "сек",
+  "new": "с"
+ },
+ "extension/module/promotion.php#promotion_time_left_second_3": {
+  "sec": "B",
+  "old": "сек",
+  "new": "с"
+ },
+ "extension/ocdevwizard/in_stock_alert.php#text_record_unsubscribe_success": {
+  "sec": "B",
+  "old": "Ви успішно скасували підписку!",
+  "new": "Підписку скасовано!"
+ },
+ "extension/ocdevwizard/in_stock_alert.php#error_page": {
+  "sec": "B",
+  "old": "Увага! Сторінка не знайдена!",
+  "new": "Увага! Сторінку не знайдено!"
+ },
+ "mail/order.php#text_update_comment": {
+  "sec": "B",
+  "old": "Коментар до Вашого замовлення:",
+  "new": "Коментар до вашого замовлення:"
+ },
+ "mail/order.php#text_update_footer": {
+  "sec": "B",
+  "old": "Якщо у Вас є які-небудь питання, відповідайте на це повідомлення.",
+  "new": "Якщо у вас є запитання, дайте відповідь на цей лист."
+ },
+ "mail/order_edit.php#text_order_id": {
+  "sec": "B",
+  "old": "ID Замовлення:",
+  "new": "№ замовлення:"
+ },
+ "mail/order_edit.php#text_date_added": {
+  "sec": "B",
+  "old": "Додано створення:",
+  "new": "Дата замовлення:"
+ },
+ "account/account.php#text_download": {
+  "sec": "B",
+  "old": "Файли для скачування",
+  "new": "Файли для завантаження"
+ },
+ "account/download.php#text_downloads": {
+  "sec": "B",
+  "old": "Файли для скачування",
+  "new": "Файли для завантаження"
+ },
+ "account/edit.php#entry_firstname": {
+  "sec": "B",
+  "old": "Ім&#39;я, по Батькові",
+  "new": "Ім'я, по батькові"
+ },
+ "account/edit.php#error_custom_field": {
+  "sec": "B",
+  "old": "%s необхідний!",
+  "new": "Заповніть поле \"%s\"!"
+ },
+ "account/edit.php#error_custom_field_validate": {
+  "sec": "B",
+  "old": "%s невірний!",
+  "new": "Поле \"%s\" заповнено неправильно!"
+ },
+ "account/login.php#error_login": {
+  "sec": "B",
+  "old": "Неправильно заповнені поля E-Mail і/або пароль!",
+  "new": "Неправильний E-mail або пароль!"
+ },
+ "account/login.php#error_attempts": {
+  "sec": "B",
+  "old": "Ви перевищили максимальна кількість спроб авторизації. Повторіть спробу авторизації на сайті через 1 годину",
+  "new": "Ви перевищили максимальну кількість спроб входу. Спробуйте ще раз за годину."
+ },
+ "account/register.php#text_your_password": {
+  "sec": "B",
+  "old": "пароль",
+  "new": "Ваш пароль"
+ },
+ "account/register.php#text_agree": {
+  "sec": "B",
+  "old": "Я прочитав <a href=\"%s\" class=\"agree\"><b>%s</b></a> і згоден з умовами",
+  "new": "Приймаю умови документа <a href=\"%s\" class=\"agree\"><b>%s</b></a>"
+ },
+ "account/register.php#error_exists": {
+  "sec": "B",
+  "old": "Цей E-Mail вже зареєстрований!",
+  "new": "Цей E-mail уже зареєстровано!"
+ },
+ "account/register.php#error_confirm": {
+  "sec": "B",
+  "old": "Паролі і пароль підтвердження не збігаються!",
+  "new": "Паролі не збігаються!"
+ },
+ "account/register.php#error_agree": {
+  "sec": "B",
+  "old": "Ви мусите прочитати і погодитися з %s!",
+  "new": "Щоб продовжити, прийміть умови документа \"%s\"!"
+ },
+ "account/return.php#text_agree": {
+  "sec": "B",
+  "old": "Я прочитав <a href=\"%s\" class=\"agree\"><b>%s</b></a> і згоден з умовами ",
+  "new": "Приймаю умови документа <a href=\"%s\" class=\"agree\"><b>%s</b></a>"
+ },
+ "account/return.php#column_return_id": {
+  "sec": "B",
+  "old": "№ Запиту на повернення",
+  "new": "№ запиту на повернення"
+ },
+ "account/return.php#error_agree": {
+  "sec": "B",
+  "old": "Ви мусите прочитати і погодитися з %s!",
+  "new": "Щоб продовжити, прийміть умови документа \"%s\"!"
+ },
+ "information/contact.php#button_submit": {
+  "sec": "B",
+  "old": "Відправити повідомлення",
+  "new": "Надіслати повідомлення"
+ },
+ "information/contact.php#error_enquiry": {
+  "sec": "B",
+  "old": "Довжина тексту має бути від 10 до 3000 символів!",
+  "new": "Текст має містити від 10 до 3000 символів!"
+ },
+ "information/shop_rating.php#button_send": {
+  "sec": "B",
+  "old": "Відправити",
+  "new": "Надіслати"
+ },
+ "information/shop_rating.php#error_comment": {
+  "sec": "B",
+  "old": "Довжина тексту має бути від 10 до 3000 символів!",
+  "new": "Текст має містити від 10 до 3000 символів!"
+ },
+ "information/sitemap.php#text_download": {
+  "sec": "B",
+  "old": "Файли для скачування",
+  "new": "Файли для завантаження"
+ },
+ "information/sitemap.php#text_checkout": {
+  "sec": "B",
+  "old": "Оформлення замовлення",
+  "new": "Оформити замовлення"
+ },
+ "api/payment.php#error_permission": {
+  "sec": "M",
+  "old": "попередження: Ви не маєте дозволу для доступу до API!",
+  "new": "Увага: немає доступу до API!"
+ },
+ "api/shipping.php#error_city": {
+  "sec": "B",
+  "old": " Місто має бути від 3 до 128 символів!",
+  "new": "Назва міста має містити від 3 до 128 символів!"
+ },
+ "api/shipping.php#error_postcode": {
+  "sec": "M",
+  "old": "Поштовий індекс має бути між 2 і 10 персонажів для цієї країни!",
+  "new": "Для цієї країни індекс має містити від 2 до 10 символів!"
+ },
+ "api/shipping.php#error_custom_field": {
+  "sec": "M",
+  "old": "%S не потрібно!",
+  "new": "Заповніть поле \"%s\"!"
+ },
+ "api/voucher.php#error_email": {
+  "sec": "M",
+  "old": "адреса електронної пошти не представляється допустимим!",
+  "new": "E-mail введено неправильно!"
+ },
+ "extension/captcha/basic_captcha.php#error_captcha": {
+  "sec": "B",
+  "old": "код перевірки не співпадає із зображенням!",
+  "new": "Код не збігається із зображенням!"
+ },
+ "extension/captcha/google_captcha.php#entry_captcha": {
+  "sec": "B",
+  "old": "Введіть код в поле нижче",
+  "new": "Введіть код у поле нижче"
+ },
+ "extension/captcha/google_captcha.php#error_captcha": {
+  "sec": "B",
+  "old": "код перевірки не співпадає із зображенням!",
+  "new": "Код не збігається із зображенням!"
+ },
+ "common/footer.php#text_account": {
+  "sec": "B",
+  "old": "Особистий Кабінет",
+  "new": "Особистий кабінет"
+ },
+ "product/product.php#text_note": {
+  "sec": "B",
+  "old": "<span style=\"color: #FF0000;\">Примітка:</span> HTML розмітка не підтримується! Використовуйте звичайний текст.",
+  "new": "<span style=\"color: #FF0000;\">Примітка:</span> HTML-розмітка не підтримується! Використовуйте звичайний текст."
+ },
+ "product/product.php#error_name": {
+  "sec": "B",
+  "old": "Ім&#39;я має бути від 3 до 25 символів!",
+  "new": "Ім&#39;я має містити від 3 до 25 символів!"
+ },
+ "product/product.php#error_text": {
+  "sec": "B",
+  "old": "Текст відгуку має бути від 25 до 1000 символів!",
+  "new": "Текст відгуку має містити від 25 до 1000 символів!"
+ },
+ "product/product.php#error_rating": {
+  "sec": "B",
+  "old": "будь Ласка, виберіть оцінку!",
+  "new": "Будь ласка, виберіть оцінку!"
+ },
+ "checkout/cart.php#error_recurring_required": {
+  "sec": "B",
+  "old": "будь Ласка, виберіть періодичність платежу!",
+  "new": "Будь ласка, виберіть періодичність платежу!"
+ },
+ "checkout/checkout.php#error_lastname": {
+  "sec": "B",
+  "old": "Прізвище має бути від 1 до 32 символів!",
+  "new": "Прізвище має містити від 1 до 32 символів!"
+ },
+ "checkout/checkout.php#error_email": {
+  "sec": "B",
+  "old": "Е-mail адресу введено невірно!",
+  "new": "Е-mail адресу введено неправильно!"
+ },
+ "checkout/checkout.php#error_password": {
+  "sec": "B",
+  "old": "Пароль має бути від 4 до 20 символів!",
+  "new": "Пароль має містити від 4 до 20 символів!"
+ },
+ "checkout/checkout.php#error_address_1": {
+  "sec": "B",
+  "old": "Адреса має бути від 3 до 128 символів!",
+  "new": "Адреса має містити від 3 до 128 символів!"
+ },
+ "checkout/checkout.php#error_city": {
+  "sec": "B",
+  "old": "Назва міста має бути від 2 до 128 символів!",
+  "new": "Назва міста має містити від 2 до 128 символів!"
+ },
+ "checkout/checkout.php#error_postcode": {
+  "sec": "B",
+  "old": "Індекс має бути від 2 до 10 символів!",
+  "new": "Індекс має містити від 2 до 10 символів!"
+ },
+ "checkout/checkout.php#error_country": {
+  "sec": "B",
+  "old": "будь Ласка, оберіть країну!",
+  "new": "Будь ласка, оберіть країну!"
+ },
+ "checkout/checkout.php#error_zone": {
+  "sec": "B",
+  "old": "будь Ласка, оберіть регіон / область",
+  "new": "Будь ласка, оберіть регіон / область"
+ },
+ "checkout/success.php#column_order_id": {
+  "sec": "B",
+  "old": "№ Замовлення",
+  "new": "№ замовлення"
+ },
+ "octemplates/blog/oct_blogarticle.php#error_text": {
+  "sec": "B",
+  "old": "Коментар має бути від 25 до 1000 символів!",
+  "new": "Коментар має містити від 25 до 1000 символів!"
+ },
+ "octemplates/module/oct_popup_call_phone.php#error_name": {
+  "sec": "B",
+  "old": "Ім'я має бути від 1 до 32 символів!",
+  "new": "Ім'я має містити від 1 до 32 символів!"
+ },
+ "octemplates/module/oct_popup_call_phone.php#error_time": {
+  "sec": "B",
+  "old": "Дата/час введено некоректно!",
+  "new": "Дата/час введено неправильно!"
+ },
+ "octemplates/module/oct_popup_call_phone.php#error_telephone": {
+  "sec": "B",
+  "old": "Телефон має бути від 3 до 32 символів!",
+  "new": "Телефон має містити від 3 до 32 символів!"
+ },
+ "octemplates/module/oct_popup_call_phone.php#error_comment": {
+  "sec": "B",
+  "old": "Коментар має бути від 3 до 500 символів!",
+  "new": "Коментар має містити від 3 до 500 символів!"
+ },
+ "octemplates/module/oct_popup_found_cheaper.php#error_name": {
+  "sec": "B",
+  "old": "Ім'я має бути від 1 до 32 символів!",
+  "new": "Ім'я має містити від 1 до 32 символів!"
+ },
+ "octemplates/module/oct_popup_found_cheaper.php#error_time": {
+  "sec": "B",
+  "old": "Посилання введено некоректно!",
+  "new": "Посилання введено неправильно!"
+ },
+ "octemplates/module/oct_popup_found_cheaper.php#error_telephone": {
+  "sec": "B",
+  "old": "Телефон має бути від 3 до 32 символів!",
+  "new": "Телефон має містити від 3 до 32 символів!"
+ },
+ "octemplates/module/oct_popup_found_cheaper.php#error_email": {
+  "sec": "B",
+  "old": "Е-mail адресу введено невірно!",
+  "new": "Е-mail адресу введено неправильно!"
+ },
+ "octemplates/module/oct_popup_found_cheaper.php#error_comment": {
+  "sec": "B",
+  "old": "Коментар має бути від 3 до 500 символів!",
+  "new": "Коментар має містити від 3 до 500 символів!"
+ },
+ "octemplates/module/oct_popup_purchase.php#error_firstname": {
+  "sec": "B",
+  "old": "Ім'я має бути від 1 до 32 символів!",
+  "new": "Ім'я має містити від 1 до 32 символів!"
+ },
+ "octemplates/module/oct_popup_purchase.php#error_email": {
+  "sec": "B",
+  "old": "Е-mail адресу введено невірно!",
+  "new": "Е-mail адресу введено неправильно!"
+ },
+ "octemplates/module/oct_popup_purchase.php#error_telephone": {
+  "sec": "B",
+  "old": "Номер телефону має бути від 3 до 32 символів!",
+  "new": "Номер телефону має містити від 3 до 32 символів!"
+ },
+ "octemplates/module/oct_popup_purchase.php#error_comment": {
+  "sec": "B",
+  "old": "Коментар має бути від 3 до 500 символів!",
+  "new": "Коментар має містити від 3 до 500 символів!"
+ },
+ "octemplates/module/oct_popup_view.php#error_name": {
+  "sec": "B",
+  "old": "Увага: Ім'я має бути від 3 до 25 символів!",
+  "new": "Увага: Ім'я має містити від 3 до 25 символів!"
+ },
+ "octemplates/module/oct_popup_view.php#error_text": {
+  "sec": "B",
+  "old": "Увага: Відгук має бути між 25 і 1000 символами!",
+  "new": "Увага: Відгук має містити від 25 до 1000 символів!"
+ },
+ "octemplates/module/oct_sreview_reviews.php#error_author": {
+  "sec": "B",
+  "old": "Увага: Ім'я має бути від 3 до 25 символів!",
+  "new": "Увага: Ім'я має містити від 3 до 25 символів!"
+ },
+ "octemplates/module/oct_sreview_reviews.php#error_text": {
+  "sec": "B",
+  "old": "Увага: Текст відгуку має бути від 25 до 1000 символів!",
+  "new": "Увага: Текст відгуку має містити від 25 до 1000 символів!"
+ },
+ "octemplates/oct_ultrastore.php#text_p_sort_order_DESC": {
+  "sec": "B",
+  "old": "Порядок сортування (по спадаючій)",
+  "new": "Порядок сортування (за спаданням)"
+ },
+ "octemplates/oct_ultrastore.php#text_pd_name_DESC": {
+  "sec": "B",
+  "old": "За назвою (по спадаючій)",
+  "new": "За назвою (за спаданням)"
+ },
+ "octemplates/oct_ultrastore.php#text_p_price_DESC": {
+  "sec": "B",
+  "old": "За ціною (по спадаючій)",
+  "new": "За ціною (за спаданням)"
+ },
+ "octemplates/oct_ultrastore.php#text_p_model_DESC": {
+  "sec": "B",
+  "old": "За кодом товару (по спадаючій)",
+  "new": "За кодом товару (за спаданням)"
+ },
+ "octemplates/oct_ultrastore.php#text_p_quantity_DESC": {
+  "sec": "B",
+  "old": "За кількіст (по спадаючій)",
+  "new": "За кількістю (за спаданням)"
+ },
+ "octemplates/oct_ultrastore.php#text_p_viewed_DESC": {
+  "sec": "B",
+  "old": "За популярністю (по спадаючій)",
+  "new": "За популярністю (за спаданням)"
+ },
+ "octemplates/oct_ultrastore.php#text_p_date_added_DESC": {
+  "sec": "B",
+  "old": "За датою додавання (по спадаючій)",
+  "new": "За датою додавання (за спаданням)"
+ },
+ "octemplates/oct_ultrastore.php#text_rating_DESC": {
+  "sec": "B",
+  "old": "За рейтингом (по спадаючій)",
+  "new": "За рейтингом (за спаданням)"
+ },
+ "extension/module/avail.php#error_name": {
+  "sec": "B",
+  "old": "Ім'я має бути від 3 до 32 символів!",
+  "new": "Ім'я має містити від 3 до 32 символів!"
+ },
+ "extension/module/store.php#text_store": {
+  "sec": "B",
+  "old": "будь Ласка, виберіть магазин, який бажаєте відвідати.",
+  "new": "Будь ласка, виберіть магазин, який бажаєте відвідати."
+ },
+ "account/account.php#heading_title": {
+  "sec": "B",
+  "old": "Особистий Кабінет",
+  "new": "Особистий кабінет"
+ },
+ "account/account.php#text_account": {
+  "sec": "B",
+  "old": "Особистий Кабінет",
+  "new": "Особистий кабінет"
+ },
+ "account/address.php#text_account": {
+  "sec": "B",
+  "old": "Особистий Кабінет",
+  "new": "Особистий кабінет"
+ },
+ "account/address.php#error_lastname": {
+  "sec": "B",
+  "old": "Прізвище має бути від 1 до 32 символів!",
+  "new": "Прізвище має містити від 1 до 32 символів!"
+ },
+ "account/address.php#error_vat": {
+  "sec": "B",
+  "old": "Невірний індекс!",
+  "new": "Неправильний індекс!"
+ },
+ "account/address.php#error_address_1": {
+  "sec": "B",
+  "old": "Адреса має бути від 3 до 128 символів!",
+  "new": "Адреса має містити від 3 до 128 символів!"
+ },
+ "account/address.php#error_postcode": {
+  "sec": "B",
+  "old": "Індекс має бути від 2 до 10 символів!",
+  "new": "Індекс має містити від 2 до 10 символів!"
+ },
+ "account/address.php#error_city": {
+  "sec": "B",
+  "old": "Назва міста має бути від 2 до 128 символів!",
+  "new": "Назва міста має містити від 2 до 128 символів!"
+ },
+ "account/address.php#error_country": {
+  "sec": "B",
+  "old": "будь Ласка, вкажіть країну!",
+  "new": "Будь ласка, вкажіть країну!"
+ },
+ "account/address.php#error_zone": {
+  "sec": "B",
+  "old": "будь Ласка, вкажіть регіон / область!",
+  "new": "Будь ласка, вкажіть регіон / область!"
+ },
+ "account/download.php#text_account": {
+  "sec": "B",
+  "old": "Особистий Кабінет",
+  "new": "Особистий кабінет"
+ },
+ "account/download.php#column_order_id": {
+  "sec": "B",
+  "old": "№ Замовлення",
+  "new": "№ замовлення"
+ },
+ "account/edit.php#text_account": {
+  "sec": "B",
+  "old": "Особистий Кабінет",
+  "new": "Особистий кабінет"
+ },
+ "account/edit.php#error_lastname": {
+  "sec": "B",
+  "old": "Прізвище має бути від 1 до 32 символів!",
+  "new": "Прізвище має містити від 1 до 32 символів!"
+ },
+ "account/edit.php#error_email": {
+  "sec": "B",
+  "old": "E-Mail адресу введено невірно!",
+  "new": "E-Mail адресу введено неправильно!"
+ },
+ "account/forgotten.php#text_account": {
+  "sec": "B",
+  "old": "Особистий Кабінет",
+  "new": "Особистий кабінет"
+ },
+ "account/forgotten.php#entry_confirm": {
+  "sec": "B",
+  "old": "Підтвердіть новий пароль",
+  "new": "Підтвердьте новий пароль"
+ },
+ "account/forgotten.php#error_password": {
+  "sec": "B",
+  "old": "Пароль має бути від 4 до 20 символів!",
+  "new": "Пароль має містити від 4 до 20 символів!"
+ },
+ "account/login.php#text_account": {
+  "sec": "B",
+  "old": "Особистий Кабінет",
+  "new": "Особистий кабінет"
+ },
+ "account/logout.php#text_account": {
+  "sec": "B",
+  "old": "Особистий Кабінет",
+  "new": "Особистий кабінет"
+ },
+ "account/newsletter.php#text_account": {
+  "sec": "B",
+  "old": "Особистий Кабінет",
+  "new": "Особистий кабінет"
+ },
+ "account/order.php#text_account": {
+  "sec": "B",
+  "old": "Особистий Кабінет",
+  "new": "Особистий кабінет"
+ },
+ "account/order.php#text_order_id": {
+  "sec": "B",
+  "old": "№ Замовлення",
+  "new": "№ замовлення"
+ },
+ "account/order.php#column_order_id": {
+  "sec": "B",
+  "old": "№ Замовлення",
+  "new": "№ замовлення"
+ },
+ "account/password.php#text_account": {
+  "sec": "B",
+  "old": "Особистий Кабінет",
+  "new": "Особистий кабінет"
+ },
+ "account/password.php#entry_confirm": {
+  "sec": "B",
+  "old": "Підтвердіть пароль",
+  "new": "Підтвердьте пароль"
+ },
+ "account/password.php#error_password": {
+  "sec": "B",
+  "old": "Пароль має бути від 4 до 20 символів!",
+  "new": "Пароль має містити від 4 до 20 символів!"
+ },
+ "account/register.php#text_account": {
+  "sec": "B",
+  "old": "Особистий Кабінет",
+  "new": "Особистий кабінет"
+ },
+ "account/register.php#error_lastname": {
+  "sec": "B",
+  "old": "Прізвище має бути від 1 до 32 символів!",
+  "new": "Прізвище має містити від 1 до 32 символів!"
+ },
+ "account/register.php#error_address_1": {
+  "sec": "B",
+  "old": "Адреса має бути від 3 до 128 символів!",
+  "new": "Адреса має містити від 3 до 128 символів!"
+ },
+ "account/register.php#error_city": {
+  "sec": "B",
+  "old": "Назва міста має бути від 2 до 128 символів!",
+  "new": "Назва міста має містити від 2 до 128 символів!"
+ },
+ "account/register.php#error_postcode": {
+  "sec": "B",
+  "old": "Індекс має бути від 2 до 10 символів!",
+  "new": "Індекс має містити від 2 до 10 символів!"
+ },
+ "account/register.php#error_password": {
+  "sec": "B",
+  "old": "пароль має бути від 4 до 20 символів!",
+  "new": "Пароль має містити від 4 до 20 символів!"
+ },
+ "account/reset.php#text_account": {
+  "sec": "B",
+  "old": "Особистий Кабінет",
+  "new": "Особистий кабінет"
+ },
+ "account/reset.php#error_password": {
+  "sec": "B",
+  "old": "Пароль має бути від 4 до 20 символів!",
+  "new": "Пароль має містити від 4 до 20 символів!"
+ },
+ "account/return.php#text_account": {
+  "sec": "B",
+  "old": "Особистий Кабінет",
+  "new": "Особистий кабінет"
+ },
+ "account/return.php#text_order_id": {
+  "sec": "B",
+  "old": "№ Замовлення",
+  "new": "№ замовлення"
+ },
+ "account/return.php#column_order_id": {
+  "sec": "B",
+  "old": "№ Замовлення",
+  "new": "№ замовлення"
+ },
+ "account/return.php#entry_order_id": {
+  "sec": "B",
+  "old": "№ Замовлення",
+  "new": "№ замовлення"
+ },
+ "account/return.php#error_lastname": {
+  "sec": "B",
+  "old": "Прізвище має бути від 1 до 32 символів!",
+  "new": "Прізвище має містити від 1 до 32 символів!"
+ },
+ "account/return.php#error_email": {
+  "sec": "B",
+  "old": "E-Mail адресу введено невірно!",
+  "new": "E-Mail адресу введено неправильно!"
+ },
+ "account/return.php#error_model": {
+  "sec": "B",
+  "old": "Назва моделі має бути від 3 до 64 символів!",
+  "new": "Назва моделі має містити від 3 до 64 символів!"
+ },
+ "account/reward.php#text_account": {
+  "sec": "B",
+  "old": "Особистий Кабінет",
+  "new": "Особистий кабінет"
+ },
+ "account/success.php#text_account": {
+  "sec": "B",
+  "old": "Особистий Кабінет",
+  "new": "Особистий кабінет"
+ },
+ "account/transaction.php#text_account": {
+  "sec": "B",
+  "old": "Особистий Кабінет",
+  "new": "Особистий кабінет"
+ },
+ "account/wishlist.php#text_account": {
+  "sec": "B",
+  "old": "Особистий Кабінет",
+  "new": "Особистий кабінет"
+ },
+ "information/company.php#error_name": {
+  "sec": "B",
+  "old": "ПІБ має бути від 3 до 32 символів!",
+  "new": "ПІБ має містити від 3 до 32 символів!"
+ },
+ "information/company.php#error_company": {
+  "sec": "B",
+  "old": "Назва організації має бути від 3 до 32 символів!",
+  "new": "Назва організації має містити від 3 до 32 символів!"
+ },
+ "information/contact.php#error_email": {
+  "sec": "B",
+  "old": "E-mail адресу введено невірно!",
+  "new": "E-mail адресу введено неправильно!"
+ },
+ "information/shop_rating.php#error_name": {
+  "sec": "B",
+  "old": "Ім'я має бути від 3 до 32 символів!",
+  "new": "Ім'я має містити від 3 до 32 символів!"
+ },
+ "extension/total/shipping.php#error_postcode": {
+  "sec": "B",
+  "old": "Індекс має бути від 2 до 10 символів!",
+  "new": "Індекс має містити від 2 до 10 символів!"
+ },
+ "extension/total/shipping.php#error_country": {
+  "sec": "B",
+  "old": "будь Ласка, оберіть країну!",
+  "new": "Будь ласка, оберіть країну!"
+ },
+ "extension/total/shipping.php#error_zone": {
+  "sec": "B",
+  "old": "будь Ласка, оберіть регіон / область!",
+  "new": "Будь ласка, оберіть регіон / область!"
+ },
+ "api/payment.php#error_country": {
+  "sec": "B",
+  "old": "будь Ласка, оберіть країну!",
+  "new": "Будь ласка, оберіть країну!"
+ },
+ "api/voucher.php#error_from_name": {
+  "sec": "B",
+  "old": "Ваше ім&#39;я має бути від 1 до 64 символів!",
+  "new": "Ваше ім&#39;я має містити від 1 до 64 символів!"
+ }
+}

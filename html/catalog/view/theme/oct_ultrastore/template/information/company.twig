@@ -148,7 +148,7 @@ $( 'input[type=button]#but_4 ' ).on('click', function(){
 
                     <label class="col-sm-6 control-label z-label" for="input-file">{{ company_text_file_1 }}</label>
                       <div class="col-sm-6">
-                          <button type="button" id="button-upload" data-loading-text="Загрузка..." class="btn btn-default btn-block">
+                          <button type="button" id="button-upload" data-loading-text="{{ text_loading }}" class="btn btn-default btn-block">
                               <i class="fa fa-upload"></i> {{ company_text_file_2 }}
                           </button>
                           <input type="hidden" name="file" value="" />    

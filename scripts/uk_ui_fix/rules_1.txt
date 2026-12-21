@@ -1,0 +1,110 @@
+@A Russian or wrong meaning
+checkout/simplecheckout.php#button_next	Далі
+checkout/simplecheckout.php#text_checkout_shipping_address	Адреса доставки
+checkout/simplecheckout.php#text_city	Почніть вводити назву міста й виберіть його зі списку
+checkout/simplecheckout.php#text_shipping_address	Введіть адресу, щоб побачити всі умови доставки
+checkout/simplecheckout.php#text_payment_address	Введіть адресу, щоб побачити всі умови оплати
+checkout/simplecheckout.php#text_login	~Необходимо войти в=>Щоб бачити ціни, увійдіть в;;личный кабинет=>особистий кабінет;;или создать=>або створіть;;учетную запись=>обліковий запис;; чтобы видеть цены!=>.
+checkout/simplecheckout.php#text_private	Фізична особа
+checkout/simplecheckout.php#text_company	Юридична особа
+checkout/simplecheckout.php#text_add_new	Додати нову адресу
+checkout/simplecheckout.php#text_your_company	Дані організації
+checkout/simplecheckout.php#text_select_address	Виберіть адресу
+checkout/simplecheckout.php#text_proceed_payment	Зачекайте... Переходимо до оплати
+checkout/simplecheckout.php#text_account_created	Обліковий запис створено! Можете переходити до оплати замовлення.
+checkout/simplecheckout.php#text_need_save_changes	Збережіть зміни перед оплатою!
+checkout/simplecheckout.php#text_saving_changes	Зберігаємо зміни...
+checkout/simplecheckout.php#text_you_will_be_registered	Ми створимо для вас обліковий запис.
+checkout/simplecheckout.php#text_please_confirm	Замовлення не підтверджено, його може бути втрачено!
+checkout/simplecheckout.php#entry_password_confirm	Підтвердьте пароль:
+checkout/simplecheckout.php#entry_register	Зареєструватися на сайті:
+checkout/simplecheckout.php#entry_reward	Використати бали (не більше %s):
+checkout/simplecheckout.php#entry_voucher	Подарунковий сертифікат:
+checkout/simplecheckout.php#entry_newsletter	Підписатися на новини:
+checkout/simplecheckout.php#entry_address_same	Адреса доставки збігається з адресою платника
+checkout/simplecheckout.php#entry_customer_type	Тип покупця
+checkout/simplecheckout.php#error_login	Неправильний E-mail або пароль!
+checkout/simplecheckout.php#error_exists	Цей E-mail уже зареєстровано! Увійдіть, щоб оформити замовлення.
+checkout/simplecheckout.php#error_no_shipping	~Доставка по данному адресу невозможна! Обратитесь к=>Доставка за цією адресою неможлива! Зверніться до;;Администрации=>адміністрації
+checkout/simplecheckout.php#error_no_payment	~Оплата по данному адресу невозможна! Обратитесь к=>Оплата за цією адресою неможлива! Зверніться до;;Администрации=>адміністрації
+checkout/simplecheckout.php#error_stock	Товарів, позначених ***, немає на складі або немає в потрібній кількості!
+checkout/simplecheckout.php#error_minimum	Мінімальна кількість товару %s для замовлення - %s!
+checkout/simplecheckout.php#error_agree	Щоб продовжити, прийміть умови документа "%s"!
+checkout/simplecheckout.php#error_password	Пароль має містити від 4 до 20 символів!
+checkout/simplecheckout.php#error_password_confirm	Паролі не збігаються!
+checkout/simplecheckout.php#error_voucher	Код подарункового сертифіката неправильний, уже використаний або строк його дії минув!
+checkout/simplecheckout.php#error_reward	Введіть кількість бонусних балів, яку хочете використати!
+checkout/simplecheckout.php#error_points	У вас немає стільки бонусних балів!
+checkout/simplecheckout.php#error_maximum	Можна використати не більше %s бонусних балів!
+checkout/simplecheckout.php#error_shipping	Виберіть спосіб доставки!
+checkout/simplecheckout.php#error_payment	Виберіть спосіб оплати!
+checkout/simplecheckout.php#error_max_amount	Увага: максимальна сума замовлення - %s!
+checkout/simplecheckout.php#error_min_quantity	Увага: мінімальна кількість для замовлення - %s!
+checkout/simplecheckout.php#error_max_quantity	Увага: максимальна кількість для замовлення - %s!
+checkout/simplecheckout.php#error_min_weight	Увага: мінімальна вага замовлення - %s!
+checkout/simplecheckout.php#error_max_weight	Увага: максимальна вага замовлення - %s!
+checkout/simplecheckout.php#error_filename	Назва файлу має містити від 3 до 64 символів!
+checkout/simplecheckout.php#error_filetype	Недопустимий тип файлу!
+checkout/simplecheckout.php#error_attempts	Увага: забагато спроб входу. Спробуйте ще раз за годину.
+checkout/simplecheckout.php#text_summary	Ваше замовлення
+checkout/simplecheckout.php#text_summary_comment	Коментар
+checkout/simplecheckout.php#text_summary_payment_address	Адреса оплати
+extension/payment/liqpayplus_allmet.php#text_title	LiqPay (усі способи оплати)
+extension/shipping/pickup.php#text_title	Самовивіз у Києві
+extension/shipping/pickup.php#text_description	Самовивіз у Києві
+extension/module/promotion.php#text_error	Акцію не знайдено!
+extension/module/promotion.php#text_promotions	Акції
+extension/module/promotion.php#text_empty	Акцій не знайдено!
+extension/module/promotion.php#text_products_title	Акційні товари
+extension/module/promotion.php#text_tax	Без ПДВ:
+extension/module/promotion.php#promotion_total_products	Усього товарів:
+extension/module/promotion.php#promotion_see_all	Переглянути всі
+extension/module/promotion.php#promotion_gifts_left	Залишилося подарунків:
+extension/module/promotion.php#promotion_time_left_start	До початку
+extension/module/promotion.php#promotion_time_left_end	Залишилося
+extension/module/promotion.php#promotion_period	з %d %s до %d %s
+octemplates/blog/oct_blogauthor.php#text_note	~Примечание:=>Примітка:;;HTML разметка не поддерживается! Используйте обычный текст.=>HTML не підтримується! Використовуйте звичайний текст.
+octemplates/blog/oct_blogauthor.php#entry_rating	Оцінка:
+octemplates/blog/oct_blogauthor.php#text_write	Написати коментар
+octemplates/blog/oct_blogauthor.php#entry_name	Ваше ім'я:
+octemplates/blog/oct_blogauthor.php#oct_article_your_comment	Ваш коментар
+octemplates/blog/oct_blogauthor.php#text_comments	Коментарі
+octemplates/blog/oct_blogauthor.php#text_reviews	Коментарі: %s
+octemplates/blog/oct_blogauthor.php#text_viewed	Перегляди: %s
+octemplates/blog/oct_blogauthor.php#entry_dop_photo	Фотографії
+octemplates/blog/oct_blogauthor.php#text_related_articles	Схожі статті
+octemplates/blog/oct_blogauthor.php#text_related_products	Рекомендовані товари
+octemplates/blog/oct_blogauthor.php#entry_empty_comments	Коментарів ще немає
+octemplates/blog/oct_blogauthor.php#text_success	Коментар надіслано!
+octemplates/blog/oct_blogauthor.php#text_admin_title	Відповідь адміністратора
+octemplates/blog/oct_blogauthor.php#error_name	Заповніть поле "Ім'я"!
+octemplates/blog/oct_blogauthor.php#error_text	Коментар має містити від 25 до 1000 символів!
+octemplates/blog/oct_blogauthor.php#error_rating	Поставте оцінку статті!
+@S Stock wording (the word you dislike)
+uk-ua.php#text_in_stock	Є в продажу
+uk-ua.php#text_out_stock	Немає в продажу
+uk-ua.php#text_pod_zakaz	На замовлення
+uk-ua.php#text_utoch	Уточнюйте в менеджера
+uk-ua.php#text_snyat	Знято з виробництва
+product/product.php#text_instock	Є в продажу
+product/product.php#text_stock	
+product/compare.php#text_availability	Чи є в продажу
+product/compare.php#text_instock	Є в продажу
+octemplates/module/oct_popup_view.php#text_stock	
+octemplates/module/oct_popup_view.php#text_instock	Є в продажу
+octemplates/blog/oct_blogarticle.php#text_art_products_instock	Є в продажу
+extension/module/ocfilter.php#text_stock	Чи є в продажу
+extension/module/ocfilter.php#text_stock_description	Показати лише те, що є
+extension/module/ocfilter.php#text_in_stock	Є в продажу
+extension/module/ocfilter.php#text_out_of_stock	Немає в продажу
+account/wishlist.php#text_instock	Є в продажу
+account/wishlist.php#column_stock	Товар
+extension/module/avail.php#heading_title	Повідомити, коли з'явиться
+extension/module/avail.php#mail_title	Товар знову в продажу!
+extension/module/avail.php#mail_notify	Дякуємо за заявку! Повідомимо вас, щойно товар з'явиться в продажу.
+extension/module/avail.php#admin_mail_notify	Нова заявка: покупець чекає, коли з'явиться товар.
+extension/module/avail.php#admin_mail_title_subject	Нова заявка на повідомлення про товар
+extension/ocdevwizard/in_stock_alert.php#heading_title_page	Повідомити, коли товар з'явиться в продажу
+information/company.php#company_but_3	Дізнатися, чи є товар, ціну та строки постачання
+information/company.php#company_val_3	Доброго дня! Хочемо дізнатися, чи є в продажу, ціну та строки постачання таких товарів:
+information/company.php#company_text_2	~в залежності від=>залежно від;;Товар завжди буде в наявності=>товар завжди буде на складі;;договір поставки=>договір постачання;;Очікуємо чергове замовлення=>Чекаємо на наступне замовлення;;при відсутності необхідного кол-ва на складі=>якщо на складі немає потрібної кількості;;по товарах=>щодо товарів

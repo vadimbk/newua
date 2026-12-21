@@ -1,5 +1,5 @@
 <?php
-$_['text_note']					= '<span style="color: #FF0000;">Примітка: </span> HTML теги не дозволені! Використовуйте звичайний текст. ';
+$_['text_note']					= '<span style="color: #FF0000;">Примітка: </span> HTML-теги не дозволено! Використовуйте звичайний текст. ';
 $_['entry_rating']				= 'Оцінка:';
 $_['text_write']					= 'Написати коментар';
 $_['entry_name']					= 'Ваше ім\'я:';
@@ -13,16 +13,16 @@ $_['text_related_articles']		= 'Схожі статті';
 $_['text_tags']                	= '<i class="fa fa-tags"></i>';
 $_['text_related_products']		= 'Рекомендовані товари';
 $_['entry_empty_comments']		= 'Немає коментарів';
-$_['text_success']				= 'Коментар успішно відправлений!';
+$_['text_success']				= 'Коментар надіслано!';
 $_['text_admin_title']				= 'Відповідь адміністратора';
 
 
 //Error
-$_['error_name']					= 'Поле "Ім\'я" обязатлеьно для заповнення!';
-$_['error_text']					= 'Коментар має бути від 25 до 1000 символів!';
+$_['error_name']					= 'Заповніть поле "Ім\'я"!';
+$_['error_text']					= 'Коментар має містити від 25 до 1000 символів!';
 $_['error_rating']				= 'Необхідно поставити оцінку статті!';
-$_['text_error']					= 'Сторінка не знайдена';
+$_['text_error']					= 'Сторінку не знайдено';
 $_['heading_title']					= 'Блог';
 $_['text_art_products_title']	= 'Популярні товари';
 $_['text_art_products_more']	= 'Детальніше';
-$_['text_art_products_instock']	= 'В наявності';
+$_['text_art_products_instock']	= 'Є в продажу';

@@ -91,6 +91,28 @@ class ControllerStartupStartup extends Controller {
 			$code = $this->config->get('config_language');
 		}
 		
+		// An AJAX call goes to index.php without /uk and a cached page leaves no language in the session,
+		// so the language comes from the page the call was made on ("/" and "/uk" are Ukrainian).
+		if (isset($this->request->server['HTTP_X_REQUESTED_WITH']) && strtolower($this->request->server['HTTP_X_REQUESTED_WITH']) == 'xmlhttprequest' && !empty($this->request->server['HTTP_REFERER'])) {
+			$referer = parse_url(html_entity_decode($this->request->server['HTTP_REFERER'], ENT_QUOTES, 'UTF-8'));
+
+			if (!empty($referer['host']) && strtolower($referer['host']) == strtolower(preg_replace('/:\d+$/', '', $this->request->server['HTTP_HOST']))) {
+				$referer_path = isset($referer['path']) ? $referer['path'] : '/';
+
+				if ($referer_path == '/' || $referer_path == '/uk' || strpos($referer_path, '/uk/') === 0) {
+					$referer_code = 'uk-ua';
+				} elseif ($referer_path == '/index.php' || strpos($referer_path, '/admin') === 0) {
+					$referer_code = '';
+				} else {
+					$referer_code = 'ru-ru';
+				}
+
+				if (array_key_exists($referer_code, $languages)) {
+					$code = $referer_code;
+				}
+			}
+		}
+
 		if (!isset($this->session->data['language']) || $this->session->data['language'] != $code) {
 			$this->session->data['language'] = $code;
 		}

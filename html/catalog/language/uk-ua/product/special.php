@@ -3,7 +3,7 @@
 $_['heading_title'] = 'Акції';
 
 // Text
-$_['text_empty'] = 'Немає товарів за акції.';
+$_['text_empty'] = 'Акційних товарів немає.';
 $_['text_quantity'] = 'Кількість:';
 $_['text_manufacturer'] = 'Виробник:';
 $_['text_model'] = 'Модель:';
@@ -24,4 +24,4 @@ $_['text_model_desc'] = 'Модель (Я - А)';
 $_['text_limit'] = 'Показати';
 $_['text_special'] = 'Товари з акціями';
 $_['text_review'] = 'Товари з відгуками';
-$_['text_bestseller'] = 'Хіти продаж';
+$_['text_bestseller'] = 'Хіти продажу';

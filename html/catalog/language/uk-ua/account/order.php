@@ -3,24 +3,24 @@
 $_['heading_title'] = 'Історія замовлень';
 
 // Text
-$_['text_account'] = 'Особистий Кабінет';
+$_['text_account'] = 'Особистий кабінет';
 $_['text_order'] = 'Замовлення';
 $_['text_order_detail'] = 'Деталі замовлення';
-$_['text_invoice_no'] = '№ Рахунку';
-$_['text_order_id'] = '№ Замовлення';
+$_['text_invoice_no'] = '№ рахунку';
+$_['text_order_id'] = '№ замовлення';
 $_['text_date_added'] = 'Додано';
 $_['text_shipping_address'] = 'Адреса доставки';
 $_['text_shipping_method'] = 'Спосіб доставки';
-$_['text_payment_address'] = 'Платіжний адресу';
+$_['text_payment_address'] = 'Платіжна адреса';
 $_['text_payment_method'] = 'Спосіб оплати';
 $_['text_comment'] = 'Коментар до замовлення';
 $_['text_history'] = 'Історія замовлень';
-$_['text_success'] = 'Товари з замовлення <a href="%s">%s</a> успішно додані <a href="%s">у ваш кошик</a>!';
-$_['text_empty'] = 'Ви ще не здійснювали покупок!';
-$_['text_error'] = 'Запитаний замовлення не знайдено!';
+$_['text_success'] = 'Товари з замовлення <a href="%s">%s</a> додано <a href="%s">до вашого кошика</a>!';
+$_['text_empty'] = 'Ви ще нічого не купували!';
+$_['text_error'] = 'Замовлення не знайдено!';
 
 // Column
-$_['column_order_id'] = '№ Замовлення';
+$_['column_order_id'] = '№ замовлення';
 $_['column_product'] = 'Кількість';
 $_['column_customer'] = 'Клієнт';
 $_['column_name'] = 'Назва товару';
@@ -34,4 +34,4 @@ $_['column_status'] = 'Статус';
 $_['column_comment'] = 'Коментар';
 
 // Error
-$_['error_reorder'] = '%s в даний момент не доступний....';
+$_['error_reorder'] = 'Товару %s зараз немає в продажу.';

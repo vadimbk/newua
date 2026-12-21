@@ -1,0 +1,237 @@
+@B Errors
+extension/module/account.php#text_download	Файли для завантаження
+extension/module/avail.php#admin_mail_title	Надійшла нова заявка на повідомлення
+extension/module/avail.php#success	Ваш запит прийнято. Перевірте поштову скриньку.
+extension/module/avail.php#button_send	Надіслати
+extension/module/avail.php#text_price	Ціна
+extension/module/avail.php#text_mail_send	Ви просили повідомити про товар:
+extension/module/avail.php#text_agree	~Я прочитав і згоден з умовами=>Приймаю умови документа
+extension/module/avail.php#entry_price	Ціна
+extension/module/avail.php#entry_enquiry	Додаткова інформація:
+extension/module/avail.php#error	Помилка запиту! Спробуйте пізніше.
+extension/module/avail.php#error_send_motify	Немає заявок для надсилання!
+extension/module/avail.php#success_send_motify	Повідомлення надіслано!
+extension/module/avail.php#error_product	Неправильна назва товару!
+extension/module/avail.php#text_arbitrary_required	Це поле обов'язкове
+extension/module/avail.php#text_arbitrary_phone	Введіть правильний номер телефону (000)123-45-67
+extension/module/avail.php#text_arbitrary_min_two	Введіть більше ніж один символ
+extension/module/avail.php#text_arbitrary_number	Можна вводити лише цифри
+extension/module/ocdepartment.php#heading_title	Фільтр за категоріями
+extension/module/ocfilter.php#button_select	Виберіть параметри
+extension/module/popular.php#heading_title	Популярні товари
+extension/module/promotion.php#promotion_time_left_hour_1	год
+extension/module/promotion.php#promotion_time_left_minute_1	хв
+extension/module/promotion.php#promotion_time_left_second_1	с
+extension/module/promotion.php#promotion_products	В акції беруть участь:
+extension/module/shop_rating.php#text_read_more	Переглянути інші оцінки та відгуки
+extension/module/shop_rating.php#text_summary	Середня оцінка магазину
+extension/module/timer.php#text_timer_ended	Акція вже закінчилася.
+extension/ocdevwizard/in_stock_alert.php#text_require_information	~Мною прочитані і я даю згоду з документом=>Приймаю умови документа
+extension/ocdevwizard/in_stock_alert.php#text_account	Профіль
+extension/ocdevwizard/in_stock_alert.php#text_no_results	Нічого не знайдено!
+extension/ocdevwizard/in_stock_alert.php#error_recaptcha	Увага! Неправильна Captcha!
+extension/ocdevwizard/in_stock_alert.php#error_banned_record_by_email	Увага! Ваш E-mail або IP-адресу заблоковано з міркувань безпеки, надіслати повідомлення неможливо.
+extension/ocdevwizard/in_stock_alert.php#error_banned_record_by_telephone	Увага! Ваш номер телефону або IP-адресу заблоковано з міркувань безпеки, надіслати повідомлення неможливо.
+extension/ocdevwizard/in_stock_alert.php#error_request_already_exists	Увага! Ви вже надіслали цей запит!
+extension/ocdevwizard/in_stock_alert.php#error_actions	Увага! Сторінку не знайдено!
+mail/customer.php#text_welcome	Ласкаво просимо до %s! Дякуємо за реєстрацію!
+mail/customer.php#text_approval	Обліковий запис створено, він чекає на підтвердження. Після цього ви зможете увійти до магазину з вашим E-mail і паролем за посиланням:
+mail/customer.php#text_services	Після входу ви зможете переглядати останні замовлення, друкувати рахунки та змінювати дані облікового запису.
+mail/customer.php#text_signup	Зареєстровано нового клієнта:
+mail/forgotten.php#text_greeting	Надійшов запит на новий пароль у %s.
+mail/forgotten.php#text_ip	IP-адреса, з якої зроблено запит: %s
+mail/order.php#text_new_greeting	Дякуємо за інтерес до товарів %s. Ваше замовлення отримано, невдовзі ми почнемо його обробляти.
+mail/order.php#text_new_link	Щоб переглянути замовлення, перейдіть за посиланням:
+mail/order.php#text_new_order_detail	Деталі замовлення
+mail/order.php#text_new_order_total	Разом за замовлення:
+mail/order.php#text_new_download	Після підтвердження оплати файли можна буде завантажити за посиланням:
+mail/order.php#text_new_comment	Коментар до вашого замовлення:
+mail/order.php#text_new_footer	Якщо у вас є запитання, дайте відповідь на цей лист.
+mail/order.php#text_update_subject	%s - замовлення %s оновлено
+mail/order.php#text_update_order_status	Новий статус вашого замовлення:
+mail/order.php#text_update_link	Щоб переглянути замовлення, перейдіть за посиланням:
+mail/order_add.php#text_greeting	Дякуємо за інтерес до товарів %s. Ваше замовлення отримано, невдовзі ми почнемо його обробляти.
+mail/order_add.php#text_link	Щоб переглянути замовлення, перейдіть за посиланням:
+mail/order_add.php#text_order_id	№ замовлення:
+mail/order_add.php#text_date_added	Дата замовлення:
+mail/order_add.php#text_payment_method	Спосіб оплати:
+mail/order_add.php#text_shipping_method	Спосіб доставки:
+mail/order_add.php#text_ip	IP-адреса:
+mail/order_add.php#text_payment_address	Адреса платника
+mail/order_add.php#text_download	Після підтвердження оплати файли можна буде завантажити за посиланням:
+mail/order_add.php#text_footer	Якщо у вас є запитання, дайте відповідь на цей лист.
+mail/order_alert.php#text_order_id	№ замовлення:
+mail/order_alert.php#text_date_added	Дата замовлення:
+mail/order_alert.php#text_comment	Коментар до замовлення:
+mail/order_edit.php#text_subject	%s - замовлення %s оновлено
+mail/order_edit.php#text_order_status	Новий статус вашого замовлення:
+mail/order_edit.php#text_link	Щоб переглянути замовлення, перейдіть за посиланням:
+mail/order_edit.php#text_footer	Якщо у вас є запитання, дайте відповідь на цей лист.
+mail/review.php#text_waiting	Нові відгуки чекають на перевірку.
+mail/review.php#text_reviewer	Відгук залишив: %s
+account/account.php#text_my_newsletter	Підписка на новини
+account/account.php#text_newsletter	Підписатися на розсилку або відмовитися від неї
+account/address.php#heading_title	Мої адреси
+account/address.php#text_add	Адресу додано
+account/address.php#text_edit	Адресу змінено
+account/address.php#text_delete	Адресу видалено
+account/address.php#text_empty	У вас ще немає збережених адрес.
+account/address.php#entry_firstname	Ім'я, по батькові
+account/address.php#entry_postcode	Індекс
+account/address.php#entry_default	Основна адреса
+account/address.php#error_delete	Має залишитися щонайменше одна адреса!
+account/address.php#error_default	Основну адресу видалити не можна!
+account/address.php#error_custom_field	Заповніть поле "%s"!
+account/address.php#error_custom_field_validate	Поле "%s" заповнено неправильно!
+account/download.php#text_empty	У вас немає замовлень із файлами для завантаження!
+account/edit.php#text_success	Обліковий запис оновлено!
+account/edit.php#error_exists	Цей E-mail уже зареєстровано!
+account/forgotten.php#text_forgotten	Забули пароль?
+account/forgotten.php#text_email	Введіть E-mail вашого облікового запису й натисніть "Далі". Ми надішлемо вам лист для відновлення пароля.
+account/forgotten.php#text_success	Лист надіслано на ваш E-mail.
+account/forgotten.php#error_email	Такого E-mail не знайдено. Перевірте й спробуйте ще раз!
+account/forgotten.php#error_approved	Увага! Ваш обліковий запис ще не активовано.
+account/forgotten.php#error_confirm	Паролі не збігаються!
+account/login.php#text_register_account	~Ви зможете контролювати стан замовлення, а також переглядати замовлення зроблені раніше=>Ви зможете стежити за станом замовлення й переглядати попередні замовлення;;призові бали=>бонусні бали
+account/login.php#heading_title	Вхід
+account/login.php#text_i_am_returning_customer	Увійти в особистий кабінет
+account/login.php#error_approved	Підтвердьте обліковий запис, щоб увійти.
+account/logout.php#text_message	~Ваш кошик покупок був збережений. Він буде відновлений при наступному вході у Ваш Особистий Кабінет.=>Ми зберегли ваш кошик. Він відновиться, коли ви увійдете наступного разу.;;Особистого Кабінету=>особистого кабінету
+account/newsletter.php#text_success	Підписку оновлено!
+account/order.php#text_invoice_no	№ рахунку
+account/order.php#text_payment_address	Платіжна адреса
+account/order.php#text_success	~успішно додані=>додано;;у ваш кошик=>до вашого кошика
+account/order.php#text_empty	Ви ще нічого не купували!
+account/order.php#text_error	Замовлення не знайдено!
+account/order.php#error_reorder	Товару %s зараз немає в продажу.
+account/password.php#text_password	Ваш пароль
+account/password.php#text_success	Пароль змінено!
+account/password.php#error_confirm	Паролі не збігаються!
+account/register.php#text_your_address	Ваша адреса
+account/register.php#error_custom_field	Заповніть поле "%s"!
+account/reset.php#error_confirm	Паролі не збігаються!
+account/reset.php#error_code	Код відновлення пароля неправильний!
+account/return.php#text_description	~будь Ласка, заповніть форму запиту на повернення товару=>Щоб повернути товар, заповніть форму
+account/return.php#text_message	~Ви відправили=>Ви надіслали;;Повідомлення про статус запиту ви отримаєте на ваш e-mail. Спасибі!=>Про його статус ми повідомимо на ваш E-mail. Дякуємо!
+account/return.php#text_return_id	№ запиту на повернення
+account/return.php#text_comment	Коментар щодо повернення
+account/return.php#text_empty	Ви ще не повертали товарів!
+account/return.php#button_submit	Надіслати запит
+account/return.php#entry_product	Назва товару
+account/return.php#entry_opened	Товар розпаковано
+account/return.php#entry_captcha	Введіть код із картинки
+account/return.php#error_product	Назва товару має містити від 3 до 255 символів!
+account/return.php#error_reason	Укажіть причину повернення!
+account/return.php#error_captcha	Код із картинки введено неправильно!
+account/success.php#text_message	~Ваш Особистий Кабінет був успішно створений=>Ваш особистий кабінет створено;;Тепер Ви можете скористатися додатковими можливостями: перегляд історії замовлень, друк рахунку, редагування своєї контактної інформації та адреси доставки та багато іншого=>Тепер ви можете переглядати історію замовлень, друкувати рахунки, змінювати контактні дані й адресу доставки;;Якщо у Вас є які-небудь питання=>Якщо у вас є запитання
+account/success.php#text_approval	~Ви будете повідомлені по електронній пошті, як тільки Ваш Особистий Кабінет буде активований адміністрацією магазину=>Ми повідомимо вас електронною поштою, щойно активуємо ваш особистий кабінет;;Якщо у Вас є якісь запитання, будь ласка=>Якщо у вас є запитання,
+account/transaction.php#text_empty	У вас ще не було транзакцій!
+account/wishlist.php#text_login	~Ви мусите=>Щоб зберегти товар,;;увійти=>увійдіть;;створити обліковий запис=>створіть обліковий запис;;, щоб зберегти=>. Товар;; ваш <a=> потрапить у ваш <a
+account/wishlist.php#text_success	~Ви додали=>Товар;;> <a href="%s">Закладки=>> додано до <a href="%s">закладок
+account/wishlist.php#text_exists	~вже є=>уже є в;;закладки=>закладках
+account/wishlist.php#text_remove	Закладки оновлено!
+information/company.php#text_success	~Ваш запит прийнятий і буде оброблений нами в мінімальні терміни=>Ваш запит прийнято, ми опрацюємо його якнайшвидше;;заявка була відправлена після 18-30 або=>заявку надіслано після 18:30 або;;то відповідь буде з 9 до 11 на наступний робочий день після відправки=>відповімо наступного робочого дня з 9 до 11
+information/company.php#thanks	~Ваш запит був прийнятий і відправлений в обробку. Будьте впевнені, що ми намагаємося=>Ваш запит прийнято. Ми намагаємося;;відповісти Вам=>відповісти вам;;заявка була відправлена після 18-30 або=>заявку надіслано після 18:30 або;;то відповідь буде з 9 до 11 на наступний робочий день після відправки=>відповімо наступного робочого дня з 9 до 11;;Якщо з яких-небудь причин=>Якщо з якихось причин;;Хочете повідомити щось ще? - Дайте=>Хочете щось додати? Дайте
+information/company.php#button_submit	Надіслати повідомлення
+information/company.php#entry_captcha	Введіть код із картинки
+information/company.php#you_send	Ви надіслали такі дані
+information/company.php#email_time	Час надсилання запиту:
+information/company.php#error_phone	Телефон має містити від 3 до 13 символів, лише цифри!
+information/company.php#company_text_1	~інтернет-магазин Radio Shop=>інтернет-магазину Radio Shop;;Ласкаво просимо в=>Ласкаво просимо до;;& ndash;=>-;;Ми працюємо за безготівковим розрахунком=>Працюємо за безготівковим розрахунком;;термінів поставок=>строків постачання
+information/company.php#company_text_leg	~Відправити запит в компанію=>Надіслати запит до компанії;;до 2 годин=>протягом 2 годин
+information/company.php#company_val_1	Доброго дня! Хочемо отримати рахунок із ПДВ на такі товари:
+information/company.php#company_val_2	Доброго дня! Хочемо отримати рахунок без ПДВ на такі товари:
+information/company.php#company_val_4	Доброго дня! Пропонуємо співпрацю щодо...
+information/company.php#company_text_file_4	Відповісти на e-mail і зателефонувати
+information/company.php#company_text_file_5	Відповісти лише на e-mail
+information/company.php#company_text_file_6	Лише зателефонувати
+information/contact.php#heading_title	Зворотний зв'язок
+information/contact.php#text_store	Наші магазини
+information/contact.php#text_contact	Написати нам
+information/contact.php#text_success	~успішно відправлено власнику магазину=>надіслано
+information/contact.php#text_address_2	~Понеділок п&#39;ятниця с 09:00=>Понеділок-п&#39;ятниця з 09:00
+information/contact.php#text_address_3	~Прийом онлайн замовлень=>Приймаємо онлайн-замовлення;;Уточнюйте, будь ласка, по телефону=>Уточнюйте, будь ласка, телефоном
+information/contact.php#text_name_store_1	~самовивезення=>самовивозу;;заходити в ринок=>заходити на ринок
+information/contact.php#text_name_store_2	~Схема проходу по ринку=>Як пройти ринком
+information/contact.php#entry_enquiry	Ваше запитання або повідомлення
+information/contact.php#entry_captcha	Введіть код із картинки
+information/contact.php#error_captcha	Код не збігається із зображенням!
+information/information.php#text_error	Сторінку не знайдено!
+information/shop_rating.php#shop_rating_success_text_moderate	Дякуємо за ваш відгук. Його надіслано адміністратору на перевірку й невдовзі буде опубліковано.
+information/shop_rating.php#shop_rating_success_text	Дякуємо! Ваш відгук прийнято.
+information/shop_rating.php#error_email	E-mail введено неправильно!
+extension/total/coupon.php#heading_title	Використати купон
+extension/total/coupon.php#text_success	Купон на знижку застосовано!
+extension/total/coupon.php#error_coupon	Помилка: код купона неправильний, строк його дії минув або його вже використано максимальну кількість разів!
+extension/total/low_order_fee.php#text_low_order_fee	Доплата за мінімальне замовлення
+extension/total/reward.php#heading_title	Використати бонусні бали (доступно %s)
+extension/total/reward.php#text_reward	Бонусні бали (%s)
+extension/total/reward.php#text_success	Бали застосовано!
+extension/total/reward.php#error_reward	Укажіть, скільки бонусних балів використати!
+extension/total/reward.php#error_maximum	Можна використати не більше %s балів!
+extension/total/shipping.php#heading_title	Вартість доставки
+extension/total/shipping.php#text_success	Вартість доставки розраховано!
+extension/total/shipping.php#text_shipping	Укажіть регіон, щоб розрахувати вартість доставки.
+extension/total/shipping.php#text_shipping_method	Виберіть спосіб доставки цього замовлення.
+extension/total/shipping.php#error_no_shipping	~Доставка по даній адресі неможлива. Будь ласка=>Доставка за цією адресою неможлива. Будь ласка,
+extension/shipping/novaposhta.php#text_description_doors	Доставка кур'єром Нової пошти на адресу
+extension/shipping/novaposhta.php#text_period	Строк доставки -
+extension/payment/bank_transfer.php#text_instruction	Інструкція з банківського переказу
+error/not_found.php#heading_title	Сторінку не знайдено!
+error/not_found.php#text_error	На жаль, такої сторінки немає. Можливо, адреса неправильна, сторінку видалено, переміщено або вона тимчасово недоступна.
+extension/captcha/basic_captcha.php#entry_captcha	Введіть код у поле нижче
+tool/upload.php#text_upload	Файл завантажено!
+tool/upload.php#error_filename	Назва файлу має містити від 3 до 64 символів!
+tool/upload.php#error_filetype	Неправильний тип файлу!
+tool/upload.php#error_upload	Завантажте файл!
+checkout/simplecheckout.php#text_agree_shoppica	~Я прочитав і згоден з правилами=>Приймаю умови документа
+information/company.php#error_enquiry	Текст має містити від 10 до 3000 символів!
+api/payment.php#error_city	Назва міста має містити від 3 до 128 символів!
+octemplates/module/oct_popup_login.php#heading_title	Вхід
+extension/module/bestseller.php#heading_title	Хіти продажу
+extension/payment/bank_transfer.php#text_description	~будь Ласка, переведіть=>Будь ласка, перекажіть;;на наступний банківський=>на такий банківський
+extension/ocdevwizard/in_stock_alert.php#error_require_information	Увага! Щоб продовжити, прийміть умови документа "%s"!
+@M Seen by managers only (editing an order in the admin area)
+api/cart.php#text_success	Кошик змінено!
+api/cart.php#error_permission	Увага: немає доступу до API!
+api/cart.php#error_stock	Товарів, позначених ***, немає на складі або немає в потрібній кількості!
+api/cart.php#error_minimum	Мінімальна кількість товару %s для замовлення - %s!
+api/cart.php#error_store	Цей товар не можна купити у вибраному магазині!
+api/cart.php#error_required	Заповніть поле "%s"!
+api/coupon.php#text_success	Купон на знижку застосовано!
+api/coupon.php#error_coupon	Увага: купон недійсний, строк його дії минув або його вже використано максимальну кількість разів!
+api/customer.php#text_success	Дані клієнта змінено
+api/customer.php#error_email	E-mail введено неправильно!
+api/customer.php#error_custom_field	Заповніть поле "%s"!
+api/order.php#error_payment_address	Потрібна адреса платника!
+api/order.php#error_shipping_address	Потрібна адреса доставки!
+api/order.php#error_payment_method	Потрібен спосіб оплати!
+api/order.php#error_shipping_method	Потрібен спосіб доставки!
+api/order.php#error_customer	Потрібні дані клієнта!
+api/order.php#error_stock	Товарів, позначених ***, немає на складі або немає в потрібній кількості!
+api/order.php#error_minimum	Мінімальна кількість товару %s для замовлення - %s!
+api/payment.php#text_address	Адресу платника збережено!
+api/payment.php#text_method	Спосіб оплати збережено!
+api/payment.php#error_postcode	Для цієї країни індекс має містити від 2 до 10 символів!
+api/payment.php#error_zone	Виберіть регіон / область!
+api/payment.php#error_custom_field	Заповніть поле "%s"!
+api/payment.php#error_address	Увага: потрібна адреса платника!
+api/payment.php#error_method	Увага: потрібен спосіб оплати!
+api/payment.php#error_no_payment	Увага: немає доступних способів оплати!
+api/reward.php#text_success	Знижку за бонусні бали застосовано!
+api/reward.php#error_permission	Увага: немає доступу до API!
+api/reward.php#error_reward	Увага: введіть кількість балів для списання!
+api/reward.php#error_points	Увага: у вас немає %s бонусних балів!
+api/reward.php#error_maximum	Увага: можна використати не більше %s балів!
+api/shipping.php#text_address	Адресу доставки збережено!
+api/shipping.php#text_method	Спосіб доставки збережено!
+api/shipping.php#error_address	Увага: потрібна адреса доставки!
+api/shipping.php#error_method	Увага: потрібен спосіб доставки!
+api/shipping.php#error_no_shipping	Увага: немає доступних способів доставки!
+api/voucher.php#text_success	Подарунковий сертифікат застосовано!
+api/voucher.php#text_cart	Кошик змінено!
+api/voucher.php#text_for	%s Подарунковий сертифікат для %s
+api/voucher.php#error_voucher	Увага: подарунковий сертифікат недійсний або вже використаний!
+api/voucher.php#error_to_name	Ім'я одержувача має містити від 1 до 64 символів!
+api/voucher.php#error_theme	Виберіть тему!
+api/voucher.php#error_amount	Сума має бути від %s до %s!

@@ -1,0 +1,156 @@
+@B Errors
+uk-ua.php#text_pagination	Показано з %d по %d із %d (сторінок: %d)
+uk-ua.php#text_no_results	Нічого не знайдено
+uk-ua.php#text_preorder_cart	~термін постачання уточнить менеджер=>строк постачання уточнить менеджер
+uk-ua.php#button_compare	Порівняти
+uk-ua.php#button_wishlist	До закладок
+uk-ua.php#button_checkout	Оформити замовлення
+uk-ua.php#button_confirm	Підтвердити замовлення
+uk-ua.php#button_coupon	Застосувати купон
+uk-ua.php#button_new_address	Нова адреса
+uk-ua.php#button_reorder	Замовити ще раз
+uk-ua.php#button_shipping	Застосувати доставку
+uk-ua.php#button_guest	Оформити без реєстрації
+uk-ua.php#error_upload_2	Попередження: розмір файлу перевищує значення MAX_FILE_SIZE, указане в налаштуваннях!
+uk-ua.php#error_upload_3	Попередження: файл завантажено лише частково!
+uk-ua.php#error_upload_4	Попередження: файл не завантажено!
+uk-ua.php#error_upload_6	Попередження: немає тимчасової папки!
+uk-ua.php#error_upload_8	Попередження: файли з таким розширенням завантажувати заборонено!
+uk-ua.php#text_sposoby	~Готівкою=>Готівка;;Карта Visa/Mastercard=>Картка Visa/Mastercard;;з моменту покупки=>від дня покупки;;Самовивіз для Києва=>Самовивіз у Києві;;(тільки онлайн оплата, на карту)=>(лише за онлайн-оплати або оплати на картку)
+uk-ua.php#text_contetn_inform	~Не знаєте що обрати=>Не знаєте, що обрати;;Необхідна закупівля на <br>підприємство=>Потрібна закупівля для <br>підприємства;;лояльних Покупців=>постійних покупців;;наших Клієнтів зазначають=>наших клієнтів відзначають
+uk-ua.php#text_contetn_inform2	~Не знаєте що обрати=>Не знаєте, що обрати;;Необхідна закупівля на <br>підприємство=>Потрібна закупівля для <br>підприємства;;лояльних Покупців=>постійних покупців;;наших Клієнтів зазначають=>наших клієнтів відзначають
+common/cart.php#text_items	Товарів: %s - %s
+common/cart.php#text_cart	Перейти до кошика
+common/header.php#text_login	Увійти
+common/header.php#text_all	Дивитися все
+common/header.php#time_work_submenu	~Прийом онлайн замовлень=>Приймаємо онлайн-замовлення
+common/maintenance.php#text_message	~Магазин тимчасово закритий=>Магазин тимчасово зачинено;;Незабаром магазин буде доступний=>Невдовзі магазин запрацює
+common/maintenance.php#text_maintenance	Магазин тимчасово зачинено
+common/menu.php#text_all	Показати всі
+product/category.php#text_empty	У цій категорії немає товарів.
+product/category.php#text_bestseller	Хіти продажу
+product/compare.php#text_weight	Вага
+product/compare.php#text_reviews	Усього відгуків: %s
+product/compare.php#text_remove	Видалено зі списку порівняння
+product/compare.php#text_success	~доданий у ваш=>додано до вашого;;список порівняння=>списку порівняння
+product/manufacturer.php#text_empty	Немає жодного товару цього виробника.
+product/product.php#text_points	Ціна в бонусних балах:
+product/product.php#text_login	~будь Ласка=>Будь ласка,;;авторизуйтесь=>увійдіть;;створити обліковий запис=>створіть обліковий запис;; перед тим як написати відгук=>, щоб написати відгук
+product/product.php#text_reviews	Відгуків: %s
+product/product.php#text_success	Дякуємо за ваш відгук. Його передано адміністратору на перевірку й невдовзі буде опубліковано.
+product/product.php#text_week	тиждень
+product/product.php#text_optom	Гуртом дешевше
+product/product.php#text_price_nds_1	Ціна для організацій - платників ПДВ
+product/product.php#entry_name	Ваше ім'я
+product/product.php#entry_captcha	Введіть код із картинки:
+product/product.php#tab_review	Відгуки (%s)
+product/product.php#error_captcha	Код із картинки введено неправильно!
+product/search.php#heading_tag	За тегом -
+product/search.php#text_category	Усі категорії
+product/special.php#text_empty	Акційних товарів немає.
+checkout/cart.php#heading_title	Кошик
+checkout/cart.php#text_success	~доданий=>додано;;в кошик=>до кошика
+checkout/cart.php#text_remove	Кошик оновлено!
+checkout/cart.php#text_login	~Необхідно=>Щоб бачити ціни,;;авторизуватися=>увійдіть;;створити обліковий запис=>створіть обліковий запис;; для перегляду цін!=>!
+checkout/cart.php#text_next_choice	Якщо у вас є код купона на знижку або бонусні бали, виберіть відповідний пункт нижче. Також можна приблизно розрахувати вартість доставки у ваш регіон.
+checkout/cart.php#error_stock	Товарів, позначених ***, немає на складі або немає в потрібній кількості!
+checkout/cart.php#error_minimum	Мінімальна кількість товару %s для замовлення - %s!
+checkout/cart.php#text_empty	Кошик порожній
+checkout/checkout.php#text_checkout	Варіанти оформлення замовлення
+checkout/checkout.php#text_i_am_returning_customer	Я вже купував тут і маю обліковий запис
+checkout/checkout.php#text_register_account	Обліковий запис допоможе купувати швидше й зручніше, а також отримувати знижки постійного покупця.
+checkout/checkout.php#text_address_existing	Я хочу використати збережену адресу
+checkout/checkout.php#text_address_new	Я хочу вказати нову адресу
+checkout/checkout.php#text_shipping_method	Виберіть зручний спосіб доставки
+checkout/checkout.php#text_payment_method	Виберіть спосіб оплати
+checkout/checkout.php#text_comments	Можете додати коментар до замовлення
+checkout/checkout.php#text_agree	~Я прочитав=>Приймаю умови документа;; і згоден з умовами=>
+checkout/checkout.php#entry_newsletter	Я хочу підписатися на новини %s.
+checkout/checkout.php#entry_shipping	Адреса доставки збігається з платіжною.
+checkout/checkout.php#error_warning	~при обробці Вашого замовлення=>під час обробки вашого замовлення
+checkout/checkout.php#error_login	Помилка: неправильний E-mail або пароль.
+checkout/checkout.php#error_attempts	Ви перевищили максимальну кількість спроб входу. Спробуйте ще раз за годину.
+checkout/checkout.php#error_approved	Увійти можна буде після того, як адміністрація схвалить ваш обліковий запис.
+checkout/checkout.php#error_exists	Помилка: цей E-mail уже зареєстровано!
+checkout/checkout.php#error_agree	Щоб продовжити, прийміть умови документа "%s"!
+checkout/checkout.php#error_custom_field_validate	Поле "%s" заповнено неправильно!
+checkout/failure.php#text_message	~В процесі оплати виникла помилка. З-за помилки не вдалося=>Під час оплати сталася помилка, тому не вдалося;;будь Ласка=>Будь ласка;;Якщо помилка не повторилася, будь ласка=>Якщо помилка повториться, будь ласка,
+checkout/simplecheckout.php#button_login	Увійти
+checkout/simplecheckout.php#text_checkout_customer_login	Я вже зареєстрований
+checkout/simplecheckout.php#text_checkout_customer_cancel	Скасувати
+checkout/simplecheckout.php#text_empty	Ваш кошик порожній!
+checkout/simplecheckout.php#text_agree	~Я прочитав і згоден з правилами=>Приймаю умови документа
+checkout/simplecheckout.php#column_quantity	~Кіл-сть=>К-сть
+checkout/simplecheckout.php#error_coupon	Помилка: купон недійсний, сума замовлення замала, строк дії купона минув або його вже використано максимальну кількість разів!
+checkout/simplecheckout.php#error_min_amount	Увага: мінімальна сума замовлення - %s!
+checkout/simplecheckout.php#text_besp	~або Передплата=>або передплата
+checkout/success.php#heading_title	Ваше замовлення прийнято!
+checkout/success.php#text_customer	~прийняте=>прийнято
+checkout/success.php#text_guest	~прийняте=>прийнято
+checkout/success.php#text_message_2	~відправлено на вказану Вами адресу електронної пошти=>надіслано на вашу електронну пошту;;Найближчим часом чекайте дзвінка менеджера для підтвердження замовлення=>Невдовзі менеджер зателефонує, щоб підтвердити замовлення;;Якщо Ви залишили побажання=>Якщо ви просили;;то замовлення буде оброблено без дзвінка=>обробимо замовлення без дзвінка;;Ви зробили правильний вибір, що звернулися до нас! Якщо залишилися якісь питання - сміливо задавайте.=>Дякуємо, що обрали нас! Маєте запитання - сміливо ставте.
+octemplates/blog/oct_blogarticle.php#text_note	~HTML теги не дозволені=>HTML-теги не дозволено
+octemplates/blog/oct_blogarticle.php#error_name	Заповніть поле "Ім'я"!
+octemplates/blog/oct_blogarticle.php#text_success	Коментар надіслано!
+octemplates/blog/oct_blogarticle.php#text_error	Сторінку не знайдено
+octemplates/blog/oct_blogcategory.php#text_empty	У категорії поки немає статей
+octemplates/blog/oct_blogsearch.php#heading_title	Пошук у блозі
+octemplates/module/oct_blogcategory.php#heading_title	Категорії блогу
+octemplates/module/oct_blogcategory.php#search_title	Пошук у блозі
+octemplates/module/oct_category_wall.php#text_see_more	Дивитися все
+octemplates/module/oct_popup_call_phone.php#heading_title	Зворотний дзвінок
+octemplates/module/oct_popup_call_phone.php#button_send	Надіслати
+octemplates/module/oct_popup_call_phone.php#text_success_send	~успішно відправлений=>надіслано
+octemplates/module/oct_popup_call_phone.php#call_back	Хочете, щоб ми вам зателефонували?
+octemplates/module/oct_popup_call_phone.php#text_oct_terms	~Я прочитав=>Приймаю умови документа;; і згоден з вимогами=>
+octemplates/module/oct_popup_call_phone.php#enter_time	Коли вам зателефонувати?
+octemplates/module/oct_popup_call_phone.php#error_telephone_mask	Неправильний формат телефону
+octemplates/module/oct_popup_cart.php#text_success	~в кошик покупок=>до кошика
+octemplates/module/oct_popup_cart.php#text_remove	Кошик оновлено!
+octemplates/module/oct_popup_cart.php#text_items	~В кошику <span>%s товарів</span>=>Товарів у кошику: <span>%s</span>
+octemplates/module/oct_popup_cart.php#text_until_cancelled	до скасування
+octemplates/module/oct_popup_cart.php#error_stock	Товару немає на складі або немає в потрібній кількості!
+octemplates/module/oct_popup_cart.php#error_required	Заповніть поле "%s"!
+octemplates/module/oct_popup_found_cheaper.php#enter_link	Посилання на товар в іншому магазині
+octemplates/module/oct_popup_login.php#text_login	Введіть логін і пароль
+octemplates/module/oct_popup_login.php#error_login	Неправильний E-mail або пароль!
+octemplates/module/oct_popup_login.php#error_attempts	Увага: забагато спроб входу. Спробуйте ще раз за годину.
+octemplates/module/oct_popup_login.php#error_approved	Підтвердьте обліковий запис, щоб увійти.
+octemplates/module/oct_popup_purchase.php#text_select	--- Виберіть ---
+octemplates/module/oct_popup_purchase.php#text_success_order	~успішно оформлено=>оформлено;;зв'яжеться з Вами найближчим часом=>невдовзі зв'яжеться з вами;;за покупки=>за покупку
+octemplates/module/oct_popup_purchase.php#text_agree	~Я прочитав=>Приймаю умови документа;; і згоден з умовами безпеки і обробки=> та погоджуюся на обробку
+octemplates/module/oct_popup_purchase.php#enter_telephone	Введіть телефон
+octemplates/module/oct_popup_purchase.php#entry_price	Ціна:
+octemplates/module/oct_popup_purchase.php#oct_product_oneclick_enter	Введіть номер телефону, і ми вам зателефонуємо
+octemplates/module/oct_popup_purchase.php#error_option_quantity_stock	%s "%s": немає на складі в такій кількості!
+octemplates/module/oct_popup_view.php#button_cart	До кошика
+octemplates/module/oct_popup_view.php#button_wishlist	До закладок
+octemplates/module/oct_popup_view.php#text_login	~Будь ласка=>Будь ласка,;; для написання відгуку=>, щоб написати відгук
+octemplates/module/oct_popup_view.php#text_success	Дякуємо за ваш відгук. Він з'явиться після перевірки адміністратором.
+octemplates/module/oct_popup_view.php#text_note	~HTML теги=>HTML-теги
+octemplates/module/oct_popup_view.php#error_option	Виберіть "%s"!
+octemplates/module/oct_products_from_category.php#heading_title	Товари з категорій
+octemplates/module/oct_sreview_reviews.php#text_error	Сторінку не знайдено!
+octemplates/module/oct_sreview_reviews.php#text_waiting	Новий відгук чекає на перевірку.
+octemplates/module/oct_sreview_reviews.php#text_about_store_rating	Середня оцінка магазину за відгуками покупців.
+octemplates/module/oct_sreview_reviews.php#admin_text	Відповідь адміністратора
+octemplates/module/oct_sreview_reviews.php#button_send_review	Надіслати відгук
+octemplates/module/oct_subscribe.php#button_close	На сайт
+octemplates/module/oct_subscribe.php#text_success_subscribe	~Ви успішно здійснили підписку!=>Ви підписалися!;;На Ваш E-mail відправлено лист з посиланням на підтвердження підписки.=>Ми надіслали на ваш E-mail лист із посиланням для підтвердження.
+octemplates/module/oct_subscribe.php#text_approve_welcome	Вітаємо й дякуємо за підписку на новини %s!
+octemplates/module/oct_subscribe.php#text_subscribe_services	Щоб підтвердити підписку, перейдіть за посиланням: %s
+octemplates/module/oct_subscribe.php#text_unsubscribe_services	Щоб скасувати підписку, перейдіть за посиланням: %s
+octemplates/module/oct_subscribe.php#text_unsubscribe_subject	%s - підписку підтверджено!
+octemplates/module/oct_subscribe.php#text_message_approve	Підписку підтверджено!
+octemplates/module/oct_subscribe.php#text_message_unsubscribe	Підписку скасовано!
+octemplates/module/oct_subscribe.php#error_valid_email	E-mail введено неправильно!
+octemplates/module/oct_subscribe.php#error_already_subscribed_email	Цей E-mail уже підписано!
+octemplates/module/oct_subscribe.php#oct_footer_subscribe_promo	Хочете першими дізнаватися про акції та знижки?
+octemplates/oct_ultrastore.php#oct_working_hours	Графік роботи
+octemplates/oct_ultrastore.php#fixed_bar_wishlist	Закладки
+octemplates/oct_ultrastore.php#oct_text_checkout	Оформити замовлення
+octemplates/oct_ultrastore.php#oct_live_search_result_empty	За вашим запитом нічого не знайдено!
+octemplates/oct_ultrastore.php#oct_account_main_text	В особистому кабінеті можна переглянути історію замовлень, змінити електронну пошту, додати або змінити адресу доставки, керувати закладками, підписатися на розсилку чи скасувати її, роздрукувати рахунок тощо.
+octemplates/oct_ultrastore.php#oct_account_main_text_contact	Маєте запитання? Заповніть форму зворотного зв'язку на сторінці
+octemplates/oct_ultrastore.php#error_no_stock	Товару немає на складі!
+octemplates/oct_ultrastore.php#error_limited_stock	~Кількість товару обмежена, залишилося всього=>Кількість товару обмежена, залишилося лише
+octemplates/oct_ultrastore.php#entry_sticker_bestseller	Хіт продажу

@@ -1,4 +1,4 @@
 <?php
 // Text
-$_['text_title'] = 'Продам';
-$_['text_description'] = 'Самовивіз із магазину';
+$_['text_title'] = 'Самовивіз у Києві';
+$_['text_description'] = 'Самовивіз у Києві';

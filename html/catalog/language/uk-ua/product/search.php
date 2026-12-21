@@ -2,12 +2,12 @@
 // Heading
 $_['heading_title'] = 'Пошук';
 $_['heading_title_second']     = 'Пошук - інтернет-магазин електротехнічних товарів Radio-Shop';
-$_['heading_tag'] = 'По тегу - ';
+$_['heading_tag'] = 'За тегом - ';
 
 // Text
 $_['text_search'] = 'Результати пошуку';
 $_['text_keyword'] = 'Ключові слова';
-$_['text_category'] = 'категорії';
+$_['text_category'] = 'Усі категорії';
 $_['text_sub_category'] = 'Пошук у підкатегоріях';
 $_['text_empty'] = 'Немає товарів, що відповідають критеріям пошуку.';
 $_['text_quantity'] = 'Кількість:';
@@ -16,7 +16,7 @@ $_['text_model'] = 'Модель:';
 $_['text_points'] = 'Бонусні бали:';
 $_['text_price'] = 'Ціна:';
 $_['text_tax'] = 'Без ПДВ:';
-$_['text_reviews'] = 'Всього відгуків: %s';
+$_['text_reviews'] = 'Усього відгуків: %s';
 $_['text_compare'] = 'Порівняння товарів (%s)';
 $_['text_sort'] = 'Сортувати:';
 $_['text_default'] = 'За замовчуванням';

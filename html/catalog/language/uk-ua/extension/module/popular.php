@@ -1,6 +1,6 @@
 <?php
 // Heading 
-$_['heading_title'] = 'Популярні Товари';
+$_['heading_title'] = 'Популярні товари';
 
 // Text
 $_['text_reviews']  = 'На основі %s відгуків.'; 

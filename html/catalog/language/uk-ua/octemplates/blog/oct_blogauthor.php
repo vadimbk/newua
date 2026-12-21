@@ -1,25 +1,25 @@
 <?php
-$_['text_note']					= '<span style="color: #FF0000;">Примечание:</span> HTML разметка не поддерживается! Используйте обычный текст.';
-$_['entry_rating']				= 'Оценка:';
-$_['text_write']					= 'Написать комментарий';
-$_['entry_name']					= 'Ваше имя:';
-$_['oct_article_your_comment']	= 'Ваш комментарий';
-$_['text_comments']				= 'Комментарии';
-$_['text_add_comment']			= 'Написать комментарий';
-$_['text_reviews']				= 'Комментарии: %s';
-$_['text_viewed']				= 'Просмотры: %s';
-$_['entry_dop_photo']			= 'Фотографии';
-$_['text_related_articles']		= 'Похожие статьи';
+$_['text_note']					= '<span style="color: #FF0000;">Примітка:</span> HTML не підтримується! Використовуйте звичайний текст.';
+$_['entry_rating']				= 'Оцінка:';
+$_['text_write']					= 'Написати коментар';
+$_['entry_name']					= 'Ваше ім\'я:';
+$_['oct_article_your_comment']	= 'Ваш коментар';
+$_['text_comments']				= 'Коментарі';
+$_['text_add_comment']			= 'Написати коментар';
+$_['text_reviews']				= 'Коментарі: %s';
+$_['text_viewed']				= 'Перегляди: %s';
+$_['entry_dop_photo']			= 'Фотографії';
+$_['text_related_articles']		= 'Схожі статті';
 $_['text_related_articles_author']		= 'Статті автора';
 $_['text_tags']                	= '<i class="fa fa-tags"></i>';
-$_['text_related_products']		= 'Рекомендуемые товары';
-$_['entry_empty_comments']		= 'Нет комментариев';
-$_['text_success']				= 'Комментарий успешно отправлен!';
-$_['text_admin_title']				= 'Ответ администратора';
+$_['text_related_products']		= 'Рекомендовані товари';
+$_['entry_empty_comments']		= 'Коментарів ще немає';
+$_['text_success']				= 'Коментар надіслано!';
+$_['text_admin_title']				= 'Відповідь адміністратора';
 
 
 //Error
-$_['error_name']					= 'Поле "Имя" обязатлеьно для заполнения!';
-$_['error_text']					= 'Комментарий должен быть от 25 до 1000 символов!';
-$_['error_rating']				= 'Необходимо поставить оценку статье!';
+$_['error_name']					= 'Заповніть поле "Ім\'я"!';
+$_['error_text']					= 'Коментар має містити від 25 до 1000 символів!';
+$_['error_rating']				= 'Поставте оцінку статті!';
 $_['text_search'] = 'Результати пошуку';

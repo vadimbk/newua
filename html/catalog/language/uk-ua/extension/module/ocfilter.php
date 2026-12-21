@@ -12,14 +12,14 @@ $_['text_show_all']                 	= 'Показати все';
 $_['text_hide']                				= 'Приховати';
 $_['text_manufacturer'] 							= 'Виробник';
 $_['text_manufacturer_description'] 	= 'Оберіть виробника товарів';
-$_['text_stock']        							= 'Наявність';
-$_['text_stock_description'] 					= 'Вкажіть бажаний статус наявності товару';
-$_['text_in_stock']        						= 'В наявності';
-$_['text_out_of_stock']        				= 'Немає в наявності';
+$_['text_stock']        							= 'Чи є в продажу';
+$_['text_stock_description'] 					= 'Показати лише те, що є';
+$_['text_in_stock']        						= 'Є в продажу';
+$_['text_out_of_stock']        				= 'Немає в продажу';
 $_['text_load']         							= 'Завантаження...';
 
 // Buttons
-$_['button_select']                   = 'Зазначте параметри';
+$_['button_select']                   = 'Виберіть параметри';
 $_['button_show_total_1']             = 'Показати %d товар';
 $_['button_show_total_2']             = 'Показати %d товару';
 $_['button_show_total_3']             = 'Показати %d товарів';

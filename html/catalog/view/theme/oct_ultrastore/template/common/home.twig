@@ -45,10 +45,10 @@
                                 
                 if(blok.style.maxHeight){
                    blok.style.maxHeight = ''
-                   link.innerHTML = 'Скрыть';
+                   link.innerHTML = '{% if code == 'uk' %}Згорнути{% else %}Скрыть{% endif %}';
                 } else {
                    blok.style.maxHeight = '170px';
-                   link.innerHTML = 'Читать далее...';                   
+                   link.innerHTML = '{% if code == 'uk' %}Читати далі...{% else %}Читать далее...{% endif %}';                   
                 }
                 
                 return false;
