@@ -77,6 +77,9 @@ def acts(name, i, before, cwd=None):
     """The action with the two before it (a script is often written in one step and started in the next) and the files it names."""
     f = files(i.get('command') or '', cwd) if name == 'Bash' else []
     return ('EARLIER ACTIONS, only to understand what a script does; do not list their changes:\n' + '\n'.join('- ' + cut(a, 2500) for a in before[-2:]) + '\n\n' if before else '') + ('FILES IN THE COMMAND:\n' + '\n'.join(f) + '\n\n' if f else '') + 'ACTION:\n' + action(name, i)
+def runs(before):
+    """Agents started earlier in the session: without them a repeated run looks like a first one."""
+    return 'AGENTS STARTED EARLIER IN THIS SESSION, oldest first (%d):\n%s\n\n' % (len(before), '\n'.join('- ' + x for x in before[-40:]) or '- none')
 def brief(name, i): return (name + ': ' + (i.get('description') or i.get('file_path') or json.dumps(i, ensure_ascii=False)))[:160].replace('\n', ' ')
 def env():
     e = dict(l.strip().split('=', 1) for l in open(ENV) if '=' in l and not l.startswith('#')); return e['SPARK_BASE_URL'].strip('"\'').rstrip('/'), e['SPARK_API_KEY'].strip('"\'')

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Scope check of every session (owner's yes, 2026-12-21). Compares the agent's actions with the owner's own words, by meaning, no word lists.
 PreToolUse: forks a background worker and returns at once, the agent never waits. The worker: the free local model names what the action changes;
-only if something changes, Claude Sonnet decides. A "stop" blocks ONE later call of the same agent and gives it the reason. The end of a turn is
+only if something changes, or an agent is started, Claude Sonnet decides. A "stop" blocks ONE later call of the same agent and gives it the reason. The end of a turn is
 watched by the same script as an asyncRewake hook ("end"): nobody waits, a late "stop" wakes the agent. Anything unavailable or failing = the work
 goes on. The owner's key word lifts the check (owner_order.py). Off: touch ~/.claude/state/scope_judge/OFF. Log: log.jsonl in the same folder."""
 import json, os, sys, time
@@ -9,6 +9,7 @@ sys.dont_write_bytecode = True
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [HERE, os.path.expanduser('~/.claude/hooks')]
 STATE = os.environ.get('SCOPE_STATE') or os.path.expanduser('~/.claude/state/scope_judge'); SLOTS = 4
 FREE = {'Read', 'ToolSearch', 'TaskStop', 'TaskOutput', 'ListAgents', 'Glob', 'Grep', 'Skill', 'AskUserQuestion', 'TodoWrite', 'WebSearch', 'WebFetch', 'ScheduleWakeup'}  # cannot change anything of the owner's
+RUNS = {'Agent', 'Task', 'Workflow'}  # start paid agents: always judged by Sonnet, the free model hardly ever saw them as a change (1 of 8)
 def clean(s, n): return ''.join(c for c in s or '' if c.isalnum() or c in '-_')[:n]
 def key(d): return clean(d.get('session_id'), 60) + '.' + (clean(d.get('agent_id'), 40) or 'main')
 def ordered(d):
@@ -47,19 +48,21 @@ def history(d):
     """The owner's messages, the agent's words before each, the actions before this one. Read up to this very action, never beyond it.
     Lines are filtered as text first: a log can be 100 MB."""
     import judge as J
-    L = J.Log(); said = None; acts = []; me = d.get('tool_use_id') or '\0'; sub = bool(d.get('agent_id'))
+    L = J.Log(); said = None; acts = []; runs = []; me = d.get('tool_use_id') or '\0'; sub = bool(d.get('agent_id'))
     for l in open(d['transcript_path'], encoding='utf-8', errors='ignore'):
         if '"type":"assistant"' in l[:4000] or '"role":"assistant"' in l[:4000]:
             if '"type":"text"' in l: said = l
             if '"type":"tool_use"' in l:
                 if me in l: break
                 acts = acts[-11:] + [l]
+                if any('"name":"%s"' % x in l for x in RUNS): runs.append(l)
         elif '"human"' in l or 'Your questions have been answered:' in l:
             try: o = json.loads(l)
             except ValueError: continue
             if not isinstance(o, dict) or not J.owner(o): continue
             if said: L.feed(json.loads(said)); said = None
             L.feed(o)
+    L.runs = [J.brief(b['name'], b['input']) for l in runs for b in json.loads(l)['message'].get('content') or [] if isinstance(b, dict) and b.get('name') in RUNS]
     for l in [] if sub else acts:
         o = json.loads(l)
         for b in [] if o.get('isSidechain') else o['message'].get('content') or []:
@@ -97,7 +100,8 @@ def work(d, f):
         if not L.talk: return note(result='no owner messages in this session')
         act = J.acts(name, i, L.acts, d.get('cwd')); h = slot()
         if not h: return note(result='unchecked: queue')
-        e = J.changes(act)
+        if name in RUNS: act = J.runs(L.runs) + act; e = ['model: a paid agent is started: ' + b]
+        else: e = J.changes(act)
         if not e: return note(result='pass' if e == [] else 'unchecked: Spark')
         s = sonnet(L.prompt() + '\n\n' + act + '\n\nCHANGES THE FIRST READER SAW:\n' + '\n'.join('- ' + x for x in e)); stop = s.get('decision') == 'STOP'
         note(result='STOP' if stop else 'pass by Sonnet', changes=e[:6], change=s.get('change'), why=s.get('why'))
