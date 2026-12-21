@@ -146,13 +146,24 @@ Former log-only buckets (kept for reading old lines):
 
 - LLM check + UK proofreading (owner 2026-12-21): pgrep -af 'aistudio|uk_check|browser_panel|llmcheck'. Tab free -> AI Studio (run_llm.sh, run_uk.sh). Tab busy -> do not queue or wait, at once two Sonnet agents in parallel (facts vs aNNN/dl and src; UK vs RU line by line, about 1 min each) + Spark --no-think on halves of the text. NVIDIA panel (a285/nv_check.py) gave nothing on 2026-12-21: 1 of 4 models answered. Judge every remark against the source.
 
-## NEXT: 286 "Cleaning battery terminals from oxidation" (prep 2026-12-21, a286_prep.log)
-- 22425 views, verdict "fix pointwise"; /kak-ochistit-klemmy-ot-okisleniya, /uk/yak-ochistiti-klemi-vid-okislennya; ls = prod per language, RU and UK 27 lines each; links and images 200; langchk of block/related ok.
-- xlsx 1-4: "boiling" soda test proves acid residue, not contact oxidation; DANGER "no special rules or tools needed" -> goggles, gloves, no sparks, hydrogen; DANGER petrol next to a battery; two different soda recipes in one text (2 tbsp per 200-250 ml, 1 tbsp per glass).
-- Also seen: "corrosion deposit = oxidised lead", "gel batteries" oxidise the same way, "closures between electrolyte cells", washing with hot water next to an open battery, engine cleaners, "car sprays are identical to solvents", advertising ending (garden, optics), no outage angle (UPS/inverter batteries), UK alts in Russian (all 3), stale crimp-lug goods in the block and related.
-- Facts are ready: section "battery terminals, greases, cleaning (a285)" - Bosch, Banner, HSE INDG139, Yuasa, minus off first. Sample text: a285/gen.py, the 8-step safe washing order. Do not copy its sentences: 285 and 286 link to each other.
-- Block 7809109, 7790958, 7790957, 7799672, 7799673 and related 1598, 1601, 7789604, 7792427 are wire lugs and lever connectors, off-topic. On-topic goods from 285: 129711 terminal brush, 880856, 888292, 891008, 899473; 7790375, 7790376, 122193, 7797012 (check stock again).
-- Queue after 286: 263.
+## NEXT: 280 "Learning to use a digital multimeter" (prep 2026-12-21, a280_prep.log)
+- 21163 views, verdict "rewrite *"; /kak-polzovatsya-multimetrom, /uk/yak-korystuvatysia-multymetrom; ls = prod per language, 26 lines each; links and images 200. Keep H1, H2, slug and key phrases ("kak polzovatsya multimetrom", "... DT 832", "... v avtomobile", UK pairs).
+- xlsx 1-4: hFE = transistor gain socket, not continuity; engine rpm is not measured directly by a common multimeter (only a sensor signal, or a car meter with an rpm mode); "automatic multimeter" = auto range, not a multimeter with a scope; DANGER continuity without de-energising.
+- Also seen: ACV called "AC current" and DCV "DC current" (they are voltage), "analogue meters with a screen", "measure current in the mains" (DANGER: a meter in current mode across a socket is a short circuit), 10 A jack unfused and with a time limit, no voltage-absence check, no order of switching the probes, battery "around 12 V" (charged 12.6-12.8 V), alternator charge without numbers, advertising ending, RU typos (nazyvaet, stanitsah). No outage angle.
+- Check the three photos (panel photo against the list of sectors); UK alts are already Ukrainian.
+- Block 898930 (q 3), 899696, 899729 (q 2), 899728, 128963 = same as a263, cards already checked; related 104, 879973, 898608 all q=0 -> replace, 898934 stays.
+- Ready facts: DT832 panel and limits (a242), DT838 (a243), DT9205A (a255), rpm (a205), current (a192), battery current (a264), resistance (a290), multimeters (a45, a157, a202, a279), short circuit (a263). Overlaps with /chto-takoe-multimetr-i-kak-im-polzovatsya and the DT-838 / DT9205A how-tos: keep the general panel tour + car part here, link the rest.
+- Queue after 280: python3 a263/out/queue.py (views, no aNNN dir), then check save/blog_NNN_before_* : articles rewritten on 2026-12-17/19 have a backup and are done (267, 266, 262, 244, 80, 273, 216). Next without a backup: 98 (20833); 201 = check first, its content was handled with article 9.
+
+## FACTS: finding a short circuit (a263, a263/dl, a263/src/agent.txt)
+- MVS order 25 (z0225-18, dl/zakon_z0225/page.txt:237): water and water-foam extinguishers are forbidden on live equipment "unless designed for it"; item 6: follow the extinguisher passport up to 1000 V. DSNS pages on burning wiring answer 403 - no DSNS quote for a blanket.
+- HSE HSG85 para 53-55: multimeters and volt sticks are not recommended for proving dead, test the instrument before and after. ESF guide 2: single-pole isolation, "borrowed" neutral can become live.
+- Honda EU2200i manual: overload or short in an appliance = red light, output off after about 4 s, engine runs on. Victron Phoenix: short-circuit protected output, overload LED, restart by hand on the Smart series.
+- YATO beeper: YT-73080 0-30 Ohm (toya24.pl); YT-73081 below 30 Ohm, may sound up to 100 Ohm (manual a264/dl/yt73081.txt:379-381). DA-830: resistance 400 Ohm range, max 500 V per the maker manual (panel prints 1000/750 V).
+- Own numbers: 2 kW heater at 230 V = 26 Ohm; loop of 20 m 1,5 mm2 Cu = 0,47 Ohm; leads 0,2-0,5 Ohm. Clamps read current only, so a de-energised line cannot be checked with them.
+- DTEK (kyivpost.com/uk/post/11660): unplug appliances during an outage. Rodents: OSU "one quarter of undetermined fires" is an assumption - do not quote the number.
+- INTERTOOL feed texts can contradict the maker's own picture (s3.intertool.ua/b2c/images/upl/ua-<code>-sis990.png): check the picture.
+- RU meta descriptions "po Kieve i vsei Ukraine" (typo) and "Bystraya dostavkoy": all fixed on ls and prod 2026-12-21 (cards/kieve: 31 + 10 cards). cards/kieve/purge.py removes LSCache entries by exact product slug; the entry header separator is 60aa on prod and 5201 on ls.
 
 ## FACTS: DT9205A family (a255, a255/dl, a255/src/agent.txt, cards/a255/img)
 - Manuals: dl/radiodetali_dt92.txt = DT92 series, 10 A, RU (tables as picture cards/a255/img/dt92r.png, column 05A); dl/mantech.txt = DT9205A 20 A. No ANENG, Digital Tech or BAKU manual exists on the net.
