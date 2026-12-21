@@ -1,0 +1,11 @@
+op	pid	lang_or_attr	idx	old	new_ru_or_new	new_uk	why
+attr	7805489	Вес, кг			1	1	value was in grams under "Вес, кг"
+attr	7805490	Вес, кг			0,25	0,25	value was in grams under "Вес, кг"
+attr	7805491	Вес, кг			0,3	0,3	value was in grams under "Вес, кг"
+attr	7805492	Вес, кг			0,5	0,5	value was in grams under "Вес, кг"
+attr	7805493	Вес, кг			0,8	0,8	value was in grams under "Вес, кг"
+attr	7804505	Длина шины, мм			300	300	value "12"/300" under a mm attribute; the name says 12"
+attr	7804505	Шаг цепи			3/8" (9,525 мм)	3/8" (9,525 мм)	9.525 mm = 3/8", machine translation wrote 3,8
+move	7789152	Количество колес, шт	Диаметр колеса, мм		200 (передние), 150 (задние)	200 (передні), 150 (задні)	manufacturer toya24.pl wheel diameter 200 front / 150 rear mm; the card had "150 мм" as a wheel count
+del	7809069	Мощность, кВт					"60 Вт" under kW; the card already has "Мощность = 60 Вт (2 х 30 Вт)"
+move	7809069	Световой поток, л	Световой поток, Лм		5700	5700	lumen value under the "л" (litre) attribute

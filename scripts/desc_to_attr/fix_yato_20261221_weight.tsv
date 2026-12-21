@@ -1,0 +1,6 @@
+op	pid	lang_or_attr	idx	old	new_ru_or_new	new_uk	why
+del	7805489	Вес, кг					same weight as "Вес, г" = 1000
+del	7805490	Вес, кг					same weight as "Вес, г" = 250
+del	7805491	Вес, кг					same weight as "Вес, г" = 300
+del	7805492	Вес, кг					same weight as "Вес, г" = 500
+del	7805493	Вес, кг					same weight as "Вес, г" = 800

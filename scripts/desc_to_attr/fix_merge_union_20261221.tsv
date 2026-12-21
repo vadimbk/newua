@@ -1,0 +1,6 @@
+op	pid	lang_or_attr	idx	old	new_ru_or_new	new_uk	why
+attr	899731	Единицы измерения постоянного напряжения			мВ, В	мВ, В	merge of duplicates: МВ + В
+attr	899732	Единицы измерения переменного напряжения			мВ, В	мВ, В	merge of duplicates: В + МВ
+attr	899728	Единицы измерения постоянного тока			мА, А	мА, А	merge of duplicates; card text: 2 мА ... 10 А
+attr	899729	Единицы измерения постоянного тока			мА, А	мА, А	merge of duplicates: мА + А
+attr	7792446	Особенности фонаря			Зарядка для телефона, противоударный	Зарядка для телефону, протиударний	merge of duplicates: both features
