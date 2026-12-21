@@ -1,0 +1,8 @@
+Task: find shop cards whose main photo shows ANOTHER product than the maker's photos of the same article.
+Input: contact sheets (JPG). Every cell: a line with card id, article, our Russian name; then up to 2 grey-framed pictures (our card, the first one is the main photo) and up to 3 green-framed pictures (the maker's photos of exactly this article, always right).
+Open every sheet with the Read tool, once. For each cell compare the FIRST grey picture with the green ones and with the name.
+Write to the output file (TSV): card id<TAB>1<TAB>reason in English (up to 12 words) - only when the grey main photo is clearly another product or another model: other construction, other shape, other colour of the body, other number of pieces, other brand on it, other set in the case.
+Do NOT list: the same product turned, mirrored, in a package, in a collage, in use, darker or lighter, an older picture of the same thing, small differences you are not sure of. When in doubt leave it out.
+If the grey picture is broken (pink) or shows no product at all, list it with the reason "no picture".
+Append after every sheet. Change no other file. No scripts for the comparison, no more agents.
+Final report: number of cells looked at, number listed. Nothing else.

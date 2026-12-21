@@ -1,0 +1,14 @@
+Task: Russian and Ukrainian attribute names of the shop for the Polish names of the TOYA specification tables.
+
+Input 1: names.tsv: Polish name<TAB>number of products<TAB>sample values divided by " ;; ".
+Input 2: existing_attributes.tsv: Russian name<TAB>Ukrainian name<TAB>number of products in the shop. These names exist already.
+Input 3: scripts/yato_enrich/param_map.tsv: the pairs decided before: keep to their style and wording.
+Output: TSV "Polish name<TAB>unit<TAB>Russian name<TAB>Ukrainian name", the Polish name copied letter by letter.
+- If an existing attribute means exactly the same, use its Russian and Ukrainian name letter by letter (also with its odd spelling); prefer the one with more products. Same meaning only: a maximum is not a nominal value, a diameter is not a length.
+- Otherwise a short new name in correct Russian / Ukrainian ("Количество цилиндров, шт" / "Кількість циліндрів, шт").
+- unit: when all sample values are plain numbers with one unit, write that unit as in the samples (mm, cm, m, kg, g, V, W, kW, A, l, h, min⁻¹, Nm, cm³ ...) and put its Cyrillic form in both names after a comma ("Объем двигателя, куб.см"). Add a second line for the same Polish name with an empty unit and names without the unit, for mixed values. Without a clear unit: one line, empty unit.
+- Names of clothing sizes (Szerokość pod pachami, Długość rękawa ...): the unit stays in the value, one line, empty unit.
+- Not for the buyer (codes, responsible person, dimensions or weight of the packing, "Długość towaru w centymetrach" and the like, customs data): "-" in both names.
+- Two Polish names may get the same Russian name only when they mean the same.
+You decide it yourself, by reading; no other model. Append in portions, at the end check by a script that every Polish name of the input is there and has 4 fields. Change no other file.
+Final report: number of names, how many existing attributes were used, names you were not sure of (at most 15). Nothing else.

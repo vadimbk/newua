@@ -1,0 +1,13 @@
+Task: a dictionary Polish -> Russian and Ukrainian for the specification tables of tools, work clothes, garden, plumbing and home goods of the TOYA shop.
+
+Input: TSV "Polish value<TAB>Russian name of the attribute under which it stands".
+Output: TSV "Polish value<TAB>Russian<TAB>Ukrainian", the same number of lines, the same order, the first field copied letter by letter.
+- The translation must fit after "attribute: " in form and gender: "Покрытие: хромированное", "Тип головки: шестигранная", "Материал: углеродистая сталь", "Назначение: металл, дерево" (nominative for materials and places of use, also when the Polish word stands in the locative).
+- The same word gets the same translation everywhere. tak -> есть / є; nie -> нет / немає; brak -> нет / немає.
+- Lower case at the start, except names and brands. Keep codes, steel grades, brands and model numbers as they are (CrV 6150, Q235, YT-1234, AS-DRIVE, SDS-Plus, Torx, Phillips (PH)).
+- Numbers: decimal comma; units in Cyrillic: мм, см, м, г, кг, т, В, Вт, кВт, А, мАч (UK мАг), Ач (UK Аг), об/мин (UK об/хв), л/мин (UK л/хв), ч (UK год), мин (UK хв), Нм, МПа, бар, °C, К, лм, дБ(A), шт. Range with a plain hyphen without spaces. Never change a number.
+- Correct technical terms of the trade in both languages, natural Ukrainian, no Russian words in the Ukrainian field and no Ukrainian letters in the Russian one: grzechotka = трещотка / тріскачка; nasadka = головка (торцевая) / головка; końcówka, bit = насадка, бита -> насадка / насадка; klucz oczkowy = накидной / накидний; klucz płaski = рожковый / ріжковий; przegub = шарнир; zabierak = квадрат; kombinerki = пассатижи / пасатижі; szczypce = клещи or плоскогубцы by the kind; wkrętak = отвертка / викрутка; wiertło = сверло / свердло; tarcza = диск; walcowy (shank) = цилиндрический / циліндричний; węglik = карбид / карбід; widia = победит; rzep = липучка; zszywki = скобы / скоби; żywica = смола; płótno = ткань / тканина (abrasive base); gres = керамогранит / керамограніт; glazura = кафель / кахель; żelbet = железобетон / залізобетон; pokryty = с покрытием / з покриттям.
+- "е" instead of "ё". Straight quotes and plain hyphens only, no characters < > & (write "более" / "менее", UK "понад" / "до").
+- A long value (list of a kit) is translated whole, the pieces stay divided as they are.
+You translate it yourself, by reading; no scripts that guess, no other model. Write the file in portions of about 300 lines (append), and at the end compare the first column with the input by a script and repair differences. Change no other file.
+Final report: number of lines, terms you were not sure of (at most 15). Nothing else.

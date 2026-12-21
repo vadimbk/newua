@@ -1,0 +1,2298 @@
+# PL name	unit ("" = the value keeps its units; a unit = only when every number has it, then it is cut)	RU	UK. "-" = not for the buyer
+Kod producenta		-	-
+Symbol		-	-
+Podmiot odpowiedzialny za ten produkt na terenie UE		-	-
+Marka		-	-
+Materiał		Материал	Матеріал
+Zastosowanie		Назначение	Призначення
+Zastosowanie cd.		Назначение	Призначення
+Zastosowanie cd. 2		Назначение	Призначення
+Wykończenie powierzchni		Покрытие	Покриття
+Długość	mm	Длина, мм	Довжина, мм
+Długość	cm	Длина, см	Довжина, см
+Długość	m	Длина, м	Довжина, м
+Długość		Длина	Довжина
+Rozmiar uchwytu narzędziowego		Размер держателя инструмента	Розмір тримача інструменту
+Materiał rękojeści		Материал ручки	Матеріал ручки
+Twardość		Твердость	Твердість
+DIN		DIN	DIN
+Rozmiar	mm	Размер, мм	Розмір, мм
+Rozmiar	cm	Размер, см	Розмір, см
+Rozmiar		Размер	Розмір
+Liczba sztuk w zestawie		Количество в наборе, шт	Кількість в наборі, шт
+Długość całkowita	mm	Общая длина, мм	Загальна довжина, мм
+Długość całkowita		Общая длина	Загальна довжина
+Średnica	mm	Диаметр, мм	Діаметр, мм
+Średnica		Диаметр	Діаметр
+AS-DRIVE		Профиль AS-DRIVE	Профіль AS-DRIVE
+Rodzaj uchwytu narzędziowego		Тип держателя инструмента	Тип тримача інструменту
+Rozmiar nasadki	mm	Размер головки, мм	Розмір головки, мм
+Rozmiar nasadki		Размер головки	Розмір головки
+Rodzaj nasadki		Тип головки	Тип головки
+Średnica zewnętrzna nasadki	mm	Наружный диаметр головки, мм	Зовнішній діаметр головки, мм
+Średnica zewnętrzna nasadki		Наружный диаметр головки	Зовнішній діаметр головки
+Średnica nasadki z zabierakiem	mm	Диаметр головки со стороны привода, мм	Діаметр головки з боку приводу, мм
+Średnica nasadki z zabierakiem		Диаметр головки со стороны привода	Діаметр головки з боку приводу
+Typ		Тип	Тип
+Rodzaj		Вид	Вид
+Wykończenie grotu		Покрытие наконечника	Покриття наконечника
+Masa	kg	Вес, кг	Вага, кг
+Masa	g	Вес, г	Вага, г
+Masa		Вес	Вага
+Zawartość zestawu		Комплектация	Комплектація
+Zawartość zestawu cd.		Комплектация	Комплектація
+Zawartość zestawu cd. 2		Комплектация	Комплектація
+Grot		Тип наконечника	Тип наконечника
+Technologia wytwarzania		Технология изготовления	Технологія виготовлення
+Materiał ostrza		Материал лезвия	Матеріал леза
+Długość części roboczej	mm	Длина рабочей части, мм	Довжина робочої частини, мм
+Długość części roboczej		Длина рабочей части	Довжина робочої частини
+Zamki blokujące		Фиксаторы	Фіксатори
+Materiał części roboczej		Материал рабочей части	Матеріал робочої частини
+Długość robocza	mm	Рабочая длина, мм	Робоча довжина, мм
+Długość robocza		Рабочая длина	Робоча довжина
+Materiał szczęk		Материал губок	Матеріал губок
+Napięcie	V	Напряжение, В	Напруга, В
+Napięcie		Напряжение	Напруга
+Rodzaj klucza oczkowego		Тип накидного ключа	Тип накидного ключа
+Liczba zębów		Количество зубьев, шт	Кількість зубів, шт
+Szerokość	mm	Ширина, мм	Ширина, мм
+Szerokość	cm	Ширина, см	Ширина, см
+Szerokość		Ширина	Ширина
+Wymiary	mm	Размеры, мм	Розміри, мм
+Wymiary	cm	Размеры, см	Розміри, см
+Wymiary		Размеры	Розміри
+Rodzaj końcówki		Вид наконечника	Вид наконечника
+Wykończenie szczęk		Покрытие губок	Покриття губок
+Wykończenie główki		Обработка головки	Обробка головки
+Wykończenie głowicy		Обработка головки	Обробка головки
+Profil		Профиль	Профіль
+Maks. moment obrotowy	Nm	Максимальный крутящий момент, Нм	Максимальний крутний момент, Нм
+Maks. moment obrotowy		Максимальный крутящий момент	Максимальний крутний момент
+Szerokość klucza oczkowego	mm	Ширина накидной части, мм	Ширина накидної частини, мм
+Grubość klucza oczkowego	mm	Толщина накидной части, мм	Товщина накидної частини, мм
+Kąt odchylenia główki		Угол наклона головки	Кут нахилу головки
+Kąt wierzchołkowy wiertła		Угол заточки сверла	Кут заточування свердла
+Końcówka kulista		Шаровой наконечник	Кульовий наконечник
+Przełącznik kierunku obrotów		Реверс	Реверс
+Kształt		Форма	Форма
+Maks. obroty	min⁻¹	Максимальное количество оборотов, об/мин	Максимальна кількість обертів, об / хв
+Maks. obroty		Максимальные обороты	Максимальні оберти
+Norma		Стандарт	Стандарт
+Szerokość klucza płaskiego	mm	Ширина рожковой части, мм	Ширина ріжкової частини, мм
+Grubość klucza płaskiego	mm	Толщина рожковой части, мм	Товщина ріжкової частини, мм
+Wykończenie części roboczej		Обработка рабочей части	Обробка робочої частини
+Kolor		Цвет	Колір
+Split point		Подточка острия Split Point	Підточування вістря Split Point
+Stopień ochrony		Степень защиты	Ступінь захисту
+Dla		Совместимость	Сумісність
+Kompatybilne z(e)		Совместимость	Сумісність
+Do prowadnic		Совместимость	Сумісність
+Do pilarek		Совместимость	Сумісність
+Do łańcuchów		Совместимость	Сумісність
+Średnica przyłącza powietrza (PT)		Подключение воздуха	Підключення повітря
+Obroty	min⁻¹	Скорость вращения, об/мин	Швидкість обертання, об / хв
+Obroty		Скорость вращения	Швидкість обертання
+Rodzaj zapięcia		Тип застежки	Тип застібки
+Moc akustyczna		Уровень звуковой мощности	Рівень звукової потужності
+Klasa izolacji elektrycznej		Класс изоляции	Клас ізоляції
+Ciśnienie akustyczne		Уровень звукового давления	Рівень звукового тиску
+VDE		Изоляция VDE	Ізоляція VDE
+Rozmiar gwintu		Резьба	Різьба
+Nacięcie		Насечка	Насічка
+Materiał obudowy		Материал корпуса	Матеріал корпуса
+Materiał korpusu		Материал корпуса	Матеріал корпуса
+Grubość	mm	Толщина, мм	Товщина, мм
+Grubość		Толщина	Товщина
+Seria		Серия	Серія
+Średnica trzpienia	mm	Диаметр хвостовика, мм	Діаметр хвостовика, мм
+Średnica trzpienia		Диаметр хвостовика	Діаметр хвостовика
+Typ ostrza		Тип лезвия	Тип леза
+Rodzaj ostrza		Тип лезвия	Тип леза
+Typ spirali		Тип спирали	Тип спіралі
+Drgania		Уровень вибрации	Рівень вібрації
+Ziarnistość		Зернистость	Зернистість
+Średnica mocowania	mm	Посадочный диаметр, мм	Посадковий діаметр, мм
+Średnica mocowania		Посадочный диаметр	Посадковий діаметр
+Rozmiar grotu Phillips (PH)		Размер наконечника Phillips (PH)	Розмір наконечника Phillips (PH)
+Liczba zębów na cal		Количество зубьев на дюйм	Кількість зубців на дюйм
+Materiał trzonka		Материал рукоятки	Матеріал рукоятки
+Kąt pracy		Рабочий угол	Робочий кут
+Kategoria ochrony		Категория защиты	Категорія захисту
+Funkcje		Функции	Функції
+Moc	W	Мощность, Вт	Потужність, Вт
+Moc	kW	Мощность, кВт	Потужність, кВт
+Moc		Мощность	Потужність
+Maks. średnica cięcia	mm	Максимальный диаметр реза, мм	Максимальний діаметр різу, мм
+Maks. średnica cięcia		Максимальный диаметр реза	Максимальний діаметр різу
+Rozmiar zabieraka		Присоединительный квадрат	Приєднувальний квадрат
+Blokada		Блокировка	Блокування
+Twardość szczęk		Твердость губок	Твердість губок
+Grubość segmentu tnącego	mm	Толщина режущего сегмента, мм	Товщина різального сегмента, мм
+Rozmiar grotu Torx		Размер наконечника Torx	Розмір наконечника Torx
+Częstotliwość		Частота	Частота
+Szybka regulacja		Быстрая регулировка	Швидке регулювання
+Materiał obucha		Материал бойка	Матеріал бойка
+Podkład		Основа	Основа
+Ścierniwo		Абразив	Абразив
+Spoiwo		Связующее вещество	Сполучна речовина
+Maks. głębokość szczęk	mm	Максимальная глубина губок, мм	Максимальна глибина губок, мм
+Maks. głębokość szczęk		Максимальная глубина губок	Максимальна глибина губок
+Liczba kieszeni		Количество карманов	Кількість кишень
+Magnes		Магнит	Магніт
+Rozmiar grotu płaskiego		Размер наконечника Slotted (SL)	Розмір наконечника Slotted (SL)
+Grzechotka		Трещотка	Тріскачка
+Wykończenie ostrza		Покрытие лезвия	Покриття леза
+Wytrzymałość mechaniczna		Механическая прочность	Механічна міцність
+Długość obucha	mm	Длина бойка, мм	Довжина бойка, мм
+Średnica zewnętrzna	mm	Наружный диаметр, мм	Зовнішній діаметр, мм
+Średnica zewnętrzna		Наружный диаметр	Зовнішній діаметр
+Rękojeść		Рукоятка	Рукоятка
+Zakres pracy	mm	Рабочий диапазон, мм	Робочий діапазон, мм
+Zakres pracy		Рабочий диапазон	Робочий діапазон
+Kółka		Колеса	Колеса
+Zakres temperatury pracy		Диапазон рабочих температур	Діапазон робочих температур
+Odblaskowy		Светоотражающие элементы	Світловідбивні елементи
+Otwory wentylujące		Вентиляционные отверстия	Вентиляційні отвори
+Regulowany		Регулировка	Регулювання
+Rozstaw szczęk	mm	Раскрытие губок, мм	Розкриття губок, мм
+Rozstaw szczęk		Раскрытие губок	Розкриття губок
+Wzrost		Рост	Зріст
+Gramatura		Плотность	Густина
+Kategoria obuwia bezpiecznego		Класс защиты	Клас захисту
+Długość stopy		Длина стопы	Довжина стопи
+Długość wkładki	cm	Длина стельки, см	Довжина устілки, см
+Materiał wierzchni		Материал верха	Матеріал верху
+Materiał podeszwy		Материал подошвы	Матеріал підошви
+Materiał wkładki		Материал стельки	Матеріал устілки
+Materiał wkładki antyprzebiciowej		Материал антипрокольной стельки	Матеріал антипрокольної устілки
+Podeszwa antypoślizgowa		Противоскользящая подошва	Протиковзка підошва
+Odporność na poślizg		Сопротивление скольжению	Опір ковзанню
+Amortyzator drgań		Амортизация	Амортизація
+Maks. energia uderzenia		Защита носка от удара	Захист носка від удару
+Maks. obciążenie ściskające		Защита носка от сжатия	Захист носка від стискання
+Marki samochodów		Марки автомобилей	Марки автомобілів
+Wyłącznik		Выключатель	Вимикач
+Maks. ciśnienie powietrza		Макс. давление воздуха	Макс. тиск повітря
+Skala metryczna		Метрическая шкала	Метрична шкала
+Skala calowa		Дюймовая шкала	Дюймова шкала
+Wymagany przepływ powietrza	l/min	Расход воздуха, л/мин	Витрата повітря, л / хв
+Wymagany przepływ powietrza		Расход воздуха	Витрата повітря
+Ściągacz		Манжет	Манжет
+Średnica wewnętrzna węża doprowadzającego powietrze		Внутренний диаметр шланга подачи воздуха	Внутрішній діаметр шлангу подачі повітря
+Grubość tarczy	mm	Толщина диска, мм	Товщина диска, мм
+Maks. obciążenie	kg	Максимальная нагрузка, кг	Максимальне навантаження, кг
+Maks. obciążenie		Максимальная нагрузка	Максимальне навантаження
+Uchwyt		Держатель	Тримач
+Maks. udźwig	t	Грузоподъемность, т	Вантажопідйомність, т
+Maks. udźwig	kg	Грузоподъемность, кг	Вантажопідйомність, кг
+Maks. udźwig		Грузоподъемность	Вантажопідйомність
+Udźwig	kg	Грузоподъемность, кг	Вантажопідйомність, кг
+Udźwig		Грузоподъемность	Вантажопідйомність
+Maks. wysokość podnoszenia	mm	Максимальная высота подъема, мм	Максимальна висота підйому, мм
+Maks. wysokość podnoszenia		Максимальная высота подъема	Максимальна висота підйому
+Wykończenie obucha		Обработка бойка	Обробка бойка
+Twardość ostrza		Твердость лезвия	Твердість леза
+Głębokość cięcia	mm	Глубина реза, мм	Глибина різу, мм
+Głębokość cięcia		Глубина реза	Глибина різу
+Odporność na olej		Маслостойкость	Олійностійкість
+Długość części krótkiej	mm	Длина короткой части, мм	Довжина короткої частини, мм
+Długość części długiej	mm	Длина длинной части, мм	Довжина довгої частини, мм
+Szerokość rękojeści	mm	Ширина рукоятки, мм	Ширина рукоятки, мм
+Wodoodporność		Водонепроницаемость	Водонепроникність
+Materiał głowicy		Материал головки	Матеріал головки
+Dokładność pomiarowa		Точность измерения	Точність вимірювання
+Maks. grubość cięcia w stali walcowanej na zimno	mm	Толщина реза, холоднокатаная сталь, мм	Товщина різу, холоднокатана сталь, мм
+Maks. grubość cięcia w miedzi	mm	Толщина реза, медь, мм	Товщина різу, мідь, мм
+Maks. grubość cięcia w stali nierdzewnej 304	mm	Толщина реза, нержавеющая сталь, мм	Товщина різу, нержавна сталь, мм
+Maks. grubość cięcia w stali twardej HRC35	mm	Толщина реза, твердая сталь HRC 35, мм	Товщина різу, тверда сталь HRC 35, мм
+Odporność na chemikalia		Химическая стойкость	Хімічна стійкість
+Przegub		Шарнир	Шарнір
+Długość cięcia		Длина реза	Довжина різу
+Materiał włosia		Материал щетины	Матеріал щетини
+Szybkozłącze		Быстроразъемное соединение	Швидкороз'ємне з'єднання
+Rozmiar grotu sześciokątnego		Размер шестигранного наконечника	Розмір шестигранного наконечника
+Odporność na wstrząsy		Ударопрочность	Ударостійкість
+Odporność na uderzenia		Ударопрочность	Ударостійкість
+Szerokość robocza	mm	Рабочая ширина, мм	Робоча ширина, мм
+Szerokość robocza		Рабочая ширина	Робоча ширина
+Maks. średnica rury		Максимальный диаметр трубы	Максимальний діаметр труби
+Odporność na benzynę		Бензостойкость	Бензостійкість
+Odporność na wysoką temperaturę		Термостойкость	Термостійкість
+Wytrzymałość na rozciąganie		Прочность на растяжение	Міцність на розтягування
+Stalowy nosek		Стальной носок	Сталевий носок
+Kompozytowy nosek		Композитный носок	Композитний носок
+Zasilanie		Питание	Живлення
+Rodzaj baterii		Тип батареи	Тип батареї
+Grubość ścianki	mm	Толщина стенки, мм	Товщина стінки, мм
+Pojemność akumulatora	mAh	Емкость аккумулятора, мАч	Ємність акумулятора, мАг
+Pojemność akumulatora		Емкость аккумулятора	Ємність акумулятора
+Podeszwa antyelektrostatyczna		Антистатическая подошва	Антистатична підошва
+Nasyp		Тип насыпки	Тип насипу
+Zakres pomiaru		Диапазон измерения	Діапазон вимірювання
+Twardość ramion		Твердость рычагов	Твердість важелів
+Rodzaj akumulatora		Тип аккумулятора	Тип акумулятора
+Czas ładowania	h	Время зарядки, ч	Час заряджання, год
+Czas ładowania		Время зарядки	Час заряджання
+Maks. prędkość liniowa tarczy		Максимальная линейная скорость	Максимальна лінійна швидкість
+Grubość klucza oczkowego mniejszego	mm	Толщина меньшей накидной части, мм	Товщина меншої накидної частини, мм
+Grubość klucza oczkowego większego	mm	Толщина большей накидной части, мм	Товщина більшої накидної частини, мм
+Szerokość klucza oczkowego mniejszego	mm	Ширина меньшей накидной части, мм	Ширина меншої накидної частини, мм
+Szerokość klucza oczkowego większego	mm	Ширина большей накидной части, мм	Ширина більшої накидної частини, мм
+Szerokość zewnętrzna klucza oczkowego mniejszego	mm	Ширина меньшей накидной части, мм	Ширина меншої накидної частини, мм
+Szerokość wewnętrzna klucza oczkowego mniejszego	mm	Внутренняя ширина меньшей накидной части, мм	Внутрішня ширина меншої накидної частини, мм
+Szerokość zewnętrzna klucza oczkowego większego	mm	Ширина большей накидной части, мм	Ширина більшої накидної частини, мм
+Szerokość wewnętrzna klucza oczkowego większego	mm	Внутренняя ширина большей накидной части, мм	Внутрішня ширина більшої накидної частини, мм
+Maks. ciśnienie pracy		Макс. рабочее давление	Макс. робочий тиск
+Teleskopowy		Телескопический	Телескопічний
+Pojemność zbiornika		Емкость бака	Ємність бака
+Długość ostrza	mm	Длина лезвия, мм	Довжина леза, мм
+Długość ostrza		Длина лезвия	Довжина леза
+Siła nacisku		Усилие	Зусилля
+Maks. siła nacisku		Усилие	Зусилля
+Grubość obucha	mm	Толщина бойка, мм	Товщина бойка, мм
+Podziałka łańcucha		Шаг цепи	Крок ланцюга
+Średnica wewnętrzna	mm	Внутренний диаметр, мм	Внутрішній діаметр, мм
+Średnica wewnętrzna		Внутренний диаметр	Внутрішній діаметр
+Długość rękojeści	mm	Длина рукоятки, мм	Довжина рукоятки, мм
+Długość rękojeści		Длина ручки	Довжина ручки
+Temperatura przechowywania		Температура хранения	Температура зберігання
+Wymiary podstawy	mm	Размеры основания, мм	Розміри основи, мм
+Wymiary podstawy		Размеры основания	Розміри основи
+Rodzaj mocowania		Тип крепления	Тип кріплення
+Rodzaj filtra		Тип фильтра	Тип фільтра
+Non-slip system		Противоскользящая система Non-slip	Протиковзка система Non-slip
+Liczba ramion		Количество захватов	Кількість захватів
+Szerokość szczęk		Ширина губок	Ширина губок
+Liczba ogniw		Количество звеньев, шт	Кількість ланок, шт
+Automatyczne smarowanie łańcucha		Автоматическая смазка цепи	Автоматичне змащення ланцюга
+Elektronicznie regulowana prędkość obrotowa		Электронная регулировка скорости	Електронне регулювання швидкості
+Klasa optyczna		Оптический класс	Оптичний клас
+Materiał soczewek		Материал линз	Матеріал лінз
+Materiał ramki		Материал оправы	Матеріал оправи
+Materiał bitu		Материал насадок	Матеріал насадок
+Min. kąt pracy		Минимальный рабочий угол	Мінімальний робочий кут
+Obrotowa rękojeść		Поворотная рукоятка	Поворотна рукоятка
+Szybkie otwieranie		Быстрое открывание	Швидке відкривання
+Libelle		Количество ампул	Кількість ампул
+Dokładność libelli spirytusowych		Точность уровня	Точність рівня
+Klin stalowy		Стальной клин	Сталевий клин
+Grubość ogniwa prowadzącego		Толщина направляющего звена	Товщина напрямної ланки
+Obwód pasa		Обхват талии	Обхват талії
+Obwód klatki piersiowej		Обхват груди	Обхват грудей
+Średnica trzonu	mm	Диаметр стержня, мм	Діаметр стрижня, мм
+Sprężyna		Пружина	Пружина
+Liczba kółek		Количество колес, шт	Кількість коліс
+Długość części klucza typu L	mm	Длина Г-образной части, мм	Довжина Г-подібної частини, мм
+Długość części typu L	mm	Длина Г-образной части, мм	Довжина Г-подібної частини, мм
+Długość uchwytu z nasadką	mm	Длина части с головкой, мм	Довжина частини з головкою, мм
+Długość nasadki typu L	mm	Глубина Г-образной головки, мм	Глибина Г-подібної головки, мм
+Długość nasadki prostej	mm	Глубина прямой головки, мм	Глибина прямої головки, мм
+Szerokość zewnętrzna nasadki	mm	Наружный диаметр головки, мм	Зовнішній діаметр головки, мм
+Rodzaj cięcia		Вид реза	Вид різу
+Osłona		Защитный кожух	Захисний кожух
+Grubość podkładu		Плотность основы	Щільність основи
+Odporność na przebicie podeszwy		Устойчивость к проколу	Стійкість до проколу
+Strumień świetlny	lm	Световой поток, Лм	Світловий потік, Лм
+Strumień świetlny		Световой поток	Світловий потік
+Źródło światła		Источник света	Джерело світла
+Łożysko		Подшипник	Підшипник
+Rozmiar klucza	mm	Размер ключа, мм	Розмір ключа, мм
+Rozmiar klucza		Размер ключа	Розмір ключа
+Twardość widii		Твердость напайки	Твердість напайки
+Rozmiar ostrza		Размер лезвия	Розмір леза
+Min. wysokość podnoszenia	mm	Минимальная высота подъема, мм	Мінімальна висота підйому, мм
+Szerokość głowicy	mm	Ширина головки, мм	Ширина головки, мм
+Twardość korpusu		Твердость корпуса	Твердість корпусу
+Rodzaj wyświetlacza		Тип дисплея	Тип дисплея
+Liczba rzędów		Количество рядов	Кількість рядів
+Wysokość listka ściernego	mm	Высота абразивного лепестка, мм	Висота абразивної пелюстки, мм
+Długość prowadnicy		Длина шины	Довжина шини
+Długość tłoka	mm	Длина штока, мм	Довжина штока, мм
+Maks. długość gwintu	mm	Максимальная длина резьбы, мм	Максимальна довжина різьби, мм
+Wskaźnik naładowania akumulatora		Индикатор заряда	Індикатор заряду
+Średnica obucha	mm	Диаметр бойка, мм	Діаметр бойка, мм
+Materiał adaptera		Материал адаптера	Матеріал адаптера
+Rodzaj łożyska		Тип подшипника	Тип підшипника
+Liczba rodzajów		Количество видов	Кількість видів
+Maks. zakres rozwarcia szczęk	mm	Максимальное раскрытие, мм	Максимальне розкриття, мм
+Zakres rozwarcia szczęk	mm	Раскрытие губок, мм	Розкриття губок, мм
+Długość nasypu	mm	Длина насыпки, мм	Довжина насипу, мм
+Skład chemiczny segmentu tnącego		Состав режущего сегмента	Склад різального сегмента
+Rodzaj pracy		Вид работы	Вид роботи
+Rozmiar grotu Spline		Размер наконечника Spline	Розмір наконечника Spline
+Tryby świecenia		Режимы работы	Режими роботи
+Pojemność	l	Объем, л	Об'єм, л
+Pojemność		Объем	Об'єм
+Szerokość bijaka	mm	Ширина бойка, мм	Ширина бойка, мм
+Grubość bijaka	mm	Толщина бойка, мм	Товщина бойка, мм
+Rodzaj gwintu		Тип резьбы	Тип різьби
+Średnica cięcia		Диапазон диаметров реза	Діапазон діаметрів різу
+Twardość części roboczej		Твердость рабочей части	Твердість робочої частини
+Długość szczęk	mm	Длина губок, мм	Довжина губок, мм
+Materiał klosza		Материал рассеивателя	Матеріал розсіювача
+Czas pracy		Время работы	Час роботи
+Zabezpieczenie trzonka		Защита рукоятки	Захист рукоятки
+Wysokość segmentu tnącego	mm	Высота режущего сегмента, мм	Висота різального сегмента, мм
+Długość zszywki	mm	Длина скобы, мм	Довжина скоби, мм
+Szerokość zszywki	mm	Ширина скобы, мм	Ширина скоби, мм
+Rodzaj zęba tnącego		Тип режущего зуба	Тип різального зуба
+Redukcja wibracji		Снижение вибрации	Зниження вібрації
+Redukcja odrzutu		Снижение отдачи	Зниження віддачі
+Ładowarka w zestawie		Зарядное устройство в комплекте	Зарядний пристрій у комплекті
+Rozmiar grotu Torx TR		Размер наконечника Torx TR	Розмір наконечника Torx TR
+Rozmiar grotu Pozidriv (PZ)		Размер наконечника Pozidriv (PZ)	Розмір наконечника Pozidriv (PZ)
+Rozmiar szybkozłącza		Размер быстроразъемного соединения	Розмір швидкороз'ємного з'єднання
+Średnica kółka		Диаметр колеса	Діаметр колеса
+Liczba szuflad		Количество ящиков	Кількість шухляд
+Wysokość	mm	Высота, мм	Висота, мм
+Wysokość	cm	Высота, см	Висота, см
+Wysokość		Высота	Висота
+Oświetlenie miejsca pracy		Освещение рабочего места	Освітлення робочого місця
+Szerokość ostrza	mm	Ширина лезвия, мм	Ширина леза, мм
+Długość wsadu	mm	Длина рабочей насадки, мм	Довжина робочої насадки, мм
+Kontrolki diodowe		Светодиодные индикаторы	Світлодіодні індикатори
+Długość przewodu	m	Длина кабеля, м	Довжина кабелю, м
+Długość przewodu		Длина кабеля	Довжина кабелю
+Rodzaj ładowarki		Зарядка аккумулятора	Зарядка акумулятора
+Skrobak		Скребок	Шкребок
+Sprężystość blachy		Упругость листа	Пружність листа
+Długość taśmy	m	Длина ленты, м	Довжина стрічки, м
+Długość taśmy		Длина ленты	Довжина стрічки
+Szerokość taśmy	mm	Ширина ленты, мм	Ширина стрічки, мм
+Materiał taśmy		Материал ленты	Матеріал стрічки
+Udar		Ударный режим	Ударний режим
+Liczba akumulatorów w zestawie		Количество аккумуляторов в комплекте	Кількість акумуляторів в комплекті
+Szybkie ładowanie		Быстрая зарядка	Швидка зарядка
+Materiał blatu roboczego		Материал столешницы	Матеріал стільниці
+Narożne odbojniki		Угловые отбойники	Кутові відбійники
+Długość węża	m	Длина шланга, м	Довжина шлангу, м
+Długość węża	mm	Длина шланга, мм	Довжина шланга, мм
+Długość węża		Длина шланга	Довжина шлангу
+Pole przekroju przewodu		Сечение кабеля	Переріз кабелю
+Zalecane ciśnienie pracy		Рекомендуемое рабочее давление	Робочий тиск, що рекомендується
+Częstotliwość udaru		Частота ударов	Частота ударів
+Grubość blachy		Толщина листа	Товщина листа
+Rozmiar uchwytu		Размер держателя	Розмір тримача
+Haczyk		Крючок	Гачок
+Rodzaj szczęk		Форма губок	Форма губок
+Napięcie akumulatora	V	Напряжение аккумулятора, В	Напруга акумулятора, В
+Napięcie akumulatora		Напряжение аккумулятора	Напруга акумулятора
+Średnica grotu	mm	Диаметр наконечника, мм	Діаметр наконечника, мм
+Długość grotu	mm	Длина наконечника, мм	Довжина наконечника, мм
+Stojak / statyw		Подставка / штатив	Підставка / штатив
+Rodzaj mechanizmu udarowego		Тип ударного механизма	Тип ударного механізму
+Długość ramienia	mm	Длина рычага, мм	Довжина важеля, мм
+Rodzaj blatu roboczego		Тип столешницы	Тип стільниці
+Centralny zamek		Центральный замок	Центральний замок
+Uniwersalna perforacja		Универсальная перфорация	Універсальна перфорація
+Rodzaj wkładu		Тип картриджа	Тип картриджа
+Podziałka		Шкала	Шкала
+Wymiary kółka tnącego	mm	Размеры режущего колеса, мм	Розміри різального колеса, мм
+Materiał zbiornika		Материал бака	Матеріал бака
+Odporność na zadrapania		Стойкость к царапинам	Стійкість до подряпин
+Maks. średnica	mm	Максимальный диаметр, мм	Максимальний діаметр, мм
+Liczba szczęk		Количество губок	Кількість губок
+Liczba funkcji		Количество функций	Кількість функцій
+Blokada szuflad		Блокировка ящиков	Блокування шухляд
+Liczba kluczy		Количество ключей	Кількість ключів
+Liczba kółek z hamulcem		Количество колес с тормозом	Кількість коліс із гальмом
+Podwójne ściany		Двойные стенки	Подвійні стінки
+Średnica pokrętła	mm	Диаметр воротка, мм	Діаметр воротка, мм
+Ciśnienie robocze wyjściowe		Рабочее давление на выходе	Робочий тиск на виході
+Moment obrotowy		Диапазон крутящего момента	Діапазон крутного моменту
+Tolerancja		Точность	Точність
+Średnica manometru	mm	Диаметр манометра, мм	Діаметр манометра, мм
+Skok gwintu		Шаг резьбы	Крок різьби
+Liczba krawędzi tnących		Количество режущих кромок	Кількість ріжучих країв
+Rzaz	mm	Ширина пропила, мм	Ширина пропилу, мм
+Bez zakleszczania		Защита от заклинивания	Захист від заклинювання
+Materiał śruby		Материал винта	Матеріал гвинта
+Wykończenie śruby		Покрытие винта	Покриття гвинта
+Materiał uchwytu		Материал держателя	Матеріал тримача
+Średnica nitów	mm	Диаметр заклепок, мм	Діаметр заклепок, мм
+Materiał nitu		Материал заклепок	Матеріал заклепок
+Liczba łańcuchów ładunkowych		Количество грузовых цепей	Кількість вантажних ланцюгів
+Rozmiar ogniw łańcucha ładunkowego	mm	Размер звена грузовой цепи, мм	Розмір ланки вантажного ланцюга, мм
+Liczba wkładów		Количество стержней	Кількість стрижнів
+Przełącznik rodzaju pracy		Переключатель режима работы	Перемикач режиму роботи
+Rodzaj izolacji przewodu		Тип кабеля	Тип кабелю
+Temperatura mięknienia		Температура размягчения	Температура розм'якшення
+Czas wiązania		Время схватывания	Час схоплювання
+Czas otwarty		Открытое время	Відкритий час
+Lepkość		Вязкость	В'язкість
+Średnica węża		Диаметр шланга	Діаметр шланга
+Szerokość pod pachami		Ширина под мышками	Ширина під пахвами
+Typ silnika		Тип двигателя	Тип двигуна
+Liczba cylindrów w silniku		Количество цилиндров, шт	Кількість циліндрів, шт
+Uchwyt do przenoszenia		Ручка для переноски	Ручка для перенесення
+Pojemność zbiornika paliwa	l	Емкость топливного бака, л	Ємність паливного бака, л
+Pojemność zbiornika paliwa		Емкость топливного бака	Ємність паливного бака
+Temperatura barwowa	K	Цветовая температура, К	Колірна температура, К
+Temperatura barwowa		Цветовая температура	Кольорова температура
+Pojemność zbiornika oleju	l	Объем масляного бака, л	Об'єм масляного бака, л
+Pojemność zbiornika oleju		Объем масляного бака	Об'єм масляного бака
+Dodatkowe krawędzie tnące		Дополнительные режущие кромки	Додаткові різальні кромки
+Rodzaj paliwa		Тип топлива	Тип палива
+Maks. rozmiar uchwytu narzędziowego	mm	Максимальный размер держателя инструмента, мм	Максимальний розмір тримача інструменту, мм
+Maks. rozmiar uchwytu narzędziowego		Максимальный размер держателя инструмента	Максимальний розмір тримача інструменту
+Pojemność silnika	cm³	Объем двигателя, куб.см	Об'єм двигуна, куб.см
+Pojemność silnika		Объем двигателя	Об'єм двигуна
+Chłodzenie		Охлаждение	Охолодження
+Typ świecy zapłonowej		Тип свечи зажигания	Тип свічки запалювання
+Liczba taktów w silniku		Количество тактов двигателя, шт	Кількість тактів двигуна, шт
+Odporność na promieniowanie UV		Устойчивость к УФ-излучению	Стійкість до УФ-випромінювання
+Zasięg pracy	m	Радиус действия, м	Радіус дії, м
+Zasięg pracy		Радиус действия	Радіус дії
+Liczba magnesów		Количество магнитов, шт	Кількість магнітів, шт
+Pary		Количество пар	Кількість пар
+Współczynnik oddawania barw CRI Ra		Индекс цветопередачи (CRI)	Індекс кольоропередачі (CRI)
+Rodzaj oleju		Тип масла	Тип масла
+Materiał wiertła		Материал сверла	Матеріал свердла
+Żywotność	h	Срок службы, ч	Термін служби, год
+Żywotność		Срок службы	Термін служби
+Kolor klosza		Цвет плафона	Колір плафона
+Energia akumulatora	Wh	Энергия аккумулятора, Вт·ч	Енергія акумулятора, Вт·год
+Energia akumulatora		Энергия аккумулятора	Енергія акумулятора
+Temperatura robocza	˚C	Рабочая температура °C	Робоча температура °C
+Temperatura robocza		Рабочая температура	Робоча температура
+Hamulec wrzeciona		Тормоз шпинделя	Гальмо шпинделя
+Wyłączanie automatyczne		Автоматическое отключение	Автоматичне вимкнення
+Rodzaj rozruchu		Тип запуска	Тип запуску
+Rozmiar gwintu przyłącza		Размер соединительной резьбы	Розмір сполучної різьби
+Zakres mierzonego kąta		Диапазон измеряемого угла	Діапазон кута, що вимірюється
+Długość trzonka	mm	Длина рукоятки, мм	Довжина рукоятки, мм
+Długość trzonka		Длина рукоятки	Довжина рукоятки
+Ciśnienie robocze	MPa	Рабочее давление, МПа	Робочий тиск, МПа
+Ciśnienie robocze		Рабочее давление	Робочий тиск
+Funkcja latarki		Функция фонарика	Функція ліхтарика
+Świadectwo kalibracji		Свидетельство о калибровке	Свідоцтво про калібрування
+Czujnik ruchu		Датчик движения	Датчик руху
+Rozmiar gwintu wrzeciona		Резьба шпинделя	Різьба шпинделя
+Szerokość cięcia	mm	Ширина реза, мм	Ширина різу, мм
+Szerokość cięcia		Ширина реза	Ширина різу
+Odporność na ścieranie		Стойкость к истиранию	Стійкість до стирання
+Odporność na rozdarcie		Стойкость к разрыву	Стійкість до розриву
+Odporność na przekłucie		Стойкость к проколу	Стійкість до проколу
+Odporność na przecięcie		Стойкость к порезам	Стійкість до порізів
+Odporność na przecięcie ostrzem		Стойкость к порезу лезвием	Стійкість до порізу лезом
+Sygnał dźwiękowy		Звуковой сигнал	Звуковий сигнал
+Średnica tarczy ściernej	mm	Диаметр шлифовального диска, мм	Діаметр шліфувального диска, мм
+Średnica tarczy ściernej		Диаметр шлифовального диска	Діаметр шліфувального диска
+Liczba ostrzy		Количество лезвий, шт	Кількість лез, шт
+Laser		Лазер	Лазер
+Wykończenie wiertła		Покрытие сверла	Покриття свердла
+Maks. prąd	A	Максимальный ток, А	Максимальний струм, А
+Maks. prąd		Максимальный ток	Максимальний струм
+Statyw w zestawie		Штатив в комплекте	Штатив у комплекті
+Rozmiar gwintu statywu		Резьба под штатив	Різьба під штатив
+Zabezpieczenie przed przegrzaniem		Защита от перегрева	Захист від перегріву
+Średnica przyłącza wody		Диаметр подключения воды	Діаметр підключення води
+Miękki uchwyt		Мягкая ручка	М'яка ручка
+Obroty maks. silnika	min⁻¹	Максимальные обороты двигателя, об/мин	Максимальні оберти двигуна, об/хв
+Obroty maks. silnika		Максимальные обороты двигателя	Максимальні оберти двигуна
+Zoom		Зум	Зум
+Liczba haczyków		Количество крючков, шт	Кількість гачків, шт
+Test ciągłości obwodu		Проверка целостности цепи	Перевірка цілісності ланцюга
+Maks. średnica wiercenia w stali	mm	Максимальный диаметр сверления (сталь), мм	Максимальний діаметр свердління (сталь), мм
+Maks. średnica wiercenia w stali		Максимальный диаметр сверления (сталь)	Максимальний діаметр свердління (сталь)
+Maks. średnica wiercenia w drewnie	mm	Максимальный диаметр сверления (дерево), мм	Максимальний діаметр свердління (дерево), мм
+Maks. średnica wiercenia w drewnie		Максимальный диаметр сверления (дерево)	Максимальний діаметр свердління (дерево)
+Elastyczny		Гибкий	Гнучкий
+Liczba gniazd		Количество выходных розеток, шт	Кількість вихідних розеток, шт
+Współczynnik mocy		Коэффициент мощности	Коефіцієнт потужності
+Liczba otworów		Количество отверстий	Кількість отворів
+Maks. ciśnienie		Максимальное давление	Максимальний тиск
+Typ gniazda		Тип розетки	Тип розетки
+Typ wtyczki		Тип вилки	Тип вилки
+Uziemienie		Заземление	Заземлення
+Manometr		Манометр	Манометр
+Podświetlenie LED		LED-подсветка	LED-підсвічування
+Typ przedłużacza		Тип удлинителя	Тип подовжувача
+Otwory		Отверстия	Отвори
+Wysokość cięcia	mm	Высота скашивания, мм	Висота скошування, мм
+Wysokość cięcia		Высота скашивания	Висота скошування
+Regulowany pasek		Регулируемый ремень	Регульований ремінь
+Zawór dekompresyjny		Декомпрессионный клапан	Декомпресійний клапан
+Przekrój F mm2		Сечение F, мм²	Переріз F, мм²
+Przekrój F AWG		Сечение F, AWG	Переріз F, AWG
+Wskaźnik niskiego poziomu baterii		Индикатор низкого заряда батареи	Індикатор низького заряду батареї
+Data Hold		Удержание показаний (Data Hold)	Утримання показань (Data Hold)
+Prąd przemienny	A	Переменный ток, А	Змінний струм, А
+Prąd przemienny		Переменный ток	Змінний струм
+Obrotowa głowica		Поворотная головка	Поворотна головка
+Wilgotność względna pracy Rh		Относительная влажность при работе (Rh)	Відносна вологість під час роботи (Rh)
+Wkład gąbkowy		Губчатый вкладыш	Губчастий вкладиш
+Tryb pracy		Режим работы	Режим роботи
+Test przewodzenia		Проверка проводимости	Перевірка провідності
+Klasa lasera		Класс лазера	Клас лазера
+Moc lasera		Мощность лазера	Потужність лазера
+Maks. grubość płytki	mm	Максимальная толщина плитки, мм	Максимальна товщина плитки, мм
+Maks. grubość płytki		Максимальная толщина плитки	Максимальна товщина плитки
+Napięcie wyjściowe		Выходное напряжение	Вихідна напруга
+Ochrona przed dziećmi		Защита от детей	Захист від дітей
+Maks. moc		Максимальная мощность	Максимальна потужність
+Miękki start		Плавный пуск	Плавний пуск
+Regulacja temperatury		Регулировка температуры	Регулювання температури
+Składany		Складной	Складний
+Liczba segmentów		Количество сегментов, шт	Кількість сегментів, шт
+Bezpiecznik		Предохранитель	Запобіжник
+Średnica otworu tarczy ściernej	mm	Диаметр отверстия абразивного диска, мм	Діаметр отвору абразивного диска, мм
+Średnica otworu tarczy ściernej		Диаметр отверстия абразивного диска	Діаметр отвору абразивного диска
+Gratownik		Устройство для снятия заусенцев	Пристрій для зняття задирок
+Pomiar napięcia przemiennego		Измерение переменного напряжения	Вимірювання змінної напруги
+Pomiar napięcia stałego		Измерение постоянного напряжения	Вимірювання постійної напруги
+Zakres wyświetlacza		Максимальное показание дисплея	Максимальне показання дисплея
+Rodzaj gazu zasilającego		Тип питающего газа	Тип газу живлення
+Zapłon piezo		Пьезоподжиг	П'єзозапалювання
+Prąd znamionowy	A	Номинальный ток, А	Номінальний струм, А
+Prąd znamionowy		Номинальный ток	Номінальний струм
+Maks. średnica wiercenia w betonie	mm	Максимальный диаметр сверления (бетон), мм	Максимальний діаметр свердління (бетон), мм
+Maks. średnica wiercenia w betonie		Максимальный диаметр сверления (бетон)	Максимальний діаметр свердління (бетон)
+Typ grotu		Тип жала	Тип жала
+Maks. prędkość przesuwu łańcucha	m/s	Максимальная скорость движения цепи, м/с	Максимальна швидкість руху ланцюга, м/с
+Maks. prędkość przesuwu łańcucha		Максимальная скорость движения цепи	Максимальна швидкість руху ланцюга
+Maks. temperatura robocza		Максимальная рабочая температура	Максимальна робоча температура
+Pomiar rezystancji	MΩ	Измерение сопротивления, МОм	Вимірювання опору, МОм
+Pomiar rezystancji		Измерение сопротивления	Вимір опору
+Kolor wskaźnika lasera		Цвет луча	Колір променя
+Liczba przycisków blokujących taśmę		Количество кнопок блокировки ленты	Кількість клавіш блокування стрічки
+Liczba uchwytów		Количество ручек, шт	Кількість ручок, шт
+Maks. wydajność		Максимальная производительность	Максимальна продуктивність
+Średnica rury		Диаметр трубы	Діаметр труби
+Liczba przegródek		Количество отделений, шт	Кількість відділень, шт
+Średnica dyszy	mm	Диаметр сопла, мм	Діаметр сопла, мм
+Średnica dyszy		Диаметр сопла	Діаметр сопла
+Zużycie gazu	g/h	Расход газа, г/час	Витрати газу, г/год
+Zużycie gazu		Расход газа	Витрата газу
+Prąd stały	A	Постоянный ток, А	Постійний струм, А
+Prąd stały		Постоянный ток	Постійний струм
+Test diody		Проверка диодов	Перевірка діодів
+Liczba zębów koła napędowego łańcucha i podziałka		Количество зубьев ведущей звездочки и шаг цепи	Кількість зубів ведучої зірочки та крок ланцюга
+Rodzaj napędu		Тип привода	Тип приводу
+Typ filtra powietrza		Тип воздушного фильтра	Тип повітряного фільтра
+Kompatybilne z(e) cd.		Совместимость	Сумісність
+Temperatura płomienia		Температура пламени	Температура полум'я
+Regulacja mocy płomienia		Регулировка мощности пламени	Регулювання потужності полум'я
+Liczba przyssawek		Количество присосок	Кількість присосок
+Maks. grubość cięcia	mm	Максимальная толщина реза, мм	Максимальна товщина різу, мм
+Maks. grubość cięcia		Максимальная толщина реза	Максимальна товщина різу
+Wartość tłumienia SNR	dB	Снижение шума SNR, дБ	Зниження шуму SNR, дБ
+Wartość tłumienia SNR		Снижение шума SNR	Зниження шуму SNR
+Napięcie robocze		Рабочее напряжение	Робоча напруга
+Częstotliwość próbkowania		Частота дискретизации	Частота дискретизації
+Maks. głębokość cięcia		Максимальная глубина реза	Максимальна глибина різу
+Typ łańcucha		Тип цепи	Тип ланцюга
+Typ prowadnicy łańcucha		Тип шины	Тип шини
+Maks. powierzchnia ogrzewania	m²	Максимальная площадь обогрева, м²	Максимальна площа обігріву, м²
+Maks. powierzchnia ogrzewania		Максимальная площадь обогрева	Максимальна площа обігріву
+Przekrój B mm2		Сечение B, мм²	Переріз B, мм²
+Przekrój B AWG		Сечение B, AWG	Переріз B, AWG
+Grubość części roboczej	mm	Толщина рабочей части, мм	Товщина робочої частини, мм
+Grubość części roboczej		Толщина рабочей части	Товщина робочої частини
+Regulacja prędkości		Регулировка скорости	Регулювання швидкості
+Wymienne ostrze		Сменное лезвие	Змінне лезо
+Przekrój C mm2		Сечение C, мм²	Переріз C, мм²
+Przekrój C AWG		Сечение C, AWG	Переріз C, AWG
+Zakres podnoszenia	mm	Диапазон подъема, мм	Діапазон підйому, мм
+Zakres podnoszenia		Диапазон подъема	Діапазон підйому
+Napięcie ładowania		Напряжение зарядки	Напруга заряджання
+Prąd ładowania		Ток зарядки	Струм заряджання
+Automatyczny zakres pomiaru		Автоматический диапазон измерения	Автоматичний діапазон вимірювання
+Jednostka pomiarowa		Единица измерения	Одиниця виміру
+Dokładność mierzonego kąta		Точность измеряемого угла	Точність вимірюваного кута
+Średnica nitonakrętek		Диаметр резьбовых заклепок	Діаметр різьбових заклепок
+Kąt cięcia w płaszczyźnie poziomej	˚	Угол резания в горизонтальной плоскости, °	Кут різання в горизонтальній площині, °
+Kąt cięcia w płaszczyźnie poziomej		Угол резания в горизонтальной плоскости	Кут різання у горизонтальній площині
+Wysokość robocza	mm	Рабочая высота, мм	Робоча висота, мм
+Wysokość robocza		Рабочая высота	Робоча висота
+Szerokość przecinaka	mm	Ширина зубила, мм	Ширина зубила, мм
+Szerokość przecinaka		Ширина зубила	Ширина зубила
+Twardość grafitu		Твердость графита	Твердість графіту
+Zaczep magnetyczny		Магнитный зацеп	Магнітний зачіп
+Rozmiar filtra	mm	Размер фильтра, мм	Розмір фільтра, мм
+Rozmiar filtra		Размер фильтра	Розмір фільтру
+Średnica zewnętrzna tarczy	mm	Наружный диаметр диска, мм	Зовнішній діаметр диска, мм
+Średnica zewnętrzna tarczy		Наружный диаметр диска	Зовнішній діаметр диска
+Średnica wewnętrzna tarczy	mm	Диаметр посадочного отверстия, мм	Діаметр посадкового отвору, мм
+Średnica wewnętrzna tarczy		Диаметр посадочного отверстия	Діаметр посадкового отвору
+Czas nagrzewania		Время нагрева	Час нагрівання
+Liczba poziomów wysokości cięcia		Количество уровней высоты стрижки	Кількість рівнів висоти зрізу
+Maks. temperatura wody	˚C	Максимальная температура воды, °С	Максимальна температура води, °С
+Maks. temperatura wody		Максимальная температура воды	Максимальна температура води
+Średnica wiertła	mm	Диаметр сверла, мм	Діаметр свердла, мм
+Średnica wiertła		Диаметр сверла	Діаметр свердла
+Maks. wysokość tłoczenia	m	Максимальный напор, м	Максимальний напір, м
+Maks. wysokość tłoczenia		Максимальный напор	Максимальний напір
+Gwizdek ratunkowy		Спасательный свисток	Рятувальний свисток
+Regulowana głowica		Регулируемая головка	Регульована головка
+Liczba rolek		Количество роликов, шт	Кількість роликів, шт
+Automatyczne włączanie / wyłączanie		Автоматическое включение/выключение	Автоматичне увімкнення/вимкнення
+Materiał kółka		Материал колеса	Матеріал колеса
+Prąd wyjściowy		Выходной ток	Вихідний струм
+Wykończenie taśmy		Отделка ленты	Оздоблення стрічки
+Materiał koszulki		Материал термоусадочной трубки	Матеріал термозбіжної трубки
+Materiał lutowniczy		Материал припоя	Матеріал припою
+Przekrój przewodu		Сечение провода	Переріз дроту
+Temperatura obkurczania koszulki	˚C	Температура усадки оболочки, °С	Температура усадки оболонки, °С
+Temperatura obkurczania koszulki		Температура усадки оболочки	Температура усадки оболонки
+Maks. grubość tarczy	mm	Максимальная толщина диска, мм	Максимальна товщина диска, мм
+Maks. grubość tarczy		Максимальная толщина диска	Максимальна товщина диска
+Regulacja momentu obrotowego		Регулировка крутящего момента	Регулювання крутного моменту
+Obroty biegu jałowego silnika		Число оборотов холостого хода	Число обертів холостого ходу
+Proporcja paliwa i oleju		Соотношение бензин/масло	Співвідношення бензин/олива
+Maks. zużycie paliwa		Максимальный расход топлива	Максимальна витрата палива
+Typ termostatu		Тип термостата	Тип термостата
+Średnica robocza		Рабочий диаметр	Робочий діаметр
+Prędkość cięcia	min⁻¹	Частота вращения при резке, об/мин	Частота обертання під час різання, об/хв
+Prędkość cięcia		Частота вращения при резке	Частота обертання під час різання
+Materiał gwintownika		Материал метчика	Матеріал мітчика
+Wykończenie rękojeści		Покрытие рукоятки	Покриття рукоятки
+Pomiar częstotliwości		Измерение частоты	Вимірювання частоти
+Rodzaj kółka		Тип колеса	Тип колеса
+Rodzaj odczytu		Тип отсчета	Тип відліку
+TRUE RMS		True RMS	True RMS
+Temperatura topnienia	˚C	Температура плавления, °С	Температура плавлення, °С
+Temperatura topnienia		Температура плавления	Температура плавлення
+Maks. pojemność ładowanego akumulatora	Ah	Максимальная емкость заряжаемого аккумулятора, А·ч	Максимальна ємність акумулятора, що заряджається, А·год
+Maks. pojemność ładowanego akumulatora		Максимальная емкость заряжаемого аккумулятора	Максимальна ємність акумулятора, що заряджається
+Rodzaj ładowanego akumulatora		Типы поддерживаемых аккумуляторов	Типи акумуляторів, що підтримуються
+Mikroprocesor		Микропроцессор	Мікропроцесор
+Regulacja strumienia		Регулировка потока	Регулювання потоку
+Regulacja przepływu		Регулировка расхода	Регулювання витрати
+Pojemność zbiornika smaru		Объем бака для смазки	Об'єм бака для мастила
+Liczba ostrzy zapasowych		Количество запасных лезвий, шт	Кількість запасних лез, шт
+Nośność	kg	Грузоподъемность, кг	Вантажопідйомність, кг
+Nośność		Грузоподъемность	Вантажопідйомність
+Średnica tarczy	mm	Диаметр диска, мм	Діаметр диска, мм
+Średnica tarczy		Диаметр диска	Діаметр диска
+Grubość ostrza	mm	Толщина лезвия, мм	Товщина леза, мм
+Grubość ostrza		Толщина лезвия	Товщина леза
+Materiał wkładów spiralnych		Материал спиральных вставок	Матеріал спіральних вставок
+Przekrój A mm2		Сечение A, мм²	Переріз A, мм²
+Przekrój A AWG		Сечение A, AWG	Переріз A, AWG
+Rozdzielczość odczytu		Разрешение отсчета	Роздільна здатність відліку
+Materiał dna		Материал дна	Матеріал дна
+Materiał prowadnicy		Материал направляющей	Матеріал напрямної
+Bezkontaktowe wykrywanie napięcia przemiennego NCV		Бесконтактное определение переменного напряжения NCV	Безконтактне виявлення змінної напруги NCV
+Metoda spawania		Метод сварки	Метод зварювання
+Napięcie wejściowe		Входное напряжение	Вхідна напруга
+Regulacja kąta cięcia	˚	Регулировка угла реза, °	Регулювання кута різу, °
+Regulacja kąta cięcia		Регулировка угла реза	Регулювання кута різу
+Średnica przyłącza odkurzacza	mm	Диаметр отверстия для пылесосов, мм	Діаметр отвору для пилососів, мм
+Średnica przyłącza odkurzacza		Диаметр отверстия для пылесосов	Діаметр отвору для пилососів
+Pojemność ładowanego akumulatora	Ah	Емкость заряжаемых аккумуляторов, А·ч	Ємність акумуляторів, що заряджаються, А·год
+Pojemność ładowanego akumulatora		Емкость заряжаемых аккумуляторов	Ємність акумуляторів для заряджання
+Maks. ciśnienie tłoczenia		Максимальное давление нагнетания	Максимальний тиск нагнітання
+Moc silnika		Мощность двигателя	Потужність двигуна
+Lampka kontrolna		Контрольная лампа	Контрольна лампа
+Wysokość pokrywy	mm	Высота крышки, мм	Висота кришки, мм
+Wysokość pokrywy		Высота крышки	Висота кришки
+Maks. średnica wyposażenia	mm	Максимальный диаметр оснастки, мм	Максимальний діаметр оснастки, мм
+Maks. średnica wyposażenia		Максимальный диаметр оснастки	Максимальний діаметр оснастки
+Obrotowy wydmuch powietrza	˚	Поворотный выдув воздуха, °	Поворотний видув повітря, °
+Obrotowy wydmuch powietrza		Поворотный выдув воздуха	Поворотний видув повітря
+Rozmiar napędu nasadki	mm	Размер привода головки, мм	Розмір приводу головки, мм
+Rozmiar napędu nasadki		Размер привода головки	Розмір приводу головки
+Średnica śruby	mm	Диаметр винта, мм	Діаметр гвинта, мм
+Średnica śruby		Диаметр винта	Діаметр гвинта
+Zewnętrzna średnica rury	mm	Наружный диаметр трубы, мм	Зовнішній діаметр труби, мм
+Zewnętrzna średnica rury		Наружный диаметр трубы	Зовнішній діаметр труби
+Napięcie - metoda indukcyjna		Напряжение - индукционный метод	Напруга - індукційний метод
+Długość gwintu	mm	Длина резьбы, мм	Довжина різьби, мм
+Długość gwintu		Длина резьбы	Довжина різьби
+Zwój gwintu		Шаг резьбы	Крок різьби
+Dokładność lasera		Точность лазера	Точність лазера
+Temperatura nadmuchu		Температура воздушного потока	Температура повітряного потоку
+Maks. temperatura grotu		Максимальная температура жала	Максимальна температура жала
+Średnica punktaka	mm	Диаметр кернера, мм	Діаметр кернера, мм
+Średnica punktaka		Диаметр кернера	Діаметр кернера
+Rozmiar szyny	mm	Размер шины, мм	Розмір шини, мм
+Rozmiar szyny		Размер шины	Розмір шини
+Wymiary zszywki	mm	Размеры скобы, мм	Розміри скоби, мм
+Wymiary zszywki		Размеры скобы	Розміри скоби
+Pomiar pojemności		Измерение емкости	Вимірювання ємності
+Odporność na zamglenia		Защита от запотевания	Захист від запотівання
+Długość po złożeniu	mm	Длина в сложенном виде, мм	Довжина в складеному вигляді, мм
+Długość po złożeniu		Длина в сложенном виде	Довжина у складеному вигляді
+Napięcie wyjściowe gniazda USB		Выходное напряжение гнезда USB	Вихідна напруга гнізда USB
+Maks. prąd wyjściowy gniazda USB		Максимальный выходной ток гнезда USB	Максимальний вихідний струм гнізда USB
+Charakterystyka sygnału wyjściowego		Форма выходного сигнала	Форма вихідного сигналу
+Energia udaru	J	Энергия удара, Дж	Енергія удару, Дж
+Energia udaru		Энергия удара	Енергія удару
+Długość końcówki grota		Длина кончика наконечника	Довжина кінчика наконечника
+Rezystancja grzałki		Сопротивление нагревателя	Опір нагрівача
+Moc maksymalna		Максимальная мощность	Максимальна потужність
+System szybkiego napięcia łańcucha		Система быстрого натяжения цепи	Система швидкого натягу ланцюга
+Maks. głębokość pracy	mm	Максимальная глубина работы, мм	Максимальна глибина роботи, мм
+Maks. głębokość pracy		Максимальная глубина работы	Максимальна глибина роботи
+Szerokość bruzdy		Ширина борозды	Ширина борозни
+Z trzonkiem		С рукояткой	З руків'ям
+Maks. ciśnienie wyjściowe	MPa	Максимальное выходное давление, МПа	Максимальний вихідний тиск, МПа
+Maks. ciśnienie wyjściowe		Максимальное выходное давление	Максимальний вихідний тиск
+Rozmiar szczęk	mm	Размер губок, мм	Розмір губок, мм
+Rozmiar szczęk		Размер губок	Розмір губок
+Szerokość wewnętrzna	mm	Внутренняя ширина, мм	Внутрішня ширина, мм
+Szerokość wewnętrzna		Внутренняя ширина	Внутрішня ширина
+Kąt detekcji czujnika	˚	Угол обнаружения, °	Кут виявлення, °
+Kąt detekcji czujnika		Угол обнаружения	Кут виявлення
+Rozmiar taśmy ściernej	mm	Размер шлифовальной ленты, мм	Розмір шліфувальної стрічки, мм
+Rozmiar taśmy ściernej		Размер шлифовальной ленты	Розмір шліфувальної стрічки
+Maks. grubość cięcia w aluminium	mm	Максимальная толщина реза в алюминии, мм	Максимальна товщина різу в алюмінії, мм
+Maks. grubość cięcia w aluminium		Максимальная толщина реза в алюминии	Максимальна товщина різу в алюмінії
+Maks. przekrój cięcia	mm²	Максимальное сечение реза, мм²	Максимальний переріз різу, мм²
+Maks. przekrój cięcia		Максимальное сечение реза	Максимальний переріз різу
+Wewnętrzna średnica rury	mm	Внутренний диаметр трубы, мм	Внутрішній діаметр труби, мм
+Wewnętrzna średnica rury		Внутренний диаметр трубы	Внутрішній діаметр труби
+Prąd zwarciowy	A	Ток короткого замыкания, А	Струм короткого замикання, А
+Prąd zwarciowy		Ток короткого замыкания	Струм короткого замикання
+Prąd obciążenia	A	Ток нагрузки, А	Струм навантаження, А
+Prąd obciążenia		Ток нагрузки	Струм навантаження
+Materiał nasadki		Материал головки	Матеріал головки
+Przekrój D mm2		Сечение D, мм²	Переріз D, мм²
+Przekrój D AWG		Сечение D, AWG	Переріз D, AWG
+Częstotliwość mierzonego napięcia		Частота измеряемого напряжения	Частота вимірюваної напруги
+Wysokość statywu		Высота штатива	Висота штатива
+Kąt wierzchołkowy	˚	Угол при вершине, °	Кут при вершині, °
+Kąt wierzchołkowy		Угол при вершине	Кут при вершині
+Funkcja pobijania		Функция забивания	Функція забивання
+Wysokość części roboczej	mm	Высота рабочей части, мм	Висота робочої частини, мм
+Wysokość części roboczej		Высота рабочей части	Висота робочої частини
+Długość liny	m	Длина троса, м	Довжина троса, м
+Długość liny		Длина троса	Довжина троса
+Średnica liny	mm	Диаметр троса, мм	Діаметр тросу, мм
+Średnica liny		Диаметр троса	Діаметр троса
+Długość lancy	mm	Длина лансы, мм	Довжина ланси, мм
+Długość lancy		Длина лансы	Довжина ланси
+Pomiar temperatury	˚C	Диапазон измерения температуры, °С	Діапазон вимірювання температури, °С
+Pomiar temperatury		Диапазон измерения температуры	Діапазон вимірювання температури
+Materiał bębna		Материал барабана	Матеріал барабана
+Maks. obciążenie (przewód całkowicie zwinięty)		Максимальная нагрузка (кабель полностью смотан)	Максимальне навантаження (кабель повністю змотаний)
+Maks. obciążenie (przewód całkowicie rozwinięty)		Максимальная нагрузка (кабель полностью размотан)	Максимальне навантаження (кабель повністю розмотаний)
+Ustawienie narzędzia w uchwycie		Установка инструмента в патроне	Установлення інструменту в патроні
+Niskie drgania		Низкая вибрация	Низька вібрація
+Zakres regulacji mocy		Диапазон регулировки мощности	Діапазон регулювання потужності
+Grubość prowadnicy		Толщина шины	Товщина шини
+Maks. głębokość zanurzenia	m	Максимальная глубина погружения, м	Максимальна глибина занурення, м
+Maks. głębokość zanurzenia		Максимальная глубина погружения	Максимальна глибина занурення
+Rozmiar kamienia	mm	Размер камня, мм	Розмір каменя, мм
+Rozmiar kamienia		Размер камня	Розмір каменя
+Materiał kamienia		Материал камня	Матеріал каменя
+Wysokość podnoszenia		Высота подъема	Висота підйому
+Maks. grubość cięcia w stali	mm	Максимальная толщина реза в стали, мм	Максимальна товщина різу в сталі, мм
+Maks. grubość cięcia w stali		Максимальная толщина реза в стали	Максимальна товщина різу в сталі
+Regulacja kąta świecenia		Регулировка угла освещения	Регулювання кута освітлення
+Szerokość części roboczej	mm	Ширина рабочей части, мм	Ширина робочої частини, мм
+Szerokość części roboczej		Ширина рабочей части	Ширина робочої частини
+Wymiary po rozłożeniu		Размеры в разложенном виде	Розміри в розкладеному вигляді
+Maks. średnica cięcia miękki	mm	Максимальный диаметр реза мягкого материала, мм	Максимальний діаметр різу м'якого матеріалу, мм
+Maks. średnica cięcia miękki		Максимальный диаметр реза мягкого материала	Максимальний діаметр різу м'якого матеріалу
+Maks. średnica cięcia średnio twardy	mm	Максимальный диаметр реза среднетвердого материала, мм	Максимальний діаметр різу середньотвердого матеріалу, мм
+Maks. średnica cięcia średnio twardy		Максимальный диаметр реза среднетвердого материала	Максимальний діаметр різу середньотвердого матеріалу
+Maks. kąt pracy	˚	Максимальный рабочий угол, °	Максимальний робочий кут, °
+Maks. kąt pracy		Максимальный рабочий угол	Максимальний робочий кут
+Średnica króćca	mm	Диаметр штуцера, мм	Діаметр штуцера, мм
+Średnica króćca		Диаметр штуцера	Діаметр штуцера
+Ciśnienie rozrywające	MPa	Разрывное давление, МПа	Розривний тиск, МПа
+Ciśnienie rozrywające		Разрывное давление	Розривний тиск
+Rozmiar szczęk zaciskających	mm²	Размер зажимных губок, мм²	Розмір затискних губок, мм²
+Rozmiar szczęk zaciskających		Размер зажимных губок	Розмір затискних губок
+Dokładność gwintowania		Точность нарезания резьбы	Точність нарізання різьби
+Długość wkrętaka	mm	Длина отвертки, мм	Довжина викрутки, мм
+Długość wkrętaka		Длина отвертки	Довжина викрутки
+Rodzaj wskazania lasera		Тип лазерного луча	Тип лазерного променя
+Zakres samoregulacji		Диапазон самовыравнивания	Діапазон самовирівнювання
+Maks. czas pracy	h	Максимальное время работы, ч	Максимальний час роботи, год
+Maks. czas pracy		Максимальное время работы	Максимальний час роботи
+Długość palnika (bez długości węża)	mm	Длина горелки (без шланга), мм	Довжина пальника (без шланга), мм
+Długość palnika (bez długości węża)		Длина горелки (без шланга)	Довжина пальника (без шланга)
+Liczba kielichów palników		Количество чаш горелки, шт	Кількість чаш пальника, шт
+Szerokość tarki	mm	Ширина терки, мм	Ширина терки, мм
+Szerokość tarki		Ширина терки	Ширина тертки
+Wysokość tarki	mm	Высота терки, мм	Висота терки, мм
+Wysokość tarki		Высота терки	Висота терки
+Wysokość zęba	mm	Высота зуба, мм	Висота зуба, мм
+Wysokość zęba		Высота зуба	Висота зуба
+Ustawianie czasu (timer)		Таймер	Таймер
+Średnica rurki	mm	Диаметр трубки, мм	Діаметр трубки, мм
+Średnica rurki		Диаметр трубки	Діаметр трубки
+Pojemność tuby	ml	Объем тубы, мл	Об'єм туби, мл
+Pojemność tuby		Объем тубы	Об'єм туби
+Długość tuby	mm	Длина тубы, мм	Довжина туби, мм
+Długość tuby		Длина тубы	Довжина туби
+Średnica tuby	mm	Диаметр тубы, мм	Діаметр туби, мм
+Średnica tuby		Диаметр тубы	Діаметр туби
+Dodatkowe ostrze skrawające		Дополнительное режущее лезвие	Додаткове різальне лезо
+Wymiary gwoździa		Размеры гвоздя	Розміри цвяха
+Regulowana siła uderzenia		Регулируемая сила удара	Регульована сила удару
+Maks. siła wyciągania ostrza	kg	Максимальное усилие извлечения лезвия, кг	Максимальне зусилля витягування леза, кг
+Maks. siła wyciągania ostrza		Максимальное усилие извлечения лезвия	Максимальне зусилля витягування леза
+Pamięć pomiarów		Память измерений	Пам'ять вимірювань
+Test baterii		Проверка батареи	Перевірка батареї
+Maks. rozwarcie cęgów	mm	Максимальное раскрытие, мм	Максимальне розкриття, мм
+Maks. rozwarcie cęgów		Максимальное раскрытие	Максимальне розкриття
+Maks. średnica przewodu do pomiaru za pomocą cęgów	mm	Максимальный диаметр провода для измерения клещами, мм	Максимальний діаметр дроту для вимірювання кліщами, мм
+Maks. średnica przewodu do pomiaru za pomocą cęgów		Максимальный диаметр провода для измерения клещами	Максимальний діаметр дроту для вимірювання кліщами
+Właściwości optyczne		Оптические свойства	Оптичні характеристики
+Stan ciemny		Степень затемнения - темное состояние	Ступінь затемнення - темний стан
+Stan jasny		Степень затемнения - светлое состояние	Ступінь затемнення - світлий стан
+Pole widzenia	mm	Поле зрения, мм	Поле зору, мм
+Pole widzenia		Поле зрения	Поле зору
+Materiał przyłbicy		Материал маски	Матеріал маски
+Materiał szybki		Материал стекла	Матеріал скла
+Więźba 4-punktowa		4-точечное оголовье	4-точкове оголів'я
+Liczba czujników łuku		Количество датчиков дуги	Кількість датчиків дуги
+Test filtra		Проверка фильтра	Перевірка фільтра
+Regulacja przyciemnienia		Регулировка затемнения	Регулювання затемнення
+Czas rozjaśniania	s	Время осветления, с	Час просвітлення, с
+Czas rozjaśniania		Время осветления	Час освітлення
+Odporność na promieniowanie UV/IR		Устойчивость к УФ/ИК излучению	Стійкість до УФ/ІК випромінювання
+Moc szczytowa	W	Пиковая мощность, Вт	Пікова потужність, Вт
+Moc szczytowa		Пиковая мощность	Пікова потужність
+Napięcie wejściowe robocze		Рабочее входное напряжение	Робоча вхідна напруга
+Napięcie wyjściowe robocze		Рабочее выходное напряжение	Робоча вихідна напруга
+Częstotliwość wyjściowa		Выходная частота	Вихідна частота
+Pobór prądu bez obciążenia		Потребление тока без нагрузки	Споживання струму без навантаження
+Napięcie wejściowe wyłączenia przetwornicy		Напряжение отключения входа инвертора	Напруга відключення входу інвертора
+Przeciążenie napięcia wejściowego		Перегрузка по входному напряжению	Перевантаження за вхідною напругою
+Przeciążenie mocy		Перегрузка по мощности	Перевантаження за потужністю
+Min. wysokość montażu	m	Минимальная высота монтажа, м	Мінімальна висота монтажу, м
+Min. wysokość montażu		Минимальная высота монтажа	Мінімальна висота монтажу
+Robocza temperatura grotu	˚C	Рабочая температура жала, °С	Робоча температура жала, °С
+Robocza temperatura grotu		Рабочая температура жала	Робоча температура жала
+Stabilność temperatury		Стабильность температуры	Стабільність температури
+Prąd sieci	A	Ток сети, А	Струм мережі, А
+Prąd sieci		Ток сети	Струм мережі
+Liczba pozycji		Количество позиций, шт	Кількість позицій, шт
+Moc cieplna	kW	Тепловая мощность, кВт	Теплова потужність, кВт
+Moc cieplna		Тепловая мощность	Теплова потужність
+Zużycie paliwa	kg/h	Расход топлива, кг/ч	Витрата палива, кг/год
+Zużycie paliwa		Расход топлива	Витрата палива
+Średnica wylotu gorącego powietrza	mm	Диаметр выхода горячего воздуха, мм	Діаметр виходу гарячого повітря, мм
+Średnica wylotu gorącego powietrza		Диаметр выхода горячего воздуха	Діаметр виходу гарячого повітря
+Liczba nitów		Количество заклепок, шт	Кількість заклепок, шт
+Wydajność nadmuchu		Воздушный поток	Повітряний потік
+Moc maks. silnika	kW	Максимальная мощность двигателя, кВт	Максимальна потужність двигуна, кВт
+Moc maks. silnika		Максимальная мощность двигателя	Максимальна потужність двигуна
+Stopień sprężania		Степень сжатия	Ступінь стиснення
+Maks. wysokość pracy		Рабочая высота над уровнем моря	Робоча висота над рівнем моря
+Klasa jakości		Класс качества	Клас якості
+Klasa wydajności		Класс производительности	Клас продуктивності
+Stopień izolacji		Класс изоляции	Клас ізоляції
+Materiał końcówki		Материал наконечника	Матеріал наконечника
+Długość końcówki	mm	Длина наконечника, мм	Довжина наконечника, мм
+Długość końcówki		Длина наконечника	Довжина наконечника
+Ciśnienie wylotowe smaru	MPa	Давление выхода смазки, МПа	Тиск виходу мастила, МПа
+Ciśnienie wylotowe smaru		Давление выхода смазки	Тиск виходу мастила
+Uchwyt boczny		Боковая рукоятка	Бічна рукоятка
+Przełożenie dźwigni		Передаточное отношение рычага	Передавальне відношення важеля
+Mimośród	mm	Эксцентриситет, мм	Ексцентриситет, мм
+Mimośród		Эксцентриситет	Ексцентриситет
+Maks. grubość cięcia w drewnie	mm	Максимальная толщина реза в дереве, мм	Максимальна товщина різу в дереві, мм
+Maks. grubość cięcia w drewnie		Максимальная толщина реза в дереве	Максимальна товщина різу в дереві
+Ząbkowana krawędź ostrzy		Зубчатая кромка лезвий	Зубчаста кромка лез
+Niski profil		Низкий профиль	Низький профіль
+Siła zacisku	t	Зажимная сила, т	Затискна сила, т
+Siła zacisku		Зажимная сила	Затискна сила
+Przepływ materiału powłokowego (woda)	l/min	Расход покрывающего материала (вода), л/мин	Витрата покривного матеріалу (вода), л/хв
+Przepływ materiału powłokowego (woda)		Расход покрывающего материала (вода)	Витрата покривного матеріалу (вода)
+Typ złącza		Тип соединения	Тип з'єднання
+Zawór		Клапан	Клапан
+Rozmiar części roboczej	mm	Размеры рабочей части, мм	Розміри робочої частини, мм
+Rozmiar części roboczej		Размеры рабочей части	Розміри робочої частини
+Przekrój E	mm²	Сечение E, мм²	Переріз E, мм²
+Przekrój E		Сечение E	Переріз E
+Liczba zapasowych kółek tnących		Количество запасных режущих колесиков	Кількість запасних різальних коліщат
+Czas reakcji		Время отклика	Час відгуку
+Napięcie - metoda kontaktowa		Напряжение - контактный метод	Напруга - контактний метод
+Materiał wkrętaka		Материал отвертки	Матеріал викрутки
+Materiał nitonakrętki		Материал резьбовой заклепки	Матеріал різьбової заклепки
+Grubość profilu	mm	Толщина профиля, мм	Товщина профілю, мм
+Grubość profilu		Толщина профиля	Товщина профілю
+Powiększenie lunety		Увеличение телескопа	Збільшення телескопа
+Masa z pustym zbiornikiem		Вес с пустым баком	Вага з порожнім баком
+Rozmiar kielichów palników		Размер чаш горелок	Розмір чаш пальників
+Średnica kółka tnącego		Диаметр режущего колесика	Діаметр різального коліщатка
+Maks. długość cięcia	mm	Максимальная длина реза, мм	Максимальна довжина різу, мм
+Maks. długość cięcia		Максимальная длина реза	Максимальна довжина різу
+Rozmiar płyty ładunkowej	mm	Размер грузовой платформы, мм	Розмір вантажної платформи, мм
+Rozmiar płyty ładunkowej		Размер грузовой платформы	Розмір вантажної платформи
+Średnica pasujących otwornic	mm	Диаметр подходящих коронок, мм	Діаметр відповідних коронок, мм
+Średnica pasujących otwornic		Диаметр подходящих коронок	Діаметр відповідних коронок
+Długość wiertła	mm	Длина сверла, мм	Довжина свердла, мм
+Długość wiertła		Длина сверла	Довжина свердла
+Maks. głębokość otworu	mm	Максимальная глубина отверстия, мм	Максимальна глибина отвору, мм
+Maks. głębokość otworu		Максимальная глубина отверстия	Максимальна глибина отвору
+Liczba stopni		Количество ступеней, ед.	Кількість сходинок, од.
+Maks. wysokość punktu zamocowania wyciągarki	m	Максимальная высота точки крепления лебедки, м	Максимальна висота точки кріплення лебідки, м
+Maks. wysokość punktu zamocowania wyciągarki		Максимальная высота точки крепления лебедки	Максимальна висота точки кріплення лебідки
+Rodzaj gąbki		Тип губки	Тип губки
+Rozstaw szczęk pryzmatycznych	mm	Расстояние между призматическими губками, мм	Відстань між призматичними губками, мм
+Rozstaw szczęk pryzmatycznych		Расстояние между призматическими губками	Відстань між призматичними губками
+Automatyczna regulacja czułości		Автоматическая регулировка чувствительности	Автоматичне регулювання чутливості
+Rozmiar szybki ochronnej	mm	Размер защитного стекла, мм	Розмір захисного скла, мм
+Rozmiar szybki ochronnej		Размер защитного стекла	Розмір захисного скла
+Regulacja opóźnienia		Регулировка задержки	Регулювання затримки
+Napięcie alarmu niskiego stanu akumulatora		Напряжение сигнала низкого заряда аккумулятора	Напруга сигналу низького заряду акумулятора
+System odsysania pyłu		Система отсоса пыли	Система відсмоктування пилу
+Średnica tarczy do mocowania krążków	mm	Диаметр диска для крепления кругов, мм	Діаметр диска для кріплення кругів, мм
+Średnica tarczy do mocowania krążków		Диаметр диска для крепления кругов	Діаметр диска для кріплення кругів
+Wymiary ściernic	mm	Размеры шлифовальных кругов, мм	Розміри шліфувальних кругів, мм
+Wymiary ściernic		Размеры шлифовальных кругов	Розміри шліфувальних кругів
+Zasięg detekcji czujnika		Дальность обнаружения датчика	Дальність виявлення датчика
+Czas opóźnienia czujnika		Время задержки датчика	Час затримки датчика
+Szerokość końcówki lutowniczej	mm	Ширина паяльного жала, мм	Ширина паяльного жала, мм
+Szerokość końcówki lutowniczej		Ширина паяльного жала	Ширина паяльного жала
+Grubość końcówki lutowniczej	mm	Толщина паяльного жала, мм	Товщина паяльного жала, мм
+Grubość końcówki lutowniczej		Толщина паяльного жала	Товщина паяльного жала
+Prąd rozruchu		Пусковой ток	Пусковий струм
+System antywibracyjny		Антивибрационная система	Антивібраційна система
+Regulacja głębokości pracy		Регулировка глубины	Регулювання глибини
+Skrzynia biegów		Коробка передач	Коробка передач
+Prędkość wydmuchiwanego powietrza	km/h	Скорость выдуваемого воздуха, км/ч	Швидкість видуваного повітря, км/год
+Prędkość wydmuchiwanego powietrza		Скорость выдуваемого воздуха	Швидкість видуваного повітря
+Szerokość klucza płaskiego mniejszego	mm	Ширина меньшей рожковой части, мм	Ширина меншої ріжкової частини, мм
+Szerokość klucza płaskiego mniejszego		Ширина меньшей рожковой части	Ширина меншої ріжкової частини
+Grubość klucza płaskiego mniejszego	mm	Толщина меньшей рожковой части, мм	Товщина меншої ріжкової частини, мм
+Grubość klucza płaskiego mniejszego		Толщина меньшей рожковой части	Товщина меншої ріжкової частини
+Szerokość klucza płaskiego większego	mm	Ширина большей рожковой части, мм	Ширина більшої ріжкової частини, мм
+Szerokość klucza płaskiego większego		Ширина большей рожковой части	Ширина більшої ріжкової частини
+Grubość klucza płaskiego większego	mm	Толщина большей рожковой части, мм	Товщина більшої ріжкової частини, мм
+Grubość klucza płaskiego większego		Толщина большей рожковой части	Товщина більшої ріжкової частини
+Odporność na temperaturę		Термостойкость	Термостійкість
+Nastawny		Регулируемый	Регульований
+Rozmiar adapterów		Размер адаптеров	Розмір адаптерів
+Średnica przewodu	mm	Диаметр провода, мм	Діаметр проводу, мм
+Średnica przewodu		Диаметр провода	Діаметр дроту
+Średnica otworu	mm	Диаметр отверстия, мм	Діаметр отвору, мм
+Średnica otworu		Диаметр отверстия	Діаметр отвору
+Szerokość całkowita	mm	Общая ширина, мм	Загальна ширина, мм
+Szerokość całkowita		Общая ширина	Загальна ширина
+Wymiary blatu roboczego	mm	Размеры столешницы, мм	Розміри стільниці, мм
+Wymiary blatu roboczego		Размеры столешницы	Розміри стільниці
+Kształt cięcia		Форма реза	Форма різу
+Regulacja siły nacisku		Регулировка силы прижима	Регулювання сили притиску
+Długość dyszy	mm	Длина сопла, мм	Довжина сопла, мм
+Długość dyszy		Длина сопла	Довжина сопла
+Materiał węża		Материал шланга	Матеріал шлангу
+System zapadkowy		Трещоточный механизм	Храповий механізм
+Średnica wewnętrzna węża	mm	Внутренний диаметр шланга, мм	Внутрішній діаметр шлангу, мм
+Średnica wewnętrzna węża		Внутренний диаметр шланга	Внутрішній діаметр шланга
+Średnica zewnętrzna węża	mm	Наружный диаметр шланга, мм	Зовнішній діаметр шланга, мм
+Średnica zewnętrzna węża		Наружный диаметр шланга	Зовнішній діаметр шланга
+Automatyczne zwijanie węża		Автоматическая смотка шланга	Автоматичне змотування шланга
+Maks. temperatura płynów	˚C	Максимальная температура жидкостей, °С	Максимальна температура рідин, °С
+Maks. temperatura płynów		Максимальная температура жидкостей	Максимальна температура рідин
+Hamulec		Тормоз	Гальмо
+Przekrój RG		Коаксиальные кабели RG	Коаксіальні кабелі RG
+Obracane ostrze		Поворотное лезвие	Поворотне лезо
+Przekrój RJ		Разъемы RJ	Роз'єми RJ
+Siła zgniatania		Усилие сжатия	Зусилля стискання
+Maks. skok tłoka siłownika	mm	Максимальный ход поршня цилиндра, мм	Максимальний хід поршня циліндра, мм
+Maks. skok tłoka siłownika		Максимальный ход поршня цилиндра	Максимальний хід поршня циліндра
+Zasięg lasera	m	Дальность лазера, м	Дальність лазера, м
+Zasięg lasera		Дальность лазера	Дальність лазера
+Minimalny odcinek pomiarowy	m	Минимальный измерительный отрезок, м	Мінімальний вимірювальний відрізок, м
+Minimalny odcinek pomiarowy		Минимальный измерительный отрезок	Мінімальний вимірювальний відрізок
+Odchylenie standardowe na 1 km podwójnej niwelacji		Отклонение на 1 км двойного нивелирования	Відхилення на 1 км. подвійного нівелювання
+Stała dodawania		Постоянная сложения	Стала додавання
+Współczynnik mnożenia		Коэффициент умножения	Коефіцієнт множення
+Koło poziome: podziałka / interwał podziałki		Шкала, горизонтальный круг	Шкала горизонтальне коло
+Zakres kompensatora		Диапазон выравнивания компенсатора	Діапазон вирівнювання компенсатора
+Dokładność kompensatora		Точность компенсатора	Точність компенсатора
+Rodzaj kompensatora		Тип компенсатора	Тип компенсатора
+Dokładność libelli pudełkowej		Точность круглого уровня	Точність круглого рівня
+Średnica obiektywu	mm	Диаметр объектива, мм	Діаметр об'єктива, мм
+Średnica obiektywu		Диаметр объектива	Діаметр об'єктива
+Wymiary po złożeniu		Размеры в сложенном виде	Розміри у складеному вигляді
+Materiał platformy		Материал платформы	Матеріал платформи
+Rozmiar zębów	mm	Размер зубьев, мм	Розмір зубців, мм
+Rozmiar zębów		Размер зубьев	Розмір зубців
+Rodzaj pojemnika z gazem		Тип газового баллона	Тип газового балона
+Długość tarki		Длина терки	Довжина тертки
+Zakres pracy siłownika	mm	Рабочий диапазон цилиндра, мм	Робочий діапазон циліндра, мм
+Zakres pracy siłownika		Рабочий диапазон цилиндра	Робочий діапазон циліндра
+Siła potrzebna do uniesienia maks. obciążenia	N	Усилие, необходимое для подъема максимальной нагрузки, Н	Зусилля, необхідне для підйому максимального навантаження, Н
+Siła potrzebna do uniesienia maks. obciążenia		Усилие, необходимое для подъема максимальной нагрузки	Зусилля, необхідне для підйому максимального навантаження
+Obciążenie testowe robocze	kN	Рабочая испытательная нагрузка, кН	Робоче випробувальне навантаження, кН
+Obciążenie testowe robocze		Рабочая испытательная нагрузка	Робоче випробувальне навантаження
+Wzrost masy na każdy dodatkowy metr wysokości podnoszenia	kg	Прирост массы на каждый дополнительный метр высоты подъема, кг	Приріст маси на кожен додатковий метр висоти підйому, кг
+Wzrost masy na każdy dodatkowy metr wysokości podnoszenia		Прирост массы на каждый дополнительный метр высоты подъема	Приріст маси на кожен додатковий метр висоти підйому
+Maks. waga ładunku		Максимальный вес груза	Максимальна вага вантажу
+Prędkość podnoszenia		Скорость подъема	Швидкість підйому
+Wytrzymałość liny		Прочность троса	Міцність троса
+Grupa mechanizmów		Группа механизмов	Група механізмів
+Rozmiar segmentu	mm	Размер сегмента, мм	Розмір сегмента, мм
+Rozmiar segmentu		Размер сегмента	Розмір сегмента
+Twardość gąbki		Твердость губки	Твердість губки
+Grubość folii	µm	Толщина пленки, мкм	Товщина плівки, мкм
+Grubość folii		Толщина пленки	Товщина плівки
+Grubość warstwy kleju		Толщина слоя клея	Товщина шару клею
+Ilość kleju		Количество клея	Кількість клею
+Liczba drutów w wiązce		Количество проволок в пучке, шт	Кількість дротів у пучку, шт
+Odpinane szelki		Отстегивающиеся лямки	Відстібні лямки
+Liczba listków		Количество пластин, шт	Кількість пластин, шт
+Długość listka	mm	Длина пластины, мм	Довжина пластини, мм
+Długość listka		Длина пластины	Довжина пластини
+Szerokość listka	mm	Ширина пластины, мм	Ширина пластини, мм
+Szerokość listka		Ширина пластины	Ширина пластини
+Grubość listka		Толщина пластины	Товщина пластини
+Rodzaj złącza		Вид соединения	Вид з'єднання
+Pomiar hFe tranzystora		Тест транзистора	Тест транзистора
+Punkty odniesienia pomiaru		Количество опорных точек измерения	Кількість опорних точок вимірювання
+Pomiar powierzchni		Измерение площади	Вимірювання площі
+Pomiar kubatury		Измерение объема	Вимірювання об'єму
+Tryb pomiaru ciągłego		Режим непрерывного измерения	Режим безперервного вимірювання
+Tryb pomiaru pojedynczego		Режим одиночного измерения	Режим одиничного вимірювання
+Tryb min. i maks. zmierzonej odległości		Режим минимального и максимального измеренного расстояния	Режим мінімальної та максимальної виміряної відстані
+Tryb dodawania i odejmowania odległości		Режим сложения и вычитания расстояний	Режим додавання та віднімання відстаней
+Tryb ciągłego pomiaru kąta nachylenia		Режим непрерывного измерения угла наклона	Режим безперервного вимірювання кута нахилу
+Tryb pomiaru pośredniego za pomocą przeciwprostokątnej		Режим косвенного измерения через гипотенузу	Режим непрямого вимірювання через гіпотенузу
+Tryb pomiaru pośredniego za pomocą dwóch przeciwprostokątnych		Режим косвенного измерения через две гипотенузы	Режим непрямого вимірювання через дві гіпотенузи
+Tryb pomiaru pośredniego za pomocą dzielonego trójkąta prostokątnego		Косвенное измерение, разделенный треугольник	Непряме вимірювання, розділений трикутник
+Tryb pomiaru pośredniego za pomocą podwójnego trójkąta prostokątnego		Косвенное измерение, двойной треугольник	Непряме вимірювання, подвійний трикутник
+Tryb pomiaru pośredniego za pomocą trójkąta prostokątnego		Режим косвенного измерения через прямоугольный треугольник	Режим непрямого вимірювання через прямокутний трикутник
+Najmniejsza wyświetlana wartość	mm	Наименьшее отображаемое значение, мм	Найменше значення, що відображається, мм
+Najmniejsza wyświetlana wartość		Наименьшее отображаемое значение	Найменше значення, що відображається
+Wydłużenie		Относительное удлинение на разрыв, %	Відносне подовження на розрив, %
+Wytrzymałość dielektryczna		Диэлектрическая прочность	Діелектрична міцність
+Test ogniowy		Огневое испытание	Вогневе випробування
+Maks. szerokość strugania	mm	Максимальная ширина строгания, мм	Максимальна ширина стругання, мм
+Maks. szerokość strugania		Максимальная ширина строгания	Максимальна ширина стругання
+Pamięć ustawień		Память настроек	Пам'ять налаштувань
+Średnica mocowania szczotki	mm	Диаметр крепления щетки, мм	Діаметр кріплення щітки, мм
+Średnica mocowania szczotki		Диаметр крепления щетки	Діаметр кріплення щітки
+Zakres pomiaru CCA	A	Диапазон измерения CCA, А	Діапазон вимірювання CCA, А
+Zakres pomiaru CCA		Диапазон измерения CCA	Діапазон вимірювання CCA
+Rodzaj testowanych akumulatorów		Тип тестируемых аккумуляторов	Тип акумуляторів, що тестуються
+Maks. objętość masy	l	Максимальный объем смеси, л	Максимальний об'єм суміші, л
+Maks. objętość masy		Максимальный объем смеси	Максимальний об'єм суміші
+Rodzaj grzałki		Тип нагревателя	Тип нагрівача
+Liczba ogniw zapasowych		Количество запасных элементов, шт	Кількість запасних елементів, шт
+Rozmiar grotu Tri-Wing	mm	Размер наконечника Tri-Wing, мм	Розмір наконечника Tri-Wing, мм
+Rozmiar grotu Tri-Wing		Размер наконечника Tri-Wing	Розмір наконечника Tri-Wing
+Kąt nachylenia	˚	Угол наклона, °	Кут нахилу, °
+Kąt nachylenia		Угол наклона	Кут нахилу
+Średnica cylindra	mm	Диаметр цилиндра, мм	Діаметр циліндра, мм
+Średnica cylindra		Диаметр цилиндра	Діаметр циліндра
+Liczba kamieni		Количество камней, шт	Кількість каменів, шт
+Maks. napięcie		Максимальное напряжение	Максимальна напруга
+Współczynnik sprężania		Коэффициент сжатия	Коефіцієнт стиснення
+Średnica lusterka	mm	Диаметр зеркальца, мм	Діаметр дзеркальця, мм
+Średnica lusterka		Диаметр зеркальца	Діаметр дзеркальця
+Skok tłoka siłownika	mm	Рабочий ход поршня, мм	Робочий хід поршня, мм
+Skok tłoka siłownika		Рабочий ход поршня	Робочий хід поршня
+Rozmiar głowicy	mm	Размер головки, мм	Розмір головки, мм
+Rozmiar głowicy		Размер головки	Розмір головки
+Nieprzewodzące		Непроводящий	Непровідний
+Maks. obciążenie gniazda	W	Максимальная нагрузка розетки, Вт	Максимальне навантаження розетки, Вт
+Maks. obciążenie gniazda		Максимальная нагрузка розетки	Максимальне навантаження розетки
+Wymiary modułu	mm	Размеры модуля, мм	Розміри модуля, мм
+Wymiary modułu		Размеры модуля	Розміри модуля
+Blat roboczy		Рабочая столешница	Робоча стільниця
+Maks. grubość cięcia w metalu	mm	Максимальная толщина реза в металле, мм	Максимальна товщина різу в металі, мм
+Maks. grubość cięcia w metalu		Максимальная толщина реза в металле	Максимальна товщина різу в металі
+Maks. grubość cięcia w tworzywie sztucznym	mm	Максимальная толщина реза в пластмассе, мм	Максимальна товщина різу в пластмасі, мм
+Maks. grubość cięcia w tworzywie sztucznym		Максимальная толщина реза в пластмассе	Максимальна товщина різу в пластмасі
+Długość trzpienia	mm	Длина стержня, мм	Довжина стрижня, мм
+Długość trzpienia		Длина стержня	Довжина стрижня
+Maks. średnica cięcia w stali	mm	Максимальный диаметр реза стали, мм	Максимальний діаметр різу сталі, мм
+Maks. średnica cięcia w stali		Максимальный диаметр реза стали	Максимальний діаметр різу сталі
+Maks. średnica cięcia w miedzi	mm	Максимальный диаметр реза меди, мм	Максимальний діаметр різу міді, мм
+Maks. średnica cięcia w miedzi		Максимальный диаметр реза меди	Максимальний діаметр різу міді
+Rozmiar podstawy	mm	Размеры основания, мм	Розміри основи, мм
+Rozmiar podstawy		Размеры основания	Розміри основи
+Utwardzane		Закаленный	Загартований
+Materiał dyszy		Материал сопла	Матеріал сопла
+Mocowanie		Крепление	Кріплення
+Rozmiar śruby		Размер винта	Розмір гвинта
+Zakres zaciskania aluminium	mm²	Диапазон опрессовки алюминия, мм²	Діапазон обтискання алюмінію, мм²
+Zakres zaciskania aluminium		Диапазон опрессовки алюминия	Діапазон обтискання алюмінію
+Zakres zaciskania miedź	mm²	Диапазон опрессовки меди, мм²	Діапазон обтискання міді, мм²
+Zakres zaciskania miedź		Диапазон опрессовки меди	Діапазон обтискання міді
+Regulacja czułości		Регулировка чувствительности	Регулювання чутливості
+Test uziemienia		Проверка заземления	Перевірка заземлення
+Przełącznik kierunku pracy		Реверс	Реверс
+Zawartość zestawu cd. 3		Комплектация	Комплектація
+Kąt zarysu gwintu	˚	Угол профиля резьбы, °	Кут профілю різьби, °
+Kąt zarysu gwintu		Угол профиля резьбы	Кут профілю різьби
+Cyfrowy panel sterowania		Цифровая панель управления	Цифрова панель керування
+Zabezpieczenie przed dziećmi		Защита от детей	Захист від дітей
+Maks. głębokość	mm	Максимальная глубина, мм	Максимальна глибина, мм
+Maks. głębokość		Максимальная глубина	Максимальна глибина
+Zakres chwytu	mm	Диапазон захвата, мм	Діапазон захоплення, мм
+Zakres chwytu		Диапазон захвата	Діапазон захоплення
+Średnica wiertła pilota	mm	Диаметр сверла-пилота, мм	Діаметр свердла-пілота, мм
+Średnica wiertła pilota		Диаметр сверла-пилота	Діаметр свердла-пілота
+Rozmiar wałka	mm	Размер валика, мм	Розмір валика, мм
+Rozmiar wałka		Размер валика	Розмір валика
+Materiał wałka		Материал валика	Матеріал валика
+Maks. wydajność mieszania	kg	Максимальная производительность смешивания, кг	Максимальна продуктивність змішування, кг
+Maks. wydajność mieszania		Максимальная производительность смешивания	Максимальна продуктивність змішування
+Wymiary części roboczej	mm	Размеры рабочей части, мм	Розміри робочої частини, мм
+Wymiary części roboczej		Размеры рабочей части	Розміри робочої частини
+Maks. siła uciągu	daN	Максимальное тяговое усилие, даН	Максимальне тягове зусилля, даН
+Maks. siła uciągu		Максимальное тяговое усилие	Максимальне тягове зусилля
+Wysokość całkowita	mm	Высота общая, мм	Висота загальна, мм
+Wysokość całkowita		Высота общая	Висота загальна
+Zwiększona siła nacisku		Повышенное усилие прижима	Підвищене зусилля притиску
+Antymagnetyczny		Антимагнитный	Антимагнітний
+Kwasoodporny		Кислотостойкий	Кислотостійкий
+Rozmiar sztyftu		Размер штифта	Розмір штифта
+Długość korpusu	mm	Длина корпуса, мм	Довжина корпусу, мм
+Długość korpusu		Длина корпуса	Довжина корпусу
+Rozstaw mocowań	mm	Расстояние между креплениями, мм	Відстань між кріпленнями, мм
+Rozstaw mocowań		Расстояние между креплениями	Відстань між кріпленнями
+Rozmiar otworu	mm	Размер отверстия, мм	Розмір отвору, мм
+Rozmiar otworu		Размер отверстия	Розмір отвору
+Obwód	mm	Диапазон обхвата, мм	Діапазон охоплення, мм
+Obwód		Диапазон обхвата	Діапазон охоплення
+Pomiar współczynnika wypełnienia	%	Измерение коэффициента заполнения, %	Вимірювання коефіцієнта заповнення, %
+Pomiar współczynnika wypełnienia		Измерение коэффициента заполнения	Вимірювання коефіцієнта заповнення
+Wartość maksymalna pomiaru		Измерение максимального значения	Вимірювання максимального значення
+Rozmiar cylindra		Размер цилиндра	Розмір циліндра
+Czas zaciemniania	ms	Время затемнения, мс	Час затемнення, мс
+Czas zaciemniania		Время затемнения	Час затемнення
+Rodzaj spawarki		Тип сварочного аппарата	Тип зварювального апарату
+Maks. prąd spawania		Максимальный сварочный ток	Максимальний зварювальний струм
+Min. prąd spawania		Минимальный сварочный ток	Мінімальний зварювальний струм
+Średnica elektrody	mm	Диаметр электрода, мм	Діаметр електрода, мм
+Średnica elektrody		Диаметр электрода	Діаметр електрода
+Cykl pracy		Рабочий цикл	Робочий цикл
+Sprawność źródła zasilania	%	Эффективность источника питания, %	Ефективність джерела живлення, %
+Sprawność źródła zasilania		Эффективность источника питания	Ефективність джерела живлення
+Procesor		Процессор	Процесор
+Stabilizacja łuku		Стабилизация дуги	Стабілізація дуги
+System redukcji napięcia VRD		Система снижения напряжения VRD	Система зниження напруги VRD
+Gorący start		Горячий старт	Гарячий старт
+Funkcja przeciwzwarciowa		Функция защиты от короткого замыкания	Функція захисту від короткого замикання
+Możliwość zasilania z generatora		Возможность питания от генератора	Можливість живлення від генератора
+Klasa izolacji uzwojenia		Класс изоляции обмотки	Клас ізоляції обмотки
+Stabilizacja prędkości		Стабилизация скорости	Стабілізація швидкості
+Odporność uzwojenia na temperaturę		Термостойкость обмотки	Термостійкість обмотки
+Skok brzeszczotu	mm	Ход пильного полотна, мм	Хід пиляльного полотна, мм
+Skok brzeszczotu		Ход пильного полотна	Хід пиляльного полотна
+Średnica wkładu klejowego	mm	Диаметр клеевого стержня, мм	Діаметр клейового стрижня, мм
+Średnica wkładu klejowego		Диаметр клеевого стержня	Діаметр клейового стрижня
+Czujnik zmierzchowy		Сумеречный датчик	Сутінковий датчик
+Czułość czujnika zmierzchowego		Чувствительность сумеречного датчика	Чутливість сутінкового датчика
+Moc ogniwa fotowoltaicznego	W	Мощность фотоэлемента, Вт	Потужність фотоелемента, Вт
+Moc ogniwa fotowoltaicznego		Мощность фотоэлемента	Потужність фотоелемента
+Wydajność ogniwa fotowoltaicznego	%	КПД фотоэлемента, %	ККД фотоелемента, %
+Wydajność ogniwa fotowoltaicznego		КПД фотоэлемента	ККД фотоелемента
+Liczba cykli wł./wył.		Количество циклов вкл./выкл.	Кількість циклів вкл./викл.
+Maks. moc źródła światła		Максимальная мощность источника света	Максимальна потужність джерела світла
+Średnica szczotki	mm	Диаметр щетки, мм	Діаметр щітки, мм
+Średnica szczotki		Диаметр щетки	Діаметр щітки
+Kąt ścięcia	˚	Угол скоса, °	Кут скосу, °
+Kąt ścięcia		Угол скоса	Кут скосу
+Promień końcówki grota	mm	Радиус кончика наконечника, мм	Радіус кінчика наконечника, мм
+Promień końcówki grota		Радиус кончика наконечника	Радіус кінчика наконечника
+Prąd wejściowy	A	Входной ток, А	Вхідний струм, А
+Prąd wejściowy		Входной ток	Вхідний струм
+Częstotliwość drgań		Частота вибрации	Частота вібрації
+Zakres napięcia		Диапазон напряжения	Діапазон напруги
+Rodzaj wskaźnika napięcia		Тип индикатора напряжения	Тип індикатора напруги
+Żywotność grotu		Срок службы жала	Термін служби жала
+Wymiary grotu	mm	Размеры жала, мм	Розміри жала, мм
+Wymiary grotu		Размеры жала	Розміри жала
+Głębokość robocza	mm	Рабочая глубина, мм	Робоча глибина, мм
+Głębokość robocza		Рабочая глубина	Робоча глибина
+Maks. średnica rozdrabniania	mm	Максимальный диаметр измельчения, мм	Максимальний діаметр подрібнення, мм
+Maks. średnica rozdrabniania		Максимальный диаметр измельчения	Максимальний діаметр подрібнення
+Podciśnienie robocze	kPa	Рабочее разрежение, кПа	Робоче розрідження, кПа
+Podciśnienie robocze		Рабочее разрежение	Робоче розрідження
+Gniazdo do zasilania elektronarzędzi		Гнездо для питания электроинструментов	Гніздо для живлення електроінструментів
+Głębokość pracy	mm	Рабочая глубина, мм	Робоча глибина, мм
+Głębokość pracy		Рабочая глубина	Робоча глибина
+Rodzaj strumienia		Тип струи	Тип струменя
+Maks. zasięg zraszania	m	Максимальная дальность разбрызгивания, м	Максимальна дальність розбризкування, м
+Maks. zasięg zraszania		Максимальная дальность разбрызгивания	Максимальна дальність розбризкування
+Materiał szpilki		Материал шпильки	Матеріал шпильки
+Mocowanie trzonka		Крепление рукоятки	Кріплення рукоятки
+Szerokość opony	mm	Ширина шины, мм	Ширина шини, мм
+Szerokość opony		Ширина шины	Ширина шини
+Powierzchnia osuszania	m²	Площадь осушения, м²	Площа осушення, м²
+Powierzchnia osuszania		Площадь осушения	Площа осушення
+Zdolność usuwania wilgoci		Влагоудаляющая способность	Здатність видалення вологи
+Maks. ciśnienie ssania	MPa	Максимальное давление всасывания, МПа	Максимальний тиск всмоктування, МПа
+Maks. ciśnienie ssania		Максимальное давление всасывания	Максимальний тиск всмоктування
+Rodzaj czynnika chłodzącego		Тип хладагента	Тип холодоагенту
+Masa czynnika chłodzącego	g	Масса хладагента, г	Маса холодоагенту, г
+Masa czynnika chłodzącego		Масса хладагента	Маса холодоагенту
+Łatwy rozruch		Легкий запуск	Легкий запуск
+Średnica żyłki	mm	Диаметр лески, мм	Діаметр волосіні, мм
+Średnica żyłki		Диаметр лески	Діаметр волосіні
+Pojemność worka	l	Объем мешка, л	Об'єм мішка, л
+Pojemność worka		Объем мешка	Об'єм мішка
+Wyłącznik pływakowy		Поплавковый выключатель	Поплавковий вимикач
+Min. przekrój szybu	cm	Минимальное сечение шахты, см	Мінімальний переріз шахти, см
+Min. przekrój szybu		Минимальное сечение шахты	Мінімальний переріз шахти
+Wyłącznik termiczny		Термовыключатель	Термовимикач
+Poziom włączenia		Уровень включения	Рівень вмикання
+Poziom wyłączenia		Уровень выключения	Рівень вимикання
+Maks. wysokość ssania	m	Максимальная высота всасывания, м	Максимальна висота всмоктування, м
+Maks. wysokość ssania		Максимальная высота всасывания	Максимальна висота всмоктування
+Rozmiar grotu sześciokątnego TR	mm	Размер наконечника шестигранного TR, мм	Розмір наконечника шестигранного TR, мм
+Rozmiar grotu sześciokątnego TR		Размер наконечника шестигранного TR	Розмір наконечника шестигранного TR
+Rozmiar grotu Spanner	mm	Размер наконечника Spanner, мм	Розмір наконечника Spanner, мм
+Rozmiar grotu Spanner		Размер наконечника Spanner	Розмір наконечника Spanner
+Marki samochodów cd.		Марки автомобилей	Марки автомобілів
+Hermetyczny		Герметичный	Герметичний
+Zalecane ciśnienie powietrza	MPa	Рекомендуемое давление воздуха, МПа	Рекомендований тиск повітря, МПа
+Zalecane ciśnienie powietrza		Рекомендуемое давление воздуха	Рекомендований тиск повітря
+Maks. ciśnienie wylotowe smaru	MPa	Максимальное давление выхода смазки, МПа	Максимальний тиск виходу мастила, МПа
+Maks. ciśnienie wylotowe smaru		Максимальное давление выхода смазки	Максимальний тиск виходу мастила
+Zakres pracy separatora	mm	Диапазон работы сепаратора, мм	Діапазон роботи сепаратора, мм
+Zakres pracy separatora		Диапазон работы сепаратора	Діапазон роботи сепаратора
+Maks. zakres pracy	mm	Максимальный рабочий диапазон, мм	Максимальний робочий діапазон, мм
+Maks. zakres pracy		Максимальный рабочий диапазон	Максимальний робочий діапазон
+Długość linki	mm	Длина тросика, мм	Довжина тросика, мм
+Długość linki		Длина тросика	Довжина тросика
+Rozmiar lusterka	mm	Размер зеркальца, мм	Розмір дзеркальця, мм
+Rozmiar lusterka		Размер зеркальца	Розмір дзеркальця
+Średnica chwytaka	mm	Диаметр захвата, мм	Діаметр захоплення, мм
+Średnica chwytaka		Диаметр захвата	Діаметр захвату
+Głębokość podnoszenia	m	Глубина подъема, м	Глибина підйому, м
+Głębokość podnoszenia		Глубина подъема	Глибина підйому
+Wymiary zbiornika	mm	Размеры бака, мм	Розміри бака, мм
+Wymiary zbiornika		Размеры бака	Розмір бака
+Maks. ciśnienie ekstrakcji	MPa	Максимальное давление экстракции, МПа	Максимальний тиск екстракції, МПа
+Maks. ciśnienie ekstrakcji		Максимальное давление экстракции	Максимальний тиск екстракції
+Zalecane ciśnienie ekstrakcji	MPa	Рекомендуемое давление экстракции, МПа	Рекомендований тиск екстракції, МПа
+Zalecane ciśnienie ekstrakcji		Рекомендуемое давление экстракции	Рекомендований тиск екстракції
+Maks. ciśnienie opróżniania zbiornika	MPa	Максимальное давление опорожнения бака, МПа	Максимальний тиск випорожнення бака, МПа
+Maks. ciśnienie opróżniania zbiornika		Максимальное давление опорожнения бака	Максимальний тиск випорожнення бака
+Wytwarzane podciśnienie	MPa	Создаваемое разрежение, МПа	Створюване розрідження, МПа
+Wytwarzane podciśnienie		Создаваемое разрежение	Створюване розрідження
+Pojemność misy	l	Объем чаши, л	Об'єм чаші, л
+Pojemność misy		Объем чаши	Об'єм чаші
+Pojemność zbiornika głównego	l	Объем основного бака, л	Об'єм основного бака, л
+Pojemność zbiornika głównego		Объем основного бака	Об'єм основного бака
+Temperatura płynu	˚C	Температура жидкости, °С	Температура рідини, °С
+Temperatura płynu		Температура жидкости	Температура рідини
+Zakres rozpychania tłoczków	mm	Диапазон раздвигания поршней, мм	Діапазон розсування поршнів, мм
+Zakres rozpychania tłoczków		Диапазон раздвигания поршней	Діапазон розсування поршнів
+Długość haka	mm	Длина крюка, мм	Довжина гака, мм
+Długość haka		Длина крюка	Довжина гака
+Maks. szerokość	mm	Максимальная ширина, мм	Максимальна ширина, мм
+Maks. szerokość		Максимальная ширина	Максимальна ширина
+Średnica magnesu	mm	Диаметр магнита, мм	Діаметр магніту, мм
+Średnica magnesu		Диаметр магнита	Діаметр магніту
+Szerokość zewnętrzna	mm	Наружная ширина, мм	Зовнішня ширина, мм
+Szerokość zewnętrzna		Наружная ширина	Зовнішня ширина
+Ochrona przed przeładowaniem i rozładowaniem		Защита от перезаряда и переразряда	Захист від перезаряду та переразряду
+Moment obrotowy wyjście	Nm	Крутящий момент, Нм	Крутний момент, Нм
+Moment obrotowy wyjście		Крутящий момент	Обертаючий момент
+Średnica części roboczej	mm	Диаметр рабочей части, мм	Діаметр робочої частини, мм
+Średnica części roboczej		Диаметр рабочей части	Діаметр робочої частини
+Maks. średnica przewodu	mm	Максимальный диаметр провода, мм	Максимальний діаметр дроту, мм
+Maks. średnica przewodu		Максимальный диаметр провода	Максимальний діаметр дроту
+Promień zagięcia przewodu	mm	Радиус изгиба провода, мм	Радіус вигину дроту, мм
+Promień zagięcia przewodu		Радиус изгиба провода	Радіус вигину дроту
+Wymiar przegródki		Размер отсека	Розмір відсіку
+Zabezpieczenie modułów		Защита модулей	Захист модулів
+Wysokość kółka	mm	Высота колеса, мм	Висота колеса, мм
+Wysokość kółka		Высота колеса	Висота колеса
+Rodzaj elementów złącznych		Тип крепежных элементов	Тип кріпильних елементів
+Długość elementów złącznych	mm	Длина крепежных элементов, мм	Довжина кріпильних елементів, мм
+Długość elementów złącznych		Длина крепежных элементов	Довжина кріпильних елементів
+Wymiary elementów złącznych	mm	Размеры крепежных элементов, мм	Розміри кріпильних елементів, мм
+Wymiary elementów złącznych		Размеры крепежных элементов	Розміри кріпильних елементів
+Pojemność zasobnika	szt.	Вместимость магазина, шт	Місткість магазину, шт
+Pojemność zasobnika		Вместимость магазина	Місткість магазину
+Kąt łączenia gwoździ drutem	˚	Угол соединения гвоздей проволокой, °	Кут з'єднання цвяхів дротом, °
+Kąt łączenia gwoździ drutem		Угол соединения гвоздей проволокой	Кут з'єднання цвяхів дротом
+Obrotowa dysza		Поворотное сопло	Поворотне сопло
+Osłona przeciwpyłowa		Защита от пыли	Захист від пилу
+Średnica przegubu	mm	Диаметр шарнира, мм	Діаметр шарніра, мм
+Średnica przegubu		Диаметр шарнира	Діаметр шарніра
+Średnica zewnętrzna przedłużki	mm	Наружный диаметр удлинителя, мм	Зовнішній діаметр подовжувача, мм
+Średnica zewnętrzna przedłużki		Наружный диаметр удлинителя	Зовнішній діаметр подовжувача
+Szybkie podnoszenie		Быстрый подъем	Швидкий підйом
+Podwójna pompa		Двойной насос	Подвійний насос
+Siła magnetyczna	kG	Магнитная сила, кГс	Магнітна сила, кГс
+Siła magnetyczna		Магнитная сила	Магнітна сила
+Maks. grubość cięcia w stali nierdzewnej	mm	Максимальная толщина реза в нержавеющей стали, мм	Максимальна товщина різу в нержавіючій сталі, мм
+Maks. grubość cięcia w stali nierdzewnej		Максимальная толщина реза в нержавеющей стали	Максимальна товщина різу в нержавіючій сталі
+Wykończenie prowadnicy		Покрытие направляющей	Покриття напрямної
+Zalecany olej		Рекомендуемое масло	Рекомендоване масло
+Długość węża przyłączeniowego	m	Длина соединительного шланга, м	Довжина з'єднувального шланга, м
+Długość węża przyłączeniowego		Длина соединительного шланга	Довжина з'єднувального шланга
+Odporność na wilgoć		Влагостойкость	Вологостійкість
+Maks. grubość blachy	mm	Максимальная толщина листа, мм	Максимальна товщина листа, мм
+Maks. grubość blachy		Максимальная толщина листа	Максимальна товщина листа
+Samozaciskowa		Самозажимной	Самозатискний
+Średnica końcówek przewodów zapłonowych	mm	Диаметр наконечников высоковольтных проводов, мм	Діаметр наконечників високовольтних дротів, мм
+Średnica końcówek przewodów zapłonowych		Диаметр наконечников высоковольтных проводов	Діаметр наконечників високовольтних дротів
+Średnica ostrza	mm	Диаметр лезвия, мм	Діаметр леза, мм
+Średnica ostrza		Диаметр лезвия	Діаметр леза
+Średnica korpusu	mm	Диаметр корпуса, мм	Діаметр корпусу, мм
+Średnica korpusu		Диаметр корпуса	Діаметр корпусу
+Rozmiar grotu SL/PH		Размер наконечника SL/PH	Розмір наконечника SL/PH
+Rozmiar grotu SL/PZ		Размер наконечника SL/PZ	Розмір наконечника SL/PZ
+Rozmiar gwintów metryczne		Размеры метрических резьб	Розміри метричних різьб
+Rozmiar gwintów Whitworth		Размеры резьб Витворта	Розміри різьб Вітворта
+Liczba zwojów na cal	TPI	Количество витков на дюйм, TPI	Кількість витків на дюйм, TPI
+Liczba zwojów na cal		Количество витков на дюйм	Кількість витків на дюйм
+Dźwiękowa sygnalizacja kąta	˚	Звуковая сигнализация угла, °	Звукова сигналізація кута, °
+Dźwiękowa sygnalizacja kąta		Звуковая сигнализация угла	Звукова сигналізація кута
+Długość uchwytu		Длина ручки	Довжина ручки
+Liczba szczęk zapasowych		Количество запасных губок, шт	Кількість запасних губок, шт
+Podpórka		Подпорка	Підпірка
+Rozmiar platformy		Размер платформы	Розмір платформи
+Materiał otwornic		Материал коронок	Матеріал коронок
+Średnica adaptera uchwytu narzędziowego	mm	Диаметр адаптера держателя инструмента, мм	Діаметр адаптера тримача інструменту, мм
+Średnica adaptera uchwytu narzędziowego		Диаметр адаптера держателя инструмента	Діаметр адаптера тримача інструменту
+Materiał skrzynki		Материал ящика	Матеріал ящика
+Wykończenie skrzynki		Покрытие ящика	Покриття ящика
+Grubość gąbki	mm	Толщина губки, мм	Товщина губки, мм
+Grubość gąbki		Толщина губки	Товщина губки
+Wysokość uchwytu	mm	Высота ручки, мм	Висота ручки, мм
+Wysokość uchwytu		Высота ручки	Висота ручки
+Siła szczęk	t	Усилие губок, т	Зусилля губок, т
+Siła szczęk		Усилие губок	Зусилля губок
+Siła uruchamiająca	N	Усилие срабатывания, Н	Зусилля спрацювання, Н
+Siła uruchamiająca		Усилие срабатывания	Зусилля спрацювання
+Wysuw tłoka	mm	Выдвижение поршня, мм	Висування поршня, мм
+Wysuw tłoka		Выдвижение поршня	Висування поршня
+Moc grzałki	W	Мощность нагревателя, Вт	Потужність нагрівача, Вт
+Moc grzałki		Мощность нагревателя	Потужність нагрівача
+Moc ultradźwięków	W	Мощность ультразвука, Вт	Потужність ультразвуку, Вт
+Moc ultradźwięków		Мощность ультразвука	Потужність ультразвуку
+Częstotliwość ultradźwięków	kHz	Частота ультразвука, кГц	Частота ультразвуку, кГц
+Częstotliwość ultradźwięków		Частота ультразвука	Частота ультразвуку
+Wymiary kosza	mm	Размеры корзины, мм	Розміри кошика, мм
+Wymiary kosza		Размеры корзины	Розміри кошика
+Rozmiar gwintu zaworu spustowego		Размер резьбы сливного клапана	Розмір різьби зливного клапана
+Wymiary obucha	mm	Размеры бойка, мм	Розміри бойка, мм
+Wymiary obucha		Размеры бойка	Розміри бойка
+Materiał skrobaka		Материал скребка	Матеріал скребка
+Materiał prętu tłoka		Материал штока поршня	Матеріал штока поршня
+Wysokość cyfr	mm	Высота цифр, мм	Висота цифр, мм
+Wysokość cyfr		Высота цифр	Висота цифр
+Wysokość liter	mm	Высота букв, мм	Висота літер, мм
+Wysokość liter		Высота букв	Висота літер
+Średnica wkładu	mm	Диаметр вкладыша, мм	Діаметр вкладиша, мм
+Średnica wkładu		Диаметр вкладыша	Діаметр вкладиша
+Ochrona przed upadkiem		Защита от падения	Захист від падіння
+Wytrzymałość statyczna		Статическая прочность	Статична міцність
+Skuteczność ochrony rękawic spawalniczych		Эффективность защиты сварочных перчаток	Ефективність захисту зварювальних рукавичок
+Odporność na drobne rozpryski stopionego metalu		Стойкость к мелким брызгам расплавленного металла	Стійкість до дрібних бризок розплавленого металу
+Odporność na duże ilości płynnego metalu		Стойкость к большому количеству жидкого металла	Стійкість до великої кількості рідкого металу
+Ochrona przed zapaleniem się		Защита от возгорания	Захист від займання
+Ochrona przed ciepłem kontaktowym		Защита от контактного тепла	Захист від контактного тепла
+Ochrona przed ciepłem konwekcyjnym		Защита от конвективного тепла	Захист від конвективного тепла
+Ochrona przed ciepłem promieniowania		Защита от лучистого тепла	Захист від променевого тепла
+Ziarno		Зернистость	Зернистість
+Średnica adaptera	mm	Диаметр адаптера, мм	Діаметр адаптера, мм
+Średnica adaptera		Диаметр адаптера	Діаметр адаптера
+Średnica końcówki	mm	Диаметр наконечника, мм	Діаметр наконечника, мм
+Średnica końcówki		Диаметр наконечника	Діаметр наконечника
+Wartość minimalna pomiaru		Минимальное значение измерения	Мінімальне значення вимірювання
+Możliwość podłączenia		Возможность подключения	Можливість підключення
+Wartość względna		Относительное значение	Відносне значення
+Filtr dolnoprzepustowy VFC		Фильтр нижних частот VFC	Фільтр низьких частот VFC
+Rejestracja wartości szczytowej		Регистрация пикового значения	Реєстрація пікового значення
+Zakres kalibracji	mm	Диапазон калибровки, мм	Діапазон калібрування, мм
+Zakres kalibracji		Диапазон калибровки	Діапазон калібрування
+Elektroniczna poziomica cyfrowa		Электронный цифровой уровень	Електронний цифровий рівень
+Rozdzielczość pomiaru		Разрешение измерения	Роздільна здатність вимірювання
+Funkcje cd.		Функции	Функції
+Rozdzielczość optyczna		Оптическое разрешение (D:S)	Оптична роздільна здатність (D:S)
+Powtarzalność pomiaru		Повторяемость	Повторюваність
+Wrażliwość widmowa	µm	Спектральный диапазон, мкм	Спектральний діапазон, мкм
+Wrażliwość widmowa		Спектральный диапазон	Спектральний діапазон
+Czas odpowiedzi	ms	Время отклика, мс	Час відгуку, мс
+Czas odpowiedzi		Время отклика	Час відгуку
+Współczynnik emisji		Коэффициент излучения	Коефіцієнт випромінювання
+Maks. szerokość cięcia	mm	Максимальная ширина реза, мм	Максимальна ширина різу, мм
+Maks. szerokość cięcia		Максимальная ширина реза	Максимальна ширина різу
+Dwustronny		Двусторонний	Двосторонній
+Ogranicznik		Ограничитель	Обмежувач
+Przeciążenie temperaturowe		Температурная перегрузка	Температурне перевантаження
+Maks. średnica wiercenia w betonie wiertłem koronowym	mm	Максимальный диаметр сверления в бетоне коронкой, мм	Максимальний діаметр свердління в бетоні коронкою, мм
+Maks. średnica wiercenia w betonie wiertłem koronowym		Максимальный диаметр сверления в бетоне коронкой	Максимальний діаметр свердління в бетоні коронкою
+Głębokość strugania	mm	Глубина строгания, мм	Глибина стругання, мм
+Głębokość strugania		Глубина строгания	Глибина стругання
+Maks. prędkość strugania	m/min	Максимальная скорость строгания, м/мин	Максимальна швидкість стругання, м/хв
+Maks. prędkość strugania		Максимальная скорость строгания	Максимальна швидкість стругання
+Maks. głębokość strugania	mm	Максимальная глубина строгания, мм	Максимальна глибина стругання, мм
+Maks. głębokość strugania		Максимальная глубина строгания	Максимальна глибина стругання
+Prędkość przesuwu taśmy	m/min	Скорость движения ленты, м / мин	Швидкість руху стрічки, м / хв
+Prędkość przesuwu taśmy		Скорость движения ленты	Швидкість руху стрічки
+Temperatura powierzchni adapterów do rur	˚C	Температура поверхности адаптеров для труб, °С	Температура поверхні адаптерів для труб, °С
+Temperatura powierzchni adapterów do rur		Температура поверхности адаптеров для труб	Температура поверхні адаптерів для труб
+Maks. grubość cięcia w metalach miękkich	mm	Максимальная толщина резки мягких металлов, мм	Максимальна товщина різання м'яких металів, мм
+Maks. grubość cięcia w metalach miękkich		Максимальная толщина резки мягких металлов	Максимальна товщина різання м'яких металів
+Beznarzędziowa wymiana brzeszczotów		Бесинструментальная замена полотен	Безінструментальна заміна полотен
+Średnica krążków papieru ściernego	mm	Диаметр кругов шлифовальной бумаги, мм	Діаметр кругів шліфувального паперу, мм
+Średnica krążków papieru ściernego		Диаметр кругов шлифовальной бумаги	Діаметр кругів шліфувального паперу
+Skok zespołu frezowego	mm	Ход фрезерного узла, мм	Хід фрезерного вузла, мм
+Skok zespołu frezowego		Ход фрезерного узла	Хід фрезерного вузла
+Maks. grubość cięcia w żelazie	mm	Максимальная толщина реза в железе, мм	Максимальна товщина різу в залізі, мм
+Maks. grubość cięcia w żelazie		Максимальная толщина реза в железе	Максимальна товщина різу в залізі
+Wymiary kolumny	mm	Размеры колонны, мм	Розміри колони, мм
+Wymiary kolumny		Размеры колонны	Розміри колони
+Średnica obejmy	mm	Диаметр хомута, мм	Діаметр хомута, мм
+Średnica obejmy		Диаметр хомута	Діаметр хомута
+Długość skoku	mm	Длина хода, мм	Довжина ходу, мм
+Długość skoku		Длина хода	Довжина ходу
+Maks. wysokość x maks. długość cięcia kąt obrotu w poziomie 0° / kąt pochylenia 0°	mm	Максимальная высота x максимальная длина реза, угол поворота по горизонтали 0° / угол наклона 0°, мм	Максимальна висота x максимальна довжина різу, кут повороту по горизонталі 0° / кут нахилу 0°, мм
+Maks. wysokość x maks. długość cięcia kąt obrotu w poziomie 0° / kąt pochylenia 0°		Максимальная высота x максимальная длина реза, угол поворота по горизонтали 0° / угол наклона 0°	Максимальна висота x максимальна довжина різу, кут повороту по горизонталі 0° / кут нахилу 0°
+Maks. wysokość x maks. długość cięcia kąt obrotu w poziomie 45° / kąt pochylenia 0°	mm	Максимальная высота x максимальная длина реза, угол поворота по горизонтали 45° / угол наклона 0°, мм	Максимальна висота x максимальна довжина різу, кут повороту по горизонталі 45° / кут нахилу 0°, мм
+Maks. wysokość x maks. długość cięcia kąt obrotu w poziomie 45° / kąt pochylenia 0°		Максимальная высота x максимальная длина реза, угол поворота по горизонтали 45° / угол наклона 0°	Максимальна висота x максимальна довжина різу, кут повороту по горизонталі 45° / кут нахилу 0°
+Maks. wysokość x maks. długość cięcia kąt obrotu w poziomie 0° / kąt pochylenia 45°	mm	Максимальная высота x максимальная длина реза, угол поворота по горизонтали 0° / угол наклона 45°, мм	Максимальна висота x максимальна довжина різу, кут повороту по горизонталі 0° / кут нахилу 45°, мм
+Maks. wysokość x maks. długość cięcia kąt obrotu w poziomie 0° / kąt pochylenia 45°		Максимальная высота x максимальная длина реза, угол поворота по горизонтали 0° / угол наклона 45°	Максимальна висота x максимальна довжина різу, кут повороту по горизонталі 0° / кут нахилу 45°
+Maks. wysokość x maks. długość cięcia kąt obrotu w poziomie 45° / kąt pochylenia 45°	mm	Максимальная высота x максимальная длина реза, угол поворота по горизонтали 45° / угол наклона 45°, мм	Максимальна висота x максимальна довжина різу, кут повороту по горизонталі 45° / кут нахилу 45°, мм
+Maks. wysokość x maks. długość cięcia kąt obrotu w poziomie 45° / kąt pochylenia 45°		Максимальная высота x максимальная длина реза, угол поворота по горизонтали 45° / угол наклона 45°	Максимальна висота x максимальна довжина різу, кут повороту по горизонталі 45° / кут нахилу 45°
+Maks. ciśnienie wody wlotowej	MPa	Максимальное давление входящей воды, МПа	Максимальний тиск вхідної води, МПа
+Maks. ciśnienie wody wlotowej		Максимальное давление входящей воды	Максимальний тиск вхідної води
+Chłodzenie wodą		Водяное охлаждение	Водяне охолодження
+Rozmiar taśmy magnetycznej	mm	Размер магнитной ленты, мм	Розмір магнітної стрічки, мм
+Rozmiar taśmy magnetycznej		Размер магнитной ленты	Розмір магнітної стрічки
+Długość końcówki lutowniczej	mm	Длина паяльного жала, мм	Довжина паяльного жала, мм
+Długość końcówki lutowniczej		Длина паяльного жала	Довжина паяльного жала
+Rozmiar dyszy		Размер сопла	Розмір сопла
+Temperatura materiału powłokowego	˚C	Температура покрывающего материала, °С	Температура покривного матеріалу, °С
+Temperatura materiału powłokowego		Температура покрывающего материала	Температура покривного матеріалу
+Długość wałka i buławy	m	Длина вала и булавы, м	Довжина вала та булави, м
+Długość wałka i buławy		Длина вала и булавы	Довжина вала та булави
+Średnica buławy	mm	Диаметр булавы, мм	Діаметр булави, мм
+Średnica buławy		Диаметр булавы	Діаметр булави
+Napięcie wyjściowe gniazda DC		Выходное напряжение гнезда DC	Вихідна напруга гнізда DC
+Maks. prąd wyjściowy gniazda DC	A	Максимальный выходной ток гнезда DC, А	Максимальний вихідний струм гнізда DC, А
+Maks. prąd wyjściowy gniazda DC		Максимальный выходной ток гнезда DC	Максимальний вихідний струм гнізда DC
+Prąd szczytowy rozruchu		Пиковый пусковой ток	Піковий пусковий струм
+Czas rozruchu	s	Время пуска, с	Час пуску, с
+Czas rozruchu		Время пуска	Час пуску
+Interwał (czas przerwy)	s	Интервал (время паузы), с	Інтервал (час паузи), с
+Interwał (czas przerwy)		Интервал (время паузы)	Інтервал (час паузи)
+Zabezpieczenie		Защита	Захист
+Zabezpieczenie cd.		Защита	Захист
+Temperatura ładowania	˚C	Температура зарядки, °С	Температура заряджання, °С
+Temperatura ładowania		Температура зарядки	Температура заряджання
+Temperatura rozładowywania	˚C	Температура разрядки, °С	Температура розряджання, °С
+Temperatura rozładowywania		Температура разрядки	Температура розряджання
+Prąd pomiarowy obciążenia	A	Измерительный ток нагрузки, А	Вимірювальний струм навантаження, А
+Prąd pomiarowy obciążenia		Измерительный ток нагрузки	Вимірювальний струм навантаження
+Tryb czasowy testu pod obciążeniem		Временной режим теста под нагрузкой	Часовий режим тесту під навантаженням
+Obciążenie nominalne	A	Номинальная нагрузка, А	Номінальне навантаження, А
+Obciążenie nominalne		Номинальная нагрузка	Номінальне навантаження
+Maks. obciążenie zbiornika	kg	Максимальная нагрузка бака, кг	Максимальне навантаження бака, кг
+Maks. obciążenie zbiornika		Максимальная нагрузка бака	Максимальне навантаження бака
+Maks. średnica mieszadła	mm	Максимальный диаметр мешалки, мм	Максимальний діаметр мішалки, мм
+Maks. średnica mieszadła		Максимальный диаметр мешалки	Максимальний діаметр мішалки
+Regulacja mocy		Регулировка мощности	Регулювання потужності
+Obroty wału odbioru mocy (WOM)	min⁻¹	Обороты вала отбора мощности (ВОМ), об/мин	Оберти вала відбору потужності (ВВП), об/хв
+Obroty wału odbioru mocy (WOM)		Обороты вала отбора мощности (ВОМ)	Оберти вала відбору потужності (ВВП)
+Typ sprzęgła		Тип сцепления	Тип зчеплення
+Układ smarowania		Система смазки	Система мащення
+Kierownica		Руль	Кермо
+Szerokość kółka	mm	Ширина колеса, мм	Ширина колеса, мм
+Szerokość kółka		Ширина колеса	Ширина колеса
+Maks. ciśnienie wody	MPa	Максимальное давление воды, МПа	Максимальний тиск води, МПа
+Maks. ciśnienie wody		Максимальное давление воды	Максимальний тиск води
+Ciśnienie wody	MPa	Давление воды, МПа	Тиск води, МПа
+Ciśnienie wody		Давление воды	Тиск води
+Zużycie wody	l/min	Расход воды, л/мин	Витрата води, л/хв
+Zużycie wody		Расход воды	Витрата води
+Ciśnienie wody zasilającej	MPa	Давление подаваемой воды, МПа	Тиск води, що подається, МПа
+Ciśnienie wody zasilającej		Давление подаваемой воды	Тиск води, що подається
+Maks. temperatura wody zasilającej	˚C	Максимальная температура подаваемой воды, °С	Максимальна температура води, що подається, °С
+Maks. temperatura wody zasilającej		Максимальная температура подаваемой воды	Максимальна температура води, що подається
+Maks. siła odrzutu dyszy	N	Максимальная сила отдачи сопла, Н	Максимальна сила віддачі сопла, Н
+Maks. siła odrzutu dyszy		Максимальная сила отдачи сопла	Максимальна сила віддачі сопла
+Maks. wydajność lancy	l/min	Максимальная производительность лансы, л/мин	Максимальна продуктивність ланси, л/хв
+Maks. wydajność lancy		Максимальная производительность лансы	Максимальна продуктивність ланси
+Maks. ciśnienie lancy	MPa	Максимальное давление лансы, МПа	Максимальний тиск ланси, МПа
+Maks. ciśnienie lancy		Максимальное давление лансы	Максимальний тиск ланси
+Maks. ciśnienie węża	MPa	Максимальное давление шланга, МПа	Максимальний тиск шланга, МПа
+Maks. ciśnienie węża		Максимальное давление шланга	Максимальний тиск шланга
+Maks. temperatura wody lancy	˚C	Максимальная температура воды лансы, °С	Максимальна температура води ланси, °С
+Maks. temperatura wody lancy		Максимальная температура воды лансы	Максимальна температура води ланси
+Maks. temperatura wody węża	˚C	Максимальная температура воды шланга, °С	Максимальна температура води шланга, °С
+Maks. temperatura wody węża		Максимальная температура воды шланга	Максимальна температура води шланга
+Maks. ładowność	kg	Максимальная грузоподъемность, кг	Максимальна вантажопідйомність, кг
+Maks. ładowność		Максимальная грузоподъемность	Максимальна вантажопідйомність
+Maks. prędkość	km/h	Максимальная скорость, км/ч	Максимальна швидкість, км/год
+Maks. prędkość		Максимальная скорость	Максимальна швидкість
+Pojemność zbiornika wody	l	Объем бака для воды, л	Об'єм бака для води, л
+Pojemność zbiornika wody		Объем бака для воды	Об'єм бака для води
+Średnica trzonka	mm	Диаметр рукоятки, мм	Діаметр рукоятки, мм
+Średnica trzonka		Диаметр рукоятки	Діаметр рукоятки
+Średnica rurki uchwytu	mm	Диаметр трубки ручки, мм	Діаметр трубки ручки, мм
+Średnica rurki uchwytu		Диаметр трубки ручки	Діаметр трубки ручки
+Średnica osi	mm	Диаметр оси, мм	Діаметр осі, мм
+Średnica osi		Диаметр оси	Діаметр осі
+Szerokość osi	mm	Ширина оси, мм	Ширина осі, мм
+Szerokość osi		Ширина оси	Ширина осі
+Ciśnienie gazu zasilającego	MPa	Давление подаваемого газа, МПа	Тиск газу, що подається, МПа
+Ciśnienie gazu zasilającego		Давление подаваемого газа	Тиск газу, що подається
+Typ urządzenia gazowego		Тип газового прибора	Тип газового приладу
+Kategoria urządzenia gazowego		Категория газового прибора	Категорія газового приладу
+Szerokość cięcia - żyłka tnąca	mm	Ширина скашивания (леска), мм	Ширина скошування (волосінь), мм
+Szerokość cięcia - żyłka tnąca		Ширина скашивания (леска)	Ширина скошування (волосінь)
+Szerokość cięcia - ostrze tnące	mm	Ширина скашивания (нож), мм	Ширина скошування (ніж), мм
+Szerokość cięcia - ostrze tnące		Ширина скашивания (нож)	Ширина скошування (ніж)
+Obroty maks. wrzeciona	min⁻¹	Максимальные обороты шпинделя, об/мин	Максимальні оберти шпинделя, об/хв
+Obroty maks. wrzeciona		Максимальные обороты шпинделя	Максимальні оберти шпинделя
+Maks. głębokość zasysania	m	Максимальная глубина всасывания, м	Максимальна глибина всмоктування, м
+Maks. głębokość zasysania		Максимальная глубина всасывания	Максимальна глибина всмоктування
+Ciśnienie początkowe	bar	Начальное давление, бар	Початковий тиск, бар
+Ciśnienie początkowe		Начальное давление	Початковий тиск
+Zabezpieczenie przed suchoobiegiem		Защита от сухого хода	Захист від сухого ходу
+Temperatura otoczenia	˚C	Температура внешней среды, °С	Температура зовнішнього середовища, ° С
+Temperatura otoczenia		Температура внешней среды	Температура зовнішнього середовища
+Automatyczna regulacja napięcia		Автоматическая регулировка напряжения	Автоматичне регулювання напруги
+Tuleja prowadząca		Направляющая втулка	Напрямна втулка
+Rozmiar uchwytu bita		Посадочный размер биты	Посадковий розмір біти
+Rodzaj uchwytu bita		Тип держателя биты	Тип тримача біти
+Moc świetlówki	W	Мощность люминесцентной лампы, Вт	Потужність люмінесцентної лампи, Вт
+Moc świetlówki		Мощность люминесцентной лампы	Потужність люмінесцентної лампи
+Liczba źródeł światła		Количество источников света, шт	Кількість джерел світла, шт
+Obszar pracy	m²	Рабочая площадь, м²	Робоча площа, м²
+Obszar pracy		Рабочая площадь	Робоча площа
+Typ gwintu		Тип резьбы	Тип різьби
+Żywotność elementu grzewczego	h	Срок службы нагревательного элемента, ч	Термін служби нагрівального елемента, год
+Żywotność elementu grzewczego		Срок службы нагревательного элемента	Термін служби нагрівального елемента
+Pojemność zbiornika płynu	ml	Объем бачка, мл	Об'єм бачка, мл
+Pojemność zbiornika płynu		Объем бачка	Обсяг бачка
+Ilość oleju na obrót	l	Количество масла на оборот, л	Кількість оливи на оберт, л
+Ilość oleju na obrót		Количество масла на оборот	Кількість оливи на оберт
+Wysokość zasysania	m	Высота всасывания, м	Висота всмоктування, м
+Wysokość zasysania		Высота всасывания	Висота всмоктування
+Ciśnienie pary	MPa	Давление пара, МПа	Тиск пари, МПа
+Ciśnienie pary		Давление пара	Тиск пари
+Zalecana temperatura oleju	˚C	Рекомендуемая температура масла, °С	Рекомендована температура оливи, °С
+Zalecana temperatura oleju		Рекомендуемая температура масла	Рекомендована температура оливи
+Pojemność zbiornika kontrolnego	l	Объем контрольного бака, л	Об'єм контрольного бака, л
+Pojemność zbiornika kontrolnego		Объем контрольного бака	Об'єм контрольного бака
+Średnica misy	mm	Диаметр чаши, мм	Діаметр чаші, мм
+Średnica misy		Диаметр чаши	Діаметр чаші
+Średnica siłownika	mm	Диаметр гидроцилиндра, мм	Діаметр гідроциліндра, мм
+Średnica siłownika		Диаметр гидроцилиндра	Діаметр гідроциліндра
+Min. szerokość	mm	Минимальная ширина, мм	Мінімальна ширина, мм
+Min. szerokość		Минимальная ширина	Мінімальна ширина
+Rozmiar siedziska	mm	Размер сиденья, мм	Розмір сидіння, мм
+Rozmiar siedziska		Размер сиденья	Розмір сидіння
+Materiał siedziska		Материал сиденья	Матеріал сидіння
+Głębokość	mm	Глубина, мм	Глибина, мм
+Głębokość		Глубина	Глибина
+Regulacja światła		Регулировка света	Регулювання світла
+Wysokość blatu	mm	Высота столешницы, мм	Висота стільниці, мм
+Wysokość blatu		Высота столешницы	Висота стільниці
+Rozmiar perforacji	mm	Размер перфорации, мм	Розмір перфорації, мм
+Rozmiar perforacji		Размер перфорации	Розмір перфорації
+Wymiary wewnętrzne szuflady	mm	Внутренние размеры ящика, мм	Внутрішні розміри шухляди, мм
+Wymiary wewnętrzne szuflady		Внутренние размеры ящика	Внутрішні розміри шухляди
+Pojemność szuflady	l	Объем ящика, л	Об'єм шухляди, л
+Pojemność szuflady		Объем ящика	Об'єм шухляди
+Boczny schowek		Боковой отсек	Бічне відділення
+Liczba igieł		Количество игл, шт	Кількість голок, шт
+Średnica igły	mm	Диаметр иглы, мм	Діаметр голки, мм
+Średnica igły		Диаметр иглы	Діаметр голки
+Długość skoku brzeszczotu	mm	Длина хода полотна, мм	Довжина ходу полотна, мм
+Długość skoku brzeszczotu		Длина хода полотна	Довжина ходу полотна
+Maks. grubość cięcia w blasze stalowej	mm	Максимальная толщина реза в стальном листе, мм	Максимальна товщина різу в сталевому листі, мм
+Maks. grubość cięcia w blasze stalowej		Максимальная толщина реза в стальном листе	Максимальна товщина різу в сталевому листі
+Skoki pilnika	mm	Шаги напильника, мм	Кроки напилка, мм
+Skoki pilnika		Шаги напильника	Кроки напилка
+Maks. wysokość podnośnika i tłoków	mm	Максимальная высота подъемника и поршней, мм	Максимальна висота підйомника та поршнів, мм
+Maks. wysokość podnośnika i tłoków		Максимальная высота подъемника и поршней	Максимальна висота підйомника та поршнів
+Długość tłoka wewnętrznego		Длина внутреннего поршня	Довжина внутрішнього поршня
+Długość tłoka zewnętrznego	mm	Длина наружного поршня, мм	Довжина зовнішнього поршня, мм
+Długość tłoka zewnętrznego		Длина наружного поршня	Довжина зовнішнього поршня
+Długość gwintu z siodełkiem	mm	Длина резьбы с седлом, мм	Довжина різьби із сідлом, мм
+Długość gwintu z siodełkiem		Длина резьбы с седлом	Довжина різьби із сідлом
+Min. obciążenie	kg	Минимальная нагрузка, кг	Мінімальне навантаження, кг
+Min. obciążenie		Минимальная нагрузка	Мінімальне навантаження
+Odległość otworu od krawędzi	mm	Расстояние отверстия от края, мм	Відстань отвору від краю, мм
+Odległość otworu od krawędzi		Расстояние отверстия от края	Відстань отвору від краю
+Głębokość szczęk	mm	Глубина губок, мм	Глибина губок, мм
+Głębokość szczęk		Глубина губок	Глибина губок
+Średnica pręta	mm	Диаметр прутка, мм	Діаметр прутка, мм
+Średnica pręta		Диаметр прутка	Діаметр прутка
+Długość wkładu	m	Длина вкладыша, м	Довжина вкладиша, м
+Długość wkładu		Длина вкладыша	Довжина вкладиша
+Samonastawny		Самонастраивающийся	Самоналаштовний
+Trzypunktowy kontakt ze śrubą		Трехточечный контакт с винтом	Триточковий контакт із гвинтом
+Rozmiar paska	mm	Размер ремня, мм	Розмір ременя, мм
+Rozmiar paska		Размер ремня	Розмір ременя
+Materiał paska		Материал ремня	Матеріал ременя
+Długość łańcucha	mm	Длина цепи, мм	Довжина ланцюга, мм
+Długość łańcucha		Длина цепи	Довжина ланцюга
+Zęby hartowane indukcyjnie		Зубья с индукционной закалкой	Зуби з індукційним гартуванням
+Rzep		Липучка	Липучка
+Ruchome szczęki		Подвижные губки	Рухомі губки
+Kable sieciowe		Сетевые кабели	Мережеві кабелі
+Przekrój G	mm²	Сечение G, мм²	Переріз G, мм²
+Przekrój G		Сечение G	Переріз G
+Test kolejności faz		Проверка последовательности фаз	Перевірка послідовності фаз
+Wykrywanie napięcia		Определение напряжения	Визначення напруги
+Wykrywanie polaryzacji		Определение полярности	Визначення полярності
+Rozdzielczość ekranu		Разрешение по напряжению	Роздільна здатність за напругою
+Progi wyświetlacza LED		Пороги светодиодного индикатора	Пороги світлодіодного індикатора
+Wyzwalanie RCD		Срабатывание УЗО	Спрацювання ПЗВ
+Maks. czas trwania pomiaru	s	Максимальная продолжительность измерения, с	Максимальна тривалість вимірювання, с
+Maks. czas trwania pomiaru		Максимальная продолжительность измерения	Максимальна тривалість вимірювання
+Czas regeneracji (czas pomiędzy kolejnym testem RCD)	s	Время восстановления (время между следующим тестом УЗО), с	Час відновлення (час між наступним тестом ПЗВ), с
+Czas regeneracji (czas pomiędzy kolejnym testem RCD)		Время восстановления (время между следующим тестом УЗО)	Час відновлення (час між наступним тестом ПЗВ)
+Tryb testu napięcia z niską impedancją		Режим теста напряжения с низким импедансом	Режим тесту напруги з низьким імпедансом
+Prąd szczytowy Is (obciążenie)	mA	Пиковый ток Is (нагрузка), мА	Піковий струм Is (навантаження), мА
+Prąd szczytowy Is (obciążenie)		Пиковый ток Is (нагрузка)	Піковий струм Is (навантаження)
+Impedancja / prąd szczytowy		Импеданс / пиковый ток	Імпеданс / піковий струм
+Automatyczne uruchamianie		Автоматический запуск	Автоматичний запуск
+Głośnik		Динамик	Динамік
+Powierzchnia antypoślizgowa		Противоскользящая поверхность	Протиковзна поверхня
+Wysokość użytkowania platformy	cm	Рабочая высота платформы, см	Робоча висота платформи, см
+Wysokość użytkowania platformy		Рабочая высота платформы	Робоча висота платформи
+Materiał gwoździa		Материал гвоздя	Матеріал цвяха
+Wykończenie gwoździa		Покрытие гвоздя	Покриття цвяха
+Kontrola poziomu gazu		Контроль уровня газа	Контроль рівня газу
+Typ przyłącza butli do palnika		Тип подключения баллона к горелке	Тип підключення балона до пальника
+Regulacja dopływu powietrza		Регулировка подачи воздуха	Регулювання подачі повітря
+Ciśnienie gazu	MPa	Давление газа, МПа	Тиск газу, МПа
+Ciśnienie gazu		Давление газа	Тиск газу
+Dysza turbo		Турбо-сопло	Турбо-сопло
+Blokada pracy ciągłej		Блокировка непрерывной работы	Блокування безперервної роботи
+Maks. szerokość ciętego produktu	mm	Максимальная ширина разрезаемого материала, мм	Максимальна ширина матеріалу, що розрізається, мм
+Maks. szerokość ciętego produktu		Максимальная ширина разрезаемого материала	Максимальна ширина матеріалу, що розрізається
+Clean cut		Чистый рез (Clean cut)	Чистий різ (Clean cut)
+Maks. długość obrabianego przedmiotu	mm	Максимальная длина обрабатываемой детали, мм	Максимальна довжина оброблюваної деталі, мм
+Maks. długość obrabianego przedmiotu		Максимальная длина обрабатываемой детали	Максимальна довжина оброблюваної деталі
+Grubość obrabianego przedmiotu	mm	Толщина обрабатываемой детали, мм	Товщина оброблюваної деталі, мм
+Grubość obrabianego przedmiotu		Толщина обрабатываемой детали	Товщина оброблюваної деталі
+Długość części wiercącej	mm	Длина сверлящей части, мм	Довжина свердлильної частини, мм
+Długość części wiercącej		Длина сверлящей части	Довжина свердлильної частини
+Długość uchwytu narzędziowego	mm	Длина держателя инструмента, мм	Довжина тримача інструменту, мм
+Długość uchwytu narzędziowego		Длина держателя инструмента	Довжина тримача інструменту
+Kąt gwintu	˚	Угол резьбы, °	Кут різьби, °
+Kąt gwintu		Угол резьбы	Кут різьби
+Liczba półek		Количество полок, шт	Кількість полиць, шт
+Głębokość półki	mm	Глубина полки, мм	Глибина полиці, мм
+Głębokość półki		Глубина полки	Глибина полиці
+Maks. szerokość opony	mm	Максимальная ширина шины, мм	Максимальна ширина шини, мм
+Maks. szerokość opony		Максимальная ширина шины	Максимальна ширина шини
+Maks. objętość ścierniwa	l	Максимальный объем абразива, л	Максимальний об'єм абразиву, л
+Maks. objętość ścierniwa		Максимальный объем абразива	Максимальний об'єм абразиву
+Grubość cięcia	mm	Толщина реза, мм	Товщина різу, мм
+Grubość cięcia		Толщина реза	Товщина різу
+Grubość całkowita	mm	Общая толщина, мм	Загальна товщина, мм
+Grubość całkowita		Общая толщина	Загальна товщина
+Grubość robocza	mm	Рабочая толщина, мм	Робоча товщина, мм
+Grubość robocza		Рабочая толщина	Робоча товщина
+Materiał obcinaka		Материал отрезателя	Матеріал відрізувача
+Szerokość pręta zbrojeniowego	mm	Ширина арматурного прута, мм	Ширина арматурного прута, мм
+Szerokość pręta zbrojeniowego		Ширина арматурного прута	Ширина арматурного прута
+Szerokość pręta gładkiego	mm	Ширина гладкого прута, мм	Ширина гладкого прута, мм
+Szerokość pręta gładkiego		Ширина гладкого прута	Ширина гладкого прута
+Liczba dysz wylotowych		Количество выходных сопел, шт	Кількість вихідних сопел, шт
+Maks. średnica ziaren piasku	mm	Максимальный диаметр зерен песка, мм	Максимальний діаметр зерен піску, мм
+Maks. średnica ziaren piasku		Максимальный диаметр зерен песка	Максимальний діаметр зерен піску
+Beznarzędziowa wymiana ostrzy		Бесинструментальная замена лезвий	Безінструментальна заміна лез
+Zewnętrzna i wewnętrzna średnica rury	mm	Наружный и внутренний диаметр трубы, мм	Зовнішній та внутрішній діаметр труби, мм
+Zewnętrzna i wewnętrzna średnica rury		Наружный и внутренний диаметр трубы	Зовнішній та внутрішній діаметр труби
+Odporność na rozpuszczalniki		Стойкость к растворителям	Стійкість до розчинників
+Nie zawiera metalu		Не содержит металла	Не містить металу
+Antystatyczny		Антистатический	Антистатичний
+Maks. średnica mocowanego elementu	mm	Максимальный диаметр крепимого элемента, мм	Максимальний діаметр елемента, що кріпиться, мм
+Maks. średnica mocowanego elementu		Максимальный диаметр крепимого элемента	Максимальний діаметр елемента, що кріпиться
+System pomiarowy		Система измерения	Система вимірювання
+Maks. prędkość pomiaru		Максимальная скорость измерений	Максимальна швидкість вимірювань
+Powtarzalność		Повторяемость	Повторюваність
+Grubość blachy podstawy	mm	Толщина листа основания, мм	Товщина листа основи, мм
+Grubość blachy podstawy		Толщина листа основания	Товщина листа основи
+Podświetlenie		Подсветка	Підсвічування
+Maks. obciążenie jednej pętli narzędziowej	kg	Максимальная нагрузка одной инструментальной петли, кг	Максимальне навантаження однієї інструментальної петлі, кг
+Maks. obciążenie jednej pętli narzędziowej		Максимальная нагрузка одной инструментальной петли	Максимальне навантаження однієї інструментальної петлі
+Szerokość otwarcia		Ширина раскрытия	Ширина розкриття
+Standard przesyłu danych		Стандарт передачи данных	Стандарт передачі даних
+Automatyczna wymiana ostrza		Автоматическая замена лезвия	Автоматична заміна леза
+Siła pomiaru	N	Усилие измерения, Н	Зусилля вимірювання, Н
+Siła pomiaru		Усилие измерения	Зусилля вимірювання
+Pobór prądu w trakcie czuwania		Потребление тока в режиме ожидания	Споживання струму в режимі очікування
+Średnica zegara	mm	Диаметр циферблата, мм	Діаметр циферблата, мм
+Średnica zegara		Диаметр циферблата	Діаметр циферблата
+Średnica trzpienia montażowego	mm	Диаметр монтажного штифта, мм	Діаметр монтажного штифта, мм
+Średnica trzpienia montażowego		Диаметр монтажного штифта	Діаметр монтажного штифта
+Maks. wysokość	mm	Максимальная высота, мм	Максимальна висота, мм
+Maks. wysokość		Максимальная высота	Максимальна висота
+Min. grubość mierzonej powierzchni Fe / NFe		Минимальная толщина измеряемой поверхности Fe / NFe	Мінімальна товщина вимірюваної поверхні Fe / NFe
+Min. promień krzywizny wypukłej mierzonej powierzchni	mm	Минимальный радиус кривизны выпуклой измеряемой поверхности, мм	Мінімальний радіус кривизни опуклої вимірюваної поверхні, мм
+Min. promień krzywizny wypukłej mierzonej powierzchni		Минимальный радиус кривизны выпуклой измеряемой поверхности	Мінімальний радіус кривизни опуклої вимірюваної поверхні
+Min. promień krzywizny wklęsłej mierzonej powierzchni	mm	Минимальный радиус кривизны вогнутой измеряемой поверхности, мм	Мінімальний радіус кривизни ввігнутої вимірюваної поверхні, мм
+Min. promień krzywizny wklęsłej mierzonej powierzchni		Минимальный радиус кривизны вогнутой измеряемой поверхности	Мінімальний радіус кривизни ввігнутої вимірюваної поверхні
+Min. średnica mierzonej powierzchni	mm	Минимальный диаметр измеряемой поверхности, мм	Мінімальний діаметр вимірюваної поверхні, мм
+Min. średnica mierzonej powierzchni		Минимальный диаметр измеряемой поверхности	Мінімальний діаметр вимірюваної поверхні
+Ziarno pomiarowe		Дискретность измерения	Дискретність вимірювання
+Głębokość otworu	mm	Глубина отверстия, мм	Глибина отвору, мм
+Głębokość otworu		Глубина отверстия	Глибина отвору
+Średnica wewnętrzna otworu na sondę	mm	Внутренний диаметр отверстия для зонда, мм	Внутрішній діаметр отвору для зонда, мм
+Średnica wewnętrzna otworu na sondę		Внутренний диаметр отверстия для зонда	Внутрішній діаметр отвору для зонда
+Kategoria sprzętu pomiarowego		Категория измерительного оборудования	Категорія вимірювального обладнання
+Generator przebiegu prostokątnego	Hz	Генератор прямоугольного сигнала, Гц	Генератор прямокутного сигналу, Гц
+Generator przebiegu prostokątnego		Генератор прямоугольного сигнала	Генератор прямокутного сигналу
+Generator sygnału sinusoidalnego		Генератор синусоидального сигнала	Генератор синусоїдального сигналу
+Natężenie oświetlenia	lx	Освещенность, лк	Освітленість, лк
+Natężenie oświetlenia		Освещенность	Освітленість
+Poziom dźwięku	dB	Уровень звука, дБ	Рівень звуку, дБ
+Poziom dźwięku		Уровень звука	Рівень звуку
+Bargraf		Бар-граф	Бар-граф
+Zakres pomiaru kąta		Диапазон измерения угла	Діапазон вимірювання кута
+Zakres pomiaru prędkości	km/h	Диапазон измерения скорости, км/ч	Діапазон вимірювання швидкості, км/год
+Zakres pomiaru prędkości		Диапазон измерения скорости	Діапазон вимірювання швидкості
+Dokładność pomiaru długości		Точность измерения длины	Точність вимірювання довжини
+Dokładność pomiaru prędkości		Точность измерения скорости	Точність вимірювання швидкості
+Tryb pomiaru odległości		Режим измерения расстояния	Режим вимірювання відстані
+Tryb pomiaru odległości we mgle		Режим измерения расстояния в тумане	Режим вимірювання відстані в тумані
+Tryb pomiaru kąta		Режим измерения угла	Режим вимірювання кута
+Tryb pomiaru wysokości		Режим измерения высоты	Режим вимірювання висоти
+Tryb pomiaru prędkości		Режим измерения скорости	Режим вимірювання швидкості
+Zakres regulacji ostrości wizjera		Диапазон регулировки резкости видоискателя	Діапазон регулювання різкості видошукача
+Średnica okularu	mm	Диаметр окуляра, мм	Діаметр окуляра, мм
+Średnica okularu		Диаметр окуляра	Діаметр окуляра
+Źrenica wyjściowa	mm	Выходной зрачок, мм	Вихідна зіниця, мм
+Źrenica wyjściowa		Выходной зрачок	Вихідна зіниця
+Rodzaj wykrywanych przedmiotów		Тип обнаруживаемых предметов	Тип предметів, що виявляються
+Zasięg wykrywania drewna	mm	Глубина обнаружения дерева, мм	Глибина виявлення дерева, мм
+Zasięg wykrywania drewna		Глубина обнаружения дерева	Глибина виявлення дерева
+Zasięg wykrywania metali ferromagnetycznych	mm	Глубина обнаружения ферромагнитных металлов, мм	Глибина виявлення феромагнітних металів, мм
+Zasięg wykrywania metali ferromagnetycznych		Глубина обнаружения ферромагнитных металлов	Глибина виявлення феромагнітних металів
+Zasięg wykrywania metali diamagnetycznych	mm	Глубина обнаружения диамагнитных металлов, мм	Глибина виявлення діамагнітних металів, мм
+Zasięg wykrywania metali diamagnetycznych		Глубина обнаружения диамагнитных металлов	Глибина виявлення діамагнітних металів
+Zasięg wykrywania przewodów pod napięciem (A.C.)	mm	Глубина обнаружения проводов под напряжением (AC), мм	Глибина виявлення проводів під напругою (AC), мм
+Zasięg wykrywania przewodów pod napięciem (A.C.)		Глубина обнаружения проводов под напряжением (AC)	Глибина виявлення проводів під напругою (AC)
+Zakres wilgotności względnej materiałów twardych	%	Диапазон относительной влажности твердых материалов, %	Діапазон відносної вологості твердих матеріалів, %
+Zakres wilgotności względnej materiałów twardych		Диапазон относительной влажности твердых материалов	Діапазон відносної вологості твердих матеріалів
+Zakres wilgotności względnej drewna	%	Диапазон относительной влажности древесины, %	Діапазон відносної вологості деревини, %
+Zakres wilgotności względnej drewna		Диапазон относительной влажности древесины	Діапазон відносної вологості деревини
+Maks. głębokość pomiaru	mm	Максимальная глубина измерения, мм	Максимальна глибина вимірювання, мм
+Maks. głębokość pomiaru		Максимальная глубина измерения	Максимальна глибина вимірювання
+Lampa UV		УФ-лампа	УФ-лампа
+Maks. grubość płyty	mm	Максимальная толщина плиты, мм	Максимальна товщина плити, мм
+Maks. grubość płyty		Максимальная толщина плиты	Максимальна товщина плити
+Grubość płyty	mm	Толщина плиты, мм	Товщина плити, мм
+Grubość płyty		Толщина плиты	Товщина плити
+Maks. średnica pnia	mm	Максимальный диаметр ствола, мм	Максимальний діаметр стовбура, мм
+Maks. średnica pnia		Максимальный диаметр ствола	Максимальний діаметр стовбура
+Min. pobór prądu	mA	Минимальный потребляемый ток, мА	Мінімальний споживаний струм, мА
+Min. pobór prądu		Минимальный потребляемый ток	Мінімальний споживаний струм
+Całkowita maks. moc wyjściowa gniazd USB		Общая максимальная выходная мощность гнезд USB	Загальна максимальна вихідна потужність гнізд USB
+Podkładka antypoślizgowa		Противоскользящая подкладка	Протиковзна підкладка
+Oświetlenie otoczenia		Окружающее освещение	Навколишнє освітлення
+Kąt padania światła	˚	Угол падения света, °	Кут падіння світла, °
+Kąt padania światła		Угол падения света	Кут падіння світла
+Liczba kolców		Количество шипов, шт	Кількість шипів, шт
+Długość kolców	mm	Длина шипов, мм	Довжина шипів, мм
+Długość kolców		Длина шипов	Довжина шипів
+Średnica kolca	mm	Диаметр шипа, мм	Діаметр шипа, мм
+Średnica kolca		Диаметр шипа	Діаметр шипа
+Maks. głębokość wręgowania	mm	Максимальная глубина фальца, мм	Максимальна глибина фальця, мм
+Maks. głębokość wręgowania		Максимальная глубина фальца	Максимальна глибина фальця
+Maks. wysokość strugania	mm	Максимальная высота строгания, мм	Максимальна висота стругання, мм
+Maks. wysokość strugania		Максимальная высота строгания	Максимальна висота стругання
+Wysokość strugania	mm	Высота строгания, мм	Висота стругання, мм
+Wysokość strugania		Высота строгания	Висота стругання
+Min. długość strugania	mm	Минимальная длина строгания, мм	Мінімальна довжина стругання, мм
+Min. długość strugania		Минимальная длина строгания	Мінімальна довжина стругання
+Średnica bloku tnącego	mm	Диаметр режущего блока, мм	Діаметр різального блока, мм
+Średnica bloku tnącego		Диаметр режущего блока	Діаметр різального блока
+Średnica przyłącza odciągu pyłu		Диаметр отверстия для пылесосов	Діаметр отвору для пилососів
+Zasilanie modułu laserowego		Питание лазерного модуля	Живлення лазерного модуля
+Rozmiar stolika roboczego	mm	Размер рабочего столика, мм	Розмір робочого столика, мм
+Rozmiar stolika roboczego		Размер рабочего столика	Розмір робочого столика
+Średnica diamentowej tarczy szlifierskiej	mm	Диаметр алмазного шлифовального диска, мм	Діаметр алмазного шліфувального диска, мм
+Średnica diamentowej tarczy szlifierskiej		Диаметр алмазного шлифовального диска	Діаметр алмазного шліфувального диска
+Wysokość rolek prowadzących	mm	Высота направляющих роликов, мм	Висота напрямних роликів, мм
+Wysokość rolek prowadzących		Высота направляющих роликов	Висота напрямних роликів
+Rozstaw rolek prowadzących	mm	Расстояние между направляющими роликами, мм	Відстань між напрямними роликами, мм
+Rozstaw rolek prowadzących		Расстояние между направляющими роликами	Відстань між напрямними роликами
+Głębokość cięcia przy 90° (profil kwadratowy)	mm	Размер реза при 90° (квадратный профиль), мм	Розмір різу при 90° (квадратний профіль), мм
+Głębokość cięcia przy 90° (profil kwadratowy)		Размер реза при 90° (квадратный профиль)	Розмір різу при 90° (квадратний профіль)
+Głębokość cięcia przy 45° (profil kwadratowy)	mm	Размер реза при 45° (квадратный профиль), мм	Розмір різу при 45° (квадратний профіль), мм
+Głębokość cięcia przy 45° (profil kwadratowy)		Размер реза при 45° (квадратный профиль)	Розмір різу при 45° (квадратний профіль)
+Głębokość cięcia przy 90° (profil prostokątny)	mm	Размер реза при 90° (прямоугольный профиль), мм	Розмір різу при 90° (прямокутний профіль), мм
+Głębokość cięcia przy 90° (profil prostokątny)		Размер реза при 90° (прямоугольный профиль)	Розмір різу при 90° (прямокутний профіль)
+Głębokość cięcia przy 45° (profil prostokątny)	mm	Размер реза при 45° (прямоугольный профиль), мм	Розмір різу при 45° (прямокутний профіль), мм
+Głębokość cięcia przy 45° (profil prostokątny)		Размер реза при 45° (прямоугольный профиль)	Розмір різу при 45° (прямокутний профіль)
+Głębokość cięcia przy 90° (profil okrągły / pręt)		Размер реза при 90° (круглый профиль / пруток)	Розмір різу при 90° (круглий профіль / пруток)
+Głębokość cięcia przy 45° (profil okrągły)	mm	Размер реза при 45° (круглый профиль), мм	Розмір різу при 45° (круглий профіль), мм
+Głębokość cięcia przy 45° (profil okrągły)		Размер реза при 45° (круглый профиль)	Розмір різу при 45° (круглий профіль)
+Głębokość cięcia przy 90° (kątownik)	mm	Размер реза при 90° (уголок), мм	Розмір різу при 90° (кутник), мм
+Głębokość cięcia przy 90° (kątownik)		Размер реза при 90° (уголок)	Розмір різу при 90° (кутник)
+Głębokość cięcia przy 45° (kątownik)	mm	Размер реза при 45° (уголок), мм	Розмір різу при 45° (кутник), мм
+Głębokość cięcia przy 45° (kątownik)		Размер реза при 45° (уголок)	Розмір різу при 45° (кутник)
+Zabezpieczenie przeciwpyłowe silnika		Пылезащита двигателя	Пилозахист двигуна
+Prędkość brzeszczotu	m/s	Скорость полотна, м/с	Швидкість полотна, м/с
+Prędkość brzeszczotu		Скорость полотна	Швидкість полотна
+Długość brzeszczotu	mm	Длина полотна, мм	Довжина полотна, мм
+Długość brzeszczotu		Длина полотна	Довжина полотна
+Wysokość brzeszczotu	mm	Высота полотна, мм	Висота полотна, мм
+Wysokość brzeszczotu		Высота полотна	Висота полотна
+Grubość brzeszczotu	mm	Толщина полотна, мм	Товщина полотна, мм
+Grubość brzeszczotu		Толщина полотна	Товщина полотна
+Zasięg cięcia	mm	Размер зоны реза, мм	Розмір зони різу, мм
+Zasięg cięcia		Размер зоны реза	Розмір зони різу
+Zakres regulacji długości cięcia	mm	Диапазон регулировки длины реза, мм	Діапазон регулювання довжини різу, мм
+Zakres regulacji długości cięcia		Диапазон регулировки длины реза	Діапазон регулювання довжини різу
+Temperatura nagrzewania		Температура нагрева	Температура нагрівання
+Rozmiar arkusza ściernego	mm	Размер шлифовального листа, мм	Розмір шліфувального листа, мм
+Rozmiar arkusza ściernego		Размер шлифовального листа	Розмір шліфувального листа
+Wymiary stopy	mm	Размеры подошвы, мм	Розміри підошви, мм
+Wymiary stopy		Размеры подошвы	Розміри підошви
+Moc głośnika	W	Мощность динамика, Вт	Потужність динаміка, Вт
+Moc głośnika		Мощность динамика	Потужність динаміка
+Pasmo FM tunera radiowego	MHz	Диапазон FM радиотюнера, МГц	Діапазон FM радіотюнера, МГц
+Pasmo FM tunera radiowego		Диапазон FM радиотюнера	Діапазон FM радіотюнера
+Pasmo AM tunera radiowego	kHz	Диапазон AM радиотюнера, кГц	Діапазон AM радіотюнера, кГц
+Pasmo AM tunera radiowego		Диапазон AM радиотюнера	Діапазон AM радіотюнера
+Wersja protokołu Bleutooth		Версия протокола Bluetooth	Версія протоколу Bluetooth
+Standard wejścia AUX	mm	Стандарт входа AUX, мм	Стандарт входу AUX, мм
+Standard wejścia AUX		Стандарт входа AUX	Стандарт входу AUX
+Zasilanie zegara		Питание часов	Живлення годинника
+Maks. grubość łączonych elementów	mm	Максимальная толщина соединяемых элементов, мм	Максимальна товщина елементів, що з'єднуються, мм
+Maks. grubość łączonych elementów		Максимальная толщина соединяемых элементов	Максимальна товщина елементів, що з'єднуються
+Napięcie ogniwa fotowoltaicznego		Напряжение фотоэлемента	Напруга фотоелемента
+Pozycje włącznika		Положения выключателя	Положення вимикача
+Szerokość szczotki	mm	Ширина щетки, мм	Ширина щітки, мм
+Szerokość szczotki		Ширина щетки	Ширина щітки
+Chłodzenie olejem		Масляное охлаждение	Масляне охолодження
+Blokada włącznika do pracy ciągłej		Блокировка выключателя для непрерывной работы	Блокування вимикача для безперервної роботи
+Pamięć nastawu temperatury		Память настройки температуры	Пам'ять налаштування температури
+Napięcie zasilające lutownicę		Напряжение питания паяльника	Напруга живлення паяльника
+Napięcie grot - masa		Напряжение жало - масса	Напруга жало - маса
+Rezystancja grot - masa		Сопротивление жало - масса	Опір жало - маса
+Standard zasilania QC, PD (napięcie / prąd)		Стандарт питания QC, PD (напряжение / ток)	Стандарт живлення QC, PD (напруга / струм)
+Rozmiar dołka końcówki grota	mm	Размер лунки наконечника жала, мм	Розмір лунки наконечника жала, мм
+Rozmiar dołka końcówki grota		Размер лунки наконечника жала	Розмір лунки наконечника жала
+Maks. prąd zgrzewania	A	Максимальный ток сварки, А	Максимальний струм зварювання, А
+Maks. prąd zgrzewania		Максимальный ток сварки	Максимальний струм зварювання
+Łatwe czyszczenie		Легкая очистка	Легке очищення
+Zakres strumienia natrysku	mm	Диапазон струи распыления, мм	Діапазон струменя розпилення, мм
+Zakres strumienia natrysku		Диапазон струи распыления	Діапазон струменя розпилення
+Pobór prądu w trakcie pracy	A	Потребление тока при работе, А	Споживання струму під час роботи, А
+Pobór prądu w trakcie pracy		Потребление тока при работе	Споживання струму під час роботи
+Średnica zewnętrzna odciągu pyłu	mm	Наружный диаметр отвода пыли, мм	Зовнішній діаметр відводу пилу, мм
+Średnica zewnętrzna odciągu pyłu		Наружный диаметр отвода пыли	Зовнішній діаметр відводу пилу
+Średnica wewnętrzna odciągu pyłu	mm	Внутренний диаметр отвода пыли, мм	Внутрішній діаметр відводу пилу, мм
+Średnica wewnętrzna odciągu pyłu		Внутренний диаметр отвода пыли	Внутрішній діаметр відводу пилу
+Regulacja głębokości cięcia	mm	Регулировка глубины реза, мм	Регулювання глибини різу, мм
+Regulacja głębokości cięcia		Регулировка глубины реза	Регулювання глибини різу
+Ładowanie bezprzewodowe		Беспроводная зарядка	Бездротова зарядка
+Długość profilu	m	Длина профиля, м	Довжина профілю, м
+Długość profilu		Длина профиля	Довжина профілю
+Materiał profilu		Материал профиля	Матеріал профілю
+Min. wymiary obrabianego materiału	mm	Минимальные размеры обрабатываемого материала, мм	Мінімальні розміри оброблюваного матеріалу, мм
+Min. wymiary obrabianego materiału		Минимальные размеры обрабатываемого материала	Мінімальні розміри оброблюваного матеріалу
+Maks. grubość cięcia w PE/PP	mm	Максимальная толщина реза в PE/PP, мм	Максимальна товщина різу в PE/PP, мм
+Maks. grubość cięcia w PE/PP		Максимальная толщина реза в PE/PP	Максимальна товщина різу в PE/PP
+Prędkość przesuwu łańcucha	m/s	Скорость движения цепи, м/с	Швидкість руху ланцюга, м/с
+Prędkość przesuwu łańcucha		Скорость движения цепи	Швидкість руху ланцюга
+Maks. prędkość obrotowa wiertła	min⁻¹	Максимальная частота вращения сверла, об/мин	Максимальна частота обертання свердла, об/хв
+Maks. prędkość obrotowa wiertła		Максимальная частота вращения сверла	Максимальна частота обертання свердла
+Maks. średnica wiertła	mm	Максимальный диаметр сверла, мм	Максимальний діаметр свердла, мм
+Maks. średnica wiertła		Максимальный диаметр сверла	Максимальний діаметр свердла
+Cicha praca silnika		Тихая работа двигателя	Тиха робота двигуна
+Obrotowy uchwyt		Поворотная ручка	Поворотна ручка
+Obroty silnika z układem tnącym	min⁻¹	Обороты двигателя с режущей системой, об/мин	Оберти двигуна з ріжучою системою, об/хв
+Obroty silnika z układem tnącym		Обороты двигателя с режущей системой	Оберти двигуна з ріжучою системою
+Rodzaj oleju przekładni napędowej		Тип трансмиссионного масла	Тип трансмісійної олії
+Pojemność zbiornika oleju silnikowego	l	Объем моторного масла, л	Об'єм моторної оливи, л
+Pojemność zbiornika oleju silnikowego		Объем моторного масла	Об'єм моторної оливи
+Maks. ciśnienie wlotowe		Максимальное давление на входе	Максимальний тиск на вході
+Ciśnienie wylotowe		Давление на выходе	Тиск на виході
+Metoda wywrotu		Способ разгрузки	Спосіб розвантаження
+Maks. prędkość cofania	km/h	Максимальная скорость заднего хода, км/ч	Максимальна швидкість заднього ходу, км/год
+Maks. prędkość cofania		Максимальная скорость заднего хода	Максимальна швидкість заднього ходу
+Moc lampy LED	W	Мощность светодиодной лампы, Вт	Потужність світлодіодної лампи, Вт
+Moc lampy LED		Мощность светодиодной лампы	Потужність світлодіодної лампи
+Średnica koła frezującego	mm	Диаметр фрезерного колеса, мм	Діаметр фрезерного колеса, мм
+Średnica koła frezującego		Диаметр фрезерного колеса	Діаметр фрезерного колеса
+Szerokość kopania	mm	Ширина копания, мм	Ширина копання, мм
+Szerokość kopania		Ширина копания	Ширина копання
+Maks. głębokość kopania	mm	Максимальная глубина копания, мм	Максимальна глибина копання, мм
+Maks. głębokość kopania		Максимальная глубина копания	Максимальна глибина копання
+Ciśnienie	MPa	Давление, МПа	Тиск, МПа
+Ciśnienie		Давление	Тиск
+Rozmiar płyty roboczej	mm	Размер рабочей плиты, мм	Розмір робочої плити, мм
+Rozmiar płyty roboczej		Размер рабочей плиты	Розмір робочої плити
+Siła odśrodkowa	kN	Центробежная сила, кН	Відцентрова сила, кН
+Siła odśrodkowa		Центробежная сила	Відцентрова сила
+Prędkość posuwu	m/min	Скорость подачи, м/мин	Швидкість подачі, м/хв
+Prędkość posuwu		Скорость подачи	Швидкість подачі
+Głębokość zagęszczania	mm	Глубина уплотнения, мм	Глибина ущільнення, мм
+Głębokość zagęszczania		Глубина уплотнения	Глибина ущільнення
+Rozmiar stopy ubijającej	mm	Размер трамбующей стопы, мм	Розмір трамбувальної стопи, мм
+Rozmiar stopy ubijającej		Размер трамбующей стопы	Розмір трамбувальної стопи
+Siła uderzenia	kN	Сила удара, кН	Сила удару, кН
+Siła uderzenia		Сила удара	Сила удару
+Maks. wysokość skoku	mm	Максимальная высота прыжка, мм	Максимальна висота стрибка, мм
+Maks. wysokość skoku		Максимальная высота прыжка	Максимальна висота стрибка
+Odporność na uszkodzenia mechaniczne		Устойчивость к механическим повреждениям	Стійкість до механічних пошкоджень
+Zakres uchwytu	mm	Диапазон зажима, мм	Діапазон затиску, мм
+Zakres uchwytu		Диапазон зажима	Діапазон затиску
+Wykończenie trzonka		Покрытие рукоятки	Покриття рукоятки
+Średnica otworu mocującego	mm	Диаметр крепежного отверстия, мм	Діаметр кріпильного отвору, мм
+Średnica otworu mocującego		Диаметр крепежного отверстия	Діаметр кріпильного отвору
+Średnica wylotu dyszy	mm	Диаметр выхода сопла, мм	Діаметр виходу сопла, мм
+Średnica wylotu dyszy		Диаметр выхода сопла	Діаметр виходу сопла
+Długość żyłki na szpuli	m	Длина лески на катушке, м	Довжина волосіні на котушці, м
+Długość żyłki na szpuli		Длина лески на катушке	Довжина волосіні на котушці
+Maks. średnica zanieczyszczeń mechanicznych	mm	Максимальный диаметр механических загрязнений, мм	Максимальний діаметр механічних забруднень, мм
+Maks. średnica zanieczyszczeń mechanicznych		Максимальный диаметр механических загрязнений	Максимальний діаметр механічних забруднень
+Wymiary gabarytowe (średnica x wysokość)	mm	Габаритные размеры (диаметр x высота), мм	Габаритні розміри (діаметр x висота), мм
+Wymiary gabarytowe (średnica x wysokość)		Габаритные размеры (диаметр x высота)	Габаритні розміри (діаметр x висота)
+Ciśnienie zatrzymania	bar	Давление остановки, бар	Тиск зупинки, бар
+Ciśnienie zatrzymania		Давление остановки	Тиск зупинки
+Manualna regulacja ciśnienia		Ручное регулирование давления	Ручне регулювання тиску
+Długość rynny	mm	Длина желоба, мм	Довжина жолоба, мм
+Długość rynny		Длина желоба	Довжина жолоба
+Wzór rusztu		Рисунок решетки	Візерунок решітки
+Szerokość rynny	mm	Ширина желоба, мм	Ширина жолоба, мм
+Szerokość rynny		Ширина желоба	Ширина жолоба
+Szerokość kołnierza	mm	Ширина фланца, мм	Ширина фланця, мм
+Szerokość kołnierza		Ширина фланца	Ширина фланця
+Wysokość syfonu	mm	Высота сифона, мм	Висота сифона, мм
+Wysokość syfonu		Высота сифона	Висота сифона
+Rozmiar przyłącza		Размер подключения	Розмір підключення
+Model		Модель	Модель
+EASYclean		EASYclean	EASYclean
+HYDROcloth		HYDROcloth	HYDROcloth
+STRAINer		STRAINer	STRAINer
+EXTRAslim		EXTRAslim	EXTRAslim
+EASYfix		EASYfix	EASYfix
+Samoprzylepny		Самоклеящийся	Самоклейний
+Maks. ciśnienie robocze		Максимальное рабочее давление	Максимальний робочий тиск
+HQwelding		HQwelding	HQwelding
+Materiał żyłki		Материал лески	Матеріал волосіні
+Przekrój żyłki		Сечение лески	Переріз волосіні
+Maks. temperatura	˚C	Максимальная температура, °С	Максимальна температура, ° С
+Maks. temperatura		Максимальная температура	Максимальна температура
+SMARTthru		SMARTthru	SMARTthru
+GRIPstrong		GRIPstrong	GRIPstrong
+Przepływ wody	l/min	Расход воды, л/мин	Витрата води, л/хв
+Przepływ wody		Расход воды	Витрата води
+Zdolność mocowania	daN	Усилие удержания, даН	Зусилля утримання, даН
+Zdolność mocowania		Усилие удержания	Зусилля утримання
+Wytrzymałość		Прочность	Міцність
+Szerokość wałka W	mm	Ширина валика W, мм	Ширина валика W, мм
+Szerokość wałka W		Ширина валика W	Ширина валика W
+Średnica otworu na uchwyt	mm	Диаметр отверстия под ручку, мм	Діаметр отвору під ручку, мм
+Średnica otworu na uchwyt		Диаметр отверстия под ручку	Діаметр отвору під ручку
+Wysokość poszycia A	mm	Высота ворса A, мм	Висота ворсу A, мм
+Wysokość poszycia A		Высота ворса A	Висота ворсу A
+Długość gwoździa	mm	Длина гвоздя, мм	Довжина цвяха, мм
+Długość gwoździa		Длина гвоздя	Довжина цвяха
+Średnica gwoździa	mm	Диаметр гвоздя, мм	Діаметр цвяха, мм
+Średnica gwoździa		Диаметр гвоздя	Діаметр цвяха
+Liczba sztuk w zwoju		Количество в рулоне, шт	Кількість у рулоні, шт
+ECOflow		ECOflow	ECOflow
+Szerokość pędzla	mm	Ширина кисти, мм	Ширина пензля, мм
+Szerokość pędzla		Ширина кисти	Ширина пензля
+ROTARY360		ROTARY360	ROTARY360
+Do obucha		Вес обуха	Вага обуха
+Korpus		Корпус	Корпус
+CORUNDox		CORUNDox	CORUNDox
+NANOcave		NANOcave	NANOcave
+ERGOsize		ERGOsize	ERGOsize
+CLEANbody		CLEANbody	CLEANbody
+SMARTnut		SMARTnut	SMARTnut
+Min. grubość fugi	mm	Минимальная толщина шва, мм	Мінімальна товщина шва, мм
+Min. grubość fugi		Минимальная толщина шва	Мінімальна товщина шва
+Wymiar profilu		Размер профиля	Розмір профілю
+Możliwość schowania przewodu		Возможность спрятать кабель	Можливість сховати кабель
+Długość włosia		Длина щетины	Довжина щетини
+Procent równego włosia		Доля ровной щетины	Частка рівної щетини
+Obrotowa baza	˚	Поворотное основание, °	Поворотна основа, °
+Obrotowa baza		Поворотное основание	Поворотна основа
+Wyjmowalny filtr		Съемный фильтр	Знімний фільтр
+Materiał wylewki		Материал излива	Матеріал виливу
+Wykończenie wylewki		Покрытие излива	Покриття виливу
+Elastyczna wylewka		Гибкий излив	Гнучкий вилив
+HEXAGONal		HEXAGONal	HEXAGONal
+Długość osi	mm	Длина оси, мм	Довжина осі, мм
+Długość osi		Длина оси	Довжина осі
+Rodzaj splotu		Тип плетения	Тип плетіння
+Współczynnik wydłużenia		Коэффициент удлинения	Коефіцієнт подовження
+Materiał grzechotki		Материал трещотки	Матеріал тріскачки
+Wielkość		Размер	Розмір
+Antypoślizgowy		Противоскользящий	Протиковзкий
+Rozmiar rusztu		Размер решетки	Розмір решітки
+Materiał rusztu		Материал решетки	Матеріал решітки
+Wykończenie rusztu		Покрытие решетки	Покриття решітки
+Wykończenie paleniska		Покрытие топки	Покриття топки
+Pokrywa		Крышка	Кришка
+Maks. zasięg rozpierania		Максимальный диапазон разжима	Максимальний діапазон розтискання
+Maks. zasięg ściskania		Максимальный диапазон сжатия	Максимальний діапазон стискання
+2IN1design		2IN1design	2IN1design
+Oszczędność wody		Экономия воды	Економія води
+Dopuszczalna masa całkowita pojazdu DMC	kg	Допустимая полная масса автомобиля, кг	Допустима повна маса автомобіля, кг
+Dopuszczalna masa całkowita pojazdu DMC		Допустимая полная масса автомобиля	Допустима повна маса автомобіля
+Półka		Полка	Полиця
+Przesłona do regulacji cyrkulacji powietrza		Заслонка регулировки циркуляции воздуха	Заслінка регулювання циркуляції повітря
+Termometr		Термометр	Термометр
+Wędzarnia		Коптильня	Коптильня
+Komin		Дымоход	Димохід
+Regulacja wysokości rusztu		Регулировка высоты решетки	Регулювання висоти решітки
+Kratka do podgrzewania		Решетка для подогрева	Решітка для підігріву
+Popielnik		Зольник	Зольник
+Maks. głębokość wiercenia	mm	Максимальная глубина сверления, мм	Максимальна глибина свердління, мм
+Maks. głębokość wiercenia		Максимальная глубина сверления	Максимальна глибина свердління
+Rodzaj zamka		Тип замка	Тип замка
+Podtrzymywanie temperatury		Поддержание температуры	Підтримання температури
+Maks. zasięg opryskiwania	m	Максимальная дальность распыления, м	Максимальна дальність розпилення, м
+Maks. zasięg opryskiwania		Максимальная дальность распыления	Максимальна дальність розпилення
+Wysokość paleniska	cm	Высота топки, см	Висота топки, см
+Wysokość paleniska		Высота топки	Висота топки
+Nie skręca się		Не скручивается	Не скручується
+Obrotowa końcówka		Поворотная насадка	Поворотна насадка
+Rodzaj topnika		Флюс	Флюс
+Materiał kabłąka		Материал дужки	Матеріал дужки
+Automatyczne zwijanie przewodu		Автоматическая смотка шнура	Автоматичне змотування шнура
+Zasięg wylewki	cm	Вылет излива, см	Виліт виливу, см
+Zasięg wylewki		Вылет излива	Виліт виливу
+Średnica wyciora	mm	Диаметр ерша, мм	Діаметр йоржа, мм
+Średnica wyciora		Диаметр ерша	Діаметр йоржа
+Materiał kuli		Материал шара	Матеріал кулі
+Materiał liny		Материал каната	Матеріал канату
+Masa kuli	kg	Масса шара, кг	Маса кулі, кг
+Masa kuli		Масса шара	Маса кулі
+Postać		Форма выпуска	Форма випуску
+Liczba cyfr szyfru		Количество цифр кода	Кількість цифр коду
+Wysokość kabłąka	mm	Высота дужки, мм	Висота дужки, мм
+Wysokość kabłąka		Высота дужки	Висота дужки
+Średnica kabłąka	mm	Диаметр дужки, мм	Діаметр дужки, мм
+Średnica kabłąka		Диаметр дужки	Діаметр дужки
+Rozstaw kabłąka	mm	Расстояние между концами дужки, мм	Відстань між кінцями дужки, мм
+Rozstaw kabłąka		Расстояние между концами дужки	Відстань між кінцями дужки
+Wymiary korpusu	mm	Размеры корпуса, мм	Розміри корпусу, мм
+Wymiary korpusu		Размеры корпуса	Розміри корпусу
+Maks. prąd ładowania	A	Максимальный зарядный ток, А	Максимальний зарядний струм, А
+Maks. prąd ładowania		Максимальный зарядный ток	Максимальний зарядний струм
+Średnica oczka filtra	µm	Диаметр ячейки фильтра, мкм	Діаметр вічка фільтра, мкм
+Średnica oczka filtra		Диаметр ячейки фильтра	Діаметр вічка фільтра
+Materiał lancy		Материал лансы	Матеріал ланси
+Grubość rusztu	mm	Толщина решетки, мм	Товщина решітки, мм
+Grubość rusztu		Толщина решетки	Товщина решітки
+Okucia		Фурнитура	Фурнітура
+Mocowanie ostrza		Крепление лезвия	Кріплення леза
+Pojemność zbiornika na kurz	l	Объем пылесборника, л	Об'єм пилозбірника, л
+Pojemność zbiornika na kurz		Объем пылесборника	Об'єм пилозбірника
+Zasięg odkurzania	m	Радиус уборки, м	Радіус прибирання, м
+Zasięg odkurzania		Радиус уборки	Радіус прибирання
+Rozmiar rynny	mm	Размер желоба, мм	Розмір жолоба, мм
+Rozmiar rynny		Размер желоба	Розмір жолоба
+Antybakteryjna		Антибактериальная	Антибактеріальна
+Rozmiar grotu		Размер жала	Розмір жала
+Rozmiar słuchawki prysznicowej	mm	Размер душевой лейки, мм	Розмір душової лійки, мм
+Rozmiar słuchawki prysznicowej		Размер душевой лейки	Розмір душової лійки
+Typ spoiwa		Тип припоя	Тип припою
+Rodzaj spoiwa		Вид припоя	Вид припою
+Skład stopu		Сплав	Сплав
+Zawartość topnika	%	Содержание флюса, %	Вміст флюсу, %
+Zawartość topnika		Содержание флюса	Вміст флюсу
+Liczba rdzeni topnika		Количество каналов флюса, шт	Кількість каналів флюсу, шт
+Ledowy wskaźnik naładowania		Светодиодный индикатор заряда	Світлодіодний індикатор заряду
+Rozmiar kratki podgrzewającej	cm	Размер решетки подогрева, см	Розмір решітки підігріву, см
+Rozmiar kratki podgrzewającej		Размер решетки подогрева	Розмір решітки підігріву
+Maks. grubość blatu	mm	Максимальная толщина столешницы, мм	Максимальна товщина стільниці, мм
+Maks. grubość blatu		Максимальная толщина столешницы	Максимальна товщина стільниці
+Długość wylewki	mm	Длина излива, мм	Довжина виливу, мм
+Długość wylewki		Длина излива	Довжина виливу
+Built-in-filter		Встроенный фильтр	Вбудований фільтр
+Rozmiar kalamitki		Размер пресс-масленки	Розмір прес-маслянки
+Możliwość odkręcenia korka		Возможность откручивания пробки	Можливість відкручування пробки
+Średnica przewodów wodnych	mm	Диаметр водяных трубок, мм	Діаметр водяних трубок, мм
+Średnica przewodów wodnych		Диаметр водяных трубок	Діаметр водяних трубок
+Poziom filtracji	mesh	Степень фильтрации, меш	Ступінь фільтрації, меш
+Poziom filtracji		Степень фильтрации	Ступінь фільтрації
+Stopka antypoślizgowa		Противоскользящая опора	Протиковзка опора
+Długość robocza ostrza	mm	Рабочая длина лезвия, мм	Робоча довжина леза, мм
+Długość robocza ostrza		Рабочая длина лезвия	Робоча довжина леза
+Szerokość robocza ostrza	mm	Рабочая ширина лезвия, мм	Робоча ширина леза, мм
+Szerokość robocza ostrza		Рабочая ширина лезвия	Робоча ширина леза
+Niedokładność czujnika temperatury		Погрешность датчика температуры	Похибка датчика температури
+Napięcie świetlówki		Напряжение лампы	Напруга лампи
+Wzmacniany		Усиленный	Посилений
+Rozciągliwy		Растяжимый	Розтяжний
+Wysokość wylewki	cm	Высота излива, см	Висота виливу, см
+Wysokość wylewki		Высота излива	Висота виливу
+Obrotowa wylewka		Поворотный излив	Поворотний вилив
+Nolead		Без свинца	Без свинцю
+Typ topnika		Флюс	Флюс
+Masa bez szkieł	kg	Масса без стекол, кг	Маса без скелець, кг
+Masa bez szkieł		Масса без стекол	Маса без скелець
+Montaż bez wiercenia		Монтаж без сверления	Монтаж без свердління
+Maks. podciśnienie	kPa	Максимальное разрежение, кПа	Максимальне розрідження, кПа
+Maks. podciśnienie		Максимальное разрежение	Максимальне розрідження
+Masa pompy	kg	Масса насоса, кг	Маса насоса, кг
+Masa pompy		Масса насоса	Маса насоса
+Średnica paleniska	cm	Диаметр топки, см	Діаметр топки, см
+Średnica paleniska		Диаметр топки	Діаметр топки
+Średnica drutu	mm	Диаметр проволоки, мм	Діаметр дроту, мм
+Średnica drutu		Диаметр проволоки	Діаметр дроту
+Głębokość paleniska	cm	Глубина топки, см	Глибина топки, см
+Głębokość paleniska		Глубина топки	Глибина топки
+Automatyczne zwijanie linki		Автоматическая смотка троса	Автоматичне змотування троса
+Wymiary stopnia	mm	Размеры ступени, мм	Розміри сходинки, мм
+Wymiary stopnia		Размеры ступени	Розміри сходинки
+Odstęp między stopniami	cm	Расстояние между ступенями, см	Відстань між сходинками, см
+Odstęp między stopniami		Расстояние между ступенями	Відстань між сходинками
+Stopnie antypoślizgowe		Противоскользящие ступени	Протиковзкі сходинки
+Pasek zabezpieczający		Страховочный ремень	Страхувальний ремінь
+Podziałka noniusza		Цена деления нониуса	Ціна поділки ноніуса
+Szerokość rolki	mm	Ширина ролика, мм	Ширина ролика, мм
+Szerokość rolki		Ширина ролика	Ширина ролика
+Liczba matryc w zestawie		Количество матриц в наборе, шт	Кількість матриць у наборі, шт
+Pojemność zbiornika na środek chemiczny	l	Объем бака для химического средства, л	Об'єм бака для хімічного засобу, л
+Pojemność zbiornika na środek chemiczny		Объем бака для химического средства	Об'єм бака для хімічного засобу
+Wymiary zewnętrzne urządzenia gotowego do pracy	mm	Габариты в рабочем положении, мм	Габарити в робочому положенні, мм
+Wymiary zewnętrzne urządzenia gotowego do pracy		Габариты в рабочем положении	Габарити в робочому положенні
+Rozmiar płyty grzewczej	mm	Размер нагревательной плиты, мм	Розмір нагрівальної плити, мм
+Rozmiar płyty grzewczej		Размер нагревательной плиты	Розмір нагрівальної плити
+Rodzaj powierzchni płyty		Тип поверхности плиты	Тип поверхні плити
+Nieprzywierająca powłoka		Антипригарное покрытие	Антипригарне покриття
+Dopasowanie płyt grzewczych do wysokości opiekanych produktów		Подстройка плит под высоту продуктов	Підлаштування плит під висоту продуктів
+Możliwość wyjęcia płyt		Возможность извлечения плит	Можливість виймання плит
+Wysuwana taca na tłuszcz		Выдвижной поддон для жира	Висувний піддон для жиру
+Typ żarnika		Тип нити накала	Тип нитки розжарювання
+Fale podczerwone		Инфракрасные волны	Інфрачервоні хвилі
+Rozmiar oczka	mm	Размер ячейки, мм	Розмір вічка, мм
+Rozmiar oczka		Размер ячейки	Розмір вічка
+AIRinlet		AIRinlet	AIRinlet
+ECOstop		ECOstop	ECOstop
+PRESSjet		PRESSjet	PRESSjet
+Zasięg w poziomie	m	Дальность по горизонтали, м	Дальність по горизонталі, м
+Zasięg w poziomie		Дальность по горизонтали	Дальність по горизонталі
+Średnica talerza szlifierskiego		Диаметр шлифовальной тарелки	Діаметр шліфувальної тарілки
+Średnica soczewek	mm	Диаметр линзы, мм	Діаметр лінзи, мм
+Średnica soczewek		Диаметр линзы	Діаметр лінзи
+Materiał blokady		Материал фиксатора	Матеріал фіксатора
+Maks. średnica kabłąka kłódki	mm	Максимальный диаметр дужки замка, мм	Максимальний діаметр дужки замка, мм
+Maks. średnica kabłąka kłódki		Максимальный диаметр дужки замка	Максимальний діаметр дужки замка
+Wysokość klamry	mm	Высота зажима, мм	Висота затиску, мм
+Wysokość klamry		Высота зажима	Висота затиску
+Średnica klamry	mm	Диаметр зажима, мм	Діаметр затиску, мм
+Średnica klamry		Диаметр зажима	Діаметр затиску
+Średnica rury ramy rowerowej		Диаметр трубы рамы велосипеда	Діаметр труби рами велосипеда
+Maks. głębokość podnoszenia	m	Максимальная глубина подъема, м	Максимальна глибина підйому, м
+Maks. głębokość podnoszenia		Максимальная глубина подъема	Максимальна глибина підйому
+Uchylna oprawa		Откидная оправа	Відкидна оправа
+Rozmiar szybki rewizyjnej	mm	Размер смотрового окна, мм	Розмір оглядового вікна, мм
+Rozmiar szybki rewizyjnej		Размер смотрового окна	Розмір оглядового вікна
+Stan ciemny szybki rewizyjnej	DIN	Степень затемнения - темное состояние, DIN	Ступінь затемнення - темний стан, DIN
+Stan ciemny szybki rewizyjnej		Степень затемнения - темное состояние	Ступінь затемнення - темний стан
+Materiał osłony		Материал щитка	Матеріал щитка
+Materiał nauszników		Материал наушников	Матеріал навушників
+Rozmiar osłony	mm	Размер щитка, мм	Розмір щитка, мм
+Rozmiar osłony		Размер щитка	Розмір щитка
+Rodzaj głowicy		Тип головки	Тип головки
+Maks. rozstaw	mm	Максимальное расстояние, мм	Максимальна відстань, мм
+Maks. rozstaw		Максимальное расстояние	Максимальна відстань
+Liczba kolorów		Количество цветов, шт	Кількість кольорів, шт
+STICKdisc		STICKdisc	STICKdisc
+Masa cyny lutowniczej	g	Масса припоя, г	Маса припою, г
+Masa cyny lutowniczej		Масса припоя	Маса припою
+Materiał grotu do lutowania		Материал паяльного жала	Матеріал паяльного жала
+Materiał grotu do pirografii		Материал жала выжигателя	Матеріал жала випалювача
+Mierzone wartości		Измеряемые величины	Вимірювані величини
+Zakres pomiaru wilgotności		Диапазон измерения влажности	Діапазон вимірювання вологості
+Zakres pomiaru skali pH		Диапазон измерения pH	Діапазон вимірювання pH
+Zakres pomiaru temperatury		Диапазон измерения температуры	Діапазон вимірювання температури
+Zakres pomiaru oświetlenia		Диапазон измерения освещенности	Діапазон вимірювання освітленості
+Wymiary miernika	mm	Размеры измерителя, мм	Розміри вимірювача, мм
+Wymiary miernika		Размеры измерителя	Розміри вимірювача
+Rozmiar sondy	mm	Размер зонда, мм	Розмір зонда, мм
+Rozmiar sondy		Размер зонда	Розмір зонда
+Moc odkurzacza	W	Мощность пылесоса, Вт	Потужність пилососа, Вт
+Moc odkurzacza		Мощность пылесоса	Потужність пилососа
+Moc kompresora	W	Мощность компрессора, Вт	Потужність компресора, Вт
+Moc kompresora		Мощность компрессора	Потужність компресора
+Regulowany wyświetlacz		Регулируемый дисплей	Регульований дисплей
+Zasięg wykrywania metalu	mm	Дальность обнаружения металла, мм	Дальність виявлення металу, мм
+Zasięg wykrywania metalu		Дальность обнаружения металла	Дальність виявлення металу
+Rozmiar półki	mm	Размер полки, мм	Розмір полиці, мм
+Rozmiar półki		Размер полки	Розмір полиці
+Długość szpilki	mm	Длина шпильки, мм	Довжина шпильки, мм
+Długość szpilki		Длина шпильки	Довжина шпильки
+Wymiary paleniska	cm	Размеры топки, см	Розміри топки, см
+Wymiary paleniska		Размеры топки	Розміри топки
+Grubość blachy komina	mm	Толщина листа дымохода, мм	Товщина листа димоходу, мм
+Grubość blachy komina		Толщина листа дымохода	Товщина листа димоходу
+Wydajność	%	КПД, %	ККД, %
+Wydajność		Производительность	Продуктивність
+Przepływ powietrza		Воздушный поток	Повітряний потік
+Długość fali lasera		Длина волны лазера	Довжина хвилі лазера
+Długość fali światła UV		Длина волны УФ-света	Довжина хвилі УФ-світла
+Nosek z włókna szklanego		Носок из стекловолокна	Носок зі скловолокна
+Typ trzonka		Тип рукоятки	Тип рукоятки
+Materiał grotu		Материал наконечника	Матеріал наконечника
+Średnica wybijaka stożkowego	mm	Диаметр конусной выколотки, мм	Діаметр конічного вибивача, мм
+Średnica wybijaka stożkowego		Диаметр конусной выколотки	Діаметр конічного вибивача
+Dokładność pomiaru wysokości dla pojedynczego pomiaru przy 30 m		Точность измерения высоты за один замер	Точність виміру висоти за один вимір
+Automatyczne lutowanie		Автоматическая пайка наконечника	Автоматичне паяння наконечника
+Rozstaw łańcucha		-	-
+Pojemność kosza	l	Объем травосборника, л	Обсяг травозбірника, л
+Pojemność kosza		Объем травосборника	Обсяг травозбірника
+Amortyzator w podeszwie		Амортизация	Амортизація
+Skład materiału		Материал	Матеріал
+Wymiary śruby		Размеры болта	Розміри болта
+Kąt zestawu gwoździ		Угол наклона кассеты гвоздей	Кут нахилу касети цвяхів
+Klasa dokładności		Точность измерения	Точність вимірювання
+Pojemność ładowanych akumulatorów		Емкость заряжаемых аккумуляторов	Ємність акумуляторів для заряджання
+Liczba skoków		Частота хода	Частота ходу
+Maks. średnica mocowanego narzędzia	mm	Максимальный размер держателя инструмента, мм	Максимальний розмір тримача інструменту, мм
+Maks. średnica mocowanego narzędzia		Максимальный размер держателя инструмента	Максимальний розмір тримача інструменту
+Liczba trybów pomiaru		Количество режимов измерения	Кількість режимів вимірювання
+Średnica wsadu	mm	Диаметр рабочей насадки, мм	Діаметр робочої насадки, мм
+Automatyczne wyłączanie		Автоматическое отключение	Автоматичне вимкнення
+Średnica otworu odpływowego	mm	Диаметр сливного отверстия, мм	Діаметр зливного отвору, мм
+Zawór odcinający wodę		Клапан перекрытия воды	Клапан перекриття води
+Rozmiar złączek		Размер соединения	Розмір з'єднання
+Przełożenie		Передаточное отношение	Передавальне відношення
+Maks. moment obrotowy na wejściu	Nm	Максимальный крутящий момент на входе, Нм	Максимальний крутний момент на вході, Нм
+Maks. moment obrotowy na wyjściu	Nm	Максимальный крутящий момент на выходе, Нм	Максимальний крутний момент на виході, Нм
+Kąt gięcia		Угол изгиба	Кут вигину
+Do rur z		Назначение	Призначення
+Powłoka		Покрытие	Покриття
+SNR	dB	Снижение шума SNR, дБ	Зниження шуму SNR, дБ
+Pomiar prądu przemiennego		Измерение переменного тока	Вимірювання змінного струму
+Pomiar prądu stałego		Измерение постоянного тока	Вимірювання постійного струму
+Maks. grubość przenoszonych płyt	mm	Максимальная толщина плит, мм	Максимальна товщина плит, мм
+Pojemność kondensatorów		Емкость конденсатора	Ємність конденсатора
+Maks. średnica wiertła w betonie	mm	Максимальный диаметр сверления (бетон), мм	Максимальний діаметр свердління (бетон), мм
+Wymiary zewnętrzne	mm	Размер внешний, мм	Зовнішні габарити, мм
+Wymiary zewnętrzne		Размер внешний	Зовнішні габарити
+Wymiary wewnętrzne	mm	Размер внутренний, мм	Внутрішні габарити, мм
+Wymiary wewnętrzne		Размер внутренний	Внутрішні габарити
+Maks. rozwarcie szczęk	mm	Максимальное раскрытие, мм	Максимальне розкриття, мм
+Maks. rozwarcie szczęk		Максимальное раскрытие	Максимальне розкриття
+Grubość zszywki	mm	Толщина скобы, мм	Товщина скоби, мм
+Grubość zszywki		Толщина скобы	Товщина скоби
+Średnica prowadnicy	mm	Диаметр направляющей, мм	Діаметр напрямної, мм
+Długość fali		Длина волны	Довжина хвилі
+Powierzchnia działania		Площадь действия	Площа дії
+Długość drutu	mm	Длина проволоки, мм	Довжина дроту, мм
+Długość drutu	m	Длина проволоки, м	Довжина дроту, м
+Długość drutu		Длина проволоки	Довжина дроту
+Pojemność blendera	l	Объем, л	Об'єм, л
+Liczba prędkości		Количество скоростей	Кількість швидкостей
+Rodzaj przewodu		Тип кабеля	Тип кабелю
+Typ przewodu		Тип кабеля	Тип кабелю
+Czas opóźnienia		Время задержки	Час затримки
+Maks. liczba kłódek		Максимальное количество замков	Максимальна кількість замків
+Maks. średnica kłódki	mm	Максимальный диаметр дужки, мм	Максимальний діаметр дужки, мм
+Długość gwoździ		Длина гвоздей	Довжина цвяхів
+Kąt gwoździ		Угол наклона кассеты гвоздей	Кут нахилу касети цвяхів
+Średnica wkładów klejowych	mm	Диаметр клеевого стержня, мм	Діаметр клейового стрижня, мм
+Zakres pomiaru wilgotności względnej		Диапазон измерения влажности	Діапазон вимірювання вологості
+Prędkość łańcucha		Скорость цепи	Швидкість ланцюга
+Napięcie siatki		Напряжение сетки	Напруга сітки
+Liczba funkcji strumienia		Количество режимов струи	Кількість режимів струменя
+Grubość kółka	mm	Толщина ролика, мм	Товщина ролика, мм
+Czujnik światła		Датчик света	Датчик світла
+Szybka wymiana osprzętu		Быстрая смена оснастки	Швидка заміна оснастки
+Szybka wymiana brzeszczotu		Быстрая смена полотна	Швидка заміна полотна
+WET&DRY		Влажная и сухая уборка	Вологе та сухе прибирання
+Więźba 3-punktowa		3-точечное оголовье	3-точкове оголів'я

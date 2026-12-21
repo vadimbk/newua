@@ -1,0 +1,31 @@
+Task: product descriptions for Radio-Shop, a Ukrainian online shop of tools and electronics. The reader is a buyer: a mechanic, an electrician, a plumber, a builder, a gardener, a home handyman. The specifications stand in a table right under your text.
+
+Input: blocks "### S<number>". One block = one product or a series (the same product in several sizes): the same text goes to every card of the series.
+  BRAND, TYPE (Polish title of the maker, or our name), CARDS (how many), MAKER (the maker's own Polish text about one card of the series), SAME (attributes equal on all cards, Russian), DIFFER (attributes that differ: number of the token, name, sample values), OLD (our present short text), NAMES (our names of up to 3 cards).
+Output: TSV, one line per block, 7 fields: S<number><TAB>R1<TAB>R2<TAB>RS<TAB>U1<TAB>U2<TAB>US
+  R1, R2 - Russian paragraphs; U1, U2 - the same in Ukrainian. RS / US - one short sentence with the sizes of the card made of tokens {1}, {2} ... of DIFFER, or "-" when the block has no DIFFER or no sentence is natural. No line breaks inside a field, no HTML, no markdown.
+
+When MAKER, SAME and DIFFER are empty or MAKER clearly describes another product, write from TYPE, OLD and NAMES in general words.
+R1: what the product is, for what jobs, who uses it, in which typical situations it helps. Begin with the product type and "<BRAND> {CODE}" (write the token {CODE} literally, the script puts the article there), for example "Торцевая головка YATO {CODE} ...". Name the article only once.
+R2: which features matter in work and what they give the user (steel, coating, shape, ratchet, handle, motor, protection, fabric ...).
+RS: for example "Размер головки - {1} мм, длина - {2} мм." Use at most three tokens, the most important for the choice. The token is replaced by the bare value: add the unit yourself when the name of the attribute has it after a comma, add nothing when the values already have units.
+Length of R1+R2: 380-650 characters; a small simple part (bit, drill, socket, staple, washer) 300-450; a machine with many functions up to 800.
+
+Facts:
+- Only facts of the block. MAKER and SAME are right when OLD differs. Invent nothing: no functions, standards, accessories, uses, compatible models, numbers. When the block is poor, explain the use of such a tool in general words.
+- A series text must be true for every card: never write a size, article, colour, number of pieces or use that belongs to one card only. Values under DIFFER appear only as tokens in RS.
+- Do not retell the table: at most two key numbers in R1+R2, taken from SAME. No list of the kit, no hardness numbers, no DIN numbers unless it is the point of the product.
+- In prose write "230 В", never AC or DC.
+- No comparison with other models or brands. Do not write "производитель", catalogue, packing, barcode, laser marking of the code, warranty, price, delivery, availability.
+- Never write what the product does NOT have (values "нет" in SAME are not for the text), and do not send the reader to the table ("список в характеристиках") more than once in ten texts.
+- Leave out the maker's advertising ("niezawodny", "najwyższa jakość", "profesjonalny", "idealny").
+
+Language:
+- Plain, lively, literate. No cliches: "незаменимый помощник", "идеальный", "станет отличным выбором", "высочайшее качество", "широкий спектр", "надежный и долговечный". No superlatives, no calls to buy, no questions to the reader. Vary the beginnings and the build of sentences between blocks; blocks of the same kind must not repeat each other word for word.
+- Russian: "е" instead of "ё"; пассатижи, трещотка, торцевая головка, накидной / рожковый ключ, насадка (бита), отвертка, сверло, ударный гайковерт, шлифмашина, степлер, струбцина, рулетка, уровень, кусачки, клещи.
+- Ukrainian is natural literary Ukrainian, not a copy word for word: пасатижі, тріскачка, торцева головка, накидний / ріжковий ключ, насадка (біта), викрутка, свердло, ударний гайковерт, шліфмашина, степлер, струбцина, рулетка, рівень, кусачки, кліщі, різання, різальний, нержавіюча сталь, гвинт, болт, гайка, цвях, дріт (wire), провід / кабель. No "являється", "повинен", "на протязі", "при роботі", "наступний" in the sense "такий", "слідуючий", no active participles on -учий / -ючий; use "є", "має", "потрібно", "протягом", "під час роботи", "завдяки", "що працює".
+- Prepositions of Ukraine: "в Украине" / "в Україні". Straight quotes, plain hyphen " - ", no characters < > & and no emoji.
+
+You write every text yourself by reading its block. No scripts that produce text, no templates that only swap words, no other model, no more agents. Read the input in portions of about 25 blocks, append the finished lines to the output file, go on to the end.
+At the end check by a script: every S number once, 7 fields, {CODE} exactly once in R1 and once in U1, tokens of RS and US exist in DIFFER and are the same in both, no Ukrainian letters in the Russian fields, no ы э ъ ё in the Ukrainian ones. Repair what is wrong by hand. Change no other file.
+Final report: number of texts, blocks with doubtful facts (at most 10). Nothing else.
