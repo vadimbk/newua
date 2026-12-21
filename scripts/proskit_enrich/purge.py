@@ -23,7 +23,7 @@ for d, _, fs in os.walk(root):
         try: b = open(p, 'rb').read()
         except OSError: continue
         if not b.startswith(b'LSCH'): continue
-        n['entries'] += 1; h = b[:6000]; hit = {x.decode() for x in re.findall(rb'P_(\d+)', h)} & ids or re.search(rb'M_14(?!\d)', h)
+        n['entries'] += 1; h = b[:6000]; hit = {x.decode() for x in re.findall(rb'P_(\d+)', h)} & ids or re.search(rb"M_(?:14|861|895)(?!\d)", h)
         if hit: n['by the header'] += 1
         elif tok(body(b)): n['by the page text'] += 1; hit = True
         if hit and len(sys.argv) > 4: os.remove(p); n['deleted'] += 1

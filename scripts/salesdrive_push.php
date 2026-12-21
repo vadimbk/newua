@@ -5,10 +5,11 @@
  * only (no sku, barcode, manufacturer, link). Run this after an import, when names, attributes and pictures are final.
  *
  *   lsphp74 scripts/salesdrive_push.php --root=/var/www/radio-shop.com.ua (--journal=<import journal> | --sku=1,2 | --ids=1,2)
- *           [--batch=20] [--show] [--send] [--barcode-only]
+ *           [--batch=20] [--show] [--send] [--barcode-only | --no-price]
  * Without --send nothing leaves the server. --show prints the cards.
  * --barcode-only sends {id, barcode} and nothing else, for a mass upc change: the full card would also overwrite price,
  * name and "expenses" (cost price, 0 on most site cards while SalesDrive may hold a real one).
+ * --no-price sends the card without price, cost price, currency and discount: names, texts, attributes and photos change, money stays.
  * The card is built by the SalesDrive admin module of --root. The DB session is read only. SalesDrive has no test account and
  * staging points to the live one, so sending works only from the prod DB. Disabled cards and cards without sku are skipped:
  * the module would delete the former.
@@ -91,6 +92,7 @@ foreach (array_chunk($ids, isset($o['batch']) ? max(1, (int)$o['batch']) : 20) a
         if (!$info) fail("$id: no description in language " . $cfg->get('config_language_id'));
         foreach (@$create->invoke($module, $info) as $d) {
             if (isset($o['barcode-only'])) { $data[] = array('id' => $d['id'], 'barcode' => $d['barcode']); continue; }
+            if (isset($o['no-price'])) unset($d['costPerItem'], $d['expenses'], $d['currency'], $d['discount']);
             // an attribute without a name in the module language: the module sends it nameless
             $named = array_values(array_filter($d['params'], function ($x) { return isset($x['name']) && $x['name'] !== ''; }));
             if (count($named) < count($d['params'])) say("  {$d['id']}: " . (count($d['params']) - count($named)) . ' attribute(s) without a name left out');

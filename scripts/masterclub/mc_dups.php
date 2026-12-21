@@ -53,7 +53,7 @@ try {
             $redir = array();
             foreach ($seo as $s) {
                 if (!isset($tseo[$s['store_id']][$s['language_id']])) throw new RuntimeException("$pid: keeper $tid has no keyword for store {$s['store_id']} lang {$s['language_id']}");
-                if (rows($m, "SELECT 1 FROM oc_seo_url_generator_redirects WHERE seo_url_old=" . e($m, $s['keyword']) . " AND store_id=" . (int)$s['store_id']))
+                if (rows($m, "SELECT 1 FROM oc_seo_url_generator_redirects WHERE seo_url_old=" . e($m, $s['keyword']) . " AND store_id=" . (int)$s['store_id'] . " AND language_id=" . (int)$s['language_id'])) // one keyword may serve both languages
                     throw new RuntimeException("$pid: redirect for {$s['keyword']} already exists");
                 q($m, "INSERT INTO oc_seo_url_generator_redirects SET store_id=" . (int)$s['store_id'] . ", language_id=" . (int)$s['language_id']
                     . ", seo_url_old=" . e($m, $s['keyword']) . ", seo_url_actual=" . e($m, $tseo[$s['store_id']][$s['language_id']]) . ", query='product_id=$tid'");
