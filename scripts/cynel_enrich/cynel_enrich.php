@@ -30,23 +30,23 @@ function tsv_map($f) { $o = array(); foreach (file($f, FILE_IGNORE_NEW_LINES) as
 
 /** Attribute targets and paragraphs of one card: array(attrs => [[ru, uk, text_ru, text_uk]], desc => [2 => html, 3 => html] or null). */
 function card_target($f, $B) {
-    $A = array(); $P = array();
+    $A = array(); $P = array(); $U = array(); // $U = blocks of the purpose, a paragraph of its own under a subheading (Vadym 2026-12-21)
     $both = function ($ru, $uk, $v) use (&$A) { if ($v !== '') $A[] = array($ru, $uk, $v, $v); };
     $blk = function ($ru, $uk, $k) use (&$A, $B) { $A[] = array($ru, $uk, $B[2][$k], $B[3][$k]); };
     $new = function ($n, $k) use (&$A, $B) { $A[] = array($B[2][$n], $B[3][$n], isset($B[2][$k]) ? $B[2][$k] : $k, isset($B[3][$k]) ? $B[3][$k] : $k); };
     $blk('Страна-производитель товара', 'Країна-виробник товару', 'v_pl');
     $blk('Страна регистрации бренда', 'Країна реєстрації бренду', 'v_pl');
-    if ($f['alloy'] === 'paste') return array('attrs' => $A, 'desc' => null);
-    if ($f['alloy'] === 'rosin') {
+    if ($f['alloy'] === 'paste') { $P = array(array('pa_1')); $U = array('use_paste'); }
+    elseif ($f['alloy'] === 'rosin') {
         $both('Вес, г', 'Вага, г', '45'); $new('n_class', '1.1.3.B'); $new('n_exp', 'v_exp2d');
         $A[] = array('Температура плавления', 'Температура плавлення', 'выше 70 °C', 'понад 70 °C');
         $A[] = array('Плотность', 'Густина', '1,030-1,035 г/см3', '1,030-1,035 г/см3');
-        $P = array(array('r_1'), array('r_2'), array('r_3'));
+        $P = array(array('r_1'), array('r_2'), array('r_3')); $U = array('use_rosin');
     } elseif ($f['alloy'] === 'te410') {
         $both('Объем, мл', "Об'єм, мл", '1000'); $new('n_class', '2.2.3.A'); $new('n_exp', 'v_exp1');
         $A[] = array('Плотность', 'Густина', '0,802-0,812 г/см3', '0,802-0,812 г/см3');
         $blk('Упаковка', 'Упаковка', 'v_bottle');
-        $P = array(array('te_1'), array('te_2'), array('te_3'));
+        $P = array(array('te_1'), array('te_2'), array('te_3')); $U = array('use_te');
     } else {
         $a = CY_ALLOY[$f['alloy']]; $fx = $f['flux']; $rods = $f['pack'] === 'rods';
         $d = (float)str_replace(',', '.', $f['d_mm']);
@@ -60,7 +60,6 @@ function card_target($f, $B) {
         $both('Диаметр, мм', 'Діаметр, мм', $f['d_mm'] === '1' ? '1,0' : $f['d_mm']);
         $both('Вес, г', 'Вага, г', $f['grams']);
         if (!$rods) $blk('Упаковка', 'Упаковка', $f['pack'] === 'tube' ? 'v_tube' : 'v_spool');
-        // no purpose attribute: the purpose is a paragraph of the text under its own subheading (Vadym 2026-12-21, scripts/lib/kit_purpose.py)
         $both('Температура плавления', 'Температура плавлення', $a[1] . ' °C');
         $new('n_flux', 'v_' . $fx);
         if ($f['pct'] !== '') $new('n_pct', $f['pct']);
@@ -79,7 +78,8 @@ function card_target($f, $B) {
         elseif ($f['alloy'] === 'cu3') $exp = 'v_expinf';
         if ($exp) $new('n_exp', $exp);
         $p1 = array($rods ? 'i_rods' : ($f['pack'] === 'tube' ? 'i_tube_flux' : ($fx === 'none' ? 'i_spool_solid' : 'i_spool_flux')));
-        if (!$rods && $f['alloy'] !== 'cu3') $p1[] = $d <= 0.56 ? 'd_thin' : ($d <= 1.2 ? 'd_mid' : 'd_thick');
+        $U[] = $rods ? 'use_rods' : ($f['alloy'] === 'cu3' ? 'use_pipes' : (in_array($f['alloy'], array('60', '305'), true) ? 'use_' . $f['alloy'] : 'use_iron'));
+        if (!$rods && $f['alloy'] !== 'cu3') $U[] = $d <= 0.56 ? 'd_thin' : ($d <= 1.2 ? 'd_mid' : 'd_thick');
         $p2 = array($a[9]); if ($tip !== '') $p2[] = 't_tip';
         $P = array($p1, $p2, array($rods ? 'f_none_rods' : ($f['alloy'] === 'cu3' ? 'u_copper' : 'f_' . $fx)));
     }
@@ -87,8 +87,8 @@ function card_target($f, $B) {
     foreach (array(2 => 'г', 3 => 'г') as $l => $g) {
         $w = $f['grams'] === '1000' ? '1 кг' : $f['grams'] . ' ' . $g;
         $r = array('{alloy}' => isset($a) ? $a[0] : '', '{d}' => $f['d_mm'], '{w}' => $w, '{pct}' => $f['pct'], '{t}' => isset($tip) ? $tip : '');
-        $h = '';
-        foreach ($P as $keys) $h .= '<p>' . strtr(implode(' ', array_map(function ($k) use ($B, $l) { if (!isset($B[$l][$k])) fail("no block $k"); return $B[$l][$k]; }, $keys)), $r) . "</p>\n";
+        $par = function ($keys) use ($B, $l, $r) { return '<p>' . strtr(implode(' ', array_map(function ($k) use ($B, $l) { if (!isset($B[$l][$k])) fail("no block $k"); return $B[$l][$k]; }, $keys)), $r) . "</p>\n"; };
+        $h = implode('', array_map($par, $P)) . '<h2>' . $B[$l]['h_use'] . "</h2>\n" . $par($U);
         if (strpos($h, '{') !== false || preg_match('/\s{2,}/', trim($h))) fail("bad text $f[pid]: $h");
         $D[$l] = trim($h);
     }

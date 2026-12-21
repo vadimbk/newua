@@ -165,8 +165,9 @@ function attr_int_targets($ru, $ua, &$skipped) {
  */
 function attr_index($m) {
     $all = array();
-    foreach (rows($m, "SELECT a.attribute_id id, r.name ru, u.name uk, (SELECT COUNT(*) FROM oc_product_attribute pa WHERE pa.attribute_id=a.attribute_id) used
+    foreach (rows($m, "SELECT a.attribute_id id, r.name ru, u.name uk, COALESCE(c.n, 0) used
                        FROM oc_attribute a
+                       LEFT JOIN (SELECT attribute_id, COUNT(*) n FROM oc_product_attribute GROUP BY attribute_id) c ON c.attribute_id=a.attribute_id
                        LEFT JOIN oc_attribute_description r ON r.attribute_id=a.attribute_id AND r.language_id=" . ATTR_LANG_RU . "
                        LEFT JOIN oc_attribute_description u ON u.attribute_id=a.attribute_id AND u.language_id=" . ATTR_LANG_UK . "
                        WHERE a.attribute_group_id=" . ATTR_GROUP_ID) as $r) {
