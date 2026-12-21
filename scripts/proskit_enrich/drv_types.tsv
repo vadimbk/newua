@@ -1,0 +1,10 @@
+# regex over the old type and the maker's title (first match wins)	RU	UK
+TRIY|Tri-?Point|three point|трехлепестковая	трехлепестковая (Tri-Point)	трипелюсткова (Tri-Point)
+Tri-?Wing|TRI3|трехлопаст	трехлопастная (Tri-Wing)	трилопатева (Tri-Wing)
+Pentalobe|TS1	пятилепестковая (Pentalobe)	п'ятипелюсткова (Pentalobe)
+торцев|\bNut\b|hex nut|nut driver	торцевая	торцева
+шестигранник|\bHex\b|precision screwdriver ?\(h	шестигранная (Hex)	шестигранна (Hex)
+(?i)tamper proof T|security|T\d+H|W/ ?Temper	звездообразная с отверстием (Torx TR)	зіркоподібна з отвором (Torx TR)
+(?i)torx|зв[её]зд|star	звездообразная (Torx)	зіркоподібна (Torx)
+(?i)крестов|phil|\+ ?#|\+#	крестовая (Phillips)	хрестова (Phillips)
+(?i)шлицев|плоск|slotted|\(-	шлицевая (плоская)	шліцева (плоска)

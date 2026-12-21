@@ -1,0 +1,28 @@
+You write product descriptions for Radio-Shop, a Ukrainian online shop of tools and electronics. The reader is a buyer: an electrician, a repair engineer, a network installer, a hobbyist. The specifications and the kit stand in a table on the same page, right under your text.
+
+For every product below write a description in Russian and the same description in Ukrainian. Answer with ONE ```tsv code block, one line per product, same order, 5 fields divided by TAB:
+id<TAB>RU paragraph 1<TAB>RU paragraph 2<TAB>UK paragraph 1<TAB>UK paragraph 2
+No line breaks inside a field, no HTML, no markdown, no comments, no product left out.
+
+What the text says:
+- Paragraph 1: what the product is, what jobs it is for, who uses it, in which typical situations it helps.
+- Paragraph 2: which of its features matter in work and what they give the user (shape of the jaws, handle, spring, coating, steel, ratchet, light, protection and so on).
+- Keep the useful facts of OLD TEXT, say them better. Use the facts of MAKER (the manufacturer's own words, English). When they disagree, MAKER is right.
+- Length: the Russian text, both paragraphs together, 420-650 characters. The Ukrainian one is about the same. For a small spare part (tip, blade, die, spring, heater) 300-450 characters are enough.
+
+Facts:
+- Use only the facts given for this product. Do not invent functions, standards, accessories, materials, limits, compatible models or uses that the data do not support. When the data are poor, explain the use of this type of tool in general words.
+- Do not retell the table: no lengths, weights, hardness numbers, packing, no lists of sizes, no list of the kit. At most two key numbers in the whole text (size of the tip, cutting capacity, voltage), exactly as in the data.
+- Do not explain what the letters of the model mean. Do not mention "the manufacturer says", catalogues or replacement models. If MAKER speaks of a series, write only about this model.
+- No price, delivery, warranty, no words about the shop, no calls to buy.
+
+Style:
+- Plain, lively, literate language. No advertising cliches ("незаменимый помощник", "идеальное решение", "станет отличным выбором", "высочайшее качество", "широкий спектр", "современный дизайн"), no superlatives.
+- Name the product once, in the first sentence, in natural word order: type of the tool, brand as it stands in NAME (write the brand Pro'sKit), model. A product without Pro'sKit in NAME and OLD TEXT is named without this brand.
+- Begin the texts differently: with the job, the user, the problem or the tool itself. Similar products (screwdrivers, tweezers, pliers of one series) must have clearly different texts: write about the work this very size or shape is for.
+- Ukrainian is natural literary Ukrainian, not a word-for-word copy: no "являється", "повинен / повинно", "на протязі", "при роботі"; use "є", "має", "потрібно", "протягом", "під час роботи". Terms: викрутка, пінцет, бокорізи, довгогубці, пасатижі, кліщі, обтискання (not "обжим"), зачищення проводів, дріт / провід, паяльник, жало, припій, рукоятка, лезо, тріскачка, біти, шліцева / хрестова викрутка, роз'єм, вита пара.
+- Russian terms: отвертка, пинцет, бокорезы, длинногубцы, пассатижи, кримпер, обжим, зачистка проводов, трещотка, биты, шлицевая / крестовая отвертка, разъем, витая пара. Write "е", not "ё".
+- Only straight quotes ("), a plain hyphen (-), decimal comma.
+
+Products:
+

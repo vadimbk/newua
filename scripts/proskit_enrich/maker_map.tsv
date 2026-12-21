@@ -1,0 +1,67 @@
+# path of the maker's table (regex, whole, lower case)	key of canon.tsv ("-" = not for the buyer)
+.*individu?al\s*/?\s*pa+cking|package	pack
+material|body material|􀌍?material	mat
+material > body|body	mat_body
+material > (blade|blade holder)|blade|blade material|hrc blade material	mat_knife
+handle|material > handle|handle material|material \(handle\)	mat_handle
+hrc|hrc blade|hardness|hrc:? ?body|hrc > body|hardness > body	hrc_body
+hrc > cutting edge|hardness > cutting edge|hrc of cutting edge|hrc > blade	hrc_edge
+o\.?a\.?l\.?.*|overall length|ttl length\(mm\)|\(l\)oal.*	oal
+a	len_shaft
+c	len_handle
+d	dia_shaft
+e	oal
+b|spec\.	drv_size
+blade ø ?/? ?mm	dia_shaft
+working length ?\(l1\) ?mm	len_shaft
+application > hard steel|body > hard steel|application > hard wire	hard
+application > soft stee.?|body > soft steel|application > soft wire	soft
+application > copper|body > copper	copper
+application > copper cable	awg_cu
+application > aluminum cable	awg_al
+application.*	use
+crimp size|crimping size	crimp
+replacemen ?t ?blade|optional blade|standard blade type	blade_repl
+replacement tip	tip_repl
+replacement heater|heater	heater_repl
+magnetic|magnetize-able	magn
+weight ?\(g\)|weight	weight
+dimension ?\(mm\)|dimension ?\(lxwxh\)|dimension ?\(lxwxd\)|dimension|dimensions|size|size ?\(mm\)|size \(hxwxd\)mm|size \(dxwxh\)mm|lxwxh \(mm\)|station size ?\(mm\)|dimensions \(lxwxh\)|measurement	dims
+standard plug\*?|plug|plug type|power plug|adaptor plug	plug
+voltage ?(\(v\))?|input voltage ?(\(v\))?|power input|available / voltages	volt
+consumption ?(\(±10%\))?|power consumption|power consumption\(±10%\)|watt	power
+temperature ?(\(±10%\))?|temperature range|temperature range \(±40°c\)	temp_range
+heating element	heater
+lens material|len materia|magnification material|material > magnifer	mat_lens
+lens size|lens dia\.|magnifying lens size|lens size \(mmø\)	lens
+magnification	zoom
+light source|illumination	light
+battery|battery type|batteries|power source|power / source	supply
+ingredients	kit
+dia\(mm\)	dia
+width\(mm\)	width
+band resistivity	r_band
+wrist strap resistivity	r_wrist
+band size	band
+cord size\(feet\)	cord
+divider type	divider
+optional divider	divider_opt
+crucible material	mat_cru
+crucible size \(mm\)	crucible
+loading ?capacity|load capacity	load
+jaw open.*	jaw
+resistivity	res
+suction capability	suction
+\(a\) ?width across flats mm|width across flats mm	key_size
+\(b\)head width max\. mm|outside diameter max\. mm	head_w
+\(c\)head thickness max\. mm	head_t
+\(d\)depth of crank mm	crank
+dcv	dcv
+acv	acv
+dca	dca
+aca	aca
+capacitance	cap
+resistance ?(\(ω\))?	res
+frequency ?(\(hz\))?|frequenct	freq
+handle color	color
+model no\.|moq|certificate|part#|sb-\d+|equipment noise|test leads model no\.|function|specifications?	-
