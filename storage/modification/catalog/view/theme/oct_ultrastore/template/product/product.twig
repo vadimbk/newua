@@ -1267,23 +1267,25 @@ updateProductPrice();
 					"@context": "http://schema.org",
 					"@type": "Product",
 					"url": "{{ share }}",
-					"category": "{{ oct_product_categories }}",
+					"category": {{ oct_product_categories|json_encode }},
 					"image": "{{ thumb }}",
-					"brand": "{{ manufacturer }}",
-					"manufacturer": "{{ manufacturer }}",
-					"model": "{{ model }}",
-					"productID": "{{ product_id }}",
-					{% if upc is defined and upc%}
-					"gtin12": "{{ upc }}",
+					{% if manufacturer %}
+					"brand": {"@type": "Brand", "name": {{ manufacturer|json_encode }}},
 					{% endif %}
-					{% if ean is defined and ean %}
-					"gtin8": "{{ ean }}",
+					{% if model %}
+					"model": {{ model|json_encode }},
+					{% endif %}
+					"productID": "{{ product_id }}",
+					{% if upc is defined and upc matches '/^([0-9]{8}|[0-9]{12,14})$/' %}
+					"gtin": {{ upc|json_encode }},
+					{% elseif ean is defined and ean matches '/^([0-9]{8}|[0-9]{12,14})$/' %}
+					"gtin": {{ ean|json_encode }},
 					{% endif %}
 					{% if mpn is defined and mpn %}
-					"mpn": "{{ mpn }}",
+					"mpn": {{ mpn|json_encode }},
 					{% endif %}
 					{% if sku is defined and sku  %}
-					"sku": "{{ sku }}",
+					"sku": {{ sku|json_encode }},
 					{% endif %}
 					{% if rating %}
 					"aggregateRating": {
@@ -1296,8 +1298,8 @@ updateProductPrice();
 					},
 					{% endif %}
 					
-					"description": "{{ oct_description_microdata }}",
-					"name": "{{ oct_micro_heading_title }}",
+					"description": {{ oct_description_microdata|json_encode }},
+					"name": {{ oct_micro_heading_title|json_encode }},
 					
 					"offers": {
 						"@type": "Offer",
@@ -1327,9 +1329,9 @@ updateProductPrice();
 						{% for rew_one in oct_reviews_all %}
 						{
 							"@type": "Review",
-							"author": "{{ rew_one.author }}",
+							"author": {"@type": "Person", "name": {{ rew_one.author|json_encode }}},
 							"datePublished": "{{ rew_one.date_added }}",
-							"description": "{{ rew_one.text }}",
+							"description": {{ rew_one.text|json_encode }},
 							"reviewRating": {
 								"@type": "Rating",
 								"bestRating": "5",

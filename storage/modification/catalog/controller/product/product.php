@@ -437,7 +437,7 @@ $data['promotion']  = $promotions['product'];
 			$data['oct_description_microdata'] = '';
 			
 			if (isset($oct_ultrastore_data['micro']) && $oct_ultrastore_data['micro'] = 'on') {
-				$data['oct_micro_heading_title'] = addslashes($data['heading_title']);
+				$data['oct_micro_heading_title'] = html_entity_decode($data['heading_title'], ENT_QUOTES, 'UTF-8');
 				
 				$oct_product_categories = $this->model_catalog_product->getCategories($product_id);
 				
@@ -464,7 +464,7 @@ $data['promotion']  = $promotions['product'];
 	
 				$data['oct_product_categories'] = $oct_product_categories_name;
 				
-				$data['oct_price_microdata'] = (float)rtrim($product_info['price'], ".");
+				$data['oct_price_microdata'] = $this->currency->format($this->tax->calculate($product_info['price'], $product_info['tax_class_id'], $this->config->get('config_tax')), $this->session->data['currency'], '', false);
 				
 				
     /* Bulk Specials Editor */
@@ -508,21 +508,21 @@ $data['promotion']  = $promotions['product'];
       }
     /* Bulk Specials Editor */
     
-					$data['oct_special_microdata'] = (float)rtrim($product_info['special'], ".");
+					$data['oct_special_microdata'] = $this->currency->format($this->tax->calculate($product_info['special'], $product_info['tax_class_id'], $this->config->get('config_tax')), $this->session->data['currency'], '', false);
 				} else {
 					$data['oct_special_microdata'] = false;
 				}
 				
 				$data['oct_price_currency'] = $this->session->data['currency'];
 				
-				$data['oct_description_microdata'] = addslashes(strip_tags(str_replace("\r", "", str_replace("\n", "", html_entity_decode($product_info['description'], ENT_QUOTES, 'UTF-8')))));
+				$data['oct_description_microdata'] = trim(preg_replace('/\s+/u', ' ', strip_tags(str_replace('<', ' <', html_entity_decode(html_entity_decode($product_info['description'], ENT_QUOTES, 'UTF-8'), ENT_QUOTES, 'UTF-8')))));
 					
 				$oct_reviews_all = $this->model_catalog_review->getReviewsByProductId($product_id);
 				
 				foreach ($oct_reviews_all as $result) {
 					$data['oct_reviews_all'][] = [
-						'author'     => addslashes($result['author']),
-						'text'       => addslashes(strip_tags(str_replace("\r", "", str_replace("\n", "", str_replace("\\", "/", str_replace("\"", "", $result['text'])))))),
+						'author'     => html_entity_decode($result['author'], ENT_QUOTES, 'UTF-8'),
+						'text'       => trim(preg_replace('/\s+/u', ' ', strip_tags(html_entity_decode($result['text'], ENT_QUOTES, 'UTF-8')))),
 						'rating'     => (int)$result['rating'],
 						'date_added' => date($this->language->get('Y-m-d'), strtotime($result['date_added']))
 					];

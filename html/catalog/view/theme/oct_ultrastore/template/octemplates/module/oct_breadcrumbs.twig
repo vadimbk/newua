@@ -16,30 +16,16 @@
 	"@type": "BreadcrumbList",
 	"itemListElement":
 	[
-	
-	{
-				"@type": "ListItem",
-				"position": 1,
-				"item":
-				{
-					"@id": "https://radio-shop.com.ua/",
-					"name": "Радиомагазин Radio Shop"
-				}
-			},
-	
 		{% for breadcrumb in breadcrumbs %}
-			{% if loop.first %}
-			{% else %}
 			{
 				"@type": "ListItem",
 				"position": {{ loop.index }},
 				"item":
 				{
 					"@id": "{{ breadcrumb.href }}",
-					"name": "{{ breadcrumb.text }}"
+					"name": {{ breadcrumb.text|striptags|trim|json_encode }}
 				}
 			}{% if not loop.last %},{% endif %}
-			{% endif %}
 		{% endfor %}
 	]
 }
