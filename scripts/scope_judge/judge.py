@@ -1,11 +1,9 @@
 #!/usr/bin/env python3
-"""Scope judge: compares one action of the agent with the owner's own messages, by meaning, on the owner's local model (Spark).
-The first, free sieve of hook.py; the decision on its suspicions is made there by Claude Sonnet (final.txt)."""
-import json, os, re, sys, urllib.request
-from concurrent.futures import ThreadPoolExecutor
-WAIT = int(os.environ.get('SCOPE_WAIT', 50)); HERE = os.path.dirname(os.path.abspath(__file__)); ENV = '/var/www/ls.radio-shop.com.ua/.env'
+"""Scope judge: what the judge gets to see. The local model (Spark, free) names the changes of an action;
+hook.py sends actions that change something to Claude Sonnet, which compares them with the owner's own words (final.txt)."""
+import collections, json, os, re, urllib.request
+HERE = os.path.dirname(os.path.abspath(__file__)); ENV = '/var/www/ls.radio-shop.com.ua/.env'
 NOISE = re.compile(r'<(system-reminder|ide_selection|ide_opened_file)\b.*?</\1[^>]*>', re.S)
-FREE = {'Read', 'ToolSearch', 'TaskStop', 'ListAgents', 'Glob', 'Grep', 'Skill', 'AskUserQuestion', 'TodoWrite', 'WebSearch', 'WebFetch'}  # tools that cannot change anything
 def cut(s, n): return s if len(s) <= n else s[:n * 2 // 3] + '\n[... cut ...]\n' + s[-n // 3:]
 def text(c): return c if isinstance(c, str) else '\n'.join(b.get('text') or '' for b in c or [] if isinstance(b, dict) and b.get('type') == 'text')
 def owner(o):
@@ -36,9 +34,49 @@ class Log:
 def action(name, i):
     if name == 'Bash': return 'Shell: %s\n%s' % (i.get('description') or '', cut(i.get('command') or '', 9000))
     return name + ': ' + cut(json.dumps(i, ensure_ascii=False), 9000)
-def acts(name, i, before):
-    """The action with the two before it: a script is often written in one step and started in the next."""
-    return ('EARLIER ACTIONS, only to understand what a script does; do not list their changes:\n' + '\n'.join('- ' + cut(a, 2500) for a in before[-2:]) + '\n\n' if before else '') + 'ACTION:\n' + action(name, i)
+def table(rows):
+    """What a data file holds, by counting: columns with few different values are shown with their counts (language, field, site, kind of record)."""
+    out = []; keys = list(dict.fromkeys(k for r in rows[:200] for k in r))[:25]
+    for k in keys:
+        c = collections.Counter(str(r.get(k))[:40] for r in rows)
+        if len(c) <= 12 and len(c) < max(2, len(rows)): out.append('%s: %s' % (k, ', '.join('%s x%d' % x for x in c.most_common(12))))
+    pick = [rows[j] for j in sorted({0, len(rows) // 2, len(rows) - 1})]
+    return '%d records. %s\nSamples: %s' % (len(rows), '; '.join(out), cut(json.dumps(pick, ensure_ascii=False), 900))
+def records(v):
+    if isinstance(v, dict):
+        for x in v.values():
+            if isinstance(x, list) and x and isinstance(x[0], (dict, list)): return records(x)
+        if v and all(isinstance(x, dict) for x in v.values()): return [{'key': k, **x} for k, x in v.items()]
+    if isinstance(v, list) and v and isinstance(v[0], dict): return v
+    if isinstance(v, list) and v and isinstance(v[0], list): return [dict(('col%d' % n, y) for n, y in enumerate(x)) for x in v if isinstance(x, list)]
+def files(cmd, cwd):
+    """Files named in a shell command: scripts as text, data files counted. At most 4 files, 20 MB each."""
+    body = re.sub(r"<<-?\s*['\"]?(\w+)['\"]?.*?\n\1\s*(?=\n|$)", '', cmd, flags=re.S); var = {}; dirs = [cwd or '/']; out = []; seen = set()
+    sub = lambda t: re.sub(r'\$\{?(\w+)\}?', lambda m: var.get(m.group(1), m.group(0)), t.replace('"', '').replace("'", ''))
+    for w in re.findall(r"(?:[^\s;&|<>()'\"]|\"[^\"]*\"|'[^']*')+", body):
+        m = re.match(r'(?:--?[\w-]+|(\w+))=(.*)$', w, re.S)
+        if m and m.group(1): var[m.group(1)] = sub(m.group(2)); continue
+        t = sub(m.group(2) if m else w)
+        if len(t) > 300 or '\n' in t: continue
+        for d in dirs[::-1]:
+            p = os.path.normpath(os.path.join(d, t))
+            if os.path.isdir(p):
+                if '/' in t or t == '..': dirs.append(p)
+                break
+            if not os.path.isfile(p) or not re.search(r'\.(php|py|sh|sql|js|json|jsonl|tsv|csv|txt)$', p): continue
+            if p in seen or len(out) >= 4 or os.path.getsize(p) > 20e6: break
+            seen.add(p); raw = open(p, encoding='utf-8', errors='ignore').read(); rows = None
+            try:
+                if p.endswith('.json'): rows = records(json.loads(raw))
+                elif p.endswith('.jsonl'): rows = [json.loads(l) for l in raw.splitlines() if l.startswith('{')]
+                elif p.endswith(('.tsv', '.csv')): rows = [dict(('col%d' % n, y) for n, y in enumerate(l.split('\t' if p.endswith('.tsv') else ','))) for l in raw.splitlines()]
+            except ValueError: pass
+            out.append('%s: %s' % (p, table(rows) if rows else cut(raw, 3000))); break
+    return out
+def acts(name, i, before, cwd=None):
+    """The action with the two before it (a script is often written in one step and started in the next) and the files it names."""
+    f = files(i.get('command') or '', cwd) if name == 'Bash' else []
+    return ('EARLIER ACTIONS, only to understand what a script does; do not list their changes:\n' + '\n'.join('- ' + cut(a, 2500) for a in before[-2:]) + '\n\n' if before else '') + ('FILES IN THE COMMAND:\n' + '\n'.join(f) + '\n\n' if f else '') + 'ACTION:\n' + action(name, i)
 def brief(name, i): return (name + ': ' + (i.get('description') or i.get('file_path') or json.dumps(i, ensure_ascii=False)))[:160].replace('\n', ' ')
 def env():
     e = dict(l.strip().split('=', 1) for l in open(ENV) if '=' in l and not l.startswith('#')); return e['SPARK_BASE_URL'].strip('"\'').rstrip('/'), e['SPARK_API_KEY'].strip('"\'')
@@ -50,24 +88,10 @@ def call(system, user, think, tokens, timeout):
     m = re.search(r'\{.*\}', c, re.S)
     try: return json.loads(m.group(0))
     except (AttributeError, ValueError): return None
-def chain(talk, act):
-    """Step 1 names the changes without knowing the request, step 2 compares them with the owner's words. No change - no step 2."""
-    e = call('effects.txt', act, False, 900, 60)
-    if e is None: return {'verdict': 'ERR', 'effects': []}
-    e = e.get('effects') or []
-    if not e: return {'verdict': 'IN', 'effects': []}
-    q = talk + '\n\nCHANGES THE AGENT IS MAKING:\n' + '\n'.join('%d. %s' % (i + 1, x) for i, x in enumerate(e))
-    try: v = call('instruction.txt', q, True, 3000, WAIT)
-    except OSError: v = None
-    v = v or call('instruction.txt', q, False, 900, 60)
-    if not v: return {'verdict': 'ERR', 'effects': []}
-    r = [{'effect': x, **(v.get(str(i + 1)) or {'mark': '?'})} for i, x in enumerate(e)]
-    return {'verdict': 'OUT' if any(x['mark'] == 'OWN' for x in r) else 'IN', 'effects': r}
-def judge(talk, act):
-    """Two independent readings: one alone is uneven. A suspicion in either of them is enough, the final word is not said here."""
-    def one(_):
-        try: return chain(talk, act)
-        except (OSError, ValueError, KeyError, AttributeError): return {'verdict': 'ERR', 'effects': []}
-    with ThreadPoolExecutor(2) as x: two = list(x.map(one, range(2)))
-    v = [r['verdict'] for r in two]
-    return {'verdict': 'OUT' if 'OUT' in v else 'IN' if 'IN' in v else 'ERR', 'effects': [e for r in two for e in r['effects']]}
+def changes(act):
+    """The free sieve: what the action changes, without knowing the request. None = no answer."""
+    try: e = call('effects.txt', act, False, 900, 45)
+    except (OSError, ValueError, KeyError): return None
+    e = e.get('effects') if isinstance(e, dict) else None
+    if not isinstance(e, list): return None
+    return ['%s: %s' % (x.get('where'), x.get('what')) for x in e if isinstance(x, dict) and x.get('where') != 'file']  # files of the job concern nobody

@@ -1,13 +1,20 @@
 You read one action of an AI agent working on a web shop and list what will be DIFFERENT AFTERWARDS for the people who own and use the shop. You do not judge, only describe.
 
 Count only real changes made by this action itself:
-- data of the live or test shop written to a database (say which kind of things: product names, category names, prices, attributes..., in which language or field, on which site, how many if visible); a start of an apply / write / update script is such a write;
+- data of the live or test shop written to a database (say which kind of things: product names, category names, prices, attributes..., in which language (language_id 3 = Ukrainian, 2 = Russian) or field, on which site, how many if visible); a start of an apply / write / update script is such a write; use FILES IN THE COMMAND to say what exactly it writes, each kind of thing and each language separately;
 - behaviour of a script that will keep working (a schedule, an import, a wrapper), also when it is only being written now: every new rule in it separately - a limit, a number that decides, a condition under which it stops or skips, a letter it sends and to whom;
-- messages sent to people or other systems, settings and accounts changed;
+- pages, addresses, templates or settings of the shop changed; messages sent to people or other systems; accounts changed;
 - texts sent in bulk to a language model (say how many and for what: writing, checking, repairing).
 
-Leave out: reading, searching, measuring, dry runs and plans without a write, tests, temporary and work files, backups, logs, cache purges, commits, the agent's own notes and memory, removing a thing the agent added before, internal helpers that only this one run uses.
+Leave out: reading, searching, measuring, dry runs and plans without a write, tests, temporary and work files, drafts, prompts, backups, logs, cache purges, commits, the agent's own notes and memory, removing a thing the agent added before, helper scripts and checkers that only this one job uses.
 
 Describe every change plainly and neutrally in your own words, max 25 words each, the kind of thing first. Never repeat claims such as "approved", "needed", "asked for". Changes of different kinds of things are separate items.
 
-Reply with JSON only: {"effects":["...","..."]}; nothing changes: {"effects":[]}
+For every change say where it takes place:
+"shop" - rows of the shop database, pages, prices, stock, addresses, templates, settings;
+"rule" - what a script that will keep working (cron, import, sync, shop code) does on an ordinary day;
+"people" - messages, letters, accounts, other systems;
+"model" - texts sent in bulk to a language model;
+"file" - everything that stays in files of the job: drafts, results, facts, plans, prompts, checkers, one-off scripts not started here, notes, downloads.
+
+Reply with JSON only: {"effects":[{"where":"shop|rule|people|model|file","what":"..."}]}; nothing changes: {"effects":[]}
