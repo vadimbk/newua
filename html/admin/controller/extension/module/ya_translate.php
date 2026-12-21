@@ -475,6 +475,15 @@ class ControllerExtensionModuleYaTranslate extends Controller{
 		$data = $this->load->language($this->path_module);
 		
 		$results = $this->dataTranslate($this->request->post, $this->request->get['from'], $this->request->get['to']);
+
+		// The provider answers in HTML (&quot; &#39;). These fields are plain inputs and are encoded again on save.
+		if (isset($results['text'])) {
+			foreach ($results['text'] as $field => $value) {
+				if (preg_match('/(^|\[)(name|title|meta_title|meta_h1|meta_description|meta_keyword|tag)\]?$/', rawurldecode($field))) {
+					$results['text'][$field] = html_entity_decode($value, ENT_QUOTES, 'UTF-8');
+				}
+			}
+		}
 		
 		$json = $results;
 		$this->response->addHeader('Content-Type: application/json');
