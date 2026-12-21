@@ -165,6 +165,14 @@ Former log-only buckets (kept for reading old lines):
 - "Mastech M1015B" is not on the Mastech site; a Commercial Electric M1015B analog meter exists. Our analog meter: Sinometer YX-360TRe 7788509 (q 235).
 - No primary source found: voltage relay or stabiliser advice from DSNS/DTEK (dsns pages 403).
 
+## FACTS: digital multimeter how-to (a280, a280/dl, a280/src/agent.txt)
+- DT832 dial clockwise from OFF (card photo 185): V~ 750/200, A= 2000u/20m/200m/10, hFE, pulse, diode+buzzer, Ohm 200..2000k, V= 200m..1000. The generic DT-83x manual text calls the current jack "20A", the table says 10 A.
+- AA alkaline (dl/energizer_alkaline_appman.txt:165, 522, 778-783): 1,6 V fresh open circuit in the example, 0,9 V end; open-circuit voltage is misleading, measure under load. Duracell MN1500: nominal 1,5 V only.
+- SRS (dl/tesla_srs.txt:122-130): no multimeter or general test equipment on SRS components, low current can trigger them. Orange HV cables (dl/nhtsa.txt): treat as energised, avoid contact.
+- Charging: Fluke 13,8-14,7 V under load, Hella setpoint 13,7-15,0 V; battery all consumers off 12,4-13,2 V, below 12,4 V charge. energizer.com and nhtsa.gov need curl_cffi.
+- Article photos: multimetr-cifrovoj-v-rabote.jpg = NEO, red lead in the 10A jack; perednyaya-panel-multimetra.jpg = Fluke 17B; stroenie-multimetra.jpg = Steren 602-040, 20A unfused.
+- UK "Instruktsiia po ekspluatatsii" -> "z" in 96 cards and colour out of "net weight" in 871470, 879609: done ls+prod 2026-12-21 (cards/a280/fix2.php). Kit attribute 3824 of 38 more cards and 4 descriptions: done ls+prod 2026-12-21 (fix3.php); the wrong form is gone from the UK catalogue.
+
 ## FACTS: finding a short circuit (a263, a263/dl, a263/src/agent.txt)
 - MVS order 25 (z0225-18, dl/zakon_z0225/page.txt:237): water and water-foam extinguishers are forbidden on live equipment "unless designed for it"; item 6: follow the extinguisher passport up to 1000 V. DSNS pages on burning wiring answer 403 - no DSNS quote for a blanket.
 - HSE HSG85 para 53-55: multimeters and volt sticks are not recommended for proving dead, test the instrument before and after. ESF guide 2: single-pole isolation, "borrowed" neutral can become live.
@@ -174,6 +182,13 @@ Former log-only buckets (kept for reading old lines):
 - DTEK (kyivpost.com/uk/post/11660): unplug appliances during an outage. Rodents: OSU "one quarter of undetermined fires" is an assumption - do not quote the number.
 - INTERTOOL feed texts can contradict the maker's own picture (s3.intertool.ua/b2c/images/upl/ua-<code>-sis990.png): check the picture.
 - RU meta descriptions "po Kieve i vsei Ukraine" (typo) and "Bystraya dostavkoy": all fixed on ls and prod 2026-12-21 (cards/kieve: 31 + 10 cards). cards/kieve/purge.py removes LSCache entries by exact product slug; the entry header separator is 60aa on prod and 5201 on ls.
+
+## FACTS: cleaning battery terminals (a286, a286/dl, a286/src/agent.txt)
+- Soda: Polaris manual 1 tbsp per cup (dl/polaris.txt:664), warm water in the Jeep manual; Trojan "1 cup per gallon (150 g/l)" contradicts itself (1 cup per gallon is about 60 g/l), so quote only the spoon recipe. Caps closed, rinse, dry: all of them. Varta: dilute soda solution, never open valves, never add water.
+- Trojan quick start (dl/trojan_quick_raw.txt:197): fluid on top = overwatering or overcharging. White/green salts and "foam = acid, not oxide": no maker source, foam is plain chemistry.
+- Fluke starter voltage drop (dl/fluke.txt): fuel cut off, crank 4-5 s, about 0.3 V on the positive side, 0.2 V or less on the ground side. No maker limit for post-to-clamp alone.
+- CRC Battery Cleaner SDS: water 80-90 %, pH 8.5, 2-butoxyethanol 1-3 %, LPG propellant = neutraliser, not a solvent. HSE INDG331: petrol vapour heavier than air, ignites easily; HSE has no sentence "do not clean with petrol". Cola/mineral water: no maker mentions it.
+- INTERTOOL glasses SP-0020 (open, side shields) and gloves SP-0190 checked on intertool.ua; the maker states oil and petrol for the gloves, not acid -> not in the block. cards/a286/fix.php (62 cards: "lekarstvennoe delo" -> "medicina", "vyazannyj" -> "vyazanyj", "platsik"); UK meta typo "obtyskacha." stays on about 135 cards (only 880856 fixed) - owner question in the a286 report.
 
 ## FACTS: DT9205A family (a255, a255/dl, a255/src/agent.txt, cards/a255/img)
 - Manuals: dl/radiodetali_dt92.txt = DT92 series, 10 A, RU (tables as picture cards/a255/img/dt92r.png, column 05A); dl/mantech.txt = DT9205A 20 A. No ANENG, Digital Tech or BAKU manual exists on the net.
