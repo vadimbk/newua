@@ -44,7 +44,7 @@ if ($cmd === 'plan') {
     foreach ($IN as $pid => $c) { $pid = (int)$pid; $s = card_state($m, $pid); if (count($s['desc']) < 2) fail("$pid: no text rows");
         $cur = array(); foreach ($s['attrs'] as $r) $cur[(int)$r['attribute_id']][(int)$r['language_id']] = oc_plain($r['text']);
         $p = array('before' => $s, 'desc' => array(), 'attrs' => array(), 'del' => array(), 'main' => '', 'extra' => array()); $used = array();
-        foreach ($c['attrs'] as $a) { $k = attr_pair_key($a[0], $a[1]); $id = isset($ix[$k]) ? $ix[$k] : 0; if (!$id) $new[$k] = array($a[0], $a[1]);
+        foreach ($c['attrs'] as $a) { $k = attr_pair_key($a[0], $a[1]); $id = attr_mains_id($m, $pid, $a[0], $a[2], isset($ix[$k]) ? $ix[$k] : 0); if (!$id) $new[$k] = array($a[0], $a[1]);
             if (isset($used[$k])) fail("$pid: $a[0] twice"); $used[$k] = 1; if (trim($a[2]) === '' || trim($a[3]) === '') fail("$pid: $a[0] empty");
             if ($id && isset($cur[$id][2], $cur[$id][3]) && $cur[$id][2] === $a[2] && $cur[$id][3] === $a[3]) { $n['attrs same']++; continue; }
             $n[$id && isset($cur[$id]) ? 'attrs change' : 'attrs add']++; $p['attrs'][] = array('aid' => $id, 'key' => $k, 'name' => $a[0], 'ru' => $a[2], 'uk' => $a[3]); }

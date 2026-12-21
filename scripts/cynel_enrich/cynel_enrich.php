@@ -60,7 +60,7 @@ function card_target($f, $B) {
         $both('Диаметр, мм', 'Діаметр, мм', $f['d_mm'] === '1' ? '1,0' : $f['d_mm']);
         $both('Вес, г', 'Вага, г', $f['grams']);
         if (!$rods) $blk('Упаковка', 'Упаковка', $f['pack'] === 'tube' ? 'v_tube' : 'v_spool');
-        $blk('Назначение', 'Призначення', $rods ? 'v_wave' : ($f['alloy'] === 'cu3' ? 'v_pipes' : 'v_iron'));
+        // no purpose attribute: the purpose is a paragraph of the text under its own subheading (Vadym 2026-12-21, scripts/lib/kit_purpose.py)
         $both('Температура плавления', 'Температура плавлення', $a[1] . ' °C');
         $new('n_flux', 'v_' . $fx);
         if ($f['pct'] !== '') $new('n_pct', $f['pct']);

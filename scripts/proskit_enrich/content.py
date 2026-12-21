@@ -104,4 +104,5 @@ for p in A:
             if l == 'uk' and re.search('[\u044b\u044d\u0451\u044a]', x): rep.append('RU LETTERS IN UK %s: %s' % (p, re.findall(r'\S*[\u044b\u044d\u0451\u044a]\S*', x)[:4]))
 rep += ['FIX NOT USED %s %s' % (c[0], c[2]) for c in FIX if tuple(c) not in USED]
 if 'lines' in sys.argv: open(W + '/txt/old_lines.tsv', 'w', encoding='utf-8').write(''.join('%d\t%s\t%s\n' % (i, *q) for i, q in enumerate(PAIRS, 1)))
+sys.path.insert(0, H + '/../lib'); import kit_purpose; kit_purpose.finish(C, A)   # kit and purpose go to the text, never to the attributes (Vadym 2026-12-21)
 json.dump(C, open(W + '/content.json', 'w'), ensure_ascii=False); open(W + '/report.txt', 'w').write('\n'.join(rep)); print(dict(st), len(C), collections.Counter(r.split()[0] for r in rep))

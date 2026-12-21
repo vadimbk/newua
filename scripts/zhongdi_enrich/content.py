@@ -141,5 +141,6 @@ if os.path.exists(f):
 for x in tsv(H + '/keep_pics.tsv'):
     if x[0] in O:
         for l in ('2', '3'): O[x[0]]['desc'][l] += '\n' + x[1]
+sys.path.insert(0, H + '/../lib'); import kit_purpose; kit_purpose.finish(O, C)   # kit and purpose go to the text, never to the attributes (Vadym 2026-12-21)
 json.dump(O, open(W + '/content.json', 'w'), ensure_ascii=False); open(W + '/report.txt', 'w', encoding='utf-8').write('\n'.join(rep) + '\n')
 print(dict(st), 'missing', len(set(C) - set(O)), dict(collections.Counter(re.match(r'[A-Z/ ]+', r)[0].strip() for r in rep)))

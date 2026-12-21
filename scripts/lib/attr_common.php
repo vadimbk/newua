@@ -40,6 +40,22 @@ function attr_loose_key($s) {
  *  the 2026-12-19 duplicate merge grouped attributes the same way). */
 function attr_pair_key($ru, $uk) { return attr_key($ru) . '|' . attr_loose_key($uk); }
 
+/** Attribute id for "Частота": the mains frequency (50 / 60 Hz) of a tool goes to the group "Характеристики", not to "Измерения"
+ *  (Vadym 2026-12-21, YT-82223). Measuring devices, lamps, kettles, pumps and so on keep $id. */
+function attr_mains_id($m, $pid, $name_ru, $text_ru, $id) {
+    static $to = null, $tools = null;
+    if (attr_key($name_ru) !== 'частота' || !preg_match('/^(50|60|50[-\/]60) ?Гц$/u', trim($text_ru))) return $id;
+    if ($to === null) {
+        $r = rows($m, "SELECT a.attribute_id id FROM oc_attribute a JOIN oc_attribute_description d ON d.attribute_id=a.attribute_id AND d.language_id=" . ATTR_LANG_RU . " WHERE a.attribute_group_id=" . ATTR_GROUP_ID . " AND d.name='Частота' ORDER BY id LIMIT 1");
+        $to = $r ? (int)$r[0]['id'] : 0;
+        // the section "Инструменты", soldering irons and stations, heat guns, powered garden tools, plastic welders, sandblasting
+        $c = rows($m, "SELECT d.category_id id FROM oc_category_description d JOIN oc_category k ON k.category_id=d.category_id AND k.parent_id=0 WHERE d.language_id=" . ATTR_LANG_RU . " AND d.name='Инструменты'");
+        $tools = implode(',', array_merge(array_map('intval', array_column($c, 'id')), array(602, 102, 100, 101, 362, 193, 739, 453, 313, 336, 330, 314)));
+    }
+    if (!$to) return $id;
+    return rows($m, "SELECT 1 x FROM oc_product_to_category pc JOIN oc_category_path cp ON cp.category_id=pc.category_id WHERE pc.product_id=" . (int)$pid . " AND cp.path_id IN ($tools) LIMIT 1") ? $to : $id;
+}
+
 /** Attribute value as plain text: entities decoded, <br> -> "; ", tags stripped, spaces collapsed. */
 function attr_clean_value($s) {
     $s = html_entity_decode((string)$s, ENT_QUOTES, 'UTF-8');

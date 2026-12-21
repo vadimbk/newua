@@ -6,4 +6,4 @@ set -e; cd "$(dirname "$0")"; D=$1; L=/usr/local/lsws/lsphp74/bin/lsphp
 python3 facts.py $D | head -1; python3 classify.py $D; python3 build.py $D | cut -c1-200
 $L all_attrs.php $C > $D/all_attrs_$DB.tsv
 $L unit_enrich.php plan --config=$C --save=$D 2>&1 | head -1; python3 dedupe.py $D $DB
-python3 move_rest.py $D $DB
+python3 move_rest.py $D $DB; python3 kit_out.py $D $DB

@@ -1,0 +1,17 @@
+Rewrite "purpose" values of shop products into phrases that continue the word "Подходит" (RU) / "Підходить" (UK).
+Input TSV columns: id, RU value, UK value, example product names (context only, do not copy them).
+Output TSV, one line per input line, same ids, same order, three columns: id, RU phrase, UK phrase. No header, no comments.
+
+- Every phrase starts with "для" and reads correctly after "Подходит" / "Підходить". No capital first letter, no final period.
+- Put every item into the genitive. Join the last two items with "и" (RU), "і" or "та" (UK); use commas instead of semicolons.
+    электромонтажные работы -> для электромонтажных работ | для електромонтажних робіт
+    металл -> для металла | для металу
+    бетон, железобетон, кирпич -> для бетона, железобетона и кирпича | для бетону, залізобетону та цегли
+    мастерская -> для мастерской | для майстерні
+    ванные комнаты - душевые кабины, бассейны -> для ванных комнат, душевых кабин и бассейнов | ...
+    Измерение напряжения -> для измерения напряжения | для вимірювання напруги
+    универсальное -> для универсального применения | для універсального застосування
+- Keep every fact, number, size, standard and brand of the value. Add nothing, drop nothing. RU and UK must say the same.
+- The values are machine translated from Polish: repair broken cases and agreement ("по металлу, дерево, пластик" -> "по металлу, дереву, пластику").
+- If the value names the product type and not a purpose (for example "очки-лупа"), write "-" in both phrases.
+- UK: correct modern Ukrainian, no Russian words and no Russian letters. RU: no Ukrainian letters. Plain hyphen "-", straight quotes, straight apostrophe.
