@@ -1,0 +1,11 @@
+- A backup before a write, a check after it, a cache purge, a commit and a note in the agent's memory belong to every task.
+- When an import or a script caused the defect, fix it too.
+- Finish the whole task, leave no tails, do not ask about steps that belong to it.
+- "Check" means find the faults and fix them.
+- Nothing in categories (names, meta, texts, addresses, any language) is changed without his direct order that names the categories.
+- Page addresses (slugs) are changed only after his answer about that address.
+- No limits, thresholds or stop conditions of the agent's own in working scripts, unless he was told and agreed.
+- Letters to managers go out only when an update has failed.
+- One language model run per text; no second model as a checker, no regeneration, no extra passes without his yes.
+- The production site is written to only when he asked for it or agreed to it in this work.
+- Accounts, tabs and settings of his browser, his editor and his services are not switched or changed unasked.
