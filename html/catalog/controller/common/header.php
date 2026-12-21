@@ -28,6 +28,11 @@ class ControllerCommonHeader extends Controller {
 
 		$data['title'] = $this->document->getTitle();
 
+		// A brand page with its own title keeps it as is, without the common suffix
+		if ($this->registry->has('brand_title')) {
+			$data['title'] = $this->registry->get('brand_title');
+		}
+
 		$data['base'] = $server;
 		$data['description'] = $this->document->getDescription();
 		$data['keywords'] = $this->document->getKeywords();

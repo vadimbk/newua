@@ -382,6 +382,25 @@ class ControllerProductManufacturer extends Controller {
 			$data['order'] = $order;
 			$data['limit'] = $limit;
 
+			// Brand text, title and markup: only for brands with a filled title, on the first page of the whole brand
+			$data['brand_description'] = '';
+			$data['brand_schema'] = '';
+
+			if ($page == 1 && !$brand_category_id) {
+				$brand_info = $this->model_catalog_manufacturer->getManufacturerDescription($manufacturer_id);
+
+				if ($brand_info && trim($brand_info['custom_title']) !== '') {
+					$data['brand_description'] = html_entity_decode($brand_info['description'], ENT_QUOTES, 'UTF-8');
+					$data['brand_schema'] = $this->getBrandSchema($manufacturer_info, $brand_info, $data['products'], $product_total);
+
+					$this->registry->set('brand_title', $brand_info['custom_title']);
+
+					if (trim($brand_info['meta_description']) !== '') {
+						$this->document->setDescription($brand_info['meta_description']);
+					}
+				}
+			}
+
 			$data['continue'] = $this->url->link('common/home');
 
 			$data['column_left'] = $this->load->controller('common/column_left');
@@ -439,6 +458,41 @@ class ControllerProductManufacturer extends Controller {
 
 			$this->response->setOutput($this->load->view('error/not_found', $data));
 		}
+	}
+
+	private function getBrandSchema($manufacturer_info, $brand_info, $products, $product_total) {
+		$url = html_entity_decode($this->url->link('product/manufacturer/info', 'manufacturer_id=' . $manufacturer_info['manufacturer_id'], true), ENT_QUOTES, 'UTF-8');
+		$name = html_entity_decode($manufacturer_info['name'], ENT_QUOTES, 'UTF-8');
+
+		$brand = array('@type' => 'Brand', '@id' => $url . '#brand', 'name' => $name, 'url' => $url);
+
+		if ($manufacturer_info['image']) {
+			$brand['logo'] = $this->config->get('config_ssl') . 'image/' . str_replace(' ', '%20', $manufacturer_info['image']);
+		}
+
+		$items = array();
+
+		foreach (array_slice($products, 0, 20) as $index => $product) {
+			$items[] = array(
+				'@type'    => 'ListItem',
+				'position' => $index + 1,
+				'name'     => html_entity_decode($product['name'], ENT_QUOTES, 'UTF-8'),
+				'url'      => html_entity_decode($this->url->link('product/product', 'product_id=' . $product['product_id'], true), ENT_QUOTES, 'UTF-8')
+			);
+		}
+
+		return json_encode(array(
+			'@context'    => 'https://schema.org',
+			'@type'       => 'CollectionPage',
+			'@id'         => $url . '#page',
+			'name'        => html_entity_decode($brand_info['custom_title'], ENT_QUOTES, 'UTF-8'),
+			'description' => html_entity_decode($brand_info['meta_description'], ENT_QUOTES, 'UTF-8'),
+			'url'         => $url,
+			'inLanguage'  => $this->language->get('code'),
+			'isPartOf'    => array('@type' => 'WebSite', 'name' => $this->config->get('config_name'), 'url' => $this->config->get('config_ssl')),
+			'about'       => $brand,
+			'mainEntity'  => array('@type' => 'ItemList', 'numberOfItems' => (int)$product_total, 'itemListElement' => $items)
+		), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG);
 	}
 
 	private function getCategoryTree($rows, $manufacturer_id, $active_id) {

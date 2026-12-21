@@ -1638,6 +1638,11 @@ $data['promotion_link'] = '<a href="' . $this->url->link('extension/module/promo
 		}
 			
 
+		// A brand page with its own title keeps it as is, without the common suffix
+		if ($this->registry->has('brand_title')) {
+			$data['title'] = $this->registry->get('brand_title');
+		}
+
 		$data['base'] = $server;
 		$data['description'] = $this->seoMeta('description');
 		$data['keywords'] = $this->document->getKeywords();

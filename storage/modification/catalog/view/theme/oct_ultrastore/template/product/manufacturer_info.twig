@@ -216,6 +216,13 @@
 					{% endfor %}
 				</div>
 				{{ pagination }}
+				{% if brand_description %}
+				<style>.brand-text{clear:both;margin-top:30px}.brand-text h2{font-size:22px;margin:26px 0 10px}.brand-text h3,.brand-text .h3{font-size:17px;margin:18px 0 6px !important}.brand-text p,.brand-text ul{margin-bottom:10px}.brand-faq{margin-top:8px;border-radius:10px;box-shadow:0 1px 3px rgba(0,0,0,.12),0 2px 2px rgba(0,0,0,.06),0 0 2px rgba(0,0,0,.07)}.brand-faq summary{position:relative;padding:16px 50px 16px 20px;font-size:16px;font-weight:700;line-height:1.4;list-style:none;cursor:pointer}.brand-faq summary::-webkit-details-marker{display:none}.brand-faq summary:after{content:"";position:absolute;top:50%;right:22px;width:13px;height:12px;margin-top:-6px;background:url(/catalog/view/theme/default/image/sp_auto_seo_faq_arrow.png) no-repeat 50%;transition:transform .25s}.brand-faq[open] summary:after{transform:rotate(180deg)}.brand-faq p{margin:0;padding:0 20px 18px}</style>
+				<div class="us-category-description-text brand-text">{{ brand_description }}</div>
+				{% endif %}
+				{% if brand_schema %}
+				<script type="application/ld+json">{{ brand_schema }}</script>
+				{% endif %}
 				{% else %}
 				<p>{{ text_empty }}</p>
 				<a href="{{ continue }}" class="us-module-btn mt-3 d-inline-block">{{ button_continue }}</a>
