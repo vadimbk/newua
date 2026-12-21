@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""prod_compare.py <work dir>: three-way view of the TOYA cards: ls before the enrichment (before_ls_dump.json), ls now, prod now. Read only; prints counts and the cards edited on prod."""
+"""prod_compare.py <work dir> [before_ls_dump.json ..]: three-way view of the TOYA cards: ls before the enrichment (before_ls_dump.json), ls now, prod now. Read only; prints counts and the cards edited on prod."""
 import collections, html, json, re, sys
 W = sys.argv[1]; L = json.load(open(W + '/ls_now.json')); R = json.load(open(W + '/prod_0.json')); B = {}
-for f in ('vorel', 'yato'): B.update(json.load(open('save/%s_20261221/before_ls_dump.json' % f)))
+for f in sys.argv[2:] or ['save/vorel_20261221/before_ls_dump.json', 'save/yato_20261221/before_ls_dump.json']: B.update(json.load(open(f)))
 K = lambda s: re.sub(r'[\s,.:;\'"`()/-]+', '', html.unescape(s or '').lower())
 def pair(N, i): n = N.get(str(i)) or {}; return K(n.get('2')) + '|' + K(n.get('3'))
 def base(b):
