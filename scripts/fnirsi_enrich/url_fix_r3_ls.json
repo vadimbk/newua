@@ -1,0 +1,26 @@
+{
+ "db": "ls",
+ "rows": [
+  {
+   "seo_url_id": 196120,
+   "language_id": 2,
+   "query": "product_id=7805630",
+   "old": "cifrovoj-oscillograf-fnirsi-dso-510-1",
+   "new": "cifrovoj-oscillograf-fnirsi-2c53t"
+  },
+  {
+   "seo_url_id": 196121,
+   "language_id": 3,
+   "query": "product_id=7805630",
+   "old": "cyfrovyj-oscylograf-fnirsi-dso-510-1",
+   "new": "cyfrovyj-oscylograf-fnirsi-2c53t"
+  },
+  {
+   "seo_url_id": 173271,
+   "language_id": 2,
+   "query": "product_id=7804196",
+   "old": "payalnoe-zhalo-fnirsi-hs02a",
+   "new": "payalnoe-zhalo-fnirsi-hs02a-i"
+  }
+ ]
+}
