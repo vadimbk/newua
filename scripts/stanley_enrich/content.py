@@ -9,6 +9,7 @@ for l in open(W + '/shop_attr_all.tsv'):   # every name the shop already has, th
     if len(x) == 4 and x[1].strip(): SHOP.setdefault(x[0].strip(), x[1].strip())
 ALIAS = rd(H + '/alias.tsv'); NAME = {**rd(H + '/name_tr.tsv'), **SHOP, **rd(H + '/canon.tsv')}; VAL = rd(H + '/val_tr.tsv'); S = json.load(open(W + '/texts/series.json')); D = json.load(open(W + '/before_ls_dump.json'))
 PH = json.load(open(W + '/photos_final.json')) if os.path.exists(W + '/photos_final.json') else {}
+DROP = {tuple(l.rstrip('\n').split('\t')[:2]) for l in open(H + '/photo_drop.tsv') if l[0] != '#' and '\t' in l} if os.path.exists(H + '/photo_drop.tsv') else set()   # gallery photos of another product
 FIX = {}
 for l in open(H + '/attr_fix.tsv') if os.path.exists(H + '/attr_fix.tsv') else []:   # pid, RU name, new RU value ("" = drop the row)
     if l[0] == '#' or not l.strip(): continue
@@ -58,7 +59,7 @@ for g, ps in S.items():
             if n not in NAME: tn[n] += 1
             if uk is None: tv[v] += 1
             at.append([n, NAME.get(n), v, uk] + (['ext'] if cnt[n] < 3 and n not in used else []))
-        k = K.get(p, ([], [])); ph = PH.get(p, {'main': '', 'extra': []}); out[p] = {'desc': {'2': desc(T[g], k[0], 0), '3': desc(T[g], k[1], 1)}, 'attrs': at, 'del': [[n, NAME[n]] for (q, n), v in FIX.items() if q == p and not v and n in NAME], 'main': ph['main'], 'extra': ph['extra']}
+        k = K.get(p, ([], [])); ph = PH.get(p, {'main': '', 'extra': []}); out[p] = {'desc': {'2': desc(T[g], k[0], 0), '3': desc(T[g], k[1], 1)}, 'attrs': at, 'del': [[n, NAME[n]] for (q, n), v in FIX.items() if q == p and not v and n in NAME], 'main': ph['main'], 'extra': [x for x in ph['extra'] if (p, x) not in DROP]}
 open(W + '/todo_names.tsv', 'w').write(''.join('%s\t%d\n' % x for x in tn.most_common())); open(W + '/todo_vals.tsv', 'w').write(''.join('%s\t%d\n' % x for x in tv.most_common()))
 print(len(out), 'cards of', len(D), '; names to translate', len(tn), '; values', len(tv), '; attributes per card', round(sum(len(c['attrs']) for c in out.values()) / max(1, len(out)), 1), '; kits', len(K))
 out = {p: v for p, v in out.items() if p not in HOLD}; print('held back', len(HOLD), 'to write', len(out))

@@ -15,3 +15,12 @@ Journals on ls: `before_ls_20261222_231231.json` (texts, attributes), `before_ls
 Prod (2026-12-22 23:32): photos `html/image/catalog/product/stanley/m` (348 MB, gitignored) copied first, prod compared with the first ls dump,
 then the same `content.json` with `--config=<prod config> --save=<work>/prod`, mpn/EAN by `gtin_mpn/apply.php --db=prod --dir=<work>/prod/ids`,
 purge of the prod cache in 6 parts, `live_check.py <work> 40 prod`, `salesdrive_push.php --no-price`. Journals are in `<work>/prod`.
+
+## Wrong names, foreign photos, duplicates (ls 2026-12-22, prod and SalesDrive 2026-12-23)
+
+- `name_fix.tsv` (122 cards), `photo_drop.tsv` (14 gallery rows, files stay), `dups.tsv` (9 pairs), new rows at the end of `attr_fix.tsv` (39 cards: values taken from a wrong maker page).
+- `name_fix.php plan|apply|rollback --config= [--save=<work>] [--journal=]`: names with meta and tags, gallery rows, duplicates (status 0, upc with the prefix 1, 301 to the keeper). Then `content.py`, `stanley_enrich.php plan|apply`, `purge.py`.
+- Run the plan of `stanley_enrich.php` after `name_fix.php apply`, never before: apply refuses cards changed since the plan.
+- RU and UK had one keyword for 7806229, the redirect table ignores /uk/, so html/.htaccess has an exact line for /uk/ (ls and prod).
+- Not duplicates though the upc looks the same (cut by the supplier): 877471/877472, 877842/877843.
+- `name_dossier.py`: names against maker and dealer data for a manual check.

@@ -1,0 +1,10 @@
+# duplicate	keeper. Same article from two suppliers (St- STANLEY, V- Virok): kept = in stock, else updated last by its supplier. The duplicate is switched off, upc gets the prefix 1 (as 900540, 900600), its URLs become 301 to the keeper.
+7806229	876986
+877015	7793035
+877183	877182
+7806091	877251
+877390	7806228
+7806089	877433
+877446	7806090
+877909	877908
+878192	900969

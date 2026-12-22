@@ -1,5 +1,5 @@
 # pid, RU name, RU value (empty = drop the row; a name the card lacks is added); source in the last column
-877514	Длина, мм	215	title of the UA and EN pages (8-1/2 in); texts of the pages say 185 and 225
+877514	Длина, мм	225	text of the UK page (9 in), assembled length 22.5 cm, dealers
 877280	Общая длина, мм	355	our name = 35.5 cm of the maker page; 150 is the blade
 900529	Длина, мм	80	our name and the PL page; the UK page says 120
 900530	Длина, мм	120	our name and the PL page; the UK page says 80
@@ -33,3 +33,46 @@
 877971	Длина рукоятки, мм		length of the extension or bit holder, not of a handle; it stands in the kit
 900758	Длина рукоятки, мм		length of the extension or bit holder, not of a handle; it stands in the kit
 900762	Длина рукоятки, мм		length of the extension or bit holder, not of a handle; it stands in the kit
+# 2026-12-22, second check against dealers: wrong values taken from a wrong page of the maker
+900438	Диаметр, мм	12	PL page and dealers 12 x 155; the UK page describes the 11 mm drill
+900438	Общая длина, мм	155	PL page
+876957	Ширина ленты, мм	19	dealers: 19 mm
+877512	Длина, мм	190	UA title; 225 belongs to 0-84-811
+877517	Длина, мм	225	FR title, dealers
+877486	Длина, мм	160	texts of all pages, dealers
+900607	Длина, мм	203	article 4-18-290 = 22 x 203; the page text is about 4-18-289
+900607	Ширина лезвия, мм	22	same
+900874	Длина, мм	160	texts of all pages, dealers
+877767	Длина, мм	320	12-3/4 in, dealers
+877823	Длина, мм	6,35	FR page
+877824	Длина, мм	12,7	FR page
+877826	Длина, мм	6,35	FR page
+877828	Длина, мм	6,35	FR page
+877829	Длина, мм	9,5	FR page
+878182	Размеры, мм	460 x 230 x 280	UA title, dealers
+877028	Количество капсул, шт	2	photo of the maker
+877561	Длина стержня, мм	45	dealers
+877576	Длина стержня, мм	45	dealers
+877588	Тип шлица	SL6,5	dealers
+877589	Тип шлица	SL6,5	dealers
+877156	Длина, мм	180	dealers
+877513	Длина, мм	185	dealers
+900622	Длина, мм	220	dealers
+877017	Дальность, м	12	maker page 77-018
+877206	Количество в упаковке, шт	5	UA and FR pages
+877615	Тип шлица	Torx TT10	FR page
+877616	Тип шлица	Torx TT15	UK page
+877617	Тип шлица	Torx TT20	UK page
+877618	Тип шлица	Torx TT25	UK page
+877619	Тип шлица	Torx TT30	UK page
+877620	Тип шлица	Torx TT40	UK page
+900549	Тип шлица	TT20	dealers
+900550	Тип шлица	TT25	dealers
+900551	Тип шлица	TT27	dealers
+900552	Тип шлица	TT30	dealers
+900553	Тип шлица	TT40	dealers
+7806228	Ширина лезвия, мм	45	card 877390, the same article
+7793035	Диапазон измерения, м	0,1-50	card 877015, the same article
+7793035	Вес, г	100	card 877015, the same article
+7793035	Время работы	до 3000 измерений	card 877015, the same article
+7793035	Автоотключение, с	90/180	card 877015, the same article

@@ -564,6 +564,7 @@ RedirectMatch 301 ^/uk/kuvalda\-hoegert\-1 000\-ht3b036/?$ /uk/kuvalda-hoegert-
 RedirectMatch 301 ^/kuvalda\-hoegert\-1 000\-ht3b036/?$ /kuvalda-hoegert-1-000-ht3b036
 RedirectMatch 301 ^/kuvalda\-hoegert\-3 000\-ht3b095/?$ /kuvalda-hoegert-3-000-ht3b095-2
 RedirectMatch 301 ^/uk/kuvalda\-hoegert\-3 000\-ht3b095/?$ /uk/kuvalda-hoegert-3-000-ht3b095
+RedirectMatch 301 ^/uk/ruletka\-10\-m\-33\-h\-32\-mm\-fatmax\-0\-33\-805/?$ /uk/ruletka-10m-33-h-32mm-fatmax-blade-armor-0-33-805-stanley
 RedirectMatch 301 ^/otvertka-stanley-6-way-nasadki-dvustoronnie-ph1-ph2-1-sht-sl4-5-sl6-1-sht-udlinitel-6x8-mm/?$ /otvertka-4-nacadki-dynagrip-2-dvuctoronnix-biti-ph1-2-sl4-5-6mm-cterzhen-dvuctoronnii-torcevoi-klyuch-na-6-i-8-mm-dvuxkomponentnaya
 RedirectMatch 301 ^/uk/vykrutka-stanley-6-way-nasadky-dvostoronni-ph1-ph2-1-sht-sl4-5-sl6-1-sht-podovzhuvach-6x8-mm/?$ /uk/vykrutka-2b-4-nasadky-dynagrip-2-dvostoronnih-bity-ph1-2-2b-sl4-5-6mm-2b-sterzhen-dvostoronnij-torcevoyi-klyuch-na-6-i-8-mm-dvokomponentna-0-68-012-stanley
 RedirectMatch 301 ^/dalnomer-lazernyj-s-diapazonom-20-m-stanley-tlm65/?$ /dalnomer-lazernyj-stanley-tlm65-20-m
