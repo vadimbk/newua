@@ -56,6 +56,7 @@ nums = lambda s: set(re.findall(r'\d+(?:[.,]\d+)?', clean(s).replace(',', '.').r
 FA = {(r[0], r[1]): r[2:] for r in rd(HERE + '/fix_attrs.tsv')}  # (pid or *, RU name) -> [new RU name or '', ru, uk] or ['DROP']
 DEL = {(r[0], r[1]) for r in rd(HERE + '/del_old.tsv')}  # (pid or *, RU name): old row dropped by hand (a fact the maker replaced)
 ADD = rd(HERE + '/add_attrs.tsv')  # pid, RU name, UK name, ru, uk: a fact of the old card the answer lost
+ASUB = rd(HERE + '/attr_sub.tsv')  # pid or *, RU name, old substring, new substring (RU and UK value)
 FT = rd(HERE + '/fix_text.tsv')  # pid or *, lang, old, new
 
 
@@ -79,6 +80,8 @@ def photo(f):
 
 
 UKN = {'Глубина обнаружения медного провода от 4 кв. мм, макс.': 'Глибина виявлення мідного дроту від 4 кв. мм, макс.', 'Защита от обратной полярности': 'Захист від зворотної полярності', 'Протоколы быстрой зарядки': 'Протоколи швидкої зарядки', 'Потребление энергии': 'Споживання енергії', 'Поворот экрана': 'Поворот екрана'}
+OLDX = json.load(open(HERE + '/old_extra.json')) if os.path.exists(HERE + '/old_extra.json') else {}
+CNX = json.load(open(HERE + '/cn_extra.json')) if os.path.exists(HERE + '/cn_extra.json') else {}
 O = {}; log = []; miss = []
 gid_of = {p: g for g, ps in G.items() for p in ps}
 for pid in D:
@@ -92,6 +95,9 @@ for pid in D:
                 fx = FA[key]
                 if fx[0] == 'DROP': a = None; break
                 a = [fx[0] or a[0], DICT.get(fx[0], (UKN.get(fx[0], a[1]),))[0] if fx[0] else a[1], fx[1] or a[2], fx[2] or a[3]]; break
+        if a:
+            for sp, sn, so, sw in ASUB:
+                if sp in (pid, '*') and sn == a[0]: a[2] = a[2].replace(so, sw); a[3] = a[3].replace(so, sw)
         if not a or not a[2] or not a[3] or a[0].lower() in seen: continue
         if a[2].strip().lower() in ('-', 'нет'): continue  # 'not supported' rows of the maker comparison tables
         seen.add(a[0].lower()); rows.append(a)
@@ -130,12 +136,15 @@ for pid in D:
             desc[l] = re.sub(r'(<h2>(?:Назначение|Призначення)</h2><p>)(.*?)(</p>)', cut, desc[l])
     for l, lt, gt in (('2', 'менее ', 'более '), ('3', 'менше ', 'більше ')):  # bare < > in the prose, tags kept
         desc[l] = re.sub(r'<(?![/a-z])\s*', lt, desc[l]); desc[l] = re.sub(r'(?<![a-z0-9"/])>\s*', gt, desc[l])
+    if len(G.get(g, [])) > 1:  # shared answer: the intro opens with this card's own name
+        for l in ('2', '3'):
+            desc[l] = re.sub(r'<strong>.*?</strong>', lambda m_: '<strong>' + html.unescape(D[pid]['name'][l]).replace('&', 'и' if l == '2' else 'і') + '</strong>', desc[l], count=1)
     for p_, l, a, b in FT:
         if p_ in (pid, '*') and l in desc: desc[l] = desc[l].replace(a, b)
     u = U.get(pid, {'main': '', 'extra': []}); extra = []
     main = photo(u['main']) if u['main'] else ''
     if main and D[pid]['image']: extra.append(html.unescape(D[pid]['image']))  # old main goes to the gallery
-    extra += [photo(x) for x in u['extra']]
+    extra += [photo(x) for x in u['extra']] + CNX.get(pid, []) + OLDX.get(pid, [])  # fnirsi.cn photos and RCS / duplicate-card photos of old models of models missing on fnirsi.com (looked through by hand)
     O[pid] = {'desc': desc, 'attrs': rows, 'del': dl, 'main': main, 'extra': extra, 'gid': g}
 first = {}
 for c in O.values():
