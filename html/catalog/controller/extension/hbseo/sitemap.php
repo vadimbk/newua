@@ -205,8 +205,7 @@ class ControllerExtensionHbseoSitemap extends Controller {
 				elseif ($language_id==3)
 				{						
 					$language_code='uk';
-					$link = str_replace(HTTP_SERVER, '/', $this->url->link('product/product', 'product_id=' . $product['product_id']) );
-					$output .= '<loc>' . HTTP_SERVER . $language_code . $link . '</loc>';
+					$output .= '<loc>' . $this->ukLink($this->url->link('product/product', 'product_id=' . $product['product_id'])) . '</loc>';
 				}
 
 					$output .= '<changefreq>weekly</changefreq>';
@@ -349,8 +348,7 @@ class ControllerExtensionHbseoSitemap extends Controller {
 				elseif ($language_id==3)
 				{
 					$language_code='uk';
-					$link = str_replace(HTTP_SERVER, '/', $this->url->link('product/manufacturer/info', 'manufacturer_id=' . $manufacturer['manufacturer_id']));
-					$output .= '<loc>' . HTTP_SERVER . $language_code . $link . '</loc>';
+					$output .= '<loc>' . $this->ukLink($this->url->link('product/manufacturer/info', 'manufacturer_id=' . $manufacturer['manufacturer_id'])) . '</loc>';
 					
 				}
 				$output .= '<changefreq>weekly</changefreq>';
@@ -405,8 +403,7 @@ class ControllerExtensionHbseoSitemap extends Controller {
 				elseif ($language_id==3)
 				{	
 				$language_code='uk';
-				$link = str_replace(HTTP_SERVER, '/', $this->url->link('information/information', 'information_id=' . $information['information_id']));
-				$output .= '<loc>' . HTTP_SERVER . $language_code . $link . '</loc>';
+				$output .= '<loc>' . $this->ukLink($this->url->link('information/information', 'information_id=' . $information['information_id'])) . '</loc>';
 				}
 				$output .= '<changefreq>weekly</changefreq>';
 				$output .= '<priority>0.5</priority>';
@@ -703,8 +700,7 @@ class ControllerExtensionHbseoSitemap extends Controller {
 			elseif ($language_id==3)
 			{
 				$language_code='uk';
-				$link = str_replace(HTTP_SERVER, '/', $this->url->link('product/category', 'path=' . $new_path));
-				$output .= '<loc>' . HTTP_SERVER . $language_code . $link . '</loc>';
+				$output .= '<loc>' . $this->ukLink($this->url->link('product/category', 'path=' . $new_path)) . '</loc>';
 			}
 			$output .= '<changefreq>weekly</changefreq>';
 			$output .= '<priority>0.7</priority>';
@@ -815,6 +811,15 @@ class ControllerExtensionHbseoSitemap extends Controller {
 			return $string;
 	}
 	
+	private function ukLink($url){
+		// url->link already returns /uk/ for the Ukrainian language; add it only when it is missing (no /uk/uk/).
+		$path = ltrim(str_replace(HTTP_SERVER, '', $url), '/');
+		if ($path == 'uk' || strpos($path, 'uk/') === 0) {
+			return HTTP_SERVER . $path;
+		}
+		return HTTP_SERVER . 'uk/' . $path;
+	}
+
 	private function getset_language_id($language_code){
 		$language_id = $this->db->query("SELECT `language_id` FROM `".DB_PREFIX."language` WHERE `code` = '".$this->db->escape($language_code)."'");
 		if (isset($language_id->row['language_id'])) {
