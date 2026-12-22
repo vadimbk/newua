@@ -18,6 +18,7 @@ The product page markup (`html/system/oct_microdata.ocmod.xml`, controller part)
 | BOC- (HOEGERT) | `<code>` of the eopt feed offer with the same EAN, else `(HT...)` in the name | from upc at render time, not stored |
 | LP-, DVS-LP- (Lechpol: Rebel, Cabletech, VIPOW, Kemot, Intex, Dibeisi, Peiying, Quer, UNI-T, Krüger&Matz...) | none | `lechpol_ean.tsv` (`--lechpol`): lechpol.pl EANs checked by hand against our cards, verdict ok only. 2026-12-22: 77 + 679 cards; 80 codes rejected (other brand or size in our card, one code on several cards). Refresh: `lechpol_fetch.py` (parallel over RPROXY*, 6 s per thread) -> `lechpol_review.py` (flags brand / numbers / shared) -> read the flagged rows -> add rows to the tsv |
 | UNI-T, Pro'sKit, Cynel, Virok, Tcom/EMT, Zhongdi | none | none on the maker pages; Zhongdi pages of German resellers carry the resellers' own EANs (426...), not used |
+| FNIRSI (MAST, RCS, ALLS) | none | none: fnirsi.com (Shopify) hides variant barcodes in products.json and .js; fnirsi.cn pages and manuals show none (checked 2026-12-22) |
 | EMT, DLS, MC, MAST, RCS, BIA, ALLS, DVS, PW | none: supplier-internal numbers | none |
 
 An mpn is written only when the article appears in the RU or UK name (skipped ones go to skipped.tsv).
