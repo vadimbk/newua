@@ -167,7 +167,8 @@ class ControllerExtensionModuleFX extends Controller {
 		
 		if (empty($out['canonical']) && $path_manufacturer_error) $out['canonical'] = $this->url->link('product/category', 'path=' . $category_id . '&manufacturer_id=' . (int)$this->request->get['manufacturer_id'], 'SSL');
 		
-		if ($this->ocfilter() === true) $out['canonical'] = $out['clear'] = '';
+		// 2026-12-22: a one-value OCFilter page keeps its canonical (was: $out['canonical'] = $out['clear'] = '';)
+		if ($this->ocfilter() === true) $out['clear'] = '';
 		
 		if ($this->mfp()) $out['canonical'] = $href_no_page;
 		
