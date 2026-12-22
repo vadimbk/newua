@@ -11,6 +11,8 @@
  *  - hook: HOEGERT cards whose upc is a bare feed article (HT2C318) get BOC-<EAN>, quantity/price as above,
  *    unless another card already holds that EAN (then it is a duplicate card: reported, not changed);
  *  - unhook: the listed cards get the shop's '1' prefix (1BOC-<EAN>), so no cron touches them; quantity kept.
+ *  - shared: an EAN the feed gives to several articles links by BOC-<EAN>-<article> (the parser CSV row "<EAN>-<article>",
+ *    2026-12-22); a card still on the bare shared EAN gets that upc, and every target above uses it for such an EAN.
  *
  * Commands (run with /usr/local/lsws/lsphp74/bin/php):
  *
@@ -61,6 +63,10 @@ function parse_csv($file) {
     if (!$out) fail('no rows in the CSV');
     return $out;
 }
+/** The link of an article: "<EAN>-<article>" when the feed gives the EAN to several articles, else the EAN. */
+function link_key($by_ean, $ean, $art) {
+    return isset($by_ean[$ean]) && count($by_ean[$ean]) > 1 ? "$ean-$art" : (string)$ean;
+}
 /** What the cron would write for this EAN. */
 function cron_values($csv, $ean, $card) {
     if (isset($csv[$ean])) return array('quantity' => $csv[$ean]['stock'], 'price' => round($csv[$ean]['price'] / RATE, 4));
@@ -88,29 +94,38 @@ function cmd_build($o) {
         if (preg_match('/^BOC-([^,]+)$/i', $c['upc'], $mm)) {
             $ean = trim($mm[1]);
             if ($art === '') continue;
+            if (substr($ean, -strlen($art) - 1) === '-' . $art) $ean = substr($ean, 0, -strlen($art) - 1);   // BOC-<EAN>-<article>
             if (!isset($by_ean[$ean])) {
                 // EAN gone from the feed: the supplier may have re-coded the same article (one free real EAN in the feed)
                 if (!isset($by_code[$art]) || count($by_code[$art]) != 1) continue;
-                $target = key($by_code[$art]);
-                if (!preg_match('/^\d{8,14}$/', $target) || !empty($holder[$target])) continue;
-                $changes[] = array('kind' => 'ean_changed', 'product_id' => $pid, 'article' => $art, 'expect_upc' => $c['upc'], 'upc' => UPC_PREFIX . $target)
-                    + cron_values($csv, $target, $c) + array('name' => dec($c['name']));
+                $target = (string)key($by_code[$art]); $tk = link_key($by_ean, $target, $art);
+                if (!preg_match('/^\d{8,14}$/', $target) || !empty($holder[$tk])) continue;
+                $changes[] = array('kind' => 'ean_changed', 'product_id' => $pid, 'article' => $art, 'expect_upc' => $c['upc'], 'upc' => UPC_PREFIX . $tk)
+                    + cron_values($csv, $tk, $c) + array('name' => dec($c['name']));
                 continue;
             }
-            if (isset($by_ean[$ean][$art])) continue; // matches
+            if (isset($by_ean[$ean][$art])) {   // matches; a card on the bare shared EAN moves to BOC-<EAN>-<article>
+                $tk = link_key($by_ean, $ean, $art);
+                if (trim($c['upc']) === UPC_PREFIX . $ean && $tk !== (string)$ean) {
+                    if (!empty($holder[$tk])) { $report[] = "$pid: shared EAN $ean, $tk is held by #" . implode(',', $holder[$tk]) . ' (not changed)'; continue; }
+                    $changes[] = array('kind' => 'shared', 'product_id' => $pid, 'article' => $art, 'expect_upc' => $c['upc'], 'upc' => UPC_PREFIX . $tk)
+                        + cron_values($csv, $tk, $c) + array('name' => dec($c['name']));
+                }
+                continue;
+            }
             if (!isset($by_code[$art])) { $report[] = "$pid: card article $art not in feed, holds EAN of " . implode('/', array_keys($by_ean[$ean])) . ' (not changed)'; continue; }
             if (count($by_code[$art]) != 1) { $report[] = "$pid: card article $art has several EANs in feed (not changed)"; continue; }
-            $target = key($by_code[$art]);
-            $changes[] = array('kind' => 'rehook', 'product_id' => $pid, 'article' => $art, 'expect_upc' => $c['upc'], 'upc' => UPC_PREFIX . $target)
-                + cron_values($csv, $target, $c) + array('name' => dec($c['name']));
+            $target = (string)key($by_code[$art]); $tk = link_key($by_ean, $target, $art);
+            $changes[] = array('kind' => 'rehook', 'product_id' => $pid, 'article' => $art, 'expect_upc' => $c['upc'], 'upc' => UPC_PREFIX . $tk)
+                + cron_values($csv, $tk, $c) + array('name' => dec($c['name']));
         } elseif ((int)$c['manufacturer_id'] === MANUFACTURER_ID && strpos($c['upc'], 'BOC-') === false) {
             $code = mb_strtoupper(trim($c['upc']));
             if ($code === '' || !isset($by_code[$code])) { $report[] = "$pid: HOEGERT card with upc '{$c['upc']}' not linkable (not changed)"; continue; }
             if (count($by_code[$code]) != 1) { $report[] = "$pid: upc $code has several EANs in feed (not changed)"; continue; }
-            $target = key($by_code[$code]);
-            if (!empty($holder[$target])) { $report[] = "$pid: upc $code = EAN $target, which card #" . implode(',', $holder[$target]) . ' already holds: duplicate card (not changed)'; continue; }
-            $changes[] = array('kind' => 'hook', 'product_id' => $pid, 'article' => $code, 'expect_upc' => $c['upc'], 'upc' => UPC_PREFIX . $target)
-                + cron_values($csv, $target, $c) + array('name' => dec($c['name']));
+            $target = (string)key($by_code[$code]); $tk = link_key($by_ean, $target, $code);
+            if (!empty($holder[$tk])) { $report[] = "$pid: upc $code = EAN $tk, which card #" . implode(',', $holder[$tk]) . ' already holds: duplicate card (not changed)'; continue; }
+            $changes[] = array('kind' => 'hook', 'product_id' => $pid, 'article' => $code, 'expect_upc' => $c['upc'], 'upc' => UPC_PREFIX . $tk)
+                + cron_values($csv, $tk, $c) + array('name' => dec($c['name']));
         }
     }
     foreach ($unhook_ids as $pid) {

@@ -23,7 +23,7 @@ D = json.load(open(W + '/dump_ls_1.json')); M = json.load(open(W + '/maker/match
 E = json.load(open(W + '/eopt.json')); S = json.load(open(W + '/shop.json')); DI = json.load(open(W + '/dict/dict.json'))
 OID = {o['id']: k for k, o in O.items()}
 DONE = {l.split('\t', 1)[0] for f in (os.listdir(B + '/texts') if os.path.isdir(B + '/texts') else []) for l in open(B + '/texts/' + f, encoding='utf-8') if l.count('\t') == 11}   # answered series are never sent again
-IDS = sorted(D, key=int); ONLY = set(OPT['only'].split(',')) if 'only' in OPT else None
+IDS = sorted(D, key=int); ARTS = {M[c]['art'].upper() for c in D if c in M}; ONLY = set(OPT['only'].split(',')) if 'only' in OPT else None
 
 ws = lambda s: re.sub(r'\s+', ' ', (s or '').replace('\xa0', ' ').replace('\u200b', '')).strip()
 plain = lambda s: ws(html.unescape(re.sub(r'<[^>]+>', ' ', html.unescape(html.unescape(s or '')))))
@@ -50,7 +50,17 @@ def mk(c):
 
 
 def eo(c):
-    m = M[c]; return E.get(m['eopt'].rsplit('/', 1)[-1]) if m['eopt'] else None
+    """the eopt page of the card; a set without its own page has the page of a size sibling set (match.py eopt_size), its sizes replaced"""
+    m = M[c]; e = E.get(m['eopt'].rsplit('/', 1)[-1]) if m['eopt'] else None
+    if e and m.get('eopt_size'):
+        a, b = m['eopt_size']; e = json.loads(json.dumps(e))
+        sub = lambda t: re.sub(r'(?<![A-Za-z0-9])%s(?![A-Za-z0-9])' % re.escape(a), b, re.sub(r'(?<![A-Za-z0-9])%s(?![A-Za-z0-9])' % re.escape(a.replace('-', ' / ')), b.replace('-', ' / '), t))
+        def walk(x, k=''):
+            if isinstance(x, dict): return {kk: (v if kk in ('images', 'url') else walk(v, kk)) for kk, v in x.items()}   # pictures and links stay
+            if isinstance(x, list): return [walk(v, k) for v in x]
+            return sub(x) if isinstance(x, str) else x
+        e = walk(e); e['sibling'] = True; e['own_size'] = b
+    return e
 
 
 def old_attrs(c):
@@ -211,16 +221,19 @@ def merge(c, notes, conflicts):
         for i, w in ((2, ('более ', 'менее ')), (3, ('понад ', 'менше '))):   # "> 25": the admin form would store markup
             r[i] = re.sub(r'(^|,\s*)>\s*', lambda m: m[1] + w[0], re.sub(r'(^|,\s*)<\s*', lambda m: m[1] + w[1], r[i]))
         seen.add(pair(r[0], r[1])); out.append(r)
-    for r in out:                                    # values the sources give wrong, fixed by article (attr_fix.tsv)
+    for r in out:                                    # values the sources give wrong, fixed by article (attr_fix.tsv); "-" in both values drops the row
         f = AFIX.get((M[c]['art'], key(r[0])))
         if f: r[2], r[3] = f; notes.append('attr_fix: ' + r[0])
+    out[:] = [r for r in out if AFIX.get((M[c]['art'], key(r[0]))) != ('-', '-')]
     EXTRA[c] = extra
     return out, use, kit
 
 
 def set_maker_attrs(e):
     """a set of several articles (N_/N1_ clothing): only the maker attributes equal on every part"""
-    parts = [p[0].upper() for p in (e or {}).get('ru', {}).get('kit', [])]; got = [maker_attrs(O.get(p)) for p in parts if p in O]
+    parts = [p[0].upper() for p in (e or {}).get('ru', {}).get('kit', [])]
+    if e and e.get('sibling') and not all(p in ARTS and p.endswith('-' + e['own_size'].upper()) for p in parts): return [], [], []
+    got = [maker_attrs(O.get(p)) for p in parts if p in O]
     if not got: return [], [], []
     same = [r for r in got[0][0] if all(r in g[0] for g in got[1:])]
     return same, got[0][1], []
@@ -234,6 +247,8 @@ def kit_of(c, rows, mkit, notes):
         elif key(r[0]) == key('Предназначение'): r[0], r[1] = 'Назначение', 'Призначення'
     rest, akit, ause = KP.split_attrs(rows)
     t = (e or {}).get('ru', {}).get('kit') or []; tu = (e or {}).get('uk', {}).get('kit') or []
+    if t and M[c].get('eopt_size') and not all(r[0].upper() in ARTS and r[0].upper().endswith('-' + M[c]['eopt_size'][1].upper()) for r in t):    # a sibling's table: every part must be one of our cards in this set's size
+        notes.append('kit of the sibling set dropped, a part is not among our cards: ' + ', '.join(r[0] for r in t)); t = tu = []
     if t and len(t) == len(tu):
         it = lambda r: re.sub(r'\(\(+', '(', ws(r[2])) + (' - %s шт.' % r[3] if r[3] and r[3] != '1' or len(t) > 1 else '')
         kit = {'src': 'eopt table', '2': [it(r) for r in t], '3': [it(r) for r in tu]}
@@ -300,8 +315,33 @@ def main():
     G = collections.OrderedDict()
     for c in IDS: G.setdefault(cards[c]['series'], []).append(c)
     SER, L, GS = {}, [], []
-    for i, (k, cs) in enumerate(G.items(), 1):          # S<n> numbers stay as the first texts were written with them
-        sid = 'S%d' % i; parts = [cs] if sid in RESERVED else split_series(cs)
+    # S<n> numbers stay as the texts were written with them: a series key of the last build keeps its number, a new key gets the next free one
+    # (numbering by position shifted every later series when one series disappeared, e.g. a card joining its size siblings)
+    prev = json.load(open(B + '/cards.json')) if os.path.exists(B + '/cards.json') else {}
+    PREV = {}
+    for v in prev.values():
+        if v.get('series') and v.get('sid'): PREV.setdefault(v['series'], re.sub(r'[a-z]$', '', v['sid']))
+    if not prev and DONE: sys.exit('build/cards.json is missing but texts are answered: series numbers would move to other series; restore cards.json')
+    # a number that ever had a text is never given again (a series that disappeared keeps its number in texts/*.tsv)
+    nxt = max([int(x[1:]) for x in PREV.values()] + [int(re.sub(r'[a-z]$', '', x)[1:]) for x in DONE | RESERVED if re.match(r'^S\d+[a-z]?$', x)] + [0]) + 1
+    PC, PS = collections.defaultdict(set), {}            # cards of each series of the last build, series of each card
+    for pid, v in prev.items():
+        if v.get('sid'): b = re.sub(r'[a-z]$', '', v['sid']); PC[b].add(pid); PS[pid] = b
+    groups = []
+    for i, (k, cs) in enumerate(G.items(), 1):
+        if not PREV: groups.append(('S%d' % i, cs)); continue
+        sid = PREV.get(k)
+        if sid and len(PC[sid]) == 1 and any(c not in PC[sid] for c in cs):
+            # the text of a one-card series names that card's numbers (HT1R444 "222 pieces"): a newcomer gets a series of its own
+            old, new = [c for c in cs if c in PC[sid]], [c for c in cs if c not in PC[sid]]
+            if old: groups.append((sid, old))
+            own = {PS.get(c) for c in new}; o = own.pop() if len(own) == 1 else None
+            if o and o != sid: groups.append((o, new))
+            else: groups.append(('S%d' % nxt, new)); nxt += 1
+        elif sid: groups.append((sid, cs))
+        else: groups.append(('S%d' % nxt, cs)); nxt += 1
+    for sid, cs in groups:
+        parts = [cs] if sid in RESERVED else split_series(cs)
         GS += [(sid if len(parts) == 1 else sid + chr(97 + j), p) for j, p in enumerate(parts)]
     for sid, cs in GS:
         vals = collections.defaultdict(dict)

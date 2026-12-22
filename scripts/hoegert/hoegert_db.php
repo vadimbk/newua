@@ -7,7 +7,7 @@
  *   rollback --config=<config.php> --journal=<before.json>  - texts, attributes, main photo and gallery back as they were
  * content.json: pid -> {desc: {2, 3}, attrs: [[RU name, UK name, ru, uk]], main: path below image/ ('' = keep), gallery: [paths] (null = keep)}.
  * Attributes go by the RU+UK name pair (ls and prod may differ in ids); a pair that does not exist is created in group 8.
- * Names, meta, prices, stock, codes, URLs and categories are never touched.
+ * Names, meta, prices, stock, codes, URLs and categories are never touched. A card with one language row is a defect (ru_row_add.php auto).
  */
 if (!defined('STDERR')) define('STDERR', fopen('php://stderr', 'w'));
 require_once __DIR__ . '/../lib/attr_common.php';
@@ -41,7 +41,7 @@ $dir = need($o, 'save');
 if ($cmd === 'plan') {
     $IN = json_decode(file_get_contents("$dir/content.json"), true); if (!$IN) fail('no content.json');
     $ix = index_all($m); $P = array(); $new = array(); $bad = array(); $n = array('cards' => 0, 'texts' => 0, 'attrs add' => 0, 'attrs change' => 0, 'attrs same' => 0, 'attrs del' => 0, 'main' => 0, 'gallery' => 0);
-    foreach ($IN as $pid => $c) { $pid = (int)$pid; $s = card_state($m, $pid); if (count($s['desc']) < 2) { say("skipped $pid: the card has no description row in one language (not created here: it needs a name)"); continue; }
+    foreach ($IN as $pid => $c) { $pid = (int)$pid; $s = card_state($m, $pid); if (count($s['desc']) < 2) { $bad[] = "$pid\t-\tno description row in one language: run scripts/hoegert/ru_row_add.php auto first\t\t"; continue; }
         $cur = array(); foreach ($s['attrs'] as $r) $cur[(int)$r['attribute_id']][(int)$r['language_id']] = oc_plain($r['text']);
         $p = array('before' => $s, 'desc' => array(), 'attrs' => array(), 'del' => array(), 'main' => '', 'gallery' => null); $used = array(); $keep = array();
         foreach ($c['attrs'] as $a) { $k = attr_pair_key($a[0], $a[1]); $id = attr_mains_id($m, $pid, $a[0], $a[2], isset($ix[$k]) ? $ix[$k] : 0); if (!$id) $new[$k] = array($a[0], $a[1]);
@@ -58,7 +58,7 @@ if ($cmd === 'plan') {
         $n['texts'] += count($p['desc']); $n['main'] += $p['main'] !== ''; $n['gallery'] += $p['gallery'] !== null;
         if ($p['desc'] || $p['attrs'] || $p['del'] || $p['main'] || $p['gallery'] !== null) { $P[$pid] = $p; $n['cards']++; }
     }
-    if ($bad) { file_put_contents("$dir/defects_{$m->db_name}.tsv", implode("\n", $bad) . "\n"); fail(count($bad) . " attribute rows with defects, nothing planned: $dir/defects_{$m->db_name}.tsv"); }
+    if ($bad) { file_put_contents("$dir/defects_{$m->db_name}.tsv", implode("\n", $bad) . "\n"); fail(count($bad) . " rows with defects, nothing planned: $dir/defects_{$m->db_name}.tsv"); }
     file_put_contents("$dir/plan_{$m->db_name}.json", json_encode(array('db' => $m->db_name, 'new' => $new, 'cards' => $P), JSON_UNESCAPED_UNICODE));
     say($m->db_name . ' ' . json_encode($n) . ', new attributes ' . count($new)); foreach ($new as $a) say("  $a[0] / $a[1]"); exit;
 }

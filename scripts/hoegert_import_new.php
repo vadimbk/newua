@@ -1,6 +1,8 @@
 <?php
 /**
  * Import new HOEGERT products (upc BOC-<EAN>) from the eopt.ua feed, see save/hoegert_20261121/PLAN.md step 2.
+ * An EAN the feed gives to several articles: every such offer is keyed and imported as BOC-<EAN>-<article>, the stable row of
+ * the parser CSV (CT 124 hoegert.py, 2026-12-22); the "<EAN>-1" row of the CSV moves between articles and is never used.
  *
  * Which products: feed offers whose EAN is linked on neither DB (BOC-, 1BOC-, 1-BOC-), available="true", with a price,
  * and whose article/EAN is not found in any product (name, upc, model, mpn) on either DB.
@@ -107,14 +109,16 @@ function clothing_family($code) {
 function parse_feed($file) {
     $x = simplexml_load_file($file, null, LIBXML_NONET | LIBXML_PARSEHUGE | LIBXML_NOCDATA);
     if (!$x) fail("cannot parse $file");
-    $out = array();
+    $out = array(); $codes = array();
+    foreach ($x->shop->offers->offer as $o) $codes[trim((string)$o->sku)][mb_strtoupper(trim((string)$o->code))] = true;
     foreach ($x->shop->offers->offer as $o) {
-        $ean = trim((string)$o->sku);
-        if ($ean === '' || isset($out[$ean])) continue;
+        $raw = trim((string)$o->sku); $code = trim((string)$o->code);
+        $ean = count($codes[$raw]) > 1 && $code !== '' ? "$raw-$code" : $raw;   // shared EAN: one key per article
+        if ($raw === '' || isset($out[$ean])) continue;
         $params = array();
         foreach ($o->param as $p) $params[] = array('name' => ws((string)$p['name']), 'value' => ws((string)$p));
         $out[$ean] = array(
-            'ean' => $ean, 'code' => trim((string)$o->code), 'name' => clean_name((string)$o->name), 'url' => trim((string)$o->url),
+            'ean' => $ean, 'ean_raw' => $raw, 'code' => trim((string)$o->code), 'name' => clean_name((string)$o->name), 'url' => trim((string)$o->url),
             'price' => trim((string)$o->base_price), 'stock' => trim((string)$o->stock), 'available' => (string)$o['available'] === 'true',
             'image' => trim((string)$o->image), 'description' => trim((string)$o->description), 'params' => $params,
         );
@@ -403,6 +407,9 @@ function cmd_build($o) {
         say("fix data {$F['db']}: $pending changes pending, counted as applied");
     }
     $linked = $lp + $ld;
+    // a card still on the bare EAN of a shared EAN gets the price of whichever article the parser lists first
+    foreach ($feed as $k => $f) if ((string)$k !== $f['ean_raw'] && isset($linked[$f['ean_raw']]))   // numeric keys are int
+        say("WARNING: a card holds the bare shared EAN BOC-{$f['ean_raw']}; give it BOC-<EAN>-<article> (scripts/hoegert/upc_rehook.php)");
     say('indexing product tokens...');
     $tok = array('prod' => token_index($prod), 'dev' => token_index($dev));
     $cards = hoegert_cards($prod);

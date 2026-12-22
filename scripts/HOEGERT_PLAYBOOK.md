@@ -155,4 +155,19 @@ Rules: kit = eopt kit table first; pack quantity, packaging and care go to the t
 eopt ranges are series ranges or broken string min/max; attribute names go to the existing pair (canon.py).
 Name fixes (only on Vadym's order, names are never changed by the import): `lsphp74 scripts/hoegert/name_fix.php fix --config=<cfg> --tsv=scripts/hoegert/name_fix.tsv --journal=<file> [--dry-run]`
 (name + meta and SEO fields, fragment must stand once in the name; `rollback --journal=`). Wrong source values by article: scripts/hoegert/attr_fix.tsv.
-Cards that came with the UK row only: `lsphp74 scripts/hoegert/ru_row_add.php add --config=<cfg> --tsv=scripts/hoegert/ru_row_add.tsv --journal=<file> [--dry-run]` (RU row and RU keyword from a size sibling), then hoegert_db.php for them. A set without an eopt page gets its content from a size sibling set by hand (save/hoegert_struct_20261221/fix_ru). Attribute name fixes by exact old text: `scripts/hoegert/attr_name_fix.php fix --config=<cfg> --tsv=scripts/hoegert/attr_name_fix.tsv --journal=<file>`.
+Cards with one language row: `lsphp74 scripts/hoegert/ru_row_add.php auto --config=<cfg> --journal=<file> [--dry-run]` BEFORE the dump: it finds the
+cards and a size sibling whose name, with the size replaced, is exactly the card's name, and adds the missing row and keyword (no sibling = DEFECT
+line: the name needs a translation). hoegert_db.php plan refuses such cards (defects_<db>.tsv). Attribute name fixes by exact old text:
+`scripts/hoegert/attr_name_fix.php fix --config=<cfg> --tsv=scripts/hoegert/attr_name_fix.tsv --journal=<file>`.
+Shared EANs (2026-12-22): the feed gives one EAN to two or three articles (14 EANs). The CT 124 parser (`/opt/projects/parser/hoegert.py`) writes
+the first in-stock article under `<EAN>`, the next under `<EAN>-1` (moves when one sells out) and, since 2026-12-22, every offer also under
+`<EAN>-<article>`. Cards of a shared EAN carry upc `BOC-<EAN>-<article>` (`scripts/hoegert/upc_rehook.php --feed=<feed>` + `upc_rehook.tsv`, the feed must give
+that EAN to the article and to another one); `hoegert_import_new.php` keys and imports such offers the same way and warns about a card left
+on the bare EAN; `hoegert_fix_existing.php` keeps such upc and moves a card on a bare shared EAN to it (kind `shared`). `match.py` takes the eopt
+page of a shared EAN by the article; `photos.py` drops pictures of the other articles of the EAN (their pages and feed pictures) from the old
+gallery and replaces such a main. A set (N1_) without its own eopt page takes the page of a size sibling set (`eopt_size`, build.py replaces
+the size; every kit part must be one of our cards). build.py keeps the S<n> numbers of the last build/cards.json; a new series gets a number above every number in
+build/texts/*.tsv; a new card never joins a one-card series (its text names that card's numbers), it gets a series and a text of its
+own; without build/cards.json and with answered texts build.py stops. A new card is also added to cats_ls.json (split_series compares
+categories). attr_fix.tsv: "-" in both values drops the row. Test a pipeline change on a copy of W (links for big dirs, copies of
+maker/match.json, eopt.json, build/): only the cards meant to change may differ in content.json.

@@ -5,6 +5,7 @@ and the files under <site root>/image/catalog/product/hoegert/.
   gallery: the other eopt gallery pictures, then the maker photos (hoegert.com, else shop.hoegert.com) that are not the same picture as one taken
   already (imgsim: trimmed 32x32 thumbnails), without warranty banners, nearly blank pictures and pictures under 400 px. PNG becomes JPEG on white, at most 1800 px.
 eopt pictures are loaded through the RPROXY* exits of .env and directly, several threads each. --sheet draws contact sheets build/sheet_NN.jpg."""
+import xml.etree.ElementTree as ET
 import collections, hashlib, html, io, json, os, queue, re, sys, threading, time
 import requests
 from PIL import Image
@@ -18,6 +19,22 @@ ENV = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../.env'
 mname = lambda u: W + '/maker/img/' + re.sub(r'[^\w.-]', '_', '_'.join(u.split('/')[-3:]))
 sname = lambda u: W + '/maker/img/shop_' + re.sub(r'[^\w.-]', '_', u.rsplit('/', 1)[1])
 ename = lambda f: W + '/eopt_img/' + f
+# an EAN the feed gives to several articles: pictures of the other articles' eopt pages that are not on the card's own page are
+# foreign (the old supplier import took the first offer of the EAN); they leave the old gallery, a foreign main is replaced (2026-12-22)
+FEED = collections.defaultdict(list)
+for o in ET.parse(W + '/eopt_feed.xml').getroot().iter('offer'):
+    FEED[(o.findtext('sku') or '').strip()].append(((o.findtext('code') or '').strip().upper(), (o.findtext('url') or '').strip().rsplit('/', 1)[-1], o.findtext('picture') or o.findtext('image') or ''))
+imgid = lambda p: (re.search(r'(\d{9}_\d+)', p or '') or [None, None])[1]
+def page_ids(slug):
+    e = E.get(slug) or {}; return {imgid(f) for f in (e.get('ru', {}).get('images') or e.get('uk', {}).get('images') or [])}
+norm = lambda s: re.sub(r'[^A-Z0-9]', '', (s or '').upper().translate(str.maketrans('АВСЕНКМОРТХ', 'ABCEHKMOPTX')))
+def alien(c):
+    e = re.search(r'BOC-(\d{8,14})', D[c]['upc']); offers = FEED.get(e[1], []) if e else []
+    if len({norm(k) for k, _, _ in offers}) < 2: return set()
+    a = norm(M[c]['art'])
+    if not any(norm(k) == a for k, _, _ in offers): return set()   # the card's own offer is not found: nothing is called foreign
+    own = (page_ids(M[c]['eopt'].rsplit('/', 1)[-1]) if M[c]['eopt'] else set()) | {imgid(i) for k, _, i in offers if norm(k) == a}
+    return set().union(*[page_ids(u) | {imgid(i)} for k, u, i in offers if norm(k) != a]) - own - {None}   # pages and feed pictures
 pid_of = lambda p: re.sub(r'(?:-\d+x\d+)?\.\w+$', '', os.path.basename(html.unescape(p or '')))     # 000742786_1-800x800.jpg -> 000742786_1
 
 
@@ -65,6 +82,8 @@ def main():
     print('eopt pictures:', fetch(sorted({f for p in plan.values() for f in p['eopt']})))
     out, st = {}, collections.Counter()
     for c, p in plan.items():
+        al = alien(c)
+        if imgid(p['cur']) in al: st['foreign main replaced'] += 1; p['cur'] = ''
         cur = pid_of(p['cur']); ef = [f for f in p['eopt'] if os.path.exists(ename(f))]
         main_f = next((f for f in ef if f.startswith(cur + '.')), None)
         main = put(ename(main_f), 'eopt_' + cur) if main_f else None
@@ -78,7 +97,8 @@ def main():
             r = put(f, ('eopt_' if '/eopt_img/' in f else 'hoegert_') + os.path.splitext(os.path.basename(f))[0][:40])
             if r: gal.append(r); sig.append(g)
         # old gallery rows: kept unless the same picture is in the new set
-        keep = [x for x in p['cur_gal'] if os.path.exists(ROOT + '/image/' + html.unescape(x)) and not any(imgsim.sim(imgsim.sig(ROOT + '/image/' + html.unescape(x)), h) > 0.92 for h in sig if h)]
+        st['foreign old gallery dropped'] += sum(imgid(x) in al for x in p['cur_gal'])
+        keep = [x for x in p['cur_gal'] if imgid(x) not in al and os.path.exists(ROOT + '/image/' + html.unescape(x)) and not any(imgsim.sim(imgsim.sig(ROOT + '/image/' + html.unescape(x)), h) > 0.92 for h in sig if h)]
         st['old gallery kept'] += len(keep); st['gallery'] += len(gal)
         out[c] = dict(main=main or '', gallery=[html.unescape(x) for x in keep] + gal)
     json.dump(out, open(W + '/build/photos.json', 'w'), ensure_ascii=False, indent=0); print(len(out), 'cards', dict(st))

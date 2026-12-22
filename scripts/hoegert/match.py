@@ -11,9 +11,9 @@ def art(s):
 norm = lambda s: re.sub(r'[^A-Z0-9]', '', s.upper().translate(str.maketrans('АВСЕНКМОРТХ', 'ABCEHKMOPTX')))
 S = collections.defaultdict(list)
 for p in C.values(): S[norm(p['sku'] or '')].append(p['id'])
-F = {}; FA = {}
+F = {}; FA = {}; FC = collections.defaultdict(set)
 for o in ET.parse('../eopt_feed.xml').getroot().iter('offer'):
-    r = dict(url=o.findtext('url').strip(), code=(o.findtext('code') or '').strip(), sku=(o.findtext('sku') or '').strip()); F.setdefault(r['sku'], r); FA.setdefault(norm(r['code']), r)
+    r = dict(url=o.findtext('url').strip(), code=(o.findtext('code') or '').strip(), sku=(o.findtext('sku') or '').strip()); F.setdefault(r['sku'], r); FA.setdefault(norm(r['code']), r); FC[r['sku']].add(norm(r['code']))
 M = {}; how = collections.Counter(); miss = collections.Counter(); ex = []
 for pid, d in D.items():
     a = art(d['name']['3']) or art(d['name']['2']); n = norm(a); hit = S.get(n); w = 'exact'
@@ -25,9 +25,20 @@ for pid, d in D.items():
         m = re.match(r'^(HT5K\d+(?:-\d)?)-[A-Z0-9/-]+$', a); s = [i for i in C if m and re.match(re.escape(m[1]) + r'-(?!\d-)[A-Z0-9/-]+$', C[i]['sku'].upper())]
         if s: hit, w = s[:1], 'sibling'
         elif re.search(r'[_.]\d*$|^\.', a) and norm(re.sub(r'^\.|[_.]\d*$', '', a)) in S: hit, w = S[norm(re.sub(r'^\.|[_.]\d*$', '', a))], 'suffix'
-    f = F.get(d['upc'][4:]) or FA.get(n)
+    ean = d['upc'].strip()[4:].split('-')[0]                 # upc BOC-<EAN> or, for an EAN the feed gives to several articles, BOC-<EAN>-<article>
+    f = FA.get(n) if len(FC.get(ean, ())) > 1 else F.get(d['upc'].strip()[4:]) or FA.get(n)
     M[pid] = dict(art=a, maker=hit or [], how='set' if kit else w if hit else '', eopt=f['url'] if f else ''); how['set' if kit else w if hit else 'none', bool(f)] += 1
     if not hit: miss[a[:4]] += 1; ex.append(a)
+# a set (N_/N1_ clothing) without its own eopt page takes the page of a size sibling set; build.py replaces the size (eopt_size)
+# Only paired sizes ("XL-2XL", "M-L"): a single size ("L") would also match inside other words of the page.
+SETSIZE = re.compile(r'^(N\d*_HT\d[A-Z]\d+(?:-\d)?)-((?:\d?X{0,3}[SML]|\d?XL)-(?:\d?X{0,3}[SML]|\d?XL))$')
+for pid, m in M.items():
+    k = SETSIZE.match(m['art'])
+    if m['how'] != 'set' or m['eopt'] or not k: continue
+    for q in sorted(M, key=int):
+        s2 = SETSIZE.match(M[q]['art'])               # the same base article, another paired size, a page of its own (never a borrowed one)
+        if q != pid and M[q]['how'] == 'set' and M[q]['eopt'] and 'eopt_size' not in M[q] and s2 and s2[1] == k[1] and s2[2] != k[2]:
+            m['eopt'] = M[q]['eopt']; m['eopt_size'] = [s2[2], k[2]]; print('set', m['art'], 'takes the eopt page of', M[q]['art']); break
 json.dump(M, open('match.json', 'w'), ensure_ascii=False)
 print(len(C), 'maker products; types', collections.Counter(p['type'] for p in C.values()), 'without sku', sum(not p['sku'] for p in C.values()), 'dup sku', sum(len(v) > 1 for k, v in S.items() if k))
 print('match, in feed:', dict(how)); print('no maker page by prefix', miss.most_common(12)); print(ex[::60]); print('no article', sum(not m['art'] for m in M.values()))
