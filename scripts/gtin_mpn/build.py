@@ -13,9 +13,11 @@ Only empty fields are planned. Sources (all verified 2026-12-22):
        GI-: "EAN (GTIN) <ean>" in the image captions of the Grand Instrument Prom feed descriptions
        (Allegro listing texts): one EAN per offer, used by no other offer, and the caption must not name
        another article of the feed (TEL05004S caption on TEL05004S-2 is rejected).
+       LP-/DVS-LP- (Lechpol): lechpol_ean.tsv, EANs of lechpol.pl checked by hand against our cards
+       (rows with verdict "ok" only).
   HOEGERT EAN is not stored: the product controller reads it from upc (BOC-<EAN>).
 
-Usage: python3 -I build.py <export.jsonl> <out_dir> [--toya file ...] [--eopt feed.xml] [--gi-feed feed.xml]
+Usage: python3 -I build.py <export.jsonl> <out_dir> [--toya file ...] [--eopt feed.xml] [--gi-feed feed.xml] [--lechpol lechpol_ean.tsv]
 Writes plan.tsv (product_id, field, value, source) and skipped.tsv (product_id, field, reason, detail).
 """
 import argparse
@@ -102,6 +104,19 @@ def load_gi_feed(path):
     return {vc: next(iter(e)) for vc, e in found.items() if len(e) == 1 and len(owners[next(iter(e))]) == 1}
 
 
+def load_lechpol(path):
+    out = {}
+    if not path:
+        return out
+    for line in open(path, encoding='utf-8'):
+        if line.startswith('#') or not line.strip():
+            continue
+        f = line.rstrip('\n').split('\t')
+        if len(f) >= 3 and f[2] == 'ok':
+            out[f[0].strip().upper()] = f[1].strip()
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('export')
@@ -109,12 +124,14 @@ def main():
     ap.add_argument('--toya', nargs='*', default=[])
     ap.add_argument('--eopt', default='')
     ap.add_argument('--gi-feed', default='')
+    ap.add_argument('--lechpol', default='')
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
 
     toya = load_toya(a.toya)
     eopt = load_eopt(a.eopt)
     gi = load_gi_feed(a.gi_feed)
+    lechpol = load_lechpol(a.lechpol)
     rows = [json.loads(l) for l in open(a.export, encoding='utf-8')]
 
     plan, skipped = [], []
@@ -173,6 +190,12 @@ def main():
             for c in codes:
                 if c.upper().startswith('GI-') and c[3:].strip().upper() in gi:
                     ean, esrc = gi[c[3:].strip().upper()], 'gi feed'
+                    break
+        if not ean:
+            for c in codes:
+                m = re.fullmatch(r'(?:DVS-)?LP-(.+)', c.strip(), re.I)
+                if m and m.group(1).strip().upper() in lechpol:
+                    ean, esrc = lechpol[m.group(1).strip().upper()], 'lechpol'
                     break
         if not ean:
             e = (r['ean'] or '').strip()

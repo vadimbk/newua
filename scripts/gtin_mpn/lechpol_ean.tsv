@@ -1,0 +1,90 @@
+# Lechpol code (our upc LP-/DVS-LP-<code>)	EAN from lechpol.pl	verdict	note (checked by hand 2026-12-22 against our card names)
+BAT0060	5901436719953	reject	brand: Lechpol Rebel, card VIPOW
+BAT0271	5901890000741	ok	Akumulator żelowy VIPOW 4V 4,9Ah
+BAT1127	5901436716419	ok	Ładowarka do akumulatorów żelowych 6V (do 8Ah)
+BAT1128	5901436716426	ok	Ładowarka do akumulatorów żelowych 12V (7-14Ah)
+BAT1132	5901436733393	reject	brand: Lechpol Rebel, card VIPOW
+CHE0106-300P	5907156000142	reject	brand: Lechpol Micro-Chip, card AG Chemia
+CHE0106-400P	5907156000159	ok	Sprężone powietrze 400ml.-palne MICROCHIP ART.015
+CHE1589	5901764329923	ok	Pasta termoprzewodząca Extreme 3g AG AGT-108
+GNI0061	5901436721666	ok	Koszyk na baterie 3xAAA okrągły
+GNI0131-3	5901436711513	ok	Gniazdo bezpiecznika nożowego (20mm) 30cm 5mm
+KAB0006	5901436707141	ok	Kabel koncentryczny RG-6U CU
+KAB0025	5901436707295	ok	Kabel koncentryczny RG-58U 50 ohm CABLETECH
+KAB0103	5901436707356	ok	Kabel komputerowy miedziany UTP-S Cat5e CABLETECH
+KAB0300	5901436707608	ok	Kabel głośnikowy 0,16mm czarny
+KAB0301	5901436707615	ok	Kabel głośnikowy 0,2mm czarny
+KAB0306	5901436707646	ok	Kabel głośnikowy 0,5mm czarny
+KAB0309	5901436707677	ok	Kabel głośnikowy OFC 0,5mm
+KAB0310	5901436707684	ok	Kabel głośnikowy 0,75mm czarny
+KAB0314	5901436707721	ok	Kabel głośnikowy 1,0mm czarny
+KAB0321	5901436707790	ok	Kabel głośnikowy OFC 1,5mm
+KAB0327	5901436707851	ok	Kabel głośnikowy OFC 2,5mm
+KAB0334	5901436707905	ok	Kabel głośnikowy 1,5mm czarny
+KAB0350	5901436715740	ok	Kabel głośnikowy CCA 0.16mm czarny
+KAB0357	5901436715818	ok	Kabel głośnikowy CCA 1.0mm
+KAB0358	5901436715825	ok	Kabel głośnikowy CCA 1.5mm
+KAB0378	5901436734390	reject	brand: Lechpol Azusa, card Cabletech
+KAB0380	5901436734833	ok	Kabel głośnikowy 0,2mm czarno-czerwony
+KAB0381	5901436734840	ok	Kabel głośnikowy 0,35mm czarno-czerwony
+KAB0382	5901436734857	ok	Kabel głośnikowy 0,5mm czarno-czerwony
+KAB0383	5901436734864	ok	Kabel głośnikowy 0,75mm czarno-czerwony
+KAB0384	5901436734871	ok	Kabel głośnikowy 1,0mm czarno-czerwony
+KAB0385	5901436734888	ok	Kabel głośnikowy 1,5mm czarno-czerwony
+KAB0386	5901436734895	ok	Kabel głośnikowy 2,5mm czarno-czerwony
+KAB0387	5901436734901	ok	Kabel głośnikowy CCA 0.20mm czarno-czerwony
+KAB0388	5901436734918	ok	Kabel głośnikowy CCA 0.35mm czarno-czerwony
+KAB0389	5901436734925	ok	Kabel głośnikowy CCA 0.50mm czarno-czerwony
+KAB0390	5901436734932	ok	Kabel głośnikowy CCA 0.75mm czarno-czerwony
+KAB0391	5901436734949	ok	Kabel głośnikowy CCA 1.0mm czarno-czerwony
+KAB0392	5901436734956	ok	Kabel głośnikowy CCA 1.5mm czarno-czerwony
+KAB0393	5901436734963	ok	Kabel głośnikowy CCA 2.5mm czarno-czerwony
+KAB0820	5907702810775	ok	Kabel elektryczny OMY 2x0,75 300/300V czarny
+KAB0822	5907702816821	ok	Kabel elektryczny OMY 3x0,75 300/300V czarny
+KAB0831	5907702816746	ok	Kabel elektryczny OMYp 2x0,75 300/300V czarny
+KOM0143	5901436759898	ok	Patchcord kabel UTP kat. 6e wtyk - wtyk 3m żółty INTEX
+KOM0146	5901436759928	ok	Patchcord kabel UTP kat. 6e wtyk - wtyk 5m żółty INTEX
+KOM0247	5901436772231	ok	Wtyk 5,5/2,5 (16V/4,5A) sieciowy z kablem do montażu Rebel
+KOM0249	5901436772255	reject	size 6.3/3.0 vs card 6.3/3.1
+KOM0250	5901436772262	ok	Wtyk kątowy 6,5/4,4 (19,5V/5,13A) sieciowy z kablem do monta
+KOM0252	5901436772286	reject	size 4.75/1.6 vs card 4.8/1.7
+KOM0253	5901436772293	ok	Wtyk 4,8/1,7 (18,5V/3,8A) sieciowy z kablem do montażu Rebel
+KOM0254	5901436855781	ok	Wtyk 4,0/1,7 (19V/1,58A) sieciowy z kablem do montażu Rebel
+KOM0256	5901436772323	ok	Wtyk 5,5/1,7 (19V/1,58A) sieciowy z kablem do montażu Quer
+KOM0257	5901436772330	ok	Wtyk 7,4/5,0 (19V/4,74A) sieciowy z kablem do montażu Rebel
+KOM0262	5901436772545	ok	Wtyk kątowy 5,5/2,5 (18,5V/3,8A) sieciowy z kablem do montaż
+KOM0265	5901436772576	ok	Wtyk 7,4/5,0 (19,5V/4,62A) wielokątny czarny sieciowy z kabl
+KOM0271	5901436772637	reject	size 2.5/0.6 vs card 2.5/0.7
+KOM0503	5901436787099	reject	size 2.5/0.7 vs card 2.35/0.7
+KPO3710-15	5901436722755	ok	Kabel SVGA wtyk-wtyk 15m
+KPO3722	5901436786016	ok	Kabel MHL wtyk HDMI-micro USB 1.5M (Galaxy S3, Note2)
+KPO3847-1.8	5901436738329	ok	Kabel 3.5 wtyk stereo - 3.5 gniazdo stereo 1.8m Cabletech Ba
+KPO3847-5	5901436738343	ok	Kabel 3.5 wtyk stereo - 3.5 gniazdo stereo 5m Cabletech Basi
+KPO3866-5	5901436743194	ok	Kabel USB 2.0 Az -Am przedłużacz 5m ekran+filtr
+KPO3874-1.8	5901436747376	ok	Kabel wtyk USB typ A - wtyk micro USB CA-101
+KPO3880	5901436750659	reject	brand: Lechpol Rebel, card KEMOT
+KPO3926	5901436760580	ok	Kabel uniwersalny USB do ładowania GSM(10 typów)
+KRO0398	5901436725558	reject	one Lechpol item, two cards (red, black)
+KRO0407	5901436749905	ok	Złącze krokodyl 200A czarne
+KRO0408	5901436749912	ok	Złącze krokodyl 200A czerwone
+LED1050	5901436704393	ok	Dioda LED 10mm biała 12V
+LED1051	5901436704409	ok	Dioda LED 10mm niebieska 12V
+MIE0216	5901436753483	ok	Ustnik do alkomatu KT-571
+NAR0185	5901436731948	reject	length 15 m vs card 20 m
+NAR0511	5901890065887	reject	VINI 0.15 mm vs card DENKA 0.2 mm
+URZ3054-1.5	5901436717379	ok	Przedłużacz 5 gniazd 1,5m typu francuskiego bez przełącznika
+URZ3061-1.5	5901436722403	ok	Przedłużacz 5 gniazd 1,5m typu francuskiego z przełącznikiem
+URZ3061-3	5901890015691	ok	Przedłużacz 5 gniazd 3m typu francuskiego z przełącznikiem (
+WTY0121	5901436706007	ok	Wtyk AC 3PIN komput.obudowa+bezp.
+WTY0123	5901436706021	ok	Wtyk AC 3PIN komput.obudowa+włączn.
+WTY0145	5901436706069	ok	Wtyk zapalniczki samochodowej
+WTY0148	5901436706090	ok	Wtyk zapalniczki uniwersalny
+WTY0149	5901436738930	ok	Wtyk zapalniczki sam. z włącznikiem on-off
+WTY0151	5901436755746	ok	Wtyk zapalniczki sam.z bezpiecznik. mały
+WTY0160	5901436752479	ok	Wtyk OBD II na płytkę 66.5 x 40mm
+WTY0474-1	5901436703679	ok	Wtyk BNC RG58 zaciskany
+WTY0474-3	5901436703693	ok	WTYK BNC RG6-U ZACISKANY
+ZLA0875	5901890004749	ok	Złącze hermetyczne sam. x1 Superseal 1,5
+ZLA0876	5901890004756	ok	Złącze hermetyczne sam. x2 Superseal 1,5
+ZLA0877	5901890004763	ok	Złącze hermetyczne sam. x3 Superseal 1,5
+ZLA0878	5901890004770	ok	Złącze hermetyczne sam. x4 Superseal 1,5
