@@ -12,6 +12,7 @@ Rules (Vadym 2026-12-21/22): specs only in attributes, all values; kit = eopt ki
 purpose and kit are text blocks, never attributes; names, prices, stock, codes, URLs, categories are not touched.
 """
 import collections, difflib, html, json, os, re, sys
+import xml.etree.ElementTree as ET
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../lib'))
 import kit_purpose as KP
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -52,6 +53,7 @@ def mk(c):
 def eo(c):
     """the eopt page of the card; a set without its own page has the page of a size sibling set (match.py eopt_size), its sizes replaced"""
     m = M[c]; e = E.get(m['eopt'].rsplit('/', 1)[-1]) if m['eopt'] else None
+    if e: e = dict(e, slug=m['eopt'].rsplit('/', 1)[-1])
     if e and m.get('eopt_size'):
         a, b = m['eopt_size']; e = json.loads(json.dumps(e))
         sub = lambda t: re.sub(r'(?<![A-Za-z0-9])%s(?![A-Za-z0-9])' % re.escape(a), b, re.sub(r'(?<![A-Za-z0-9])%s(?![A-Za-z0-9])' % re.escape(a.replace('-', ' / ')), b.replace('-', ' / '), t))
@@ -70,12 +72,92 @@ def old_attrs(c):
     return [r for r in a.values() if all(x.strip() for x in r)]
 
 
-def eopt_attrs(e):
+# eopt feed <param> per offer page: the value of that very article (one value per name). The page shows the values of the whole
+# product line it belongs to: "Размер профиля 3 - 8" on a SL 5 x 100 screwdriver, "Длина L 19 - 50" on one 20 mm socket (2026-12-22)
+FEED = {}
+for _o in ET.parse(W + '/eopt_feed.xml').getroot().iter('offer'):
+    FEED[(_o.findtext('url') or '').strip().rsplit('/', 1)[-1]] = {key(p.get('name') or ''): ws(html.unescape(html.unescape(p.text or ''))) for p in _o.iter('param')}
+RANGE = re.compile(r'\s*\d+(?:[.,]\d+)?\s*-\s*\d+(?:[.,]\d+)?\s*')
+
+
+def eopt_attrs(e, notes=None, fed=None):
     if not e or 'ru' not in e or 'uk' not in e: return []
-    out = []
+    out = []; f = FEED.get(e.get('slug', ''), {}) if not e.get('sibling') else {}
+    # a set: its ranges are the sizes of its parts ("Размеры шестигранных ключей для наборов 1,5 - 8"), the feed keeps the first one only
+    st = 'набор' in e['ru'].get('name', '').lower() or any(key(n) == key('Количество позиций в наборе') for n, _ in e['ru']['feats'])
     for (nr, vr), (nu, vu) in zip(e['ru']['feats'], e['uk']['feats']):
         vr, vu = ', '.join(dict.fromkeys(vr)), ', '.join(dict.fromkeys(vu))
+        nr = re.sub(r'^Колличество', 'Количество', nr)                     # an eopt typo
+        fv = f.get(key(nu))
+        # a range of the page is the line's range when the feed gives this article one value: the feed value is the card's
+        if fv and (not st or key(nr) == key('Количество позиций в наборе')) and RANGE.fullmatch(vu) and not RANGE.fullmatch(fv) and re.fullmatch(r'[\d\s.,x\u00d7/"+-]+', fv) and re.search(r'\d', fv):
+            if notes is not None: notes.append('eopt line range -> feed value: %s %s -> %s' % (nr, vr, fv))
+            if fed is not None: fed.add(key(nr))
+            vr = vu = re.sub(r'(?<=\d)\.(?=\d)', ',', fv) if ',' in vr or '.' not in vr else fv      # the site writes 4,8 as the RU pages do (UK pages and the feed: 4.8)
         if nr and nu and vr and vu: out.append([nr, nu, vr, vu])
+    return out
+
+
+# single screwdrivers: the tip and the blade length stand only in the maker's name ("Wkrętak płaski 5 x 100 mm", "Wkrętak torx T15,
+# 100 mm", "Wkrętak płasko-krzyżowy, PH1/SL5 80 mm"); eopt pages give the line's profiles, sizes and types (Vadym 2026-12-22)
+SD_PROF = {'SL': ('SL', 'SL', 'Шлицевые', 'Шліцеві'), 'PH': ('PH', 'PH', 'Крестовые', 'Хрестові'), 'PZ': ('PZ', 'PZ', 'Крестовые', 'Хрестові'),
+           'T': ('TORX (Внеш.)', 'TORX (Зовн.)', 'Звездочка', 'Зірочка'), 'H': ('HEX (Внеш.)', 'HEX (Зовн.)', 'Шестигранные', 'Шестигранні')}
+SD_MAT = [(r'(?i)chromowo-molibden|\bCrMo\b', 'Хромомолибденовая сталь', 'Хромомолібденова сталь'),
+          (r'(?i)chromowo-wanad|\bCrV\b', 'Хромованадиевая сталь', 'Хромованадієва сталь'), (r'(?i)\bS2\b', 'Легированная сталь S2', 'Легована сталь S2')]
+
+
+def sd_tips(n):
+    """[(profile, size)], blade length of a single screwdriver from the maker's name, or None"""
+    n = n.replace('\u00d7', 'x')
+    if not re.match(r'(?i)(wkr[eę]tak\b(?! z )|T\d+\s*x\s*\d+)', n.strip()): return None
+    num = lambda s: s.replace('.', ',')
+    m = re.search(r'\b(PH|PZ)\s*(\d)\s*/\s*SL\s*(\d+(?:[.,]\d+)?)', n)
+    if m: tips = [(m[1], m[2]), ('SL', num(m[3]))]
+    elif re.search(r'\b(PH|PZ)\s*\d\b', n): m = re.search(r'\b(PH|PZ)\s*(\d)\b', n); tips = [(m[1], m[2])]
+    elif re.search(r'(?i)\btorx\s*T(\d+)|^T(\d+)\s*x', n): m = re.search(r'(?i)\btorx\s*T(\d+)|^T(\d+)\s*x', n); tips = [('T', m[1] or m[2])]
+    elif re.search(r'(?i)\bhex\s*(\d+(?:[.,]\d+)?)\s*mm', n): tips = [('H', num(re.search(r'(?i)\bhex\s*(\d+(?:[.,]\d+)?)', n)[1]))]
+    elif re.search(r'(?i)p[lł]aski|do pobijania', n) and re.search(r'(\d+(?:[.,]\d+)?)\s*(?:mm)?\s*x\s*\d', n):
+        tips = [('SL', num(re.search(r'(\d+(?:[.,]\d+)?)\s*(?:mm)?\s*x\s*\d', n)[1]))]
+    else: return None
+    ln = re.findall(r'(?<![\w.,])(\d{2,3})(?![\d.,])', re.sub(r'(?i)x', ' x ', n))
+    return tips, (ln[-1] if ln else '')
+
+
+def screwdriver(c, rows, notes):
+    """rows of a single screwdriver rebuilt from its tip: type, profile, tip, profile size, blade width and length, total length, material"""
+    o = mk(c)
+    t = sd_tips(o['name']) if o and M[c]['how'] in ('exact', 'suffix') else None
+    if not t: return rows
+    tips, ln = t; ps = list(dict.fromkeys(p for p, _ in tips))
+    tip = '/'.join(('T' if p == 'T' else p) + s for p, s in tips)
+    typ = list(dict.fromkeys(SD_PROF[p][2:] for p in ps))
+    want = collections.OrderedDict()
+    want[key('Вид')] = ['Вид', 'Вид', 'Отвертки', 'Викрутки']
+    want[key('Тип')] = ['Тип', 'Тип', ', '.join(x[0] for x in typ), ', '.join(x[1] for x in typ)]
+    want[key('Профиль')] = ['Профиль', 'Профіль', ', '.join(SD_PROF[p][0] for p in ps), ', '.join(SD_PROF[p][1] for p in ps)]
+    want[key('Тип наконечника')] = ['Тип наконечника', 'Тип наконечника', tip, tip]
+    if len(tips) == 1: want[key('Размер профиля')] = ['Размер профиля', 'Розмір профілю', tips[0][1], tips[0][1]]
+    if len(tips) == 1 and tips[0][0] == 'SL': want[key('Ширина стержня, мм')] = ['Ширина стержня, мм', 'Ширина стрижня, мм', tips[0][1], tips[0][1]]
+    if ln: want[key('Длина стержня, мм')] = ['Длина стержня, мм', 'Довжина стрижня, мм', ln, ln]
+    mat = next(((ru, uk) for p, ru, uk in SD_MAT if re.search(p, ' '.join(v for a, vs in o.get('attrs', []) if a.startswith('Materia') for v in vs))), None)
+    if mat: want[key('Материал')] = ['Материал', 'Матеріал', mat[0], mat[1]]
+    total = next((vs[0] for a, vs in o.get('attrs', []) if a in ('Długość [mm]', 'Długość całkowita [mm]') and vs and vs[0].isdigit() and ln and int(vs[0]) > int(ln)), '')
+    out = []
+    for r in rows:
+        k = key(r[0])
+        if k in (key('Размеры отверток'),) and len(tips) == 1: continue        # one tip: the tip row says it
+        if k in (key('Размер профиля'), key('Ширина стержня, мм')) and k not in want: notes.append('screwdriver: dropped %s %s' % (r[0], r[2])); continue
+        if k in (key('Длина, мм'), key('Длина общая, мм')):
+            v = r[2].strip()
+            if not total and (not v.isdigit() or not ln or int(v) <= int(ln)): notes.append('screwdriver: dropped %s %s (blade %s)' % (r[0], v, ln)); continue
+            if total: continue
+        if k in want:
+            w = want.pop(k)
+            if r[2] != w[2]: notes.append('screwdriver: %s %s -> %s' % (r[0], r[2], w[2]))
+            out.append([r[0], r[1], w[2], w[3]]); continue
+        out.append(r)
+    if total: out.append(['Длина, мм', 'Довжина, мм', total, total])
+    for w in want.values(): out.append(w); notes.append('screwdriver: added %s %s' % (w[0], w[2]))
     return out
 
 
@@ -170,19 +252,36 @@ def confirmed(o, v):
     return all(re.search(r'(?<![\d.])' + re.escape(n.replace(',', '.')) + r'(?![\d])', t) for n in re.findall(r'\d+(?:[.,]\d+)?', v))
 
 
-EXTRA = {}
+EXTRA = {}; ALIAS = {}
 AFIX = {(x[0], key(x[1])): (x[2], x[3]) for x in (l.rstrip('\n').split('\t') for l in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'attr_fix.tsv'), encoding='utf-8') if l[0] != '#') if len(x) == 4}
+
+
+QUAL = lambda n: [q for q in re.findall(r'\(([^)]*)\)', n.lower()) if re.search(r'[а-яa-z]{3}', q)]   # "(труба)", "(бетон)"; not a unit like "(°C)"
 
 
 def merge(c, notes, conflicts):
     """final attribute rows of a card: eopt (all values) > old card; maker rows fill gaps, maker numbers beat contradicting ones
     unless the number of the card stands in a name (ours or the maker's) and the maker's does not"""
     e = eo(c); rows = []
-    for r in eopt_attrs(e) + old_attrs(c):
+    fed = set(); ea = eopt_attrs(e, notes, fed)
+    for i, r in enumerate(ea + old_attrs(c)):
         if broken_range(r[2]): notes.append('broken eopt range dropped: %s %s' % (r[0], r[2])); continue
-        d = next((x for x in rows if same_attr(x, r)), None)
-        if d is None: rows.append(r)
-        elif USED[pair(r[0], r[1])] > USED[pair(d[0], d[1])]: d[0], d[1] = r[0], r[1]      # the name used more on the site
+        # features of one eopt page are different features even with one value ("Длина, мм 150" and "Длина стержня, мм 150")
+        # (a typo twin of one page with the same value is one feature: "Диапазон измерения / измерений сопротивления, МОм")
+        # a typo twin, not another quantity: the same digits ("1-я / 2-я скорость"), the same мм / мм², nearly the same letters
+        close = lambda x: difflib.SequenceMatcher(None, key(x[0]), key(r[0])).ratio() if re.findall(r'\d', x[0]) == re.findall(r'\d', r[0]) and bool(re.search('[\u00b2\u00b3]', x[0])) == bool(re.search('[\u00b2\u00b3]', r[0])) else 0
+        if i < len(ea): d = next((x for x in rows if key(x[0]) == key(r[0]) or x[2] == r[2] and close(x) > .92), None); byname = True
+        else:                                        # an old row joins the row of its own name first, a row of the same value only then
+            d = next((x for x in rows if key(x[0]) == key(r[0]) or key(x[1]) == key(r[1])), None) or max([x for x in rows if close(x) > .92], key=close, default=None)
+            byname = d is not None
+            if d is None:
+                d = next((x for x in rows if same_attr(x, r)), None)
+                base = lambda n: key(re.sub(r',[^,]*$', '', n))
+                byname = d is not None and (base(d[0]) == base(r[0]) and (unit_of(d[0]) == unit_of(r[0]) or not unit_of(d[0]) or not unit_of(r[0])) or difflib.SequenceMatcher(None, key(d[0]), key(r[0])).ratio() > .8 and QUAL(d[0]) == QUAL(r[0]))
+        if d is None: rows.append(r); continue
+        if key(d[0]) != key(r[0]): ALIAS.setdefault(c, []).append((r[0], d))      # texts name the merged row by its old name
+        if key(d[0]) in fed and d[2] != r[2] and re.sub(r'[\s\u00a0]', '', r[2]) == d[2]: d[2], d[3] = r[2], r[3]   # the feed writes 50000, the card 50 000
+        if USED[pair(r[0], r[1])] > USED[pair(d[0], d[1])] and byname and bool(re.search('[\u00b2\u00b3]', r[0])) == bool(re.search('[\u00b2\u00b3]', d[0])): d[0], d[1] = r[0], r[1]      # the name used more on the site, never мм -> мм² (a cross-section)
     o = mk(c); mr, use, kit = maker_attrs(o)
     if M[c]['how'] == 'sibling': mr = [r for r in mr if not re.match(r'(?i)размер|рост|обхват', r[0])]    # another size of the same model: its size is not ours
     if M[c]['how'] == 'set': mr, use, kit = set_maker_attrs(e)
@@ -190,8 +289,13 @@ def merge(c, notes, conflicts):
     for r in mr:
         cur = next((x for x in rows if same_attr(x, r) or key(x[0]) == key(r[0])), None)
         if cur:
+            if key(cur[0]) != key(r[0]): ALIAS.setdefault(c, []).append((r[0], cur))
             if numeric(r[2]) and numeric(cur[2]) and NUM(r[2]) != NUM(cur[2]) and not scaled(r[2], cur[2]) and M[c]['how'] in ('exact', 'suffix') and key(cur[0]) not in NO_OVERRIDE:
                 inname = lambda v: any(re.search(r'(?<![\d.,])' + re.escape(n) + r'(?![\d.,])', names) for n in re.findall(r'\d+(?:[.,]\d+)?', v))
+                ours = lambda v: any(re.search(r'(?<![\d.,])' + re.escape(n) + r'(?![\d.,])', plain(D[c]['name'].get('2', ''))) for n in re.findall(r'\d+(?:[.,]\d+)?', v))
+                # the feed is wrong now and then (HT6D316 "HOEGERT 26": feed 32, maker 26): the maker wins when our name holds its number, not the feed's
+                if key(cur[0]) in fed and re.fullmatch(r'\d+(?:[.,]\d+)?', r[2].strip()) and ours(r[2]) and not ours(cur[2]):
+                    notes.append('feed value replaced by the maker, our name agrees: %s %s / %s' % (cur[0], cur[2], r[2])); conflicts.append([c, M[c]['art'], cur[0], cur[2], r[2]]); cur[2], cur[3] = r[2], r[3]; continue
                 if inname(cur[2]) and not inname(r[2]): notes.append('maker value not taken, the name agrees with ours: %s %s / %s' % (cur[0], cur[2], r[2])); continue
                 if inname(r[2]) and not re.search(r'\d\s*-\s*\d', cur[2]): notes.append('maker value not taken, it is a number of the name: %s %s / %s' % (cur[0], cur[2], r[2])); continue
                 if key(cur[0]).startswith(key('Диапазон')): continue
@@ -203,7 +307,10 @@ def merge(c, notes, conflicts):
     for r in rows:                                   # names as the site has them: "Твёрдость" = "Твердость", "г/м²" = "г/м2", eopt UK typos
         if key(r[0]) == key('Штрих-код'): continue    # a code, not a parameter of the product
         # not parameters of the product: pack quantity, packaging, care go to the text (Vadym 2026-12-22)
-        if re.match(key('Количество в упаковке'), key(r[0])) or re.match(key('Упаковка'), key(r[0])): extra['pack'].append(r); continue
+        if re.match(key('Количество в упаковке'), key(r[0])) or re.match(key('Упаковка'), key(r[0])):
+            # eopt has "Количество в упаковке, шт" and "Количество в упаковке" (two pack sizes): the text gets the first one, as before
+            if not (re.match(key('Количество в упаковке'), key(r[0])) and any(re.match(key('Количество в упаковке'), key(x[0])) for x in extra['pack'])): extra['pack'].append(r)
+            continue
         if key(r[0]) == key('Уход за изделием'): extra['care'].append(r); continue
         if key(r[0]) == key('Дополнительная информация'):
             p = [i for i, x in enumerate(re.split(r',\s*', r[2])) if re.search(r'(?i)упаков', x)]
@@ -221,6 +328,11 @@ def merge(c, notes, conflicts):
         for i, w in ((2, ('более ', 'менее ')), (3, ('понад ', 'менше '))):   # "> 25": the admin form would store markup
             r[i] = re.sub(r'(^|,\s*)>\s*', lambda m: m[1] + w[0], re.sub(r'(^|,\s*)<\s*', lambda m: m[1] + w[1], r[i]))
         seen.add(pair(r[0], r[1])); out.append(r)
+    if any(key(r[0]) == key('Система измерений') for r in out):            # the same fact twice ("Метрика" / "Метрическая")
+        out[:] = [r for r in out if key(r[0]) != key('Размер измерений')]
+    for r in out:                                    # "wkład EVA" of a tool set is its foam insert, not an insole (only clothing has insoles)
+        if key(r[0]) == key('Материал стельки') and not M[c]['art'].upper().startswith(('HT5K', 'N_HT5K', 'N1_HT5K')): r[0], r[1] = 'Материал ложемента', 'Матеріал ложемента'
+    out[:] = screwdriver(c, out, notes)
     for r in out:                                    # values the sources give wrong, fixed by article (attr_fix.tsv); "-" in both values drops the row
         f = AFIX.get((M[c]['art'], key(r[0])))
         if f: r[2], r[3] = f; notes.append('attr_fix: ' + r[0])
@@ -309,7 +421,8 @@ def main():
     for c in IDS:
         notes = []; rows, use, mkit = merge(c, notes, conflicts); rows, kit, ause = kit_of(c, rows, mkit, notes)
         src = 'set' if M[c]['how'] == 'set' else 'maker' if mk(c) else 'shop' if M[c]['art'] in S else 'eopt' if eo(c) else 'none'
-        cards[c] = dict(art=M[c]['art'], src=src, attrs=rows, kit=kit, use=[u for u in use] + ([list(ause)] if ause else []), series=series_key(c), notes=notes, extra=EXTRA.get(c, {'pack': [], 'care': []}))
+        cards[c] = dict(art=M[c]['art'], src=src, attrs=rows, kit=kit, use=[u for u in use] + ([list(ause)] if ause else []), series=series_key(c), notes=notes, extra=EXTRA.get(c, {'pack': [], 'care': []}),
+                        alias={o: r[0] for o, r in ALIAS.get(c, []) if any(r is x for x in rows) and key(o) != key(r[0])})
         for n in notes: notes_all[n.split(':')[0]] += 1
     # series: cards of one maker line; DIFFER = attributes whose values differ inside the series
     G = collections.OrderedDict()

@@ -153,6 +153,20 @@ python3 scripts/kit_to_desc/purge.py cache <ids.json> delete; python3 scripts/ho
 ```
 Rules: kit = eopt kit table first; pack quantity, packaging and care go to the text ("Упаковка", "Уход за изделием"), not attributes;
 eopt ranges are series ranges or broken string min/max; attribute names go to the existing pair (canon.py).
+eopt pages vs feed (2026-12-22): a page shows the values of the whole product line ("Размер профиля 3 - 8" on a SL 5 x 100 screwdriver,
+"Размер 40 - 47" on a size 43 boot); the feed `<param>` of the same offer holds the article's own value. build.py takes the feed value
+for a page range (not on sets: there the range is the parts' sizes, the feed keeps the first one; only "Количество позиций в наборе"),
+writes 4,8 not 4.8, and lets the maker win over a feed number when our name holds the maker's number (HT6D316 "26": feed 32).
+Single screwdrivers (`screwdriver()`): tip, profile size, blade width and length from the maker's name ("Wkrętak płaski 5 x 100 mm",
+"PH1/SL5 80 mm", "torx T15"), "Тип"/"Профиль" from the tip (eopt pages give the line's "Крестовые, Шлицевые"), material from the maker
+(S2/CrMo/CrV, eopt says "Углеродистая сталь"), "Длина, мм" only as the total length (bigger than the blade).
+Merging rows: features of one eopt page merge only as typo twins (same value, names > .92 alike, same digits, same мм/мм²); an old card row
+joins the row of its own RU/UK name first, a row of the same value only then, and gives it its site name only when the names match
+("(труба)" = "(труба)", never "1-я" / "2-я скорость"); merged old names go to cards.json `alias`, content.py fills text tokens through it.
+"Размер измерений" goes when "Система измерений" is there; "Материал стельки" outside clothing is "Материал ложемента"; one pack size in the text.
+Check before a write: content.py with DROP_LOG=<file> on the old and the new build, no card may lose a size sentence.
+Done 2026-12-22 on ls and prod (save/hoegert_sd_20261222: write_ls = 113 screwdrivers, write_ls2 / write_prod = 1705 / 1817 cards,
+journals before_*.json, row dumps *_rows_before.sql.gz, list catalog_list.tsv).
 Name fixes (only on Vadym's order, names are never changed by the import): `lsphp74 scripts/hoegert/name_fix.php fix --config=<cfg> --tsv=scripts/hoegert/name_fix.tsv --journal=<file> [--dry-run]`
 (name + meta and SEO fields, fragment must stand once in the name; `rollback --journal=`). Wrong source values by article: scripts/hoegert/attr_fix.tsv.
 Cards with one language row get the other one at once (Vadym 2026-12-22): `hoegert_db.php plan` runs `scripts/hoegert/lang_complete.py`

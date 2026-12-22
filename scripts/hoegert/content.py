@@ -46,9 +46,18 @@ def fill(t, attrs, toks, lang):
     for k in sorted(set(re.findall(r'\{(\d+)\}', t))):
         raw = CN.norm(toks[int(k) - 1]) if int(k) <= len(toks) else ''
         hit = [a for a in attrs if raw and (raw.startswith(CN.norm(a[0])) or raw.startswith(CN.norm(CN_fix(a[0]))))]
+        if not hit and raw.startswith(CN.norm('Длина, мм')) and any(CN.norm(a[0]) == CN.norm('Вид') and a[2] == 'Отвертки' for a in attrs):
+            # a screwdriver's "Длина, мм" equal to its blade was the blade length (build.py screwdriver()): "PZ2, 100 mm" is the blade
+            hit = [a for a in attrs if CN.norm(a[0]) == CN.norm('Длина стержня, мм')]
+        if not hit:                                 # an old name merged into another row by build.py (cards.json alias): "Длина, мм" -> "Длина L, мм"
+            al = sorted((o for o in C[CUR[0]].get('alias', {}) if raw and raw.startswith(CN.norm(o))), key=lambda o: -len(CN.norm(o)))
+            if al: hit = [a for a in attrs if a[0] == C[CUR[0]]['alias'][al[0]]]
         a = max(hit, key=lambda a: len(CN.norm(a[0]))) if hit else None   # the longest name the item starts with
         v = a[2 if lang == '2' else 3] if a else ''
-        if not v or len(v) > 90: st['size sentence dropped'] += 1; return ''
+        if not v or len(v) > 90:
+            st['size sentence dropped'] += 1
+            if os.environ.get('DROP_LOG'): open(os.environ['DROP_LOG'], 'a').write('%s\t%s\t%s\n' % (CUR[0], toks[int(k) - 1] if int(k) <= len(toks) else '', v[:60]))
+            return ''
         t = t.replace('{%s}' % k, v)
     return t
 
@@ -67,7 +76,9 @@ def extra_blocks(x, l):
     return out
 
 
+CUR = ['']
 for c in IDS:
+    CUR[0] = c
     k = C[c]; sid = k.get('sid'); x = T.get(sid)
     if not x: bad.append((c, sid, 'no text')); continue
     _, r1, r2, rs, u1, u2, us, rp, up, rk, ukit, at = x

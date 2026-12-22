@@ -2,7 +2,7 @@
 that exists with one, and synonyms of existing attributes found in the 2026-12-22 run."""
 import re
 SYN = {'Сопротивление проколу': 'Стойкость к проколу', 'Стандарты': 'Стандарт', 'Светоотражающие полосы': 'Светоотражающие элементы',
-       'Светоотражающие ленты': 'Светоотражающие элементы'}
+       'Светоотражающие ленты': 'Светоотражающие элементы', 'Наличие крючка': 'Крючок'}
 key = lambda s: re.sub(r'[\W_]+', '', s.lower().replace('\u0451', '\u0435'))
 norm = lambda n: key(n.replace('\u00b2', '2').replace('\u00b3', '3'))
 base = lambda n: norm(re.sub(r',[^,]*$', '', n))
