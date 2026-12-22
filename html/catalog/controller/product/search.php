@@ -173,6 +173,11 @@ class ControllerProductSearch extends Controller {
 
 		$data['products'] = array();
 
+		// Without a search term there are no results, so only page 1 exists: other pages answer 404 (SEO, 2026-12-22).
+		if (!isset($this->request->get['search']) && !isset($this->request->get['tag']) && isset($this->request->get['page']) && $this->request->get['page'] !== '1') {
+			return $this->load->controller('error/not_found');
+		}
+
 		if (isset($this->request->get['search']) || isset($this->request->get['tag'])) {
 			$filter_data = array(
 				'filter_name'         => $search,
@@ -187,6 +192,15 @@ class ControllerProductSearch extends Controller {
 			);
 
 			$product_total = $this->model_catalog_product->getTotalProducts($filter_data);
+
+			// A list page past the last one, or a page number that is not a positive integer, does not exist: answer 404 (SEO, 2026-12-22).
+			if (isset($this->request->get['page'])) {
+				$page_raw = $this->request->get['page'];
+
+				if (!is_string($page_raw) || !preg_match('/^[1-9][0-9]{0,8}$/', $page_raw) || ((int)$limit > 0 && (int)$page_raw > max(1, (int)ceil($product_total / (int)$limit)))) {
+					return $this->load->controller('error/not_found');
+				}
+			}
 
 			$results = $this->model_catalog_product->getProducts($filter_data);
 
