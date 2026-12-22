@@ -1,0 +1,33 @@
+{
+ "db": "ls",
+ "rows": [
+  {
+   "seo_url_id": 185880,
+   "language_id": 2,
+   "query": "product_id=7799144",
+   "old": "laboratornij-blok-zhivlennya-fnirsi-dsp150",
+   "new": "laboratornij-blok-zhivlennya-fnirsi-dps-150"
+  },
+  {
+   "seo_url_id": 185881,
+   "language_id": 3,
+   "query": "product_id=7799144",
+   "old": "laboratornyj-blok-zhyvlennya-fnirsi-dsp150",
+   "new": "laboratornyj-blok-zhyvlennya-fnirsi-dps-150"
+  },
+  {
+   "seo_url_id": 182872,
+   "language_id": 2,
+   "query": "product_id=7804204",
+   "old": "payalnoe-zhalo-fnirsi-hs02a-s2",
+   "new": "payalnoe-zhalo-fnirsi-hs02a-c2"
+  },
+  {
+   "seo_url_id": 182873,
+   "language_id": 3,
+   "query": "product_id=7804204",
+   "old": "payalne-zhalo-fnirsi-hs02a-k-1",
+   "new": "payalne-zhalo-fnirsi-hs02a-c2"
+  }
+ ]
+}
