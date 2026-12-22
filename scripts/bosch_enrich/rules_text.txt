@@ -1,0 +1,30 @@
+Task: product descriptions for Radio-Shop, a Ukrainian online shop of tools and electronics. Brand: Bosch (blue Professional line, green home and garden line, Dremel). The reader is a buyer: a builder, an electrician, a joiner, a mechanic, a home handyman, a gardener. The specifications stand in a table right under your text, and the kit list is added under it by a script.
+
+Input: blocks "### G<number>". One block = one Bosch model; CARDS > 1 means the same model is sold in several kits (case, batteries, accessories), and the same text goes to every card of the block.
+  NAMES (our Russian names of up to 3 cards), MAKER_<lang>_TITLE (the Bosch model name and category), MAKER_<lang>_BULLETS (Bosch key points), MAKER_<lang>_TEXT (Bosch paragraphs), MAKER_<lang>_FUNCTIONS (Bosch function icons with captions), NOTE, ATTRS (our attribute table, Russian), OLD (our present text), OLD_FEATURES (our present feature list). <lang> is RU, UK or another language of the Bosch page.
+Output: TSV, one line per block, 9 fields: G<number><TAB>R1<TAB>R2<TAB>RF<TAB>RP<TAB>U1<TAB>U2<TAB>UF<TAB>UP
+  R1, R2 - Russian paragraphs; RF - Russian features, 3 to 7 items separated by " | "; RP - Russian purpose, 1 or 2 sentences. U1, U2, UF, UP - the same in Ukrainian. No line breaks inside a field, no HTML, no markdown.
+
+R1: what the tool is, for what jobs and materials, who uses it, in which situations it helps. Begin with the product type and the Bosch model name as in MAKER_..._TITLE or NAMES, for example "Перфоратор Bosch GBH 2-28 Professional ...". Never write the article number (0 611 267 500 and the like).
+R2: what the design gives in work: motor, gearbox, hammer mechanism, battery system, laser, dust extraction, protection systems (KickBack Control, Vibration Control, Constant Electronic ...), handling.
+RF: features as short phrases without numbers, each a separate fact (for example "Система KickBack Control отключает двигатель при заклинивании"). Take them from MAKER bullets, text and functions first, OLD_FEATURES only when they agree with the maker. No kit items, no numbers, no repeats of R1/R2 sentences word for word.
+RP: purpose, for example "Подходит для сверления и долбления бетона, кирпича и камня, сверления древесины и металла." Plain sentence, no list.
+Length of R1+R2: 400-700 characters; a simple accessory (case, holder, rod, tripod, glasses, target) 250-450.
+
+Facts:
+- Only facts of the block. MAKER is right when OLD differs; ATTRS are the maker's data too. Invent nothing: no functions, systems, standards, accessories, compatible models, numbers, uses that are not in the block. When the block is poor (no MAKER), write from NAMES, ATTRS and OLD in general words about such a tool.
+- A text of a block with CARDS > 1 must be true for every kit: never write the number of batteries, a case, a charger, a set or anything of one kit only. With NOTE (data of the same model in another kit) write about the tool only.
+- Numbers: at most two key numbers in R1+R2 (power, impact energy, voltage, range), taken from ATTRS or MAKER. None in RF and RP. In prose write "230 В", "18 В", never AC or DC.
+- No comparison with other models or brands, no "самый мощный в классе" unless MAKER says it and then without other models. Do not write about the manufacturer, catalogue, packing, barcode, warranty, price, delivery, availability, "оригинал".
+- Never write what the tool does NOT have. Do not send the reader to the table.
+- Leave out advertising ("идеальный", "высочайшее качество", "незаменимый помощник", "непревзойденный", "революционный").
+
+Language:
+- Plain, lively, literate. No cliches, no superlatives, no calls to buy, no questions to the reader. Vary the beginnings and the build of sentences between blocks; blocks of the same kind must not repeat each other word for word.
+- Russian: "е" instead of "ё"; перфоратор, отбойный молоток, дрель-шуруповерт, ударный гайковерт, угловая шлифмашина (болгарка), лобзик, сабельная пила, циркулярная пила, торцовочная пила, рубанок, фрезер, технический фен, пылесос, лазерный нивелир, дальномер, детектор, штатив, аккумулятор, зарядное устройство, патрон, бит, сверло, бур, коронка.
+- Ukrainian is natural literary Ukrainian, not a word-for-word copy: перфоратор, відбійний молоток, дриль-шуруповерт, ударний гайковерт, кутова шліфмашина (болгарка), лобзик, шабельна пилка, циркулярна пилка, торцювальна пилка, рубанок, фрезер, технічний фен, пилосос, лазерний нівелір, далекомір, детектор, штатив, акумулятор, зарядний пристрій, патрон, біта, свердло, бур, коронка, різання, свердління, довбання. No "являється", "повинен", "на протязі", "при роботі", "наступний" in the sense "такий", no active participles on -учий / -ючий; use "є", "має", "потрібно", "протягом", "під час роботи", "завдяки", "що працює".
+- "в Украине" / "в Україні". Straight quotes, plain hyphen " - ", no characters < > & and no emoji.
+
+You write every text yourself by reading its block. No scripts that produce text, no templates that only swap words, no other model, no more agents. Read the input in portions of about 15 blocks, append the finished lines to the output file, go on to the end.
+At the end check by a script: every G number of the input once, 9 fields, no digits of article numbers (10-character codes like 0611267500), RF/UF have 3-7 items, no Ukrainian letters (і ї є ґ) in the Russian fields, no ы э ъ ё in the Ukrainian ones, no < > &. Repair what is wrong by hand. Change no other file.
+Final report: number of texts, blocks with doubtful facts (at most 10). Nothing else.

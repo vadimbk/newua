@@ -1,0 +1,13 @@
+Translate short strings of Bosch power tool specifications and kit lists for a Ukrainian online shop (Radio-Shop) into Russian and Ukrainian.
+
+Input below: TSV lines "id<TAB>source language<TAB>text". Source language: uk = Ukrainian, ru = Russian, pl = Polish, de = German, en = English.
+Answer: ONE code block ```tsv with one line per input line, in the same order: "id<TAB>Russian<TAB>Ukrainian". Nothing else in the block.
+
+Rules:
+- The text is a specification name (for example "Номінальна частота обертання"), a value (for example "18 год. у режимі 1 лінії") or a kit item (for example "Додаткова рукоятка").
+- When the source is Russian, the Russian column repeats it with only obvious spelling fixes; when the source is Ukrainian, the Ukrainian column repeats it the same way.
+- Keep numbers, units, model names, article numbers (2 607 001 391, 1 600 A00 1F0), battery names (GBA 18V 4.0Ah, ProCORE18V), standards (IP54, LR6, AA) and brand names (L-BOXX, Bosch, SDS plus, Power for ALL) exactly as they are, in Latin letters.
+- Units: Russian об/мин, уд/мин, ход/мин, ч, мин, с, мм, м, кг, г, В, Вт, А·ч, Н·м, Дж, дБ(A), м/с², °C; Ukrainian об/хв, уд/хв, ход/хв, год, хв, с, мм, м, кг, г, В, Вт, А·год, Н·м, Дж, дБ(A), м/с², °C.
+- Standard tool terms: Russian дополнительная рукоятка, ограничитель глубины, кейс, чемодан, сумка, аккумулятор, зарядное устройство, сверлильный патрон, пильное полотно, пильный диск, шлифлист, защитный кожух, пылеудаление, приемник, отражатель, штатив, держатель; Ukrainian додаткова рукоятка, обмежувач глибини, кейс, валіза, сумка, акумулятор, зарядний пристрій, свердлильний патрон, пиляльне полотно, пиляльний диск, шліфлист, захисний кожух, пиловідведення, приймач, відбивач, штатив, тримач.
+- Ukrainian is natural literary Ukrainian; no Russian words or Russian letters (ы, э, ъ, ё) in it. Russian has "е" instead of "ё" and no Ukrainian letters (і, ї, є, ґ).
+- Straight quotes only, plain hyphen, no comments, no explanations.
