@@ -38,3 +38,14 @@ lsphp74 scripts/gtin_mpn/apply.php --db=ls --dir=$D --apply    # writes, journal
 ```
 
 Use `--db=prod` with a prod export for prod. Then purge LSCache of the product pages (tag `page_product_product` / `P_<id>`).
+
+## Google feed (ocext_feed_generator_google, 2026-12-22)
+
+- Templates 2 (`ocext_google_feed-rus`, token 51295) and 3 (`product_rec`, token 26578) in
+  `oc_ocext_feed_generator_google_setting`: gtin from the `isbn` column, mpn from the `mpn` column
+  (`scripts/gtin_mpn/feed_settings.php --db=ls|prod --ids=2,3 --apply`). Template 1 maps mpn to our internal sku: not used, do not use it.
+- Controller `catalog/controller/extension/feed/ocext_feed_generator_google.php` (base file, no OCMOD copy):
+  gtin only with a valid check digit, else the HOEGERT EAN from upc; no `g:brand` for the manufacturers
+  "Kitay" (China) and "Bez brenda" (No brand), written in Cyrillic in the DB; `g:identifier_exists` = no when there is no gtin and no brand + mpn pair.
+- ls cannot build the full feed over HTTP (the LiteSpeed PHP process of ls runs out of memory at ~256 MB);
+  run it from CLI with memory_limit=2G for checks.

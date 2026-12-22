@@ -751,6 +751,31 @@ class ControllerExtensionFeedOcextFeedGeneratorGoogle extends Controller {
             }elseif(!isset ($template_setting['mpn']['field']['status'])){
                 $data['mpn'] = $product['model'];
             }
+
+            // Google identifiers (2026-12-22, see scripts/gtin_mpn/README.md).
+            // gtin: only with a valid check digit; when empty, the EAN of a HOEGERT upc (BOC-<EAN>), as on the product page.
+            $gtin_codes = array(isset($data['gtin']) ? trim(html_entity_decode((string)$data['gtin'], ENT_QUOTES, 'UTF-8')) : '');
+            if(preg_match('/(?:^|[\s,])BOC-(\d{8,14})(?=[\s,]|$)/i', (string)$product['upc'], $gtin_match)){
+                $gtin_codes[] = $gtin_match[1];
+            }
+            $data['gtin'] = '';
+            foreach($gtin_codes as $gtin_code){
+                if(preg_match('/^(\d{8}|\d{12,14})\z/', $gtin_code)){
+                    $gtin_body = strrev(substr($gtin_code, 0, -1));
+                    $gtin_sum = 0;
+                    for($gtin_i = 0; $gtin_i < strlen($gtin_body); $gtin_i++){
+                        $gtin_sum += (int)$gtin_body[$gtin_i] * ($gtin_i % 2 ? 1 : 3);
+                    }
+                    if((10 - $gtin_sum % 10) % 10 == (int)substr($gtin_code, -1)){
+                        $data['gtin'] = $gtin_code;
+                        break;
+                    }
+                }
+            }
+            // brand: not sent for the "no brand" manufacturers ("China", "No brand" in Russian).
+            if(isset($data['brand']) && in_array(mb_strtolower(trim(html_entity_decode((string)$data['brand'], ENT_QUOTES, 'UTF-8')), 'UTF-8'), array("\u{043a}\u{0438}\u{0442}\u{0430}\u{0439}", "\u{0431}\u{0435}\u{0437} \u{0431}\u{0440}\u{0435}\u{043d}\u{0434}\u{0430}"), true)){
+                $data['brand'] = '';
+            }
             
             if(isset($template_setting['attribute_age_group']['field']['status']) && $template_setting['attribute_age_group']['field']['status']){
                 $data['age_group'] = $this->getNameAttributeForType($product,$template_setting,$template_setting['attribute_age_group']['field']['status'],'attribute_age_group');
@@ -847,8 +872,9 @@ class ControllerExtensionFeedOcextFeedGeneratorGoogle extends Controller {
             }elseif(isset($template_setting[$tag_name_field]) && $template_setting[$tag_name_field]=='no_to_tag'){
                 $data[$tag_name_field] = $tag_name_field_false;
             }
-            if((!isset($data['gtin']) || !$data['gtin']) && (!isset($data['mpn']) || !$data['mpn'])){
-                //$data[$tag_name_field] = $tag_name_field_false;
+            // No gtin and no brand + mpn pair: the product has no unique identifiers (2026-12-22).
+            if(!isset($data[$tag_name_field]) && (!isset($data['gtin']) || $data['gtin'] === '') && (!isset($data['brand']) || $data['brand'] === '' || !isset($data['mpn']) || $data['mpn'] === '')){
+                $data[$tag_name_field] = $tag_name_field_false;
             }
             
             

@@ -142,7 +142,9 @@ def main():
         pid = r['product_id']
         brand = (r['brand'] or '').strip().upper()
         names = [html.unescape(r['name_ru'] or ''), html.unescape(r['name_uk'] or '')]
-        codes = [c.strip() for c in (r['upc'] or '').split(',') if c.strip()]
+        # A comma followed by a digit without a space is part of an article (V-OK14\\3,6, EMT-5-0532-1,5);
+        # ", " or a comma before a letter separates codes (DLS48480, 36; BIA10695,MAST8941).
+        codes = [c.strip() for c in re.split(r',\s+|,(?=\D)', r['upc'] or '') if c.strip()]
 
         for c in codes:
             m = re.fullmatch(r'BOC-(\d{8,14})', c, re.I)
