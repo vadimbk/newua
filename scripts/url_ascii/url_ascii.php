@@ -57,7 +57,29 @@ if ($cmd === 'plan') {
     say(count($pids) . ' products, ' . count($P) . " keywords, $suf with a -N suffix");
     foreach (array_slice($P, 0, 5) as $r) say("  {$r['old']} -> {$r['new']}"); exit;
 }
-if ($cmd !== 'apply') fail('plan | apply | rollback');
+if ($cmd === 'unshare') {
+    // a new keyword shared with the other language of the same card works when opened directly, but the redirect from the old
+    // keyword then lands on the other language (/uk/<old> -> /<shared>): such rows get -2 like the importer gives (2026-12-23)
+    $PL = json_decode(file_get_contents(need($o, 'plan')), true); if (!$PL || $PL['db'] !== $m->db_name) fail('no plan for this DB');
+    q($m, 'SET SESSION TRANSACTION ISOLATION LEVEL READ COMMITTED'); q($m, 'START TRANSACTION');
+    try {
+        $J = array('seo' => array(), 'redir_new' => array(), 'redir_moved' => array());
+        foreach ($PL['rows'] as $r) {
+            $cur = rows($m, 'SELECT keyword FROM oc_seo_url WHERE seo_url_id=' . (int)$r['seo_url_id'] . ' FOR UPDATE');
+            if (!$cur || $cur[0]['keyword'] !== $r['new']) continue;
+            if (!rows($m, 'SELECT 1 FROM oc_seo_url WHERE store_id=0 AND keyword=' . e($m, $r['new']) . ' AND seo_url_id<>' . (int)$r['seo_url_id'])) continue;
+            $i = 1; do { $k = $r['new'] . '-' . (++$i); } while (rows($m, 'SELECT 1 FROM oc_seo_url WHERE store_id=0 AND keyword=' . e($m, $k)));
+            foreach (rows($m, 'SELECT seo_url_id FROM oc_seo_url_generator_redirects WHERE store_id=0 AND language_id=' . (int)$r['language_id'] . ' AND query=' . e($m, $r['query']) . ' AND seo_url_actual=' . e($m, $r['new'])) as $x) $J['redir_moved'][] = array('id' => (int)$x['seo_url_id'], 'old' => $r['new']);
+            q($m, 'UPDATE oc_seo_url SET keyword=' . e($m, $k) . ' WHERE seo_url_id=' . (int)$r['seo_url_id']);
+            q($m, 'UPDATE oc_seo_url_generator_redirects SET seo_url_actual=' . e($m, $k) . ' WHERE store_id=0 AND language_id=' . (int)$r['language_id'] . ' AND query=' . e($m, $r['query']) . ' AND seo_url_actual=' . e($m, $r['new']));
+            $J['seo'][] = array('seo_url_id' => $r['seo_url_id'], 'old' => $r['new'], 'new' => $k);
+        }
+        if (!file_put_contents(need($o, 'journal'), json_encode($J, JSON_UNESCAPED_UNICODE))) throw new RuntimeException('journal not written');
+        q($m, 'COMMIT');
+    } catch (Throwable $x) { q($m, 'ROLLBACK'); fail($x->getMessage()); }
+    say($m->db_name . ': ' . count($J['seo']) . ' keywords unshared, ' . count($J['redir_moved']) . ' redirect rows moved'); exit;
+}
+if ($cmd !== 'apply') fail('plan | apply | unshare | rollback');
 $PL = json_decode(file_get_contents(need($o, 'plan')), true); if (!$PL || $PL['db'] !== $m->db_name) fail('no plan for this DB');
 q($m, 'SET SESSION TRANSACTION ISOLATION LEVEL READ COMMITTED'); q($m, 'START TRANSACTION');
 try {

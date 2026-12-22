@@ -534,6 +534,36 @@ RedirectMatch 301 ^/udlinitel\-udarnyj\-hoegert\-3\-4\-ht4r310\-2/?$ /udlinitel-
 RedirectMatch 301 ^/uk/pokrivelni\-shchypci\-hoegert\-273\-ht3b512\-2/?$ /uk/pokrivelni-shchypci-hoegert-273-ht3b512
 RedirectMatch 301 ^/nejlonovye\-styazhki\-3\-6\-x\-300\-mm\-25\-sht\-białe\-hoegert\-300\-ht2c724/?$ /nejlonovye-styazhki-3-6-x-300-mm-25-sht-belye-hoegert-300-ht2c724
 RedirectMatch 301 ^/uk/styazhki\-nejlonovі\-hoegert\-300\-ht2c724/?$ /uk/styazhky-nejlonovi-hoegert-300-ht2c724
+RedirectMatch 301 ^/bіta\-udarna\-hoegert\-pz\-ht1s125/?$ /bita-udarna-hoegert-pz-ht1s125-2
+RedirectMatch 301 ^/uk/bіta\-udarna\-hoegert\-pz\-ht1s125/?$ /uk/bita-udarna-hoegert-pz-ht1s125
+RedirectMatch 301 ^/bіta\-udarna\-hoegert\-pz\-ht1s128/?$ /bita-udarna-hoegert-pz-ht1s128-2
+RedirectMatch 301 ^/uk/bіta\-udarna\-hoegert\-pz\-ht1s128/?$ /uk/bita-udarna-hoegert-pz-ht1s128
+RedirectMatch 301 ^/bіta\-udarna\-hoegert\-pz\-ht1s127/?$ /bita-udarna-hoegert-pz-ht1s127-2
+RedirectMatch 301 ^/uk/bіta\-udarna\-hoegert\-pz\-ht1s127/?$ /uk/bita-udarna-hoegert-pz-ht1s127
+RedirectMatch 301 ^/bіta\-udarna\-hoegert\-pz\-ht1s126/?$ /bita-udarna-hoegert-pz-ht1s126-2
+RedirectMatch 301 ^/uk/bіta\-udarna\-hoegert\-pz\-ht1s126/?$ /uk/bita-udarna-hoegert-pz-ht1s126
+RedirectMatch 301 ^/uk/komplekt\-aksesuarіv\-dlya\-bezdorіzhzhya\-hoegert\-ht8g077/?$ /uk/komplekt-aksesuariv-dlya-bezdorizhzhya-hoegert-ht8g077-2
+RedirectMatch 301 ^/komplekt\-aksesuarіv\-dlya\-bezdorіzhzhya\-hoegert\-ht8g077/?$ /komplekt-aksesuariv-dlya-bezdorizhzhya-hoegert-ht8g077
+RedirectMatch 301 ^/uk/rukavichki\-robochі\-sadovі\-selz\-z\-polіuretanovim\-pokrittyam\-12\-par\-hoegert\-9\-ht5k767\-9/?$ /uk/rukavichki-robochi-sadovi-selz-z-poliuretanovim-pokrittyam-12-par-hoegert-9-ht5k767-9-2
+RedirectMatch 301 ^/rukavichki\-robochі\-sadovі\-selz\-z\-polіuretanovim\-pokrittyam\-12\-par\-hoegert\-9\-ht5k767\-9/?$ /rukavichki-robochi-sadovi-selz-z-poliuretanovim-pokrittyam-12-par-hoegert-9-ht5k767-9
+RedirectMatch 301 ^/uk/rukavichki\-robochі\-sadovі\-selz\-z\-polіuretanovim\-pokrittyam\-12\-par\-hoegert\-8\-ht5k767\-8/?$ /uk/rukavichki-robochi-sadovi-selz-z-poliuretanovim-pokrittyam-12-par-hoegert-8-ht5k767-8-2
+RedirectMatch 301 ^/rukavichki\-robochі\-sadovі\-selz\-z\-polіuretanovim\-pokrittyam\-12\-par\-hoegert\-8\-ht5k767\-8/?$ /rukavichki-robochi-sadovi-selz-z-poliuretanovim-pokrittyam-12-par-hoegert-8-ht5k767-8
+RedirectMatch 301 ^/uk/rukavichki\-robochі\-sadovі\-selz\-z\-polіuretanovim\-pokrittyam\-12\-par\-hoegert\-7\-ht5k767\-7/?$ /uk/rukavichki-robochi-sadovi-selz-z-poliuretanovim-pokrittyam-12-par-hoegert-7-ht5k767-7-2
+RedirectMatch 301 ^/rukavichki\-robochі\-sadovі\-selz\-z\-polіuretanovim\-pokrittyam\-12\-par\-hoegert\-7\-ht5k767\-7/?$ /rukavichki-robochi-sadovi-selz-z-poliuretanovim-pokrittyam-12-par-hoegert-7-ht5k767-7
+RedirectMatch 301 ^/uk/rukavichki\-robochі\-sadovі\-selz\-z\-polіuretanovim\-pokrittyam\-hoegert\-9\-ht5k766\-9/?$ /uk/rukavichki-robochi-sadovi-selz-z-poliuretanovim-pokrittyam-hoegert-9-ht5k766-9-2
+RedirectMatch 301 ^/rukavichki\-robochі\-sadovі\-selz\-z\-polіuretanovim\-pokrittyam\-hoegert\-9\-ht5k766\-9/?$ /rukavichki-robochi-sadovi-selz-z-poliuretanovim-pokrittyam-hoegert-9-ht5k766-9
+RedirectMatch 301 ^/uk/rukavichki\-robochі\-sadovі\-selz\-z\-polіuretanovim\-pokrittyam\-hoegert\-8\-ht5k766\-8/?$ /uk/rukavichki-robochi-sadovi-selz-z-poliuretanovim-pokrittyam-hoegert-8-ht5k766-8-2
+RedirectMatch 301 ^/rukavichki\-robochі\-sadovі\-selz\-z\-polіuretanovim\-pokrittyam\-hoegert\-8\-ht5k766\-8/?$ /rukavichki-robochi-sadovi-selz-z-poliuretanovim-pokrittyam-hoegert-8-ht5k766-8
+RedirectMatch 301 ^/uk/rukavichki\-robochі\-sadovі\-selz\-z\-polіuretanovim\-pokrittyam\-hoegert\-7\-ht5k766\-7/?$ /uk/rukavichki-robochi-sadovi-selz-z-poliuretanovim-pokrittyam-hoegert-7-ht5k766-7-2
+RedirectMatch 301 ^/rukavichki\-robochі\-sadovі\-selz\-z\-polіuretanovim\-pokrittyam\-hoegert\-7\-ht5k766\-7/?$ /rukavichki-robochi-sadovi-selz-z-poliuretanovim-pokrittyam-hoegert-7-ht5k766-7
+RedirectMatch 301 ^/uk/nakidnij\-klyuch\-z\-trіskachkami\-ta\-sharnіrom\-hoegert\-8\-19\-ht1r491/?$ /uk/nakidnij-klyuch-z-triskachkami-ta-sharnirom-hoegert-8-19-ht1r491-2
+RedirectMatch 301 ^/nakidnij\-klyuch\-z\-trіskachkami\-ta\-sharnіrom\-hoegert\-8\-19\-ht1r491/?$ /nakidnij-klyuch-z-triskachkami-ta-sharnirom-hoegert-8-19-ht1r491
+RedirectMatch 301 ^/uk/kuvalda\-hoegert\-5 000\-ht3b097/?$ /uk/kuvalda-hoegert-5-000-ht3b097-2
+RedirectMatch 301 ^/kuvalda\-hoegert\-5 000\-ht3b097/?$ /kuvalda-hoegert-5-000-ht3b097
+RedirectMatch 301 ^/uk/kuvalda\-hoegert\-1 000\-ht3b036/?$ /uk/kuvalda-hoegert-1-000-ht3b036-2
+RedirectMatch 301 ^/kuvalda\-hoegert\-1 000\-ht3b036/?$ /kuvalda-hoegert-1-000-ht3b036
+RedirectMatch 301 ^/kuvalda\-hoegert\-3 000\-ht3b095/?$ /kuvalda-hoegert-3-000-ht3b095-2
+RedirectMatch 301 ^/uk/kuvalda\-hoegert\-3 000\-ht3b095/?$ /uk/kuvalda-hoegert-3-000-ht3b095
 RedirectMatch 301 ^/otvertka-stanley-6-way-nasadki-dvustoronnie-ph1-ph2-1-sht-sl4-5-sl6-1-sht-udlinitel-6x8-mm/?$ /otvertka-4-nacadki-dynagrip-2-dvuctoronnix-biti-ph1-2-sl4-5-6mm-cterzhen-dvuctoronnii-torcevoi-klyuch-na-6-i-8-mm-dvuxkomponentnaya
 RedirectMatch 301 ^/uk/vykrutka-stanley-6-way-nasadky-dvostoronni-ph1-ph2-1-sht-sl4-5-sl6-1-sht-podovzhuvach-6x8-mm/?$ /uk/vykrutka-2b-4-nasadky-dynagrip-2-dvostoronnih-bity-ph1-2-2b-sl4-5-6mm-2b-sterzhen-dvostoronnij-torcevoyi-klyuch-na-6-i-8-mm-dvokomponentna-0-68-012-stanley
 RedirectMatch 301 ^/dalnomer-lazernyj-s-diapazonom-20-m-stanley-tlm65/?$ /dalnomer-lazernyj-stanley-tlm65-20-m
