@@ -130,6 +130,12 @@ RewriteCond %{QUERY_STRING} ^route=octemplates/blog/oct_bloglatest$ [NC]
 RewriteCond %{REQUEST_URI} ^/index\.php$ [NC]
 RewriteRule ^index\.php$ /blog? [R=301,L]
 
+# Duplicate brand 789 (Cyrillic KEMOT) merged into KEMOT 13 (2026-12-22)
+RewriteCond %{QUERY_STRING} ^route=product/manufacturer/info&manufacturer_id=789(&|$) [NC]
+RewriteRule ^uk/index\.php$ /uk/kemot? [R=301,L]
+RewriteCond %{QUERY_STRING} ^route=product/manufacturer/info&manufacturer_id=789(&|$) [NC]
+RewriteRule ^index\.php$ /kemot? [R=301,L]
+
 # Redirect blog article technical URLs to SEO URLs (blog audit 2026-12-16)
 RewriteCond %{QUERY_STRING} ^route=octemplates/blog/oct_blogarticle(&blog_path=[^&]*)?&blogarticle_id=4(&|$) [NC]
 RewriteRule ^uk/index\.php$ /uk/pro-pidbir-i-rozrahunok-osvitlennya-vbudovuvani-svitylnyky? [R=301,L]
