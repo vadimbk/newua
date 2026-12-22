@@ -24,7 +24,7 @@ for W in sys.argv[3:]:
             if c == len(L) and len(set(v)) == 1: same.append('%s: %s' % (k, v[0][:220]))
             elif c == len(L) and max(map(len, v)) < 45: dif.append((rank(k), k, list(dict.fromkeys(v))))
         dif = sorted(dif)[:6] if len(L) > 1 else []
-        br = 'YATO' if 'yato' in W else collections.Counter(b for i in L for b in re.findall(r'VOREL|STHOR|FLO|FALA|LUND', plain(A[i]['name'].get('2')).upper())).most_common(1); br = br if isinstance(br, str) else br[0][0] if br else 'VOREL'
+        br = 'YATO' if 'yato' in W else collections.Counter(b for i in L for b in re.findall(r'YATO|VOREL|STHOR|FLO|FALA|LUND', plain(A[i]['name'].get('2')).upper())).most_common(1); br = br if isinstance(br, str) else br[0][0] if br else 'YATO' if all(A[i].get('manufacturer_id') == '17' for i in L) else 'VOREL'  # work dirs of other names: the brand of the names, manufacturer 17 = YATO
         t = [x for x in (o['text'] if o else []) if not re.search(r'pim\.toya|^\S+: |Dane techniczne|Szczegółowe dane', x)]; t = ' / '.join(t)[:1000 if len(L) < 4 else 800]
         B.append((n, '### S%d\nBRAND: %s\nTYPE: %s\nCARDS: %d\nMAKER: %s\nSAME: %s\nDIFFER: %s\nOLD: %s\nNAMES: %s\n' % (n, br, (o['crumbs'][-1] if o else plain(A[L[0]]['name'].get('2'))) if len(L) == 1 else s['title'], len(L), t, '; '.join(same)[:900],
             '; '.join('{%d} %s = %s' % (j + 1, k, ' / '.join(v[:5])) for j, (r, k, v) in enumerate(dif)), plain(A[L[0]]['desc'].get('2'))[:350 if len(L) == 1 else 200], ' | '.join(plain(A[i]['name'].get('2')) for i in L[::max(1, len(L) // 3)][:3]))))
