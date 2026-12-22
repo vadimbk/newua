@@ -527,6 +527,34 @@ $data['promotion']  = $promotions['product'];
 						'date_added' => date($this->language->get('Y-m-d'), strtotime($result['date_added']))
 					];
 				}
+
+				// Google product identifiers (2026-12-22). gtin: the EAN in isbn, else the EAN of a HOEGERT upc
+				// (BOC-<EAN>), only with a valid check digit. The ean field is not used: it holds UKTZED customs codes.
+				// mpn: the maker's article from the mpn field (filled by scripts/gtin_mpn).
+				$data['oct_gtin'] = '';
+				$oct_gtin_codes = [trim((string)$product_info['isbn'])];
+
+				if (preg_match('/(?:^|[\s,])BOC-(\d{8,14})(?=[\s,]|$)/i', (string)$product_info['upc'], $oct_gtin_match)) {
+					$oct_gtin_codes[] = $oct_gtin_match[1];
+				}
+
+				foreach ($oct_gtin_codes as $oct_gtin_code) {
+					if (preg_match('/^(\d{8}|\d{12,14})$/', $oct_gtin_code)) {
+						$oct_gtin_body = strrev(substr($oct_gtin_code, 0, -1));
+						$oct_gtin_sum = 0;
+
+						for ($oct_gtin_i = 0; $oct_gtin_i < strlen($oct_gtin_body); $oct_gtin_i++) {
+							$oct_gtin_sum += (int)$oct_gtin_body[$oct_gtin_i] * ($oct_gtin_i % 2 ? 1 : 3);
+						}
+
+						if ((10 - $oct_gtin_sum % 10) % 10 == (int)substr($oct_gtin_code, -1)) {
+							$data['oct_gtin'] = $oct_gtin_code;
+							break;
+						}
+					}
+				}
+
+				$data['oct_mpn'] = trim(html_entity_decode((string)$product_info['mpn'], ENT_QUOTES, 'UTF-8'));
 			}
 			
 			$data['tab_review'] = sprintf($this->language->get('tab_review'), $product_info['reviews']);

@@ -1,0 +1,35 @@
+# gtin_mpn: maker article (mpn) and EAN (gtin) for the product markup
+
+Fills empty `oc_product.mpn` (maker's article) and `oc_product.isbn` (EAN, labelled "EAN / GTIN" in the admin).
+The `ean` field is NOT used: it holds UKTZED customs codes and SalesDrive reads `uktzed` from it.
+
+The product page markup (`html/system/oct_microdata.ocmod.xml`, controller part) prints:
+- `gtin` = `isbn`, else the EAN of a HOEGERT upc `BOC-<EAN>`; only with a valid check digit.
+  `BOC-<EAN>-<article>` (one EAN shared by several articles) gives no gtin.
+- `mpn` = `mpn`.
+
+## Sources (2026-12-22)
+
+| upc prefix | mpn | EAN |
+|---|---|---|
+| INT-, GI-, B-, St-, TME-, other V- | code after the prefix | Bosch: 12/13-digit value already in `ean` |
+| V- YATO, VOREL, FLO, STHOR, LUND, FALA | key of `save/yato_20261221/toya.json` / `save/vorel_20261221/toya.json`, exact match (YT-8120 and YT-08120 are different products) | "Kod producenta" of the same record |
+| BOC- (HOEGERT) | `<code>` of the eopt feed offer with the same EAN, else `(HT...)` in the name | from upc at render time, not stored |
+| EMT, DLS, MC, MAST, RCS, BIA, ALLS, LP, DVS, PW | none: supplier-internal numbers | none |
+
+An mpn is written only when the article appears in the RU or UK name (skipped ones go to skipped.tsv).
+An EAN shared by two or more products is written to none of them.
+
+## Run (after every import of new products; imports insert mpn='' and isbn='')
+
+```bash
+D=save/gtin_mpn_$(date +%Y%m%d)/ls; mkdir -p $D
+lsphp74 scripts/gtin_mpn/export.php --db=ls > $D/export.jsonl
+python3 -I scripts/gtin_mpn/build.py $D/export.jsonl $D \
+  --toya save/yato_20261221/toya.json save/vorel_20261221/toya.json \
+  --eopt save/hoegert_feedcheck_20261222/eopt_feed.xml
+lsphp74 scripts/gtin_mpn/apply.php --db=ls --dir=$D            # dry run
+lsphp74 scripts/gtin_mpn/apply.php --db=ls --dir=$D --apply    # writes, journal in $D
+```
+
+Use `--db=prod` with a prod export for prod. Then purge LSCache of the product pages (tag `page_product_product` / `P_<id>`).

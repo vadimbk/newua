@@ -1,0 +1,179 @@
+#!/usr/bin/env python3
+"""Build the plan of oc_product.mpn (manufacturer article) and oc_product.isbn (EAN/GTIN) values.
+
+Only empty fields are planned. Sources (all verified 2026-12-22):
+  mpn  INT-, GI-, B-, St-, TME-, V-: the supplier code after the prefix is the maker's article;
+       YATO/VOREL/FLO/STHOR/LUND/FALA (V-): the TOYA article (toya.json key), exact match only -
+       leading zeros are part of the article (YT-8120 and YT-08120 are different products);
+       BOC- (HOEGERT): <code> of the eopt feed offer with the same EAN, else "(HT...)" in the name.
+       An article is used only when it appears in the RU or UK product name.
+  isbn TOYA brands: "Kod producenta" of toya.json; any product: a 12/13/14-digit EAN already in the ean field
+       (8-digit values are skipped: the ean field mostly holds UKTZED customs codes).
+       Every EAN needs a valid check digit. An EAN shared by two or more products is not written at all.
+  HOEGERT EAN is not stored: the product controller reads it from upc (BOC-<EAN>).
+
+Usage: python3 -I build.py <export.jsonl> <out_dir> [--toya file ...] [--eopt feed.xml]
+Writes plan.tsv (product_id, field, value, source) and skipped.tsv (product_id, field, reason, detail).
+"""
+import argparse
+import html
+import json
+import os
+import re
+import xml.etree.ElementTree as ET
+from collections import defaultdict
+
+TOYA_BRANDS = {'YATO', 'VOREL', 'FLO', 'STHOR', 'LUND', 'FALA'}
+PLAIN_PREFIXES = ['INT-', 'GI-', 'B-', 'ST-', 'TME-', 'V-']
+
+
+def ean_ok(code):
+    if not re.fullmatch(r'\d{8}|\d{12,14}', code or ''):
+        return False
+    digits = [int(c) for c in code]
+    body, check = digits[:-1], digits[-1]
+    total = sum(d * (3 if i % 2 == 0 else 1) for i, d in enumerate(reversed(body)))
+    return (10 - total % 10) % 10 == check
+
+
+def alnum(s):
+    return re.sub(r'[^0-9A-Z]', '', s.upper())
+
+
+def in_name(article, names):
+    a = alnum(article)
+    return bool(a) and any(a in alnum(n) for n in names)
+
+
+def load_toya(files):
+    out = {}
+    for f in files:
+        with open(f, encoding='utf-8') as h:
+            data = json.load(h)
+        for key, rec in data.items():
+            ean = ''
+            for row in rec.get('rows', []):
+                if len(row) >= 2 and row[0] == 'Kod producenta':
+                    ean = row[1].strip()
+            out[key.strip().upper()] = (key, ean)
+    return out
+
+
+def load_eopt(path):
+    out = {}
+    if not path:
+        return out
+    for _, el in ET.iterparse(path):
+        if el.tag == 'offer':
+            sku = (el.findtext('sku') or '').strip()
+            code = (el.findtext('code') or '').strip()
+            if sku and code:
+                out.setdefault(sku, set()).add(code)
+            el.clear()
+    return out
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('export')
+    ap.add_argument('out')
+    ap.add_argument('--toya', nargs='*', default=[])
+    ap.add_argument('--eopt', default='')
+    a = ap.parse_args()
+    os.makedirs(a.out, exist_ok=True)
+
+    toya = load_toya(a.toya)
+    eopt = load_eopt(a.eopt)
+    rows = [json.loads(l) for l in open(a.export, encoding='utf-8')]
+
+    plan, skipped = [], []
+    ean_cand = {}  # product_id -> (ean, source)
+    ean_owner = defaultdict(set)  # ean -> product ids (candidates + HOEGERT upc EANs)
+
+    for r in rows:
+        pid = r['product_id']
+        brand = (r['brand'] or '').strip().upper()
+        names = [html.unescape(r['name_ru'] or ''), html.unescape(r['name_uk'] or '')]
+        codes = [c.strip() for c in (r['upc'] or '').split(',') if c.strip()]
+
+        for c in codes:
+            m = re.fullmatch(r'BOC-(\d{8,14})', c, re.I)
+            if m and ean_ok(m.group(1)):
+                ean_owner[m.group(1)].add(pid)
+
+        # ---- mpn
+        mpn, src = '', ''
+        for c in codes:
+            cu = c.upper()
+            if cu.startswith('BOC-'):
+                ean = c[4:]
+                feed = sorted(eopt.get(ean, []))
+                if len(feed) == 1:
+                    mpn, src = feed[0], 'eopt'
+                else:
+                    m = re.search(r'\((HT[0-9A-Z][0-9A-Z-]*)\)', ' '.join(names))
+                    if m:
+                        mpn, src = m.group(1), 'name'
+                break
+            pref = next((p for p in PLAIN_PREFIXES if cu.startswith(p)), None)
+            if pref:
+                code = c[len(pref):].strip()
+                if pref == 'V-' and brand in TOYA_BRANDS and code.upper() in toya:
+                    mpn, src = toya[code.upper()][0], 'toya'
+                else:
+                    mpn, src = code, 'upc ' + pref
+                break
+        if mpn:
+            if (r['mpn'] or '').strip():
+                skipped.append((pid, 'mpn', 'field not empty', r['mpn']))
+            elif not in_name(mpn, names):
+                skipped.append((pid, 'mpn', 'article not in name', mpn + ' | ' + names[0]))
+            else:
+                plan.append((pid, 'mpn', mpn, src))
+
+        # ---- EAN candidate for isbn
+        ean, esrc = '', ''
+        if brand in TOYA_BRANDS:
+            for c in codes:
+                if c.upper().startswith('V-') and c[2:].strip().upper() in toya:
+                    ean, esrc = toya[c[2:].strip().upper()][1], 'toya'
+                    break
+        if not ean:
+            e = (r['ean'] or '').strip()
+            if re.fullmatch(r'\d{12,14}', e):
+                ean, esrc = e, 'ean field'
+        if ean:
+            if not ean_ok(ean):
+                skipped.append((pid, 'isbn', 'bad check digit', ean))
+            else:
+                ean_cand[pid] = (ean, esrc, (r['isbn'] or '').strip())
+                ean_owner[ean].add(pid)
+
+    for pid, (ean, esrc, cur) in ean_cand.items():
+        if len(ean_owner[ean]) > 1:
+            skipped.append((pid, 'isbn', 'EAN shared', ean + ' ' + ','.join(sorted(ean_owner[ean]))))
+        elif cur:
+            skipped.append((pid, 'isbn', 'field not empty', cur))
+        else:
+            plan.append((pid, 'isbn', ean, esrc))
+
+    boc_shared = {e: ids for e, ids in ean_owner.items() if len(ids) > 1 and not any(i in ean_cand for i in ids)}
+    with open(os.path.join(a.out, 'plan.tsv'), 'w', encoding='utf-8') as h:
+        for p in plan:
+            h.write('\t'.join(p) + '\n')
+    with open(os.path.join(a.out, 'skipped.tsv'), 'w', encoding='utf-8') as h:
+        for s in skipped:
+            h.write('\t'.join(x.replace('\t', ' ') for x in s) + '\n')
+    with open(os.path.join(a.out, 'hoegert_shared_ean.tsv'), 'w', encoding='utf-8') as h:
+        for e, ids in sorted(boc_shared.items()):
+            h.write(e + '\t' + ','.join(sorted(ids)) + '\n')
+
+    from collections import Counter
+    print('products', len(rows))
+    print('plan', Counter((p[1], p[3]) for p in plan))
+    print('skipped', Counter((s[1], s[2]) for s in skipped))
+    print('HOEGERT EANs on several products', len(boc_shared))
+
+
+if __name__ == '__main__':
+    main()

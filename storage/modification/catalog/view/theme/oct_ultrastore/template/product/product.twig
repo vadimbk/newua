@@ -1276,13 +1276,11 @@ updateProductPrice();
 					"model": {{ model|json_encode }},
 					{% endif %}
 					"productID": "{{ product_id }}",
-					{% if upc is defined and upc matches '/^([0-9]{8}|[0-9]{12,14})$/' %}
-					"gtin": {{ upc|json_encode }},
-					{% elseif ean is defined and ean matches '/^([0-9]{8}|[0-9]{12,14})$/' %}
-					"gtin": {{ ean|json_encode }},
+					{% if oct_gtin is defined and oct_gtin %}
+					"gtin": {{ oct_gtin|json_encode }},
 					{% endif %}
-					{% if mpn is defined and mpn %}
-					"mpn": {{ mpn|json_encode }},
+					{% if oct_mpn is defined and oct_mpn %}
+					"mpn": {{ oct_mpn|json_encode }},
 					{% endif %}
 					{% if sku is defined and sku  %}
 					"sku": {{ sku|json_encode }},
