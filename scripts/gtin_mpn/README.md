@@ -16,7 +16,7 @@ The product page markup (`html/system/oct_microdata.ocmod.xml`, controller part)
 | GI- | code after the prefix | "EAN (GTIN) <ean>" in Allegro image captions inside the GI Prom feed descriptions (`--gi-feed`): one EAN per offer, unique, caption naming no other feed article; 266 cards on 2026-12-22. Dealer feed, grandinstrument.ua and toptul.com carry no EAN |
 | V- YATO, VOREL, FLO, STHOR, LUND, FALA | key of `save/yato_20261221/toya.json` / `save/vorel_20261221/toya.json`, exact match (YT-8120 and YT-08120 are different products) | "Kod producenta" of the same record |
 | BOC- (HOEGERT) | `<code>` of the eopt feed offer with the same EAN, else `(HT...)` in the name | from upc at render time, not stored |
-| LP-, DVS-LP- (Lechpol: Rebel, Cabletech, VIPOW, Kemot, Intex) | none | `lechpol_ean.tsv` (`--lechpol`): lechpol.pl EANs checked by hand against our cards, verdict ok only; 77 cards on 2026-12-22, 13 rejected (other brand or size in our card) |
+| LP-, DVS-LP- (Lechpol: Rebel, Cabletech, VIPOW, Kemot, Intex, Dibeisi, Peiying, Quer, UNI-T, Krüger&Matz...) | none | `lechpol_ean.tsv` (`--lechpol`): lechpol.pl EANs checked by hand against our cards, verdict ok only. 2026-12-22: 77 + 679 cards; 80 codes rejected (other brand or size in our card, one code on several cards). Refresh: `lechpol_fetch.py` (parallel over RPROXY*, 6 s per thread) -> `lechpol_review.py` (flags brand / numbers / shared) -> read the flagged rows -> add rows to the tsv |
 | UNI-T, Pro'sKit, Cynel, Virok, Tcom/EMT, Zhongdi | none | none on the maker pages; Zhongdi pages of German resellers carry the resellers' own EANs (426...), not used |
 | EMT, DLS, MC, MAST, RCS, BIA, ALLS, DVS, PW | none: supplier-internal numbers | none |
 

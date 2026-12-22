@@ -88,3 +88,750 @@ ZLA0875	5901890004749	ok	Złącze hermetyczne sam. x1 Superseal 1,5
 ZLA0876	5901890004756	ok	Złącze hermetyczne sam. x2 Superseal 1,5
 ZLA0877	5901890004763	ok	Złącze hermetyczne sam. x3 Superseal 1,5
 ZLA0878	5901890004770	ok	Złącze hermetyczne sam. x4 Superseal 1,5
+AVD501	5901436726234	ok	Głośnik AVD 501
+AVD503	5901436726258	ok	Głośnik AVD 503
+AVD505	5901436726265	ok	Głośnik AVD 505
+AVD506	5901436726272	ok	Głośnik AVD 506
+AVD507	5901436726289	ok	Głośnik AVD 507
+B1023-4	5901436717614	ok	Głośnik 10" DBS-B1023 4 Ohm
+B1023-8	5901436717614	reject	4 Ohm / 8 Ohm variant differs from the card
+B8023-4	5901436717812	ok	Głośnik 8" DBS-B8023 4 Ohm
+B8023-8	5901436717812	reject	4 Ohm / 8 Ohm variant differs from the card
+BAT0035	5901436732884	ok	Baterie AA 2200mAh 4szt/bl. (low-discharge batteries)
+BAT0060B	5901436719960	reject	brand: Lechpol Rebel, card VIPOW
+BAT0066B	5901436720072	reject	brand: Lechpol Rebel, card VIPOW
+BAT0090B	5901436720898	reject	brand: Lechpol Rebel, card VIPOW
+BAT0091B	5901436720904	reject	brand: Lechpol Rebel, card VIPOW
+BAT0096B	5901436753537	reject	brand: Lechpol Rebel, card VIPOW
+BAT0097B	5901436753469	reject	brand: Lechpol Rebel, card VIPOW
+BAT0200	5901436715443	ok	Akumulator żelowy VIPOW 6V 4.5Ah
+BAT0201	5901436715450	ok	Akumulator żelowy VIPOW 6V 12Ah
+BAT0202	5901436715467	ok	Akumulator żelowy VIPOW 6V 4.5Ah HQ
+BAT0203	5901436715474	ok	Akumulator żelowy VIPOW 6V 1.3Ah
+BAT0204	5901436715481	ok	Akumulator żelowy VIPOW 6V 4Ah (uniw.)
+BAT0205	5901436748076	ok	Akumulator żelowy VIPOW 6V 3.3Ah
+BAT0210	5901436726548	ok	Akumulator żelowy VIPOW 12V 4.0Ah
+BAT0211	5901436715498	ok	Akumulator żelowy VIPOW 12V 7.0Ah
+BAT0212	5901436715504	ok	Akumulator żelowy VIPOW 12V 17.0Ah
+BAT0213	5901436715511	ok	Akumulator żelowy VIPOW 12V 1.3Ah
+BAT0214	5901436715528	ok	Akumulator żelowy VIPOW 12V 7.5Ah
+BAT0215	5901436715535	ok	Akumulator żelowy VIPOW 12V 10Ah
+BAT0216	5901436715542	ok	Akumulator żelowy VIPOW 12V 12Ah
+BAT0217	5901436715559	ok	Akumulator żelowy VIPOW 12V 14Ah
+BAT0218	5901436715603	ok	Akumulator żelowy VIPOW 12V 20Ah
+BAT0219	5901436715610	ok	Akumulator żelowy VIPOW 12V 3.3Ah
+BAT0220	5901436733034	ok	Akumulator żelowy VIPOW 12V 2.2Ah
+BAT0221	5901436733041	ok	Akumulator żelowy VIPOW 12V 0.8Ah
+BAT0222	5901436743286	ok	Akumulator żelowy VIPOW 12V 40Ah
+BAT0223	5901436743293	ok	Akumulator żelowy VIPOW 12V 55Ah
+BAT0224	5901436743309	ok	Akumulator żelowy VIPOW 12V 75Ah
+BAT0225	5901436743316	ok	Akumulator żelowy VIPOW 12V 100Ah
+BAT0226	5901436748045	ok	Akumulator żelowy VIPOW 12V 250Ah
+BAT0228	5901436781905	ok	Akumulator żelowy VIPOW 12V 9Ah
+BAT0230	5901436781912	ok	Akumulator żelowy VIPOW 12V 28Ah
+BAT0261	4008496850754	ok	Ładowarka VARTA uniwersalna
+BAT0270	5901436796152	ok	Akumulator żelowy VIPOW 12V 26Ah
+BAT0410	5901890045926	ok	Akumulator żelowy głębokiego rozładowania z wyświetlaczem 12V 100Ah
+BAT0416	5901890078672	ok	Akumulator żelowy VRLA AGM 12V 100Ah Rebel
+BAT0417	5901890079259	ok	Akumulator żelowy 12V 120Ah Rebel
+BAT0418	5901890079266	ok	Akumulator żelowy 12V 120Ah Vipow
+BAT0419	5901890079273	ok	Akumulator żelowy 12V 200Ah Vipow
+BAT0495	5901890130653	ok	Akumulator LiFePO4 100Ah 25.6V z BMS
+BAT0496	5901890120289	ok	Akumulator LiFePO4 100Ah z BMS
+BAT0497	5901890116497	ok	Akumulator LiFePO4 Bluetooth 200Ah BMS
+BAT0498	5901890116480	ok	Akumulator LiFePO4 bluetooth 150Ah BMS
+BAT0499	5901890078221	ok	Akumulator LiFePO4 100Ah BMS Bluetooth
+BAT1126	5901436716402	ok	Ładowarka do akumulatorów żelowych 12V (do 7Ah)
+BAT1143	6952918326489	ok	Ładowarka do akumulatorów 18650 XTAR MC1
+BAT1144	6952918320197	ok	Ładowarka do akumulatorów 18650 XTAR MC2
+BAT1147	5901436855712	ok	Ładowarka / Power bank do akumulatorów 18650 XTAR PB2SL V2
+BAT1151	6952918320364	ok	Ładowarka do akumulatorów cylindrycznych Li-ion i NiMH Xtar VC4
+BAT1152	5901436859109	reject	one Lechpol code on several cards
+BAT1154	5903933692173	ok	Ładowarka balansująca iMAX B6 80W E6168
+BK200	5901890102827	ok	Miernik baterii Konnwei BK200
+C5005-4	5901436717416	ok	Głośnik 5" DBS-C5005 4 Ohm
+C5015-4	5901890002127	ok	Głośnik 5" DBS-C5015-4 Ohm
+C5015-8	5901890002134	ok	Głośnik 5" DBS-C5015 8 Ohm
+C6504-4	5901436717454	ok	Głośnik 6,5" DBS-C6504 4 Ohm
+C6504-8	5901436717461	ok	Głośnik 6,5" DBS-C6504 8 Ohm
+C6505-4	5901436717478	ok	Głośnik 6,5" DBS-C6505 4 Ohm
+C6515-8	5901890002158	ok	Głośnik 6.5" DBS-C6515 8 Ohm
+C8004-4	5901436717515	ok	Głośnik 8" DBS-C8004 4 Ohm
+C8004-8	5901436717522	ok	Głośnik 8" DBS-C8004 8 Ohm
+CHE0106-600P	5907156000173	ok	Sprężone powietrze 600ml.-palne MICROCHIP ART.017
+CHE0106-800P	5907156000166	ok	Sprężone powietrze 800ml.-palne MICROCHIP ART.016
+CHE0112-100	5907156001309	ok	Cleanser PR 100ml.MICROCHIP ART.130
+CHE0112-400	5907156001323	ok	Cleanser PR 400ml. MICROCHIP ART.132
+CHE0114-150	5907156001040	ok	Cleanser IPA 150ml.MICROCHIP ART.104
+CHE0114-400	5907156001002	ok	Cleanser IPA 400ml.MICROCHIP ART.100
+CHE0115-400	5907156001231	ok	Freeze -55 400ml.MICROCHIP ART.123
+CHE1403	5901764329060	ok	Wazelina techniczna 35g AG AGT-069
+CHE1404	5901764329022	ok	Kalafonia 40g AG AGT-034
+CHE1405	5901764329053	ok	Pasta lutownicza 100g AG AGT-038
+CHE1406	5901764329046	ok	Pasta lutownicza 40g AG AGT-037
+CHE1416	5901764329428	ok	Label killer 300ml AG AGT-013
+CHE1420	5901764320326	ok	Pianka do szkła 300ml.AG AGT-167
+CHE1432	5901764320531	ok	Zamrażacz 300ml AG AGT-020
+CHE1491	5907156000333	ok	Cleanser Druk 1l. MICROCHIP ART.033
+CHE1495	5907156000562	reject	brand: Lechpol Micro-Chip, card AG Chemia
+CHE1502	5901764320050	ok	Pasta silikonowa H 7g tubka AG AGT-055
+CHE1507	5901764329114	ok	Kontakt U 300ml.AG AGT-012
+CHE1509	5901764329107	ok	Kontakt S 300ml.AG AGT-009
+CHE1511	5901764329039	ok	Kalafonia 100g AG AGT-035
+CHE1513-100	5901764323075	reject	Lechpol 250 ml (base code), card 100 ml
+CHE1515	5907156001422	ok	Zmywacz do etykiet 400ml MICROCHIP ART.142
+CHE1516	5907156000081	ok	Pianka do plastiku 400ml. MICROCHIP ART.008
+CHE1519	5901764329992	ok	Thermal Copper 1,5ml AG AGT-060
+CHE1522	5907156001019	ok	Cleanser IPA 100ml. Spray MICROCHIP ART.101
+CHE1527	5907156001415	ok	Zmywacz do etykiet 150ml MICROCHIP ART.141
+CHE1528	5901764329176	ok	Smar TF 20ml AG AGT-065
+CHE1551	5901764329190	ok	Olej wazelinowy aerozol 300ml AG AGT-019
+CHE1556	5901764329695	ok	Wazelina techniczna 65ml AG AGT-077
+CHE1559	5901764322979	ok	Kontakt PR 300ml AG AGT-008
+CHE1571	5901764329718	ok	Smar grafitowy 65ml AG AGT-079
+CHE1580	5901764329152	ok	Kalafonia 20g AG AGT-033
+CHE1582	5901764329169	ok	Wazelina techniczna 20g AG AGT-068
+CHE1584	5901764329947	ok	Smar TF 60g AG AGT-066
+CHE1586	5901764329961	ok	Topnik RF 800 100ml AG AGT-109
+CHE1606	5901764327097	ok	Klej termoprzewodzący 10g AG AGT-116
+CHE1609	5907156001248	ok	Freeze -55 600ml.MICROCHIP ART.124
+CHE1631	5907156000968	ok	Cleanser IPA 99 1l. MICROCHIP ART.096
+CHE1633	5901764327844	ok	Lakier PVB 60 50ml AGT-199
+CHE1641	5907156002016	reject	brand: Lechpol Micro-Chip, card AG Chemia
+CHE2279	5901436794219	ok	Klej uniwersalny Kropelka Żel 3g
+CHE2281	7730716014543	ok	Klej POXIPOL metalizowany spoiwo plastyczne 21g/14ml
+CHE2282	7730716014550	ok	Klej POXIPOL przezroczysty 16g/14ml
+CHE2283	7730716017728	ok	Klej POXILINA 70g/38ml
+DBS016A	5901436726654	ok	Głośnik sufitowy DBS-016A
+DBS32018	5901436726661	ok	Głośnik sufitowy DBS-32018
+DBS60	5901436733508	ok	Głośnik samochodowy DBS60
+DBS65	5901436728986	ok	Głośnik samochodowy DBS65
+DBS69	5901436728993	ok	Głośnik samochodowy DBS69
+E6251	5903933692852	ok	Zaciskarka hydrauliczna do rur 12 końcówek E6251
+E6252	5903933692869	ok	Zestaw rurek termokurczliwych 800szt.E6252
+F18	5901436743569	ok	Głośnik wysokotonowy dynamiczny F18
+F20	5901436743576	ok	Głośnik wysokotonowy dynamiczny F20
+F23	5901436743583	ok	Głośnik wysokotonowy dynamiczny F23
+F24	5901436743590	ok	Głośnik wysokotonowy dynamiczny F24
+F26	5901436743606	ok	Głośnik wysokotonowy F26
+F27	5901436743613	ok	Głośnik wysokotonowy F27 t
+F28	5901436743620	ok	Głośnik wysokotonowy F28
+F29	5901436743637	ok	Głośnik wysokotonowy F29
+F31	5901436743644	ok	Głośnik wysokotonowy F31
+F32	5901436743651	ok	Głośnik wysokotonowy F32
+G1001-4	5901436716877	ok	Głośnik 10" DBS-G1001 4 Ohm
+G1002-4	5901436716891	ok	Głośnik 10" DBS-G1002 4 Ohm
+G1201-4	5901436716914	ok	Głośnik 12" DBS-G1201 4 Ohm
+G1201-8	5901436716921	ok	Głośnik 12" DBS-G1201 8 Ohm
+G1202-4	5901436716938	ok	Głośnik 12" DBS-G1202 4 Ohm.
+G1301-4	5901436716952	ok	Głośnik 5" DBS-G1301 4 Ohm (z uszami)
+G1301-8	5901436716969	ok	Głośnik 5" DBS-G1301 8 Ohm (z uszami)
+G1501-8	5901436716983	ok	Głośnik 15" DBS-G1501 8 Ohm
+G4001-4	5901436717010	ok	Głośnik 4" DBS-G4001 4 Ohm
+G5001-4	5901436717058	ok	Głośnik 5" DBS-G5001 4 Ohm
+G5002-4	5901436717072	ok	Głośnik 5" DBS-G5002 4 Ohm
+G6501-4	5901436717096	ok	Głośnik 6,5" DBS-G6501 4 Ohm
+G6501-8	5901436717102	ok	Głośnik 6,5" DBS-G6501 8 Ohm
+G6502-8	5901436717126	ok	Głośnik 6,5" DBS-G6502 8 Ohm
+G8001-4	5901436717133	ok	Głośnik 8" DBS-G8001 4 Ohm
+G8002-4	5901436717157	ok	Głośnik 8" DBS-G8002 4 Ohm
+G8003-4	5901436731443	ok	Głośnik 8" DBS-G8003 4ohm
+G8003-8	5901436731450	ok	Głośnik 8" DBS-G8003 8 Ohm
+JVC0047	4975769413759	ok	JVC CS-J410 XU Głośniki samochodowe
+JVC0050	4975769413810	reject	model CS-J620 vs card CS-J620U
+JVC0061	4975769413803	ok	JVC CS-J620X Głośniki samochodowe 30W RMS bez maskownic
+JVC0063	4975769413773	ok	JVC CS-J610X Głośniki samochodowe
+JVC0092	4975769425721	reject	model not in our card name, cannot be checked
+KAB0031	5901436720638	ok	Kabel koncentryczny RG174 50 Ohm 100m czarny
+KAB0840	5907702813349	ok	Przewód LgY 1x0,5 H05V-K czerwony
+KAB0841	5907702813332	ok	Przewód LgY 1x0,5 H05V-K czarny
+KAB0842	5907702816586	ok	Przewód LgY 1x0,5 H05V-K niebieski
+KAB0843	5907702813387	ok	Przewód LgY 1x0,5 H05V-K brązowy
+KAB0844	5907702813363	ok	Przewód LgY 1x0,5 H05V-K żółty
+KAB0845	5907702813325	ok	Przewód LgY 1x0,5 H05V-K biały
+KAB0850	5907702813462	ok	Przewód LgY 1x0,75 H05V-K czerwony
+KAB0851	5907702813455	ok	Przewód LgY 1x0,75 H05V-K czarny
+KAB0852	5907702816593	ok	Przewód LgY 1x0,75 H05V-K niebieski
+KAB0853	5907702813509	ok	Przewód LgY 1x0,75 H05V-K brązowy
+KAB0854	5907702813486	ok	Przewód LgY 1x0,75 H05V-K żółty
+KAB0855	5907702813448	ok	Przewód LgY 1x0,75 H05V-K biały
+KAB0860	5907702813585	ok	Przewód LgY 1x1 H05V-K czerwony
+KAB0861	5907702813578	ok	Przewód LgY 1x1 H05V-K czarny
+KAB0862	5907702816609	ok	Przewód LgY 1x1 H05V-K niebieski
+KAB0863	5907702813622	ok	Przewód LgY 1x1 H05V-K brązowy
+KAB0864	5907702813608	reject	H05V-K yellow vs card H07V-K brown
+KAB0865	5907702813561	ok	Przewód LgY 1x1 H05V-K biały
+KAB0870	5907702813707	ok	Przewód LgY 1x1,5 H07V-K czerwony
+KAB0871	5907702813691	ok	Przewód LgY 1x1,5 H07V-K czarny
+KAB0872	5907702816616	ok	Przewód LgY 1x1,5 H07V-K niebieski
+KAB0873	5907702813745	ok	Przewód LgY 1x1,5 H07V-K brązowy
+KAB0874	5907702813721	ok	Przewód LgY 1x1,5 H07V-K żółty
+KAB0875	5907702813684	ok	Przewód LgY 1x1,5 H07V-K biały
+KAB0880	5907702813820	ok	Przewód LgY 1x2,5 H07V-K czerwony
+KAB0881	5907702813813	ok	Przewód LgY 1x2,5 H07V-K czarny
+KM0002	5901436784265	ok	Zasilacz sieciowy do tabletów Kruger&Matz 5V 2A
+KM0006	5901436784302	ok	Zasilacz samochodowy do tabletów Kruger&Matz 5V 2A
+KM0816	5901890035637	ok	Radio internetowe Kruger&Matz KM0816
+KM0903	5901890060738	ok	PowerBank Kruger&Matz 10000 mAh Li-pol
+KM0904	5901890074551	ok	PowerBank Kruger&Matz 10000 mAh Li-pol z funkcją QC oraz PD
+KM0906	5901890060752	ok	PowerBank Kruger&Matz 20000 mAh Li-pol
+KM0906.1	5901890115520	ok	PowerBank Kruger&Matz 20000 mAh Li-pol z funkcją QC oraz PD
+KM0907	5901890069908	ok	PowerBank Kruger&Matz 30000 mAh Li-pol
+KM0907.1	5901890121286	ok	Power bank Kruger&Matz 30000 mAh\u00a0
+KM0908	5901890086349	ok	PowerBank Kruger&Matz 40000 mAh Li-ion z funkcją QC oraz PD
+KM0910	5901890073110	ok	PowerBank solarny Kruger&Matz 10000mAh Li-ion z 3 końcówkami
+KM0911	5901890117432	ok	Power Bank indukcyjny Kruger&Matz 5000 mAh Mag Safe\u00a0
+KM0912	5901890117418	ok	Power Bank indukcyjny Kruger&Matz 10000 mAh Mag Safe\u00a0
+KM0913-B	5901890117470	ok	Power bank indukcyjny Kruger&Matz 10000 mAh Mag Safe
+KM0913-BL	5901890117456	ok	Power bank indukcyjny Kruger&Matz 10000 mAh Mag Safe
+KM0915	5901890123822	ok	PowerBank Kruger&Matz 20000 mAh z funkcj\u0105 Quick Charge i Power Delivery\u00a0
+KOM0096	5901436755852	ok	Zasilacz Intex do laptopa HP 18,5 V / 3,5 A / 7,4x5 mm + PIN
+KOM0099	5901436755876	ok	Zasilacz Intex do laptopa HP 19 V / 4,74 A / 7,4x5 mm + PIN
+KOM0101	5901436755890	ok	Zasilacz Intex do laptopa TOSHIBA 15 V / 5 A / 6,3x3 mm
+KOM0103	5901436755913	ok	Zasilacz Intex do laptopa DELL 19,5 V / 4,62 A
+KOM0109	5901436759553	ok	Zasilacz Intex do laptopa TOSHIBA 15 V / 6 A / 6,3x3 mm
+KOM0113	5901436759591	ok	Zasilacz Intex do laptopa HP 19 V / 4,74 A / 4,6x4,2x1x6 mm
+KOM0114	5901436759607	ok	Zasilacz Intex do laptopa SONY 19,5 V / 4,1 A
+KOM0255	5901436772316	ok	Wtyk gruby 5 otworów (19V/7,1A) sieciowy z kablem do montażu Quer
+KOM0258	5901436772347	ok	Wtyk DELL (20V/3,5A) sieciowy z kablem do montażu Quer
+KOM0380	5901436777663	ok	Zasilacz Quer z kablem zasilającym do laptopa DELL 65 W / 19,5 V / 3,34 A / 7,4x5 mm
+KOM0395	5901436777809	ok	Zasilacz Quer z kablem zasilającym do laptopa SAMSUNG 90 W / 19 V / 4,74 A / 5,5x3 mm
+KOM0531	5901890003087	ok	Zasilacz sieciowy do tabletów Quer 5V 2A
+KPO2772-1.5	5901436713999	ok	Kabel zasilający sieciowy do komputera 1.5m
+KPO3952-1	5901436788188	ok	Kabel Jack 3.5-2RCA 1.0m Cabletech standard
+KPO3952-1.8	5901436788195	ok	Kabel Jack 3.5-2RCA 1.8m Cabletech standard
+KRO0409	5901436749929	ok	Złącze krokodyl 400A czarne
+KRO0410	5901436749936	ok	Złącze krokodyl 400A czerwone
+KRO0411	5901436749943	ok	Złącze krokodyl 600A czarne
+KRO0412	5901436749950	ok	Złącze krokodyl 600A czerwone
+KW208	5901890097055	ok	Miernik baterii Konnwei KW208
+KW218	5901890106566	ok	Miernik baterii Konnwei KW218
+KW510	5901890097031	ok	Tester baterii Konnwei KW510
+KW650	5901890097017	ok	Tester akumulator\u00f3w samochodowych Konnwei KW650
+LED8050	5901890003544	ok	SMD do reflektora - 10W (32-34V)
+LED8051	5901890003551	ok	SMD do reflektora- 20W (32-34V)
+LED8052	5901890003568	ok	SMD do reflektora - 30W (32-34V)
+LUT0012-1	5901436716600	reject	brand: Lechpol Kemot/Rebel, card Zhongdi
+LUT0018-1	5901436716662	reject	brand: Lechpol Kemot/Rebel, card Zhongdi
+LUT0024-1	5901436716631	reject	brand: Lechpol Kemot/Rebel, card Zhongdi
+LUT0024-2	5901436716648	reject	brand: Lechpol Kemot/Rebel, card Zhongdi
+LUT0024-3	5901436716655	reject	brand: Lechpol Kemot/Rebel, card Zhongdi
+LUT0024-4	5901436763468	reject	brand: Lechpol Kemot/Rebel, card Zhongdi
+LUT0025	5901436716686	reject	brand: Lechpol Kemot/Rebel, card Zhongdi
+LUT0033	5901436776994	reject	brand: Lechpol Kemot/Rebel, card Zhongdi
+LUT0034	5901436758297	reject	brand: Lechpol Kemot/Rebel, card Zhongdi
+LUT0061	5901436726227	reject	brand: Lechpol Kemot/Rebel, card Zhongdi
+LUT0065	5901436733515	reject	brand: Lechpol Kemot/Rebel, card Zhongdi
+MIE-RB-0001	5901890058247	ok	Przewody pomiarowe REBEL do mierników RB-830, RB-838
+MIE-RB-0003	5901890058285	ok	Detektor metali, napięcia i drewna REBEL RB-0003
+MIE-RB-0005	5901890059244	ok	Stacja pogodowa REBEL RB-0005
+MIE-RB-0015	5901890059268	ok	Miernik dystansu REBEL RB-0015
+MIE-RB-02	5901890059145	ok	Wskaźnik (Detektor) napięcia REBEL RB-02
+MIE-RB-03	5901890059121	ok	Wskaźnik (Detektor) napięcia REBEL RB-03
+MIE-RB-10B	5901890058124	ok	Miernik uniwersalny kieszonkowy REBEL RB-10B
+MIE-RB-15A	5901890058209	ok	Wskaźnik napięcia REBEL RB-15A
+MIE-RB-15B	5901890058797	ok	Wskaźnik napięcia REBEL RB-15B
+MIE-RB-15C	5901890058223	ok	Wskaźnik napięcia REBEL RB-15C
+MIE-RB-168	5901890059169	ok	Tester baterii REBEL RB-168
+MIE-RB-168D	5901890059183	ok	Tester baterii REBEL RB-168D
+MIE-RB-202	5901890059046	ok	Miernik cęgowy REBEL RB-202
+MIE-RB-266	5901890058308	ok	Miernik cęgowy REBEL RB-266
+MIE-RB-30B	5901890058148	ok	Miernik uniwersalny REBEL RB-30B
+MIE-RB-30C	5901890058162	ok	Miernik uniwersalny REBEL RB-30C
+MIE-RB-30D	5901890058186	ok	Miernik uniwersalny REBEL RB-30D
+MIE-RB-33B	5901890059060	ok	Miernik uniwersalny REBEL RB-33B
+MIE-RB-33C	5901890059084	ok	Miernik uniwersalny REBEL RB-33C
+MIE-RB-33D	5901890059107	ok	Miernik uniwersalny REBEL RB-33D
+MIE-RB-468	5901890059206	ok	Tester linii telefonicznych REBEL RB-468
+MIE-RB-55	5901890059022	ok	Miernik uniwersalny REBEL RB-55
+MIE-RB-806R	5901890059220	ok	Tester linii telefonicznych (Szukacz par przew.) REBEL RB-806R
+MIE-RB-830	5901890058087	ok	Miernik uniwersalny REBEL RB-830
+MIE-RB-830BUZ	5901890058063	ok	Miernik uniwersalny REBEL RB-830BUZ
+MIE0014	5901436740674	ok	Miernik uniwersalny UT51
+MIE0015	5901436740681	ok	Miernik uniwersalny UT52
+MIE0016	5901436740698	ok	Miernik uniwersalny UT53
+MIE0018	5901436740711	ok	Miernik uniwersalny UT55
+MIE0075	5901436740933	ok	Miernik laboratoryjny UT803
+MIE0083	5901436741008	ok	Miernik uniwersalny UT58C
+MIE0090	5901436741077	ok	Samochodowy miernik uniwersalny Uni-T UT107
+MIE0091	5901436741084	ok	Miernik uniwersalny UT71A
+MIE0092	5901436741091	ok	Miernik uniwersalny UT71D
+MIE0093	5901436741107	ok	Miernik uniwersalny UT71E
+MIE0097	5901436741145	ok	Miernik laboratoryjny UT804
+MIE0100A	5901436718208	ok	Przewody pomiarowe miernika 830
+MIE0100B	5901436718215	ok	Przewody pomiarowe miernika 890
+MIE0102	5901436718239	ok	Przewody pomiarowe miernika HQ (41600960)
+MIE0116	5901436741251	ok	Wielofunkcyjny tester napięcia Uni-T UT15C
+MIE0123	5901436741299	ok	Miernik, wiatromierz z funkcją pomiaru temp. UT361
+MIE0129	5901436741350	ok	Miernik poziomu głośności UT352
+MIE0130	5901436741367	ok	Miernik (tachometr) z interfejsem USB UT372
+MIE0131	5901436741374	ok	Miernik rezystancji izolacji UT512
+MIE0133	5901436743965	ok	Miernik wielofunkcyjny dla elektryków Uni-T UT526
+MIE0134	5901436743972	ok	Miernik uniwersalny (tester) UT118B
+MIE0144	5901436774570	ok	Miernik uniwersalny UT120C
+MIE0145	5901436774587	ok	Miernik laboratoryjny UT801
+MIE0151.1	5901890035156	ok	Tester baterii
+MIE0154	5901436796725	ok	Miernik uniwersalny UT139A
+MIE0155	5901436796732	ok	Miernik uniwersalny UT139B
+MIE0156	5901436796749	ok	Miernik uniwersalny UT139C
+MIE0158	5904730635271	ok	Miernik grubości lakieru z sondą GL-3s UV
+MIE0160	5904730635004	ok	Miernik grubości lakieru GL-1 Fe
+MIE0161	5904730635035	ok	Miernik grubo\u015bci lakieru GL-2B Fe&Al
+MIE0166	5901890006668	ok	Miernik rezystancji izolacji UT513A
+MIE0171	5901890013338	ok	Miernik uniwersalny model UT181A
+MIE0172	5901890013345	ok	Miernik cęgowy 200A AC model UT210A
+MIE0173	5901890013352	ok	Miernik cęgowy 200A AC model UT210B
+MIE0174	5901890013369	ok	Miernik cęgowy 100A AC model UT210E
+MIE0175	5901890013376	ok	Oscyloskop 25 MHz model UTD1025CL
+MIE0176	5901890013383	ok	Oscyloskop 50MHz model UTD1050CL
+MIE0179	5901890013413	ok	Miernik rezystancji izolacji model UT505A
+MIE0180	5901890013420	ok	Miernik cęgowy 2000A AC model UT220
+MIE0182	5901890013444	ok	Miernik cęgowy 2500A AC/DC model UT222
+MIE0184	5901890018197	ok	Miernik cęgowy model UT213A
+MIE0185	5901890018203	ok	Miernik cęgowy model UT213B
+MIE0186	5901890018210	ok	Miernik cęgowy 400A model UT213C
+MIE0187	5901890018227	ok	Miernik cęgowy 600 A TrueRMS model UT216A
+MIE0188	5901890018234	ok	Miernik cęgowy 600 A TrueRMS model UT216B
+MIE0189	5901890018241	ok	Miernik cęgowy 600A True RMS UT216C
+MIE0190	5901890018258	ok	Miernik cęgowy (otwarte cęgi) model UT256B 200A True RMS
+MIE0191	5901890018265	ok	Miernik uniwersalny UT171B
+MIE0195	5901890018302	ok	Miernik uniwersalny (tester) UT18C
+MIE0196	5901890018319	ok	Miernik uniwersalny (tester) UT18D
+MIE0200	5902270758627	reject	brand: Lechpol LTC, card Cabletech
+MIE0202	5901436760467	ok	Wskaźnik DVB-T Finder
+MIE0208	5901436787891	ok	Miernik Sat-Finder z kolorowym ekranem 3,5"
+MIE0214	5901436751533	reject	brand: Lechpol Peiying, card KEMOT
+MIE0257	5901436822530	ok	Miernik uniwersalny model UT58A
+MIE0261	5901436822578	ok	Miernik rezystancji uziemienia model UT522
+MIE0264	5901890027632	ok	Przewody pomiarowe Uni-T UT-L09
+MIE0265	5901890027649	ok	Przewody pomiarowe Uni-T UT-L20
+MIE0267	5901890027663	ok	Oscyloskop Uni-T UPO2102CS z wyświetlaczem wykonanym w technologii Ultra PHOSPHOR
+MIE0268	5901890027670	ok	Oscyloskop Uni-T UPO2074CS z wyświetlaczem wykonanym w technologii Ultra PHOSPHOR
+MIE0270	5901890027694	ok	Tester gniazd sieciowych Uni-T UT07A-EU
+MIE0271	5901890027700	ok	Tester gniazd sieciowych z funkcją sprawdzania RCD Uni-T UT07B-EU
+MIE0279	5901890028349	ok	Zasilacz laboratoryjny Uni-T UTP1303
+MIE0282	5901890028370	ok	Zasilacz laboratoryjny Uni-T UTP3305
+MIE0284	5901890028394	ok	Miernik temperatury Uni-T UT300S
+MIE0285	5901890028400	ok	Miernik temperatury i wilgotności Uni-T UT333
+MIE0286	5901890028417	ok	Miernik poziomu głośności Uni-T UT353
+MIE0287	5901890028424	ok	Miernik - wiatromierz z funkcją pomiaru temperatury Uni-T UT363
+MIE0288	5901890028431	ok	Miernik ciśnienia w oponach Uni-T UT376
+MIE0290	5901890028455	ok	Wykrywacz metali, napięcia i drewna Uni-T UT387B
+MIE0291	5901890028462	ok	Tester gniazd USB Uni-T UT658
+MIE0292	5901890028479	ok	Miernik - szukacz par przewodów z testerem kabli RJ-45 Uni-T UT682
+MIE0293	5901890028486	ok	Miernik uniwersalny (tester) Uni-T UT15B
+MIE0295	5901890028820	ok	Miernik uniwersalny Uni-T PRO UT195E
+MIE0296	5901890028837	ok	Miernik uniwersalny Uni-T PRO UT195M
+MIE0297	5901890028844	ok	Miernik uniwersalny Uni-T PRO UT195DS
+MIE0300	5901890028875	ok	Miernik cęgowy Uni-T PRO UT219E
+MIE0301	5901890028882	ok	Miernik cęgowy Uni-T PRO UT281A
+MIE0302	5901890028899	ok	Miernik cęgowy Uni-T PRO UT281C
+MIE0303	5901890028905	ok	Miernik temperatury na podczerwień Uni-T UT309A
+MIE0304	5901890028912	ok	Miernik temperatury na podczerwień Uni-T UT309C
+MIE0306	5901890040327	ok	Miernik rezystancji izolacji UT501B
+MIE0322	5901890044400	ok	Miernik uniwersalny Uni-T UT120B
+MIE0323	5901890044417	ok	Miernik uniwersalny Uni-T UT125C
+MIE0326	5901890044448	ok	Miernik uniwersalny Uni-T UT33B+
+MIE0332	5901890044226	ok	Miernik cęgowy uziemień Uni-T UT278A
+MIE0333	5901890044714	ok	Stacja pogodowa (miernik temperatury) Uni-T A10T
+MIE0335	5901890044677	ok	Wysokonapi\u0119ciowa sonda oscyloskopowa Uni-T UT-P21
+MIE0336	5901890044691	ok	Przewody pomiarowe Uni-T UT-L27
+MIE0337	5901890044554	ok	Sonda oscyloskopowa 25MHz (wtyk BNC kątowy) Uni-T UT-H01
+MIE0338	5901890044578	ok	Sonda oscyloskopowa 100MHz (wtyk BNC prosty) Uni-T UT-P04
+MIE0339	5901890044592	ok	Sonda oscyloskopowa 200MHz (wtyk BNC kątowy) Uni-T UT-H05
+MIE0340	5901890044615	ok	Sonda pomiaru temperatury 0~800°C Uni-T UT-T12
+MIE0341	5901890044639	ok	Sonda pomiaru temperatury -40~260°C Uni-T UT-T10K
+MIE0343	5901890044769	ok	Miernik, wiatromierz Uni-T UT363S
+MIE0345	5901890044776	ok	Tester linii telefonicznych Uni-T UT681C
+MIE0346	5901890044790	ok	Tester linii telefonicznych Uni-T UT681L
+MIE0347	5901890044233	ok	Miernik cęgowy uziemień Uni-T UT275
+MIE0348	5901890044240	ok	Miernik cęgowy Uni-T UT200A
+MIE0350	5901890044264	ok	Miernik cęgowy Uni-T UT281E (ETL)
+MIE0351	5901890044950	ok	Miernik rezystancji uziemie\u0144 Uni-T UT572
+MIE0352	5901890044288	ok	Generator Uni-T UTG2025A
+MIE0359	5901890044547	ok	Miernik temperatury na podczerwień Uni-T UT306A
+MIE0361	5901890044912	ok	Miernik uniwersalny Uni-T UT139S
+MIE0362	5901890044332	ok	Zasilacz laboratoryjny Uni-T UTP3303C
+MIE0363	5901890044349	ok	Zasilacz laboratoryjny Uni-T UTP3305C
+MIE0364	5901890044981	ok	Miernik jakości powietrza Uni-T A15F
+MIE0365	5901890044943	ok	Miernik temperatury i wilgotności Uni-T UT333S
+MIE0366	5901890044295	ok	Oscyloskop Uni-T UPO3152E z wyświetlaczem wykonanym w technologii Ultra Phosphor
+MIE0368	5901890044929	ok	Miernik uniwersalny Uni-T PRO UT191E
+MIE0369	5901890044936	ok	Miernik uniwersalny Uni-T PRO UT191T
+MIE0370	5901890044318	ok	Miernik laboratoryjny Uni-T UT8802E
+MIE0371	5901890044325	ok	Miernik laboratoryjny Uni-T UT8803E
+MIE0372	5901890044356	ok	Zasilacz laboratoryjny Uni-T UDP3303A
+MIE0373	5901890044998	ok	Kalibrator temperatury Uni-T UT701
+MIE0374	5901890044813	ok	Miernik - szukacz par przewodów Uni-T UT682D
+MIE0375	5901890045001	ok	Miernik grubo\u015bci lakieru Uni-T UT343D
+MIE0376	5901890044967	ok	Cyfrowy tester wyłączników RCD Uni-T UT582+
+MIE0377	5901890044905	ok	Miernik poziomu dźwięku Uni-T UT351
+MIE0378	5901890044882	ok	Miernik nat\u0119\u017cenia o\u015bwietlenia Uni-T UT381
+MIE0379	5901890044837	ok	Miernik uniwersalny Uni-T UT131A
+MIE0380	5901890044844	ok	Miernik uniwersalny Uni-T UT131B
+MIE0382	5901890044868	ok	Miernik uniwersalny Uni-T UT131D
+MIE0383	5901890044875	ok	Miernik uniwersalny Uni-T UT133B
+MIE0384	5901890045056	ok	Miernik dystansu Uni-T LM120
+MIE0386	5901890045070	ok	Miernik dystansu Uni-T LM50D
+MIE0390	5901890045117	ok	Miernik cęgowy Uni-T UT223A
+MIE0391	5901890045131	ok	Oscyloskop Uni-T UTD4202C
+MIE0392	5901890045124	ok	Generator Uni-T UTG4122A
+MIE0393	5901890045148	ok	ZAKRESY POMIAROWE
+MIE0394	5901890046336	ok	Miernik wilgotności drewna Uni-T UT377A
+MIE0396	5901890056205	ok	Zasilacz laboratoryjny UTP3313TFL-II
+MIE0397	5901890056229	ok	Zasilacz laboratoryjny UTP3315TFL-II
+MIE0399	5901890056243	ok	Miernik uniwersalny UT136C+
+MIE0401	5901890057035	ok	Miernik c\u0119gowy Uni-T UT202+
+MIE0405	5901890056717	ok	Detektor napięcia UT12E-EU
+MIE0406	5901890057110	ok	Miernik ma\u0142ych rezystancji Uni-T UT620A
+MIE0407	5901890056755	ok	Miernik temperatury Uni-T UT301A+
+MIE0408	5901890056779	ok	Miernik temperatury Uni-T UT301C+
+MIE0409	5901890056793	ok	Miernik uniwersalny Uni-T UT89X
+MIE0412	5901890056830	ok	Zasilacz laboratoryjny Uni-T UDP1306C
+MIE0414	5901890056892	ok	Miernik kolejności faz Uni-T UT261B
+MIE0416	5901890056915	ok	Miernik dystansu Uni-T LM40T
+MIE0419	5901890056991	ok	Miernik temperatury Uni-T UT303C+
+MIE0422	5901890056694	ok	Miernik temperatury Uni-T UT300R
+MIE0423	5901890057554	ok	Miernik Uni-T UTi80P
+MIE0425	6935750543160	ok	Miernik temperatury, termometr bezdotykowy Uni-T UT305H
+MIE0427	5901890059961	ok	Miernik cęgowy Uni-T UT202F
+MIE0429	5901890059985	ok	Wskaźnik napięcia Uni-T UT12S-EU
+MIE0430	5901890062213	ok	Zestaw kabli do UT511/512/513/513A
+MIE0431	5901890063401	ok	Kamera termowizyjna Uni-T UTi220B
+MIE0433	5901890065054	ok	Miernik uniwersalny UT161D
+MIE0434	5901890065078	ok	Miernik cęgowy Uni-T UT202R
+MIE0435	5901890065085	ok	Miernik uniwersalny Uni-T UT133A
+MIE0436	5901890065108	ok	Zestaw kabli UT-L35 do UT522
+MIE0439	5901890074636	ok	Miernik uniwersalny Uni-T UT39E+
+MIE0441	5901890074674	ok	Oscyloskop Uni-T UTD2052CL+
+MIE0442	5901890074698	ok	Oscyloskop Uni-T UTD2102CEX+
+MIE0443	5901890074704	ok	Oscyloskop Uni-T UPO2104E
+MIE0444	5901890074735	ok	Zasilacz laboratoryjny Uni-T UTP3303-II
+MIE0445	5901890074759	ok	Zasilacz laboratoryjny Uni-T UTP3305-II
+MIE0446	5901890074773	ok	Miernik dystansu Uni-T LM50A
+MIE0447	5901890074780	ok	Miernik dystansu UNI-T LM70A
+MIE0448	5901890074797	ok	Miernik dystansu Uni-T LM100A
+MIE0449	5901890074803	ok	Miernik dystansu Uni-T LM120A
+MIE0450	5901890074858	ok	Generator Uni-T UTG962E
+MIE0452	5901890074896	ok	Stacja pogodowa Uni-T A13T
+MIE0453	5901890074919	ok	Miernik temperatury Uni-T UT302C+
+MIE0454	5901890074933	ok	Miernik temperatury Uni-T UT302D+
+MIE0456	5901890074957	ok	Kamera termowizyjna Uni-T UTi260B
+MIE0458	5901890074995	ok	Miernik cęgowy Uni-T UT205A+
+MIE0459	5901890075015	ok	Miernik cęgowy Uni-T UT206A+
+MIE0460	5901890075039	ok	Poziomica laserowa Uni-T LM585LD
+MIE0461	5901890075053	ok	Poziomica laserowa Uni-T LM570R-I
+MIE0462	5901890075077	ok	Miernik laboratoryjny Uni-T UT802
+MIE0463	5901890077958	ok	Miernik cęgowy Uni-T UT202T
+MIE0464	5901890077965	ok	Miernik, tester napięcia Uni-T UT18E
+MIE0465	5901890077972	ok	Miernik UNI-T UT105+\u00a0
+MIE0466	5901890077989	ok	Miernik uniwerslany Uni-T UT107+
+MIE0467	5901890077996	ok	Miernik temperatury Uni-T UT330T
+MIE0468	5901890078009	ok	Miernik uniwersalny Uni-T UT196
+MIE0469	5901890078016	ok	Miernik uniwersalny Uni-T UT892
+MIE0470	5901890078023	ok	Tester napi\u0119cia Uni-T UT256
+MIE0471	5901890078030	ok	Kamera termowizyjna Uni-T UTi32
+MIE0472	5901890078047	ok	Tester baterii Uni-T UT677A
+MIE0473	5901890078443	ok	Kamera termowizyjna UTi120Mobile
+MIE0474	5901890078467	ok	Kamera termowizyjna UTi720E
+MIE0475	5901890078481	ok	Kamera termowizyjna UTi730E
+MIE0477	5901890091084	ok	Miernik cęgowy Uni-T UT278A+
+MIE0479	5901890095105	ok	Oscyloskop Uni-T UTD2052CEX+
+MIE0480	5901890095129	ok	Oscyloskop Uni-T UTD2152CL
+MIE0481	5901890095082	ok	Oscyloskop Uni-T UTD2202CEX+
+MIE0482	5901890095143	reject	model UTD2152CL vs card UTD2072CL
+MIE0483	5901890095167	ok	Oscyloskop Uni-T UTD2102CL+
+MIE0484	5901890095181	ok	GeneratorUni-T UTG932E
+MIE0485	5901890095204	ok	Zasilacz laboratoryjny Uni-T UDP6720
+MIE0486	5901890095228	ok	Zasilacz laboratoryjny Uni-T UDP6721
+MIE0487	5901890095242	ok	Kamera termowizyjna Uni-T UTi720M
+MIE0488	5901890095266	ok	Kamera termowizyjna Uni-T UTi721M
+MIE0489	5901890095280	ok	Kamera termowizyjna Uni-T UTi720A
+MIE0492	5901890096218	ok	Trójfazowy miernik parametrów elektrycznych Uni-T UT267B
+MIE0493	5901890096225	ok	Miernik cęgowy Uni-T UT276A+
+MIE0494	5901890096232	reject	model UT305S vs card UT302C+
+MIE0495	5901890096249	ok	Miernik temperatury Uni-T UT305A+
+MIE0497	5901890096263	ok	Kamera termowizyjna Uni-T UTi712S
+MIE0498	5901890102230	ok	Generator Uni-T UTG1022X
+MIE0499	5901890104371	ok	Oscyloskop Uni-T UPO2102
+MIE0500	5901890104388	ok	Oscyloskop Uni-T MSO2102
+MIE0501	5901890104555	ok	Oscyloskop Uni-T UPO3352E
+MIE0502	5901890109260	ok	Obiektyw MACRO do kamer termowizyjnych UT-Z002
+MIE0503	5901890114172	ok	Miernik Uni-T UT622E
+MIE0504	5901890119832	ok	Kamera termowizyjna UTi716S
+MIE0505	5901890119924	ok	Zasilacz laboratoryjny Uni-T UDP6933B
+MIE0506	5901890119931	ok	Kamera termowizyjna Uni-T UTi730V
+MIE0507	5901890120807	ok	Kamera termowizyjna Uni-T UTi720V
+MIE0508	5901890121460	ok	Miernik Uni-T UT586+
+MIE0509	5901890121484	ok	Miernik Uni-T UT677A+
+MIE0510	5901890121507	ok	Miernik Uni-T UT677C
+MIE0511	5901890121606	ok	Zasilacz laboratoryjny Uni-T UDP3303C
+MIE0512	5901890121613	ok	Zasilacz laboratoryjny Uni-TUDP3305C
+MIE0513	5901890121620	ok	Miernik Uni-T UT622C
+MIE0514	5901890121637	ok	Miernik Uni-T UT622A
+MIE0515	5901890121644	ok	Kamera termowizyjna Uni-T UTi740H
+MIE0516	5901890121651	ok	Kamera termowizyjna Uni-T UTi740M
+MIE0517	5901890121668	ok	Kamera termowizyjna UTi120P
+MIE0518	5901890121675	ok	Kamera termowizyjna Uni-T UTi722M
+MIE0519	5901890121682	ok	Kamera termowizyjna Uni-T UTi256G
+MIE0520	5901890121699	ok	Oscyloskop Uni-T UTD1025DL
+MIE0522	5901890121712	ok	Oscyloskop Uni-T UPO1054
+MIE0523	5901890121729	ok	Oscyloskop Uni-T UPO1104
+MIE0524	5901890121736	ok	Oscyloskop Uni-T UPO1204
+MIE0525	5901890121743	ok	Oscyloskop Uni-T UPO1102
+MIE0526	5901890121750	ok	Oscyloskop Uni-T UPO1202
+MIE0527	5901890124010	ok	Miernik Uni-T UT673PV
+MIE0529	5901890127844	ok	Miernik Uni-T UT620C+
+MIE0531	5901890132558	ok	Miernik napięcia, wskaźnik Uni-T UT118C
+MIE0537	5901890135887	ok	Kalibrator Uni-T UT714
+MIE0538	5901890135894	ok	Kalibrator Uni-T UT715
+MIE0539	5901890135900	ok	Przemysłowy miernik uniwersalny Uni-T UT197
+MIE0540	5901890135917	ok	Przemysłowy miernik uniwersalny Uni-T UT197PV
+MIE0541	5901890135924	ok	Miernik cęgowy profesjonalny Uni-T UT219M
+MIE0544	5901890135955	ok	Miernik cęgowy Uni-T UT281E+
+MIE0545	5901890135962	ok	Miernik temperatury 2in1 Uni-t UT320T
+MIE0546	5901890135979	ok	Miernik uniwersalny UT71C
+MIE0547	5901890139748	ok	Miernik c\u0119gowy Uni-T UT201R
+MIE0548	5901890139762	ok	Miernik c\u0119gowy Uni-T UT203R
+MIE0549	5901890139786	ok	Miernik c\u0119gowy Uni-T UT204R
+MIE0551	5901890139823	ok	Mienik Uni-T UT373
+MIE0552	5901890139847	ok	Miernik, tester baterii Uni-T UT673A
+MIE0554	5901890139892	ok	Miernik uniwersalny Uni-T UT123T
+MIE0555	5901890139908	ok	Miernik uniwersalny Uni-T UT685A KIT
+MIE0556	5901890139922	ok	Miernik cęgowy Uni-T UT251C+
+MIE0557	5901890139946	ok	Miernik, kątomierz Uni-T LM320D
+MIE0558	5901890139960	ok	Miernik, kątomierz Uni-T LM320E
+MIE0559	5901890139984	ok	Miernik, tester szczelno\u015bci Uni-T UT336P
+MIE0560	5901890140003	ok	Kamera termowizyjna Uni-T UTi716B
+MIE0561	5901890140027	ok	Miernik wilgotności drewnai Uni-T UT377B
+MIE0562	5901890140041	ok	Miernik Uni-T UT381PV
+MIE2124	5901890019330	reject	brand: Lechpol Peiying, card KEMOT
+MIE2125	5901890019347	reject	brand: Lechpol Peiying, card KEMOT
+MIE2131	5901436718277	ok	Wskaźnik prądu 0-8A WP08
+MIE2132	5901436718284	ok	Wskaźnik prądu 0-10A WP10
+MIE2133	5901436718291	ok	Wskaźnik prądu 0-15A WP15
+MIE2134	5901436718307	ok	Wskaźnik prądu 0-20A WP20
+MIE2135	5901436718314	ok	Wskaźnik prądu 0-30A WP30
+MIE2138	5901436754527	ok	Wskaźnik prądu 0-6A WP06
+MIE2139	5901436747659	ok	Wskaźnik prądu 0-12A WP12
+MIE2141	5901436754534	ok	Wskaźnik prądu 0-25A WP25
+MIE2142	5901436759102	ok	Wskaźnik prądu 0-4A WP04
+NAR0006	5901436725688	reject	model not in our card name, cannot be checked
+NAR0010	5901436722809	ok	Zaciskacz wtyków 4P-6P-8P HT-2008R
+NAR0150	5901890004701	reject	brand: Lechpol Kemot/Rebel, card Zhongdi
+NAR0238	5901436732914	ok	Tester uniwersalny Rebel
+NAR0241	5901436733546	reject	brand: Lechpol Kemot/Rebel, card Zhongdi
+NAR0273	5901436742715	ok	Zestaw śrubokrętów precyzyjnych 21szt.
+NAR0278	5901436742814	ok	Śrubokręt-grzechotka uniwersalny 18 elementów
+NAR0377	5901436775911	ok	Zestaw narzędzi do naprawy tablet/GSM
+NAR0425	5901436796947	ok	Taśma izolacyjna klejąca REBEL (0,13 mm x 19 mm x 10 yd) czerwona
+NAR0426	5901436796954	ok	Taśma izolacyjna klejąca REBEL (0,13 mm x 19 mm x 10 yd) żółta
+NAR0427	5901436796961	ok	Taśma izolacyjna klejąca REBEL (0,13 mm x 19 mm x 10 yd) zielona
+NAR0428	5901436796978	ok	Taśma izolacyjna klejąca REBEL (0,13 mm x 19 mm x 10 yd) szara
+NAR0429	5901436796985	ok	Taśma izolacyjna klejąca REBEL (0,13 mm x 19 mm x 10 yd) żółto-zielona
+NAR0430	5901436796992	ok	Taśma izolacyjna klejąca REBEL (0,13 mm x 19 mm x 10 yd) biała
+NAR0431	5901436797005	ok	Taśma izolacyjna klejąca REBEL (0,13 mm x 19 mm x 10 yd) niebieska
+NAR0432	5901436797012	ok	Taśma izolacyjna klejąca REBEL (0,13 mm x 19 mm x 20 yd) czerwona
+NAR0433	5901436797029	ok	Taśma izolacyjna klejąca REBEL (0,13 mm x 19 mm x 20 yd) żółta
+NAR0434	5901436797036	ok	Taśma izolacyjna klejąca REBEL (0,13 mm x 19 mm x 20 yd) zielona
+NAR0435	5901436797043	ok	Taśma izolacyjna klejąca REBEL (0,13 mm x 19 mm x 20 yd) szara
+NAR0436	5901436797050	ok	Taśma izolacyjna klejąca REBEL (0,13 mm x 19 mm x 20 yd) żółto-zielona
+NAR0437	5901436797067	ok	Taśma izolacyjna klejąca REBEL (0,13 mm x 19 mm x 20 yd) biała
+NAR0438	5901436797074	ok	Taśma izolacyjna klejąca REBEL (0,13 mm x 19 mm x 20 yd) niebieska
+NAR0443	5901890064613	ok	Komplet taśm izolacyjnych klejących REBEL (10 szt. - 0,13 mm x 19 mm x 10 yd) mix kolorów
+NAR0444	5901890064620	ok	Komplet taśm izolacyjnych klejących REBEL (10 szt. - 0,13 mm x 19 mm x 20 yd) mix kolorów
+NAR0460	5901890005593	reject	brand: Lechpol Rebel, card KEMOT
+NAR0878	5903933691695	ok	Zestaw narzędzi solarnych MC4 PV E6108
+P1207	5901436727378	ok	Głośnik BOOM BOX DBS-P1207
+P1207A	5901436727385	ok	Głośnik BOOM BOX DBS-P1207A ze wzmacniaczem
+PRE0004	5901436727767	ok	Przekaźnik samochodowy 4120
+PRE0012	5901436727774	ok	Przekaźnik samochodowy 4120 24V
+PRK0014	5901436724643	reject	model not in our card name, cannot be checked
+PRK0016B	5901436724650	ok	Złącze przełącznik ASW-14D czerwony
+PRK0052	5901436732129	ok	Złącze przeł. PBS-28B 2A 250V Off-(On) wypukły
+PS1005-4	5901436750901	reject	4 Ohm / 8 Ohm variant differs from the card
+PS1005-8	5901436750901	ok	Głośnik 10" DBS-PS1005-8
+PS1205-4	5901436750918	reject	4 Ohm / 8 Ohm variant differs from the card
+PS1205-8	5901436750918	reject	brand: Lechpol Dibeisi, card Peiying
+PY-BG402T6	5901436727811	ok	Głośnik samochodowy Peiying Alien PY-BG402T6
+PY-BG502T6	5901436727828	ok	Głośnik samochodowy Peiying Alien PY-BG502T6
+PY-BG620CT6	5901436741589	ok	Zestaw głośników Peiying Alien PY-BG620CT6
+PY-BG653T6	5901436727835	ok	Głośnik samochodowy Peiying Alien PY-BG653T6
+PY-BG694T6	5901436727859	ok	Głośnik samochodowy Peiying Alien PY-BG694T6
+PY-NB3000	5901436727620	ok	Subwoofer aktywny PY-NB3000
+PY1010C	5901436709251	ok	Głośnik samochodowy PY-1010C 4"
+PY1310C	5901436709268	ok	Głośnik samochodowy PY-1310C 5.2"
+PY1610C	5901436709275	ok	Głośnik samochodowy PY-1610C 6.4"
+PY1685F	5901436701903	ok	Głośnik samochodowy PY-1685F 6,5"
+PY3510C	5901436709282	ok	Głośnik samochodowy PY-3510C 3.2"
+PYAL25A	5901436715641	ok	Głośnik samochodowy wysokotonowy PY-AL25 A
+PYAQ352C	5901436701989	ok	Głośnik samochodowy PY-AQ352C 3,5"
+PYAQ402C	5901436701996	ok	Głośnik samochodowy PY-AQ402C 4"
+PYAQ462C	5901436702009	ok	Głośnik samochodowy PY-AQ462C 4"x6"
+PYAQ502C	5901436702016	ok	Głośnik samochodowy PY-AQ502C 5"
+PYAQ504S	5901890032506	ok	Głośniki samochodowe Peiying PYAQ504S
+PYAQ572C	5901436702030	ok	Głośnik samochodowy PY-AQ572C 5"x7"
+PYAQ603C	5901436702023	ok	Głośnik samochodowy PY-AQ603C 6"
+PYAQ604S	5901890032513	ok	Głośniki samochodowe PEIYING PYAQ604S
+PYAQ653C	5901436739135	ok	Głośnik samochodowy PY-AQ653C 6,5"
+PYAQ694C	5901436702047	ok	Głośnik samochodowy PY-AQ694C 6"x9"
+PYBA300X	5901436727651	ok	Subwoofer aktywny ALIEN PY-BA300X
+PYBB300X	5901436737797	ok	Subwoofer aktywny PY-BB300X
+PYBC250F1	5901436702085	ok	Basowy głośnik samochodowy PY-BC250F1
+PYBC300F1	5901436702092	ok	Basowy głośnik samochodowy PY-BC300F1 12"
+PYBL250A10	5901436721680	ok	Głośnik samochodowy subwoofer PY-BL250A10 10"
+PYBL300A10	5901436721697	ok	Głośnik samochodowy subwoofer PY-BL300A10 12"
+PYIN6901M	5901436702191	ok	Głośnik samochodowy PY-IN6901M 6"x9"
+PYT25B	5901436721772	ok	Głośnik samochodowy wysokotonowy PY-T25B
+PYT58	5901436719519	ok	Tweetery PY-T58+zwrotnice
+PYT59	5901436719526	ok	Tweetery PY-T59+zwrotnice
+Q1001	5901436702221	ok	Kolumna estradowa Q1001
+Q1201	5901436754220	reject	brand: Lechpol Dibeisi, card Peiying
+Q1224	5901436702238	reject	brand: Lechpol Dibeisi, card Peiying
+Q1240	5901436754251	ok	Kolumna estradowa Q1240
+Q1536	5901436702276	reject	brand: Lechpol Dibeisi, card Peiying
+Q3551	5901436743392	reject	brand: Lechpol Dibeisi, card Peiying
+Q5451	5901436743408	reject	brand: Lechpol Dibeisi, card Peiying
+Q6551	5901436743415	reject	brand: Lechpol Dibeisi, card Peiying
+Q8001	5901436754299	reject	brand: Lechpol Dibeisi, card Peiying
+RB-1034	5901890082396	ok	Piła łańcuchowa akumulatorowa 20V
+RB-1040	5901890081986	ok	Spawarka MMA 10-140A
+RB-4001	5901890078689	ok	Zasilacz Awaryjny Rebel POWER-500 - przetwornica z czystym przebiegiem sinusoidalnym i funkcją ładowania 12V 230V 500VA/
+RB-4002	5901890078696	ok	Zasilacz Awaryjny Rebel POWER-800 - przetwornica z czystym przebiegiem sinusoidalnym i funkcją ładowania 12V 230V 800VA/
+RB-4003	5901890078702	ok	Zasilacz Awaryjny Rebel POWER-1000 - przetwornica z czystym przebiegiem sinusoidalnym i funkcją ładowania 12V 230V 1000V
+RB-4011	5901890078719	ok	Zasilacz Awaryjny Naścienny Rebel POWER-500 - przetwornica z czystym przebiegiem sinusoidalnym i funkcją ładowania 12V 2
+RB-4012	5901890078726	ok	Zasilacz Awaryjny Naścienny Rebel POWER-800 - przetwornica z czystym przebiegiem sinusoidalnym i funkcją ładowania 12V 2
+RB-4013	5901890078733	ok	Zasilacz Awaryjny Naścienny Rebel POWER-1000 - przetwornica z czystym przebiegiem sinusoidalnym i funkcją ładowania 12V 
+RB-4020	5901890097741	ok	Zasilacz awaryjny komputerowy UPS REBEL model Nanopower 650 ( offline, 650VA / 360W , 230 V , 50Hz )
+RB-4021	5901890097758	ok	Zasilacz awaryjny komputerowy UPS REBEL model Nanopower 850 ( offline, 850VA / 480W , 230 V , 50Hz )
+RB-4022	5901890097765	ok	Zasilacz awaryjny komputerowy UPS REBEL model Nanopower 1000 ( offline, 1000VA / 600W , 230 V , 50Hz )
+RB-4023	5901890097772	ok	Zasilacz awaryjny komputerowy UPS REBEL model Nanopower Plus 650 ( offline, 650VA / 360W , 230 V , 50Hz , LCD , USB , RJ
+RB-4024	5901890097789	ok	Zasilacz awaryjny komputerowy UPS REBEL model Nanopower Plus 850 ( offline, 850VA / 480W , 230 V , 50Hz , LCD , USB , RJ
+RB-4025	5901890097796	ok	Zasilacz awaryjny komputerowy UPS REBEL model Nanopower Plus 1000 ( offline, 1000VA / 600W , 230 V , 50Hz , LCD , USB , 
+RB-4026	5901890116312	ok	Zasilacz Awaryjny Rebel POWER-500-LFP4\u00a0
+RB-4027	5901890116336	ok	Zasilacz awaryjny Rebel POWER-800-LFP4\u00a0
+RB-4028	5901890116350	ok	Zasilacz awaryjny Rebel POWER-1000-LFP4\u00a0
+RB-4029	5901890135665	ok	Zasilacz awaryjny Rebel POWER-1500-LFP4\u00a0
+RB-4030	5901890135672	ok	Zasilacz awaryjny Rebel POWER-2000-LFP4\u00a0
+RB-4031	5901890135696	ok	Zasilacz awaryjny Rebel POWER-2200-LFP4\u00a0
+TEL0032A-7.5	5901436719199	ok	Przyłącze telefoniczne 25 Ft czarny
+URZ0015	5901436780946	reject	brand: Lechpol Rebel, card VIPOW
+URZ0065	5901436738770	reject	brand: Lechpol Rebel, card VIPOW
+URZ0573	5901182000022	ok	Próbnik elektryczny Fazer 777 Detector
+URZ0665	5903292800349	ok	Miernik zużycia energii GB202
+URZ0666	5903292800332	ok	Czasomierz (programator cyfrowy) 16 programów GB105
+URZ0672	5903292801513	ok	Wykrywacz metali MCE101
+URZ0690	5901182000015	ok	Pr\u00f3bnik napi\u0119cia detektor elektryczny Fazer 767
+URZ1176	5901436779988	ok	Zasilacz impulsowy 12V/1.6A (czarny) wtyczkowy
+URZ2001-1	5901436720508	ok	Czasomierz (programator cyfrowy)
+URZ2001-5	5901436749967	ok	Czasomierz (programator analogowy) TS-WF1 gn. niemieckie
+URZ2005	5901436716495	ok	Dzwonek bezprzewodowy okrągły
+URZ3076-3	5901436733942	reject	Lechpol 5 m (base code), card 3 m
+URZ3076-5	5901436733942	ok	Przedłużacz biały KEMOT 3 gniazda typu niemieckiego, dł. 5m (3x1.0) z przełącznikiem
+URZ3079-3	5901436734024	reject	brand: Lechpol Rebel, card KEMOT
+URZ3150	5901436730330	ok	Dzwonek bezprzewodowy 16 melodii
+URZ3161	5901436734277	reject	brand: Lechpol Rebel, card KEMOT
+URZ3162	5901436779476	reject	brand: Lechpol Rebel, card KEMOT
+URZ3329	5901436766070	ok	Światła do jazdy dziennej (C-2)
+URZ3404	5901890013086	ok	Zasilacz awaryjny KEMOT PROsinus-500 przetwornica z czystym przebiegiem sinusoidalnym i funkcją ładowania 12V 230V 500VA
+URZ3404-LFP4	5901890116374	ok	Zasilacz awaryjny KEMOT PROsinus-500-LFP4 przetwornica z czystym przebiegiem sinusoidalnym i funkcją ładowania 12V 230V 
+URZ3404B	5901890025362	ok	Zasilacz awaryjny KEMOT PROsinus-500 przetwornica z czystym przebiegiem sinusoidalnym i funkcją ładowania 12V 230V 500VA
+URZ3405	5901890013093	ok	Zasilacz awaryjny KEMOT PROsinus-800 przetwornica z czystym przebiegiem sinusoidalnym i funkcją ładowania 12V 230V 800VA
+URZ3405-LFP4	5901890116398	ok	Zasilacz awaryjny KEMOT PROsinus 800
+URZ3405B	5901890025348	ok	Zasilacz awaryjny KEMOT PROsinus-800 przetwornica z czystym przebiegiem sinusoidalnym i funkcją ładowania 12V 230V 800VA
+URZ3406	5901890013109	ok	Zasilacz awaryjny KEMOT PROsinus-1000 przetwornica z czystym przebiegiem sinusoidalnym i funkcją ładowania 12V 230V 1000
+URZ3406-LFP4	5901890116411	ok	Zasilacz awaryjny KEMOT PROsinus 1000
+URZ3406B	5901890025355	ok	Zasilacz awaryjny KEMOT PROsinus-1000 przetwornica z czystym przebiegiem sinusoidalnym i funkcją ładowania 12V 230V 1000
+URZ3407	5901890019002	ok	Zasilacz awaryjny KEMOT PROsinus-2000 przetwornica z czystym przebiegiem sinusoidalnym i funkcją ładowania 12V 230V 2000
+URZ3407-LFP4	5901890123129	ok	Chro\u0144 sw\u00f3j dom i zadbaj o bezpiecze\u0144stwo energetyczne!
+URZ3407B	5901436827948	ok	Zasilacz awaryjny KEMOT PROsinus-2000 przetwornica z czystym przebiegiem sinusoidalnym i funkcją ładowania 12V 230V 2000
+URZ3408	5901890019019	ok	Zasilacz awaryjny naścienny KEMOT PROsinus-500 przetwornica z czystym przebiegiem sinusoidalnym i funkcją ładowania 12V 
+URZ3409	5901890019026	ok	Zasilacz awaryjny naścienny KEMOT PROsinus-800 przetwornica z czystym przebiegiem sinusoidalnym i funkcją ładowania 12V 
+URZ3410	5901890019033	ok	Zasilacz awaryjny naścienny KEMOT PROsinus-1000 przetwornica z czystym przebiegiem sinusoidalnym i funkcją ładowania 12V
+URZ3411	5901890019040	ok	Chro\u0144 sw\u00f3j dom i zadbaj o bezpiecze\u0144stwo energetyczne!
+URZ3412	5901890019057	ok	Automatyczny stabilizator napięcia KEMOT SER-1000
+URZ3413	5901890019064	ok	Automatyczny stabilizator napięcia KEMOT SER-2000
+URZ3414	5901890019071	ok	Automatyczny stabilizator napięcia KEMOT SER-3000
+URZ3415	5901890019088	ok	Automatyczny stabilizator napięcia KEMOT SHB-3000
+URZ3417	5901890019101	ok	Przetwornica solarna naścienna ( inwerter ) KEMOT PROsolar-1000 ( 12V 230V 1000VA/700W )
+URZ3418	5901890025256	ok	Automatyczny stabilizator napięcia KEMOT SER-500
+URZ3419	5901890030267	ok	Przetwornica solarna naścienna ( inwerter ) KEMOT PROsolar-2500 ( 24V 230V 25000VA/1800W )
+URZ3420	5901890030281	ok	Przetwornica solarna naścienna ( inwerter ) KEMOT PROsolar-5000 ( 48V 230V 5000VA/3500W )
+URZ3421	5901890046800	ok	Konwerter napięcia KEMOT 400 W / 500 VA
+URZ3422	5901890046817	ok	Konwerter napięcia KEMOT 800 W / 1000 VA
+URZ3423	5901890046824	ok	Konwerter napięcia KEMOT 1600 W / 2000 VA
+URZ3425	5901890048927	ok	Automatyczny stabilizator napięcia KEMOT MSER-500 (500 VA, serwomotor)
+URZ3426	5901890048934	ok	Automatyczny stabilizator napięcia KEMOT MSER-1000 (1000 VA, serwomotor)
+URZ3426-10K	5901890115827	ok	Automatyczny stabilizator napięcia KEMOT MSER-10000 (10000 VA, serwomotor)
+URZ3426-15K	5901890115834	ok	Automatyczny stabilizator napięcia KEMOT MSER-15000 (15000 VA, serwomotor)
+URZ3426-5K	5901890115810	ok	Automatyczny stabilizator napięcia KEMOT MSER-5000 (5000 VA, serwomotor)
+URZ3427	5901890074421	ok	Zasilacz awaryjny KEMOT PROsinus-1500/24 przetwornica z czystym przebiegiem sinusoidalnym i funkcją ładowania 24V 230V 1
+URZ3427-12-LFP4	5901890123167	ok	Chro\u0144 sw\u00f3j dom i zadbaj o bezpiecze\u0144stwo energetyczne!
+URZ3427-LFP4	5901890123136	ok	Chro\u0144 sw\u00f3j dom i zadbaj o bezpiecze\u0144stwo energetyczne!
+URZ3427B	5901890074452	ok	Zasilacz awaryjny KEMOT PROsinus-1500/24 przetwornica z czystym przebiegiem sinusoidalnym i funkcją ładowania 24V 230V 1
+URZ3428	5901890074438	ok	Zasilacz awaryjny KEMOT PROsinus-2000/24
+URZ3428-LFP4	5901890123143	ok	Chro\u0144 sw\u00f3j dom i zadbaj o bezpiecze\u0144stwo energetyczne!
+URZ3428B	5901890074469	ok	Zasilacz awaryjny KEMOT PROsinus-2000/24
+URZ3429	5901890074445	ok	Zasilacz awaryjny KEMOT PROsinus-2600/24
+URZ3429-LFP4	5901890123150	ok	Chro\u0144 sw\u00f3j dom i zadbaj o bezpiecze\u0144stwo energetyczne!
+URZ3429B	5901890074476	ok	Zasilacz awaryjny KEMOT PROsinus-2600/24
+URZ3430	5901890074483	ok	Zasilacz awaryjny KEMOT PROsinus-3500/48 przetwornica z czystym przebiegiem sinusoidalnym i funkcją ładowania 48V 230V 3
+URZ3431	5901890074490	ok	Zasilacz awaryjny KEMOT PROsinus-2200 przetwornica z czystym przebiegiem sinusoidalnym i funkcją ładowania 12V 230V 2200
+URZ3431B	5901890074506	ok	Zasilacz awaryjny KEMOT PROsinus-2200 przetwornica z czystym przebiegiem sinusoidalnym i funkcją ładowania 12V 230V 2200
+URZ3432	5901890074537	ok	Zasilacz awaryjny KEMOT PROsinus-3500/48 przetwornica z czystym przebiegiem sinusoidalnym i funkcją ładowania 48V 230V 3
+URZ3433	5901890074544	ok	Chro\u0144 sw\u00f3j dom i zadbaj o bezpiecze\u0144stwo energetyczne!
+URZ3435	5901890094665	ok	Łącznik akumulatorowy LA16/6
+URZ3436	5901890094672	ok	\u0141\u0105cznik akumulatorowy LA35/8
+URZ3436-08	5901890129541	ok	Łącznik akumulatorowy LA35/8/08
+URZ3436-50	5901890118330	ok	Łącznik akumulatorowy LA50/8
+URZ3437	5901890095501	ok	Automatyczny trójfazowy stabilizator napięcia KEMOT PROavr-10k
+URZ3437-100	5901890129664	ok	Automatyczny stabilizator napi\u0119cia KEMOT PROavr-100k
+URZ3437-15	5901890114233	ok	Automatyczny trójfazowy stabilizator napięcia KEMOT PROavr-15k
+URZ3437-20	5901890114240	ok	Automatyczny trójfazowy stabilizator napięcia KEMOT PROavr-20k
+URZ3437-25	5901890114257	ok	Automatyczny trójfazowy stabilizator napięcia KEMOT PROavr-25k
+URZ3437-30	5901890114264	ok	Automatyczny trójfazowy stabilizator napięcia KEMOT PROavr-30k
+URZ3437-45	5901890129626	ok	Automatyczny trójfazowy stabilizator napięcia KEMOT PROavr-45k
+URZ3437-50	5901890129633	ok	Automatyczny stabilizator napi\u0119cia KEMOT PROavr-50k
+URZ3437-60	5901890129640	ok	Automatyczny stabilizator napi\u0119cia KEMOT PROavr-60k
+URZ3437-80	5901890129657	ok	Automatyczny stabilizator napi\u0119cia KEMOT PROavr-80k
+URZ3437B	5901890126151	ok	Przedłużacz połączenia akumulatorowego PA35/8/2 czarny
+URZ3437R	5901890126168	ok	Przedłużacz połączenia akumulatorowego PA35/8/2R czerwony
+URZ3438-1000-S	5901890115865	ok	Automatyczny stabilizator napięcia KEMOT SER-1000-S , precyzja 8%
+URZ3438-10000-S	5901890115896	ok	Automatyczny stabilizator napięcia KEMOT SER-10000-S , precyzja 8%
+URZ3438-500-S	5901890115841	ok	Automatyczny stabilizator napięcia KEMOT SER-500-S , precyzja 8%
+URZ3438-5000-S	5901890115889	ok	Automatyczny stabilizator napięcia KEMOT SER-5000-S , precyzja 8%
+URZ3439-1000-W	5901890115926	ok	Automatyczny stabilizator napięcia KEMOT SER-1000-W , precyzja 8%
+URZ3439-1500-W	5901890115940	ok	Automatyczny stabilizator napięcia KEMOT SER-1500-W , precyzja 8%
+URZ3439-2000-W	5901890115957	ok	Automatyczny stabilizator napięcia KEMOT SER-2000-W , precyzja 8%
+URZ3439-500-W	5901890115902	ok	Automatyczny stabilizator napięcia KEMOT SER-500-W , precyzja 8%
+URZ3466	5902211105220	ok	Stacja pogodowa sterowana WiFi bezprzewodowa GB522
+URZ3467	5902211105237	ok	Stacja pogodowa bezprzewodowa GB523
+WS1010TW	5901436716570	ok	Głośnik sam.4"/2WAY/100W WS-1010TW
+WS1618TW	5901436716594	reject	120 W vs card 180 W
+WZM0021	5901436747994	ok	Wzmacniacz samochodowy Peiying Basic PY-B2C110R 2 kanały
+WZM0022	5907799750114	ok	Wzmacniacz samochodowy Peiying Basic PY-B4C110R 4 kanały
+WZM0025	5901436782438	ok	Wzmacniacz samochodowy Peiying Basic PY-2C127
+WZM0026	5901436782445	ok	Wzmacniacz samochodowy Peiying Basic PY-4C127
+YD-50	5901436710929	reject	brand: Lechpol Dibeisi, card YD (YD-58 also 0.25 W vs 0.5 W)
+YD-58	5901436756149	reject	brand: Lechpol Dibeisi, card YD (YD-58 also 0.25 W vs 0.5 W)
+YD-78	5901436755272	reject	brand: Lechpol Dibeisi, card YD (YD-58 also 0.25 W vs 0.5 W)
+YD103-60-4	5901436731405	reject	one Lechpol code on several cards
+YD103-60-8	5901436731412	reject	brand: Lechpol Dibeisi, card YD (YD-58 also 0.25 W vs 0.5 W)
+ZAB0010	5901890019255	ok	Cruiser by Quer
+ZAB0010.1-B	5901890030694	reject	brand: Lechpol Rebel, card Quer
+ZAB0010.1-R	5901890041782	reject	brand: Lechpol Rebel, card Quer
+ZAB0010.1-W	5901890031165	reject	brand: Lechpol Rebel, card Quer
+ZAB0030	5901890043502	reject	brand: Lechpol Rebel, card Quer
+ZAB0100	5901890017459	reject	brand: Lechpol Rebel, card Quer
+ZAB0102	5901890024297	ok	Pocket dron by QUER
+ZAB0103	5901890017473	ok	Dron FALCON by QUER
+ZAB0104	5901890027014	reject	one Lechpol code on several cards
+ZAB0107	5901890027038	reject	one Lechpol code on several cards
+ZAB0109	5901890027045	reject	brand: Lechpol Rebel, card Quer
+ZAR0165	5901436742180	ok	Żarówka samochodowa H4-12V 60-55W
+ZAR0168	5901436742210	ok	Żarówka samochodowa P21/5W, 12V, 21-5W
+ZAR0172	5901436753124	ok	Żarówka samochodowa 12V 1,2W (W1,2W) przezroczysta
+ZAR0175	5901436760559	ok	Żarówka samochodowa 12V 5W przezroczysta (W5W)
+ZAR0235	5901436760221	reject	brand Rebel vs card Zhongdi, 12 W vs 11 W
+ZAR0236	5901436760238	ok	Lampa T4 22W Rebel do lampy z lupą NAR0299
+ZWR0104	5901436702320	ok	Zwrotnica głośnikowa FX-18A(zestaw)
