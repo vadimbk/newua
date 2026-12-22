@@ -12,7 +12,8 @@ The product page markup (`html/system/oct_microdata.ocmod.xml`, controller part)
 
 | upc prefix | mpn | EAN |
 |---|---|---|
-| INT-, GI-, B-, St-, TME-, other V- | code after the prefix | Bosch: 12/13-digit value already in `ean` |
+| INT-, B-, St-, TME-, other V- | code after the prefix | Bosch: 12/13-digit value already in `ean`; Intertool: none anywhere (feeds, site, B2B cabinet, price, price tags; checked 2026-12-22) |
+| GI- | code after the prefix | "EAN (GTIN) <ean>" in Allegro image captions inside the GI Prom feed descriptions (`--gi-feed`): one EAN per offer, unique, caption naming no other feed article; 266 cards on 2026-12-22. Dealer feed, grandinstrument.ua and toptul.com carry no EAN |
 | V- YATO, VOREL, FLO, STHOR, LUND, FALA | key of `save/yato_20261221/toya.json` / `save/vorel_20261221/toya.json`, exact match (YT-8120 and YT-08120 are different products) | "Kod producenta" of the same record |
 | BOC- (HOEGERT) | `<code>` of the eopt feed offer with the same EAN, else `(HT...)` in the name | from upc at render time, not stored |
 | EMT, DLS, MC, MAST, RCS, BIA, ALLS, LP, DVS, PW | none: supplier-internal numbers | none |
@@ -27,7 +28,8 @@ D=save/gtin_mpn_$(date +%Y%m%d)/ls; mkdir -p $D
 lsphp74 scripts/gtin_mpn/export.php --db=ls > $D/export.jsonl
 python3 -I scripts/gtin_mpn/build.py $D/export.jsonl $D \
   --toya save/yato_20261221/toya.json save/vorel_20261221/toya.json \
-  --eopt save/hoegert_feedcheck_20261222/eopt_feed.xml
+  --eopt save/hoegert_feedcheck_20261222/eopt_feed.xml \
+  --gi-feed save/gi_struct_20261221/gi/src/toptul_feed.xml
 lsphp74 scripts/gtin_mpn/apply.php --db=ls --dir=$D            # dry run
 lsphp74 scripts/gtin_mpn/apply.php --db=ls --dir=$D --apply    # writes, journal in $D
 ```

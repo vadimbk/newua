@@ -10,9 +10,12 @@ Only empty fields are planned. Sources (all verified 2026-12-22):
   isbn TOYA brands: "Kod producenta" of toya.json; any product: a 12/13/14-digit EAN already in the ean field
        (8-digit values are skipped: the ean field mostly holds UKTZED customs codes).
        Every EAN needs a valid check digit. An EAN shared by two or more products is not written at all.
+       GI-: "EAN (GTIN) <ean>" in the image captions of the Grand Instrument Prom feed descriptions
+       (Allegro listing texts): one EAN per offer, used by no other offer, and the caption must not name
+       another article of the feed (TEL05004S caption on TEL05004S-2 is rejected).
   HOEGERT EAN is not stored: the product controller reads it from upc (BOC-<EAN>).
 
-Usage: python3 -I build.py <export.jsonl> <out_dir> [--toya file ...] [--eopt feed.xml]
+Usage: python3 -I build.py <export.jsonl> <out_dir> [--toya file ...] [--eopt feed.xml] [--gi-feed feed.xml]
 Writes plan.tsv (product_id, field, value, source) and skipped.tsv (product_id, field, reason, detail).
 """
 import argparse
@@ -73,17 +76,45 @@ def load_eopt(path):
     return out
 
 
+def load_gi_feed(path):
+    """vendorCode (upper) -> EAN taken from the image captions of the GI Prom feed."""
+    if not path:
+        return {}
+    text = open(path, encoding='utf-8', errors='replace').read()
+    offers = []
+    for o in re.findall(r'<offer\b.*?</offer>', text, flags=re.S):
+        m = re.search(r'<vendorCode>(.*?)</vendorCode>', o, flags=re.S)
+        if m and m.group(1).strip():
+            offers.append((m.group(1).strip().upper(), o))
+    known = {alnum(vc) for vc, _ in offers if len(alnum(vc)) >= 5}
+    found, owners = defaultdict(set), defaultdict(set)
+    for vc, o in offers:
+        own = alnum(vc)
+        for m in re.finditer(r'(?i)(?:EAN[ _-]*\(?GTIN\)?|an_gtin)[ _-]*(\d{8,14})', o):
+            ean = m.group(1)
+            if not ean_ok(ean):
+                continue
+            ctx = alnum(html.unescape(o[max(0, m.start() - 300):m.start()]))
+            if own not in ctx and any(k != own and k in ctx for k in known):
+                continue
+            found[vc].add(ean)
+            owners[ean].add(vc)
+    return {vc: next(iter(e)) for vc, e in found.items() if len(e) == 1 and len(owners[next(iter(e))]) == 1}
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('export')
     ap.add_argument('out')
     ap.add_argument('--toya', nargs='*', default=[])
     ap.add_argument('--eopt', default='')
+    ap.add_argument('--gi-feed', default='')
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
 
     toya = load_toya(a.toya)
     eopt = load_eopt(a.eopt)
+    gi = load_gi_feed(a.gi_feed)
     rows = [json.loads(l) for l in open(a.export, encoding='utf-8')]
 
     plan, skipped = [], []
@@ -137,6 +168,11 @@ def main():
             for c in codes:
                 if c.upper().startswith('V-') and c[2:].strip().upper() in toya:
                     ean, esrc = toya[c[2:].strip().upper()][1], 'toya'
+                    break
+        if not ean:
+            for c in codes:
+                if c.upper().startswith('GI-') and c[3:].strip().upper() in gi:
+                    ean, esrc = gi[c[3:].strip().upper()], 'gi feed'
                     break
         if not ean:
             e = (r['ean'] or '').strip()
