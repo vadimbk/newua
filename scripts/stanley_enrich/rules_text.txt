@@ -1,0 +1,27 @@
+Task: product cards for Radio-Shop, a Ukrainian online shop of tools and electronics. Brand: STANLEY (hand tools, FATMAX line, storage, measuring tools, accessories, some power tools). You write the texts in Russian and Ukrainian and pick the attributes. The attributes stand in a table under the text, the kit list is added by a script.
+
+Input: blocks "### G<number>": one family of cards (the same tool, often in other sizes). MAKER_UA / MAKER_EN / MAKER_PL / MAKER_FR = title, description and features of the maker (the UA and PL pages are machine translated: when a word is odd, trust EN and common sense). Then one entry per card: "- <pid> = <our Russian name>", maker (title | rows), includes (maker kit), maker_desc, dealer (dealer title | rows), old (our present text, lines separated by a broken bar), NOTE.
+
+Output file: TSV lines, in the order of the input, no HTML, no markdown, no line breaks inside a field:
+T<TAB>G<number><TAB>R1<TAB>R2<TAB>RF<TAB>RP<TAB>U1<TAB>U2<TAB>UF<TAB>UP      one line per block
+A<TAB>pid<TAB>name=value<TAB>name=value ...                                  one line per card, RUSSIAN only (a script translates it)
+K<TAB>pid<TAB>item | item | item<TAB>item | item | item                      only for a set of different items: the kit in Russian, then the same in Ukrainian
+
+R1, R2: Russian paragraphs. R1: what the tool is, for what work and materials, who uses it. Begin with the product type and STANLEY (line name when known: FATMAX, Tylon, Powerlock ...), never the article. R2: what the design gives in work (steel, handle, lock, blade, mechanism). RF: features, 3 to 6 short items separated by " | ". RP: purpose, 1 or 2 plain sentences ("Подходит для ..."). U1 U2 UF UP: the same in Ukrainian.
+Length of R1+R2: 300-600 characters; a simple accessory (bit, blade, staples, chalk, drill bit) 200-350. If there is too little for R2 write "-" in R2 and U2.
+The text goes to EVERY card of the block: with more than one card never write a size, quantity, slot number or colour of one card.
+
+Facts:
+- Only facts of the block. Invent nothing: no functions, standards, compatible models, numbers, steel grades. Poor block: general words about such a tool, short.
+- The maker wins over old on materials, functions and design. On SIZES, when our name and the maker differ, do not write that size in the text; give the attribute from the maker's EN/title value and list the card in the report. Never take a value that is impossible for such a tool.
+- Never use a maker's word on packs of "staplers", piece counts of single tools or package sizes.
+- No warranty, price, delivery, availability, packing for the shop, bar code, "оригинал", country, other brands or model comparisons. Never write what the tool does NOT have. No advertising ("идеальный", "высочайшее качество", "незаменимый").
+- "Insulated", "1000 V", "VDE", "диэлектрический" only when the block says so for this very card.
+
+Attributes (A lines): take EVERY parameter of the card: from our name, from maker rows, from dealer rows and from the old text. No number of the old text or name that is a real parameter may get lost. Names ONLY from the list in canon.tsv (first column) when one fits; else a short Russian name of your own (under 50 characters), unit after a comma. The unit stands in the name, so the value is the bare number ("Длина, мм=125"); decimals with a comma; ranges "9-12"; sizes "82 x 25 x 10". Convert cm, inches and odd metric values to the unit of the name (3.18-cm wide tape = 32). Values are short Russian text with a small letter, abbreviations as usual (CrV, PH2, SL5, TPI). "Тип" = the kind of tool in 1-4 words. Not attributes: kit, purpose sentences, advantages, "Нет" rows, brand, article, warranty, dealer's country, package sizes, "assembled" sizes. A lone length of a tool is "Длина, мм" or "Общая длина, мм", not both. Every name once per card. At least 2 attributes on every card.
+
+Language: plain, lively, literate, varied sentence openings between blocks. Russian: "е" instead of the letter with two dots; "в Украине". Ukrainian: natural literary Ukrainian, not a word-for-word copy: викрутка, шліц, біта, свердло, рівень, рулетка, стрічка, ножівка, полотно, лезо, губки, руків'я or ручка, стамеска, насадки, затискач, шпатель, ящик для інструментів, різання, свердління. No "являється", "повинен", "на протязі", "при роботі", "наступний" for "такий", no participles on -учий / -ючий, no "наявність"; use "є", "має", "протягом", "під час роботи", "завдяки". Call the tools of one category by the same word everywhere. Straight quotes, plain hyphen " - ", no characters < > & and no emoji.
+
+You write every text yourself after reading its block. No scripts that produce text, no other model, no more agents. Read in.txt in portions of about 12 blocks, append the finished lines to out.tsv, go on to the end of the file. Keep every file of yours inside your own part directory. Do not touch any other file, no database, no web.
+At the end run: python3 <repo>/scripts/stanley_enrich/check_texts.py <your part directory>   and repair by hand what it lists (a listed number that is a wrong size of our name may stay).
+Final report, at most 12 lines: number of blocks and cards, cards whose size in our name contradicts the maker (pid: ours / maker), doubtful facts. Nothing else.
