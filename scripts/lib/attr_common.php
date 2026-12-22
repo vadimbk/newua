@@ -62,7 +62,9 @@ function attr_clean_value($s) {
     $s = preg_replace('/\s*<br\s*\/?>\s*/i', "\x01", $s);
     $s = preg_replace('/([;,])\x01/u', '$1 ', $s);
     $s = str_replace("\x01", '; ', $s);
-    $s = strip_tags($s);
+    // a bare comparison sign ("< 300 мкВ", "<0,25 Ом") is text, not a tag: strip_tags would drop the rest of the value
+    $s = preg_replace('/<(?![a-zA-Z\/!])/u', "\x02", $s);
+    $s = str_replace("\x02", '<', strip_tags($s));
     $s = preg_replace('/\s+/u', ' ', $s);
     return trim($s, " ;,");
 }
