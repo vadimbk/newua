@@ -132,3 +132,26 @@ $PHP scripts/hoegert_fix_existing.php rollback --config=<cfg> --journal=$D/fix_j
 - Some existing attributes have typos in the UK name ("Масимальний діаметр ..."): the import matches by the RU name too.
 - Some existing group-8 attributes have an empty RU name (Сезон, Стандарт); the import does not change existing attributes.
 - Older clothing cards own keywords of other sizes; new cards then get a `-2` keyword. Do not "fix" old URLs.
+
+## 6. Content of all cards: scripts/hoegert (2026-12-22)
+
+One run for new and existing cards (texts RU+UK, all attributes, kit, purpose, photos). Work dir W (e.g. `save/hoegert_struct_20261221`,
+see its STATE.md for facts, traps and decisions). Names, prices, stock, codes, URLs and categories are never touched.
+```
+python3 scripts/hoegert/fetch_api.py $W; python3 scripts/hoegert/fetch_pdf.py $W 8; python3 scripts/hoegert/fetch_img.py $W 8
+python3 scripts/hoegert/fetch_eopt.py $W 4 3            # eopt pages, direct + RPROXY* exits
+for i in 0 1 2 3; do lsphp74 scripts/hoegert/eopt_facts.php $W $i 4 & done; wait; python3 scripts/hoegert/eopt_join.py $W
+python3 scripts/hoegert/shop_facts.py $W; python3 scripts/hoegert/match.py $W; python3 scripts/hoegert/maker_facts.py $W
+lsphp74 scripts/yato_enrich/dump.php html/config.php $W/dump_ls_1.json 832      # + cats_ls.json, dict/all_pairs.tsv (see STATE.md)
+python3 scripts/hoegert/dict.py $W                       # Polish names/values -> RU/UK (AI Studio answers dict/d*.txt.out.txt, hand fixes dict/fix.tsv)
+python3 scripts/hoegert/build.py $W --part=25            # cards.json, series.json, text jobs (series already answered get none)
+# texts: one Sonnet agent per 3 job parts, rules scripts/hoegert/rules_text.txt, answers build/texts/part_NN.tsv; read the agents' doubts, fix by hand
+python3 scripts/hoegert/photos.py $W html                # main photo in 1800 px, gallery from eopt + maker
+python3 scripts/hoegert/content.py $W
+lsphp74 scripts/hoegert/hoegert_db.php plan --config=html/config.php --save=$W/build    # then apply; rollback --journal=<before_*.json>
+python3 scripts/kit_to_desc/purge.py cache <ids.json> delete; python3 scripts/hoegert/live_check.py $W html/config.php ls.radio-shop.com.ua 4443
+```
+Rules: kit = eopt kit table first; pack quantity, packaging and care go to the text ("Упаковка", "Уход за изделием"), not attributes;
+eopt ranges are series ranges or broken string min/max; attribute names go to the existing pair (canon.py).
+Name fixes (only on Vadym's order, names are never changed by the import): `lsphp74 scripts/hoegert/name_fix.php fix --config=<cfg> --tsv=scripts/hoegert/name_fix.tsv --journal=<file> [--dry-run]`
+(name + meta and SEO fields, fragment must stand once in the name; `rollback --journal=`). Wrong source values by article: scripts/hoegert/attr_fix.tsv.

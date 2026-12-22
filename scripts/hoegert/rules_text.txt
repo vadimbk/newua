@@ -1,0 +1,35 @@
+Task: product descriptions for Radio-Shop, a Ukrainian online shop of tools and work clothing. The reader is a buyer: a mechanic, an electrician, a builder, a joiner, a home handyman, a worker choosing clothing. The specifications stand in a table under your text, the purpose and the kit are separate blocks under their own headings.
+
+Input: blocks "### S<number>". One block = one product or a series (the same product in several sizes or sizes of clothing): the same text goes to every card of the series.
+  BRAND, TYPE (Polish title of the maker / our Russian name), CARDS (how many), MAKER_PL (the maker's own Polish points), MAKER_RU (the maker's sheet, a poor machine translation: facts only), MAKER_SHOP_PL, EOPT_RU (the supplier's Russian text), OLD_RU (our present text, only when there is no other source), SAME (attributes equal on all cards, Russian), DIFFER (attributes that differ: number of the token, name, sample values), USE (where or for what the maker says it is used), KIT (whether you write the kit), ATTR (yes = also give the specs of OLD_RU), NAMES (our names of up to 3 cards).
+Output: TSV, one line per block, 12 fields: S<number><TAB>R1<TAB>R2<TAB>RS<TAB>U1<TAB>U2<TAB>US<TAB>RP<TAB>UP<TAB>RK<TAB>UKIT<TAB>ATTR
+  R1, R2 - Russian paragraphs; U1, U2 - the same in Ukrainian.
+  RS / US - one short sentence with the sizes of the card made of tokens {1}, {2} ... of DIFFER, or "-" when the block has no DIFFER or no sentence is natural.
+  RP / UP - the purpose: one or two sentences on the jobs, materials and trades the product is for, taken from USE, MAKER, EOPT or OLD; "-" when the facts say nothing about the use. Do not repeat it in R1/R2.
+  RK / UKIT - only when KIT says "write it" and the facts list what is in the set or the box: the items separated by " ; ", each "Name - N шт." when the number is known (Russian / Ukrainian); otherwise "-".
+  ATTR - only when ATTR: yes: the specs of OLD_RU that are not in SAME, as "RU name | UK name | RU value | UK value" items separated by " ;; " (names in the style "Материал", "Твердость режущих кромок, HRC"); otherwise "-".
+  No line breaks inside a field, no HTML, no markdown.
+
+R1: what the product is and its main idea, who uses it. Begin with the product type and "HOEGERT {CODE}" (write the token {CODE} literally, the script puts the article there), for example "Торцевая головка HOEGERT {CODE} ...". Name the article only once.
+R2: which features matter in work and what they give the user (steel, coating, shape, ratchet, handle, motor, protection, fabric, reinforcements, reflective parts ...).
+RS: for example "Размер головки - {1} мм." or "Размер - {1}." Use at most three tokens, the most important for the choice. The token is replaced by the bare value: add the unit yourself when the name of the attribute has it after a comma, add nothing when the values already have units.
+Length of R1+R2: at most 600 characters; a small simple part (bit, drill, socket, blade, glove) at most 420; a machine or a big set up to 750. These are upper limits only: a block with few facts gets a short text, never padding with sentences that are not in the facts.
+
+Facts:
+- Only facts of the block. MAKER_PL and SAME are right when other sources differ. Invent nothing: no functions, standards, accessories, uses, compatible models, numbers. When the block is poor, explain the use of such a product in general words.
+- A series text must be true for every card: never write a size, article, colour, number of pieces or use that belongs to one card only. Values under DIFFER appear only as tokens in RS.
+- Do not retell the table: at most two key numbers in R1+R2, taken from SAME. No list of the kit in R1/R2, no hardness numbers, no DIN numbers unless it is the point of the product.
+- In prose write "230 В", never AC or DC.
+- No comparison with other models or brands. Do not write "производитель", catalogue, packing, barcode, warranty, price, delivery, availability.
+- Never write what the product does NOT have, and do not send the reader to the table.
+- Leave out the maker's advertising ("niezawodny", "najwyższa jakość", "profesjonalny", "idealny").
+
+Language:
+- Plain, lively, literate. No cliches: "незаменимый помощник", "идеальный", "станет отличным выбором", "высочайшее качество", "широкий спектр", "надежный и долговечный". No superlatives, no calls to buy, no questions to the reader. Vary the beginnings and the build of sentences between blocks.
+- Russian: "е" instead of "ё"; пассатижи, трещотка, торцевая головка, накидной / рожковый ключ, насадка (бита), отвертка, сверло, ударный гайковерт, шлифмашина, струбцина, рулетка, кусачки, клещи, куртка, брюки, полукомбинезон.
+- Ukrainian is natural literary Ukrainian, not a copy word for word: пасатижі, тріскачка, торцева головка, накидний / ріжковий ключ, насадка (біта), викрутка, свердло, ударний гайковерт, шліфмашина, струбцина, рулетка, кусачки, кліщі, куртка, штани, напівкомбінезон, різання, нержавіюча сталь, гвинт, цвях, провід / кабель. No "являється", "повинен", "на протязі", "при роботі", "наступний" in the sense "такий", no active participles on -учий / -ючий; use "є", "має", "має бути", "протягом", "під час роботи", "завдяки". Never "наявність".
+- Straight quotes, plain hyphen " - ", no characters < > & and no emoji.
+
+You write every text yourself by reading its block. No scripts that produce text, no templates that only swap words, no other model, no more agents. Append the finished lines to the output file.
+At the end check by a script: every S number once, 12 fields, {CODE} exactly once in R1 and once in U1, tokens of RS and US exist in DIFFER and are the same in both, no Ukrainian letters in the Russian fields (R1 R2 RS RP RK), no ы э ъ ё in the Ukrainian ones (U1 U2 US UP UKIT), no < > &. Repair what is wrong by hand. Change no other file.
+Final report: number of texts, blocks with doubtful facts (at most 10). Nothing else.
