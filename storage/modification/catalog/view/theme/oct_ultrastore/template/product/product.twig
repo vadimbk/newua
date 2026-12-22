@@ -598,9 +598,13 @@
 				{% if attribute_groups %}
 				<div id="us-product-attributes" class="us-product-attributes">
 					{% if description %}<div class="us-page-main-title">{{ oct_product_attributes_tab }}</div>{% endif %}
-					{% for attribute_group in attribute_groups %}
+					{# a group named like the block title gets no subtitle and goes first #}
+					{% set attr_head = oct_product_attributes_tab|trim|lower %}
+					{% set attr_first = [] %}{% set attr_rest = [] %}
+					{% for attribute_group in attribute_groups %}{% if description and attribute_group.name|trim|lower == attr_head %}{% set attr_first = attr_first|merge([attribute_group]) %}{% else %}{% set attr_rest = attr_rest|merge([attribute_group]) %}{% endif %}{% endfor %}
+					{% for attribute_group in attr_first|merge(attr_rest) %}
 					<div class="us-product-attributes-cont">
-						<div class="us-product-attributes-title">{{ attribute_group.name }}</div>
+						{% if loop.index > attr_first|length %}<div class="us-product-attributes-title">{{ attribute_group.name }}</div>{% endif %}
 						{% for attribute in attribute_group.attribute %}
 						{% if attribute.attribute_id !=1969 %}
 						<div class="us-product-attr-item d-flex justify-content-between">	
