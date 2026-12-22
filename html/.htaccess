@@ -356,6 +356,8 @@ RewriteRule ^uk/index\.php$ /uk/yak-pereviryty-multymetr? [R=301,L]
 RewriteCond %{QUERY_STRING} ^route=octemplates/blog/oct_blogarticle(&blog_path=[^&]*)?&blogarticle_id=178(&|$) [NC]
 RewriteRule ^uk/index\.php$ /uk/shcho-take-voltmetr? [R=301,L]
 # /uk/<ru keyword> of blog articles to the uk keyword (2026-12-17, same as prod)
+RedirectMatch 301 ^/multimetry/?$ /multimetry-1
+RedirectMatch 301 ^/uk/multimetry/?$ /uk/multymetry
 RedirectMatch 301 ^/uk/pro-podbor-i-raschet-osveshheniya-vstraivaemye-svetilniki/?$ /uk/pro-pidbir-i-rozrahunok-osvitlennya-vbudovuvani-svitylnyky
 RedirectMatch 301 ^/uk/kak-sdelat-samomu-podsvetku-polki-ili-tumbochki/?$ /uk/yak-zrobyty-samomu-pidsvichuvannya-polyci-abo-tumbochky
 RedirectMatch 301 ^/uk/tipy-smd-kakoj-tip-svetodiodnoj-lenty-luchshe/?$ /uk/typy-smd-yakyy-typ-svitlodiodnoyi-strichky-krashchyy
@@ -524,7 +526,349 @@ RedirectMatch 301 ^/udlinitel\-udarnyj\-hoegert\-1\-ht4r321\-2/?$ /udlinitel-uda
 RedirectMatch 301 ^/udlinitel\-udarnyj\-hoegert\-3\-4\-ht4r311\-2/?$ /udlinitel-udarnyj-hoegert-3-4-ht4r311
 RedirectMatch 301 ^/udlinitel\-udarnyj\-hoegert\-3\-4\-ht4r310\-2/?$ /udlinitel-udarnyj-hoegert-3-4-ht4r310
 RedirectMatch 301 ^/uk/pokrivelni\-shchypci\-hoegert\-273\-ht3b512\-2/?$ /uk/pokrivelni-shchypci-hoegert-273-ht3b512
+RedirectMatch 301 ^/otvertka-stanley-6-way-nasadki-dvustoronnie-ph1-ph2-1-sht-sl4-5-sl6-1-sht-udlinitel-6x8-mm/?$ /otvertka-4-nacadki-dynagrip-2-dvuctoronnix-biti-ph1-2-sl4-5-6mm-cterzhen-dvuctoronnii-torcevoi-klyuch-na-6-i-8-mm-dvuxkomponentnaya
+RedirectMatch 301 ^/uk/vykrutka-stanley-6-way-nasadky-dvostoronni-ph1-ph2-1-sht-sl4-5-sl6-1-sht-podovzhuvach-6x8-mm/?$ /uk/vykrutka-2b-4-nasadky-dynagrip-2-dvostoronnih-bity-ph1-2-2b-sl4-5-6mm-2b-sterzhen-dvostoronnij-torcevoyi-klyuch-na-6-i-8-mm-dvokomponentna-0-68-012-stanley
+RedirectMatch 301 ^/dalnomer-lazernyj-s-diapazonom-20-m-stanley-tlm65/?$ /dalnomer-lazernyj-stanley-tlm65-20-m
+RedirectMatch 301 ^/uk/dalekomir-lazernyj-z-diapazonom-20-m-stanley-tlm65/?$ /uk/dalekomir-lazernyj-stanley-tlm65-20-m
+RedirectMatch 301 ^/gorelka-gazovaya-turisticheskaya-piezo-s-rezbovym-7-16-soedineniem/?$ /gorelka-gazovaya-turisticheskaya-piezo-s-rezbovym-soedineniem-virok-44v173-1
+RedirectMatch 301 ^/uk/palnyk-gazovyj-turystychnyj-piezo-z-rizbovym-7-16-z-39-yednannyam/?$ /uk/palnyk-gazovyj-turystychnyj-piezo-z-rizbovym-z-yednannyam-virok-44v173-1
+RedirectMatch 301 ^/shtangencirkul-cifrovoy-yt-7201/?$ /shtangencirkul-ielektronnii-yato-yt-7201
+RedirectMatch 301 ^/uk/shtangencyrkul-cyfrovoj-yt-7201/?$ /uk/shtangencyrkul-elektronnyj-yato-yt-7201
+RedirectMatch 301 ^/kleschi-dlja-obzhima-i-zachistki-provodov-yato-230-mm-yt-2yt-2299/?$ /kleschi-dlja-obzhima-i-zachistki-provodov-yato-230-mm-yt-2299
+RedirectMatch 301 ^/uk/kleshchy-dlya-obzhyma-y-zachystky-provodov-yato-230-mm-yt-2yt-2299/?$ /uk/kleshchy-dlya-obzhyma-y-zachystky-provodov-yato-230-mm-yt-2299
+RedirectMatch 301 ^/shlang-pnevmaticheskij-spiralnyj-poliuretanovyj-8-12-mm-yato-yt-242081/?$ /shlang-pnevmaticheskij-spiralnyj-poliuretanovyj-yato-yt-242081
+RedirectMatch 301 ^/uk/shlang-pnevmatychnyj-spiralnyj-poliuretanovyj-8-12-mm-yato-yt-242081/?$ /uk/shlang-pnevmatychnyj-spiralnyj-poliuretanovyj-yato-yt-242081
+RedirectMatch 301 ^/gidravlicheskij-razdelitel-10-t-yato-yt-55503/?$ /gidravlicheskij-razdelitel-10-t-yato-yt-5550
+RedirectMatch 301 ^/uk/gidravlichnyj-rozdilnyk-10-t-yato-yt-55503-1/?$ /uk/gidravlichnyj-rozdilnyk-10-t-yato-yt-55503
+RedirectMatch 301 ^/ehkscentrikovyj-polirovalnyj-stanok-yato-yt-82925/?$ /ehkscentrikovyj-polirovalnyj-stanok-yato-yt-82925-1
+RedirectMatch 301 ^/uk/ekscentrychna-poliruvalna-mashyna-yato-yt-82925/?$ /uk/ekscentrychna-poliruvalna-mashyna-yato-yt-82925-1
+RedirectMatch 301 ^/prozhektory-s-smd-diodnym-izlucheniem-yato-2-x-30-vt-230-v-2-x-2850-lm-na-shtative-h-0-6-1-22-m/?$ /prozhektory-s-smd-diodnym-izlucheniem-na-shtative-yato-2x30-vt-2x2850-lm-yt-818171
+RedirectMatch 301 ^/uk/prozhektory-iz-smd-diodnym-vyprominyuvannyam-yato-2-x-30-vt-230-v-2-x-2850-lm-na-shtatyvi-h-0-6-1-22-m/?$ /uk/prozhektory-z-smd-diodnym-vyprominyuvannyam-na-shtatyvi-yato-2x30-vt-2x2850-lm-yt-818171
+RedirectMatch 301 ^/shnek-burilnyj-po-gruntu-yato-200-mm-l-785-mm-iz-stali/?$ /bur-dlya-pochvy-diametr-200-mm-dlina-785-mm-yato-yt-84672
+RedirectMatch 301 ^/uk/shnek-burylnyj-po-gruntu-yato-200-mm-l-785-mm-iz-stali/?$ /uk/bur-dlya-runtu-diametr-200-mm-dovzhyna-785-mm-yato-yt-84672
+RedirectMatch 301 ^/ustrojstvo-dlya-snyatiya-shajb-forsunok-yato-l-260-mm-7-5-10-mm/?$ /instrument-dlya-snyatiya-prokladok-forsunok-yato-yt-17629
+RedirectMatch 301 ^/uk/prystrij-dlya-znyattya-shajb-forsunok-yato-l-260-mm-7-5-10-mm/?$ /uk/instrument-dlya-znyattya-prokladok-forsunok-yato-yt-17629
+RedirectMatch 301 ^/pistoletnyj-prozhektor-10-vt-yato-yt-08550/?$ /pistoletnyj-prozhektor-10-vt-yato-yt-08550-1
+RedirectMatch 301 ^/uk/pistoletnyj-prozhektor-10-vt-yato-yt-08550/?$ /uk/pistoletnyj-prozhektor-10-vt-yato-yt-08550-1
+RedirectMatch 301 ^/lezviya-smennye-k-gazonokosilke-nejlonovye-yato-l-90-mm-ukrop-otverstie-5-5-10-mm-k-yt-85015/?$ /nabor-plastikovyh-nozhej-dlya-trimmera-yato-yt-85016-20-sht
+RedirectMatch 301 ^/uk/leza-zminni-do-gazonokosarky-nejlonovi-yato-l-90-mm-krip-otvir-5-5-10-mm-yt-85015/?$ /uk/nabir-plastykovyh-nozhiv-dlya-trymera-yato-yt-85016-20-sht
+RedirectMatch 301 ^/otvertka-s-krestoobraznym-shlicem-yato-ph0-rabochaya-l-150-mm/?$ /otvertka-s-krestoobraznym-shlicom-yato-ph0-rabochaya-l-150-mm-yt-25671
+RedirectMatch 301 ^/uk/vykrutka-z-hrestopodibnym-shlicom-yato-ph0-robocha-l-150-mm/?$ /uk/vykrutka-z-hrestopodibnym-shlicom-yato-ph0-robocha-l-150-mm-yt-25671
+RedirectMatch 301 ^/shpatel-dlya-finishnoj-shpaklevki-vorel-800-mm-so-smennym-lezviem/?$ /shpatel-vorel-dlya-finishnoj-shpaklevki-800-mm-so-smennym-lezviem-06004
+RedirectMatch 301 ^/uk/shpatel-dlya-finishnoyi-shpaklivky-vorel-800-mm-zi-zminnym-lezom/?$ /uk/shpatel-vorel-dlya-finishnoyi-shpaklivky-800-mm-zi-zminnym-lezom-06004
+RedirectMatch 301 ^/shpatel-dlya-finishnoj-shpatlevki-vorel-600-mm-so-smennym-lezviem/?$ /shpatel-vorel-dlya-finishnoj-shpaklevki-600-mm-so-smennym-lezviem-06003
+RedirectMatch 301 ^/uk/shpatel-dlya-finishnoyi-shpaklivky-vorel-600-mm-zi-zminnym-lezom/?$ /uk/shpatel-vorel-dlya-finishnoyi-shpaklivky-600-mm-zi-zminnym-lezom-06003
+RedirectMatch 301 ^/ustrojstvo-dlya-vyravnivaniya-shlifovalnyh-diskov-vorel-rabochij-diametr-27-mm-tolshchina-t-7-mm-dlina-l-155-mm/?$ /ustrojstvo-dlya-ispravleniya-shlifovalnyh-diskov-vorel-08900
+RedirectMatch 301 ^/uk/prystrij-dlya-vyrivnyuvannya-shlifuvalnyh-dyskiv-vorel-robochyj-diametr-27-mm-tovshchyna-t-7-mm-dovzhyna-l-155-mm/?$ /uk/prystrij-dlya-vypravlennya-shlifuvalnyh-dyskiv-vorel-08900
+RedirectMatch 301 ^/lezvie-smennoe-vorel-l-600-mm-k-shpatelyu-06003/?$ /lezvie-peremennoe-l-600-mm-k-shpatelyu-06003-vorel-06012
+RedirectMatch 301 ^/uk/lezo-zminne-vorel-l-600-mm-do-shpatelya-06003/?$ /uk/lezo-zminne-l-600-mm-do-shpatelya-06003-vorel-06012
+RedirectMatch 301 ^/kompressor-akkumulyatornyj-yato-li-ion-18-v-3-0-axg-60-vt-davlenie-11-bar-podacha-vozduha-21-l-min/?$ /kompressor-akkumulyatornyj-li-ion-18-v-3-0-ach-60-vt-davlenie-11-bar-2-1-l-min-yato-yt-23247
+RedirectMatch 301 ^/uk/kompresor-akumulyatornyj-yato-li-ion-18-v-3-0-axg-60-vt-tysk-11-bar-podacha-povitrya-21-l-hv/?$ /uk/kompresor-akumulyatornyj-li-ion-18-v-3-0-ach-60-vt-tysk-11-bar-2-1-l-hv-yato-yt-23247
+RedirectMatch 301 ^/lom-gvozdoder-yato-s-shestigrannym-profilem-900-17-mm-lopatka-b-30-mm/?$ /lom-gvozdoder-s-6-grannym-profilem-900h17-mm-lopatka-b-30-mm-yato-yt-46814
+RedirectMatch 301 ^/uk/lom-cvyahoder-yato-z-shestygrannym-profilem-900-17-mm-lopatka-b-30-mm/?$ /uk/lom-cvyahoder-z-6-grannym-profilem-900h17-mm-lopatka-b-30-mm-yato-yt-46814
+RedirectMatch 301 ^/uk/strumovymiryuvalni-klishchi-fluke-376-fc-1/?$ /uk/strumovymiryuvalni-klishchi-fluke-376-3790573
 RedirectMatch 301 ^/uk/dzherelo-bezperebijnogo-zhyvlennya-kemot-prosinus-2600-24-lfp4-24-v-230-v-2600-va-1800-vt-1/?$ /uk/dzherelo-bezperebijnogo-zhyvlennya-kemot-prosinus-2000-24-lfp4-24-v-230-v-2000-va-1400-vt
+RedirectMatch 301 ^/uk/riven\-vodyanyj\-zi\-shlangom\-5\-m\-intertool\-mt\-tysyacha\-chotyresta\-p\-39\-yatdesyat\-p\-39\-yat/?$ /uk/riven-vodyanyj-zi-shlangom-5-m-intertool-mt-1455
+RedirectMatch 301 ^/uk/riven\-vodyanyj\-zi\-shlangom\-7\-m\-intertool\-mt\-tysyachu\-chotyresta\-p\-39\-yatdesyat\-sim/?$ /uk/riven-vodyanyj-zi-shlangom-7-m-intertool-mt-1457
+RedirectMatch 301 ^/uk/rizbove\-z\-39\-yednannya\-z\-zovnishnoyu\-rizboyu\-1\-4x1\-4\-intertool\-pt\-odna\-tysyacha\-visimsot\-shistdesyat\-dvi/?$ /uk/z-yednannya-rizbove-iz-zovnishnoyu-rizboyu-1-4-x-1-4-intertool-pt-1862
+RedirectMatch 301 ^/uk/rizbove\-z\-39\-yednannya\-z\-zovnishnoyu\-rizboyu\-1\-4x1\-2\-intertool\-pt\-tysyacha\-visimsot\-shistdesyat\-odyn/?$ /uk/z-yednannya-rizbove-iz-zovnishnoyu-rizboyu-1-4-x-1-2-intertool-pt-1861
+RedirectMatch 301 ^/uk/perekhidnyk\-iz\-zovnishnim\-rizblennyam\-1\-2na\-shlang\-10mm\-intertool\-pt\-tysyachi\-visimsot\-sorok\-odyn/?$ /uk/perekhidnyk-iz-zovnishnoyu-rizboyu-1-2-na-shlang-10-mm-intertool-pt-1841
+RedirectMatch 301 ^/uk/perekhidnyk\-iz\-zovnishnim\-rizblennyam\-1\-2\-na\-shlang\-12mm\-intertool\-pt\-tysyachi\-visimsot\-sorok\-dvi/?$ /uk/perekhidnyk-iz-zovnishnoyu-rizboyu-1-2-na-shlang-12-mm-intertool-pt-1842
+RedirectMatch 301 ^/uk/krestovoe\-z\-39\-yednannya\-z\-vnutrishnim\-rizblennyam\-1\-4\-intertool\-pt\-2b1864/?$ /uk/z-yednannya-hrestove-zi-vnutrishnoyu-rizboyu-1-4-intertool-pt-1864
+RedirectMatch 301 ^/uk/lubrykator\-prystrij\-podachi\-masla\-1\-2\-v\-metalevij\-zahysnij\-kolbi\-intertool\-pt\-odna\-tysyacha\-chotyresta\-dvadcyat\-odyn/?$ /uk/lubrykator-prystrij-podachi-mastyla-1-2-u-metalevij-zahysnij-kolbi-intertool-pt-1421
+RedirectMatch 301 ^/uk/klyuch\-torcevyj\-z\-otvorom\-l\-podibnyj\-21mm\-intertool\-ht\-tysyachi\-shistsot\-dvadcyat\-odna/?$ /uk/klyuch-torcevyj-z-otvorom-l-podibnyj-21-mm-intertool-ht-1621
+RedirectMatch 301 ^/uk/klyuch\-torcevyj\-z\-otvorom\-l\-podibnyj\-24mm\-intertool\-ht\-2b1624/?$ /uk/klyuch-torcevyj-z-otvorom-l-podibnyj-24-mm-intertool-ht-1624
+RedirectMatch 301 ^/uk/klyuch\-torcevyj\-z\-otvorom\-l\-podibnyj\-27mm\-intertool\-ht\-tysyacha\-shistsot\-dvadcyat\-sim/?$ /uk/klyuch-torcevyj-z-otvorom-l-podibnyj-27-mm-intertool-ht-1627
+RedirectMatch 301 ^/uk/klyuch\-y\-podibnyj\-8x10x13mm\-intertool\-ht\-tysyachi\-shistsot\-trydcyat\-dev\-yat/?$ /uk/klyuch-y-podibnyj-8-10-13-mm-intertool-ht-1639
+RedirectMatch 301 ^/uk/klyuch\-kombinovanyj\-z\-treshchetkoj\-21\-mm\-cr\-v\-prof\-din3113\-intertool\-xt\-odna\-tysyacha\-trysta\-dvadcyat\-odna/?$ /uk/klyuch-kombinovanyj-z-triskachkoyu-21-mm-cr-v-prof-din3113-intertool-xt-1321
+RedirectMatch 301 ^/uk/klyuch\-kombinovanyj\-z\-treshchetkoj\-22\-mm\-cr\-v\-prof\-din3113\-intertool\-xt\-tysyacha\-trysta\-dvadcyat\-dvi/?$ /uk/klyuch-kombinovanyj-z-triskachkoyu-22-mm-cr-v-prof-din3113-intertool-xt-1322
+RedirectMatch 301 ^/uk/nabir\-zirok\-i\-shestygrannykiv\-40\-od\-intertool\-ht\-2b1848/?$ /uk/nabir-zirok-i-shestygrannykiv-40-od-intertool-ht-1848
+RedirectMatch 301 ^/uk/shestygrannyk\-v\-trymachi\-1\-2\-100\-mm\-5\-intertool\-ht\-tysyachi\-dev\-39\-yatsot\-dvadcyat\-p\-39\-yat/?$ /uk/shestygrannyk-v-trymachi-1-2-100-mm-5-intertool-ht-1925
+RedirectMatch 301 ^/uk/shestygrannyk\-v\-trymachi\-1\-2\-100\-mm\-7\-intertool\-ht\-odyn\-tysyachu\-dev\-39\-yatsot\-dvadcyat\-sim/?$ /uk/shestygrannyk-v-trymachi-1-2-100-mm-7-intertool-ht-1927
+RedirectMatch 301 ^/uk/torks\-v\-trymachi\-1\-2\-62\-mm\-t20\-intertool\-ht\-tysyachi\-dev\-39\-yatsot\-sorok\-odna/?$ /uk/torks-v-trymachi-1-2-62-mm-t20-intertool-ht-1941
+RedirectMatch 301 ^/uk/torks\-v\-trymachi\-1\-2\-62\-mm\-t50\-intertool\-ht\-tysyacha\-dev\-39\-yatsot\-sorok\-sim/?$ /uk/torks-v-trymachi-1-2-62-mm-t50-intertool-ht-1947
+RedirectMatch 301 ^/uk/torks\-v\-trymachi\-1\-2\-100\-mm\-t20\-intertool\-ht\-tysyacha\-dev\-39\-yatsot\-p\-39\-yatdesyat\-odyn/?$ /uk/torks-v-trymachi-1-2-100-mm-t20-intertool-ht-1951
+RedirectMatch 301 ^/uk/torks\-v\-trymachi\-1\-2\-100\-mm\-t50\-intertool\-ht\-tysyacha\-dev\-39\-yatsot\-p\-39\-yatdesyat\-sim/?$ /uk/torks-v-trymachi-1-2-100-mm-t50-intertool-ht-1957
+RedirectMatch 301 ^/uk/torks\-v\-trymachi\-1\-2\-100\-mm\-t60\-intertool\-ht\-tysyacha\-dev\-39\-yatsot\-p\-39\-yatdesyat\-dev\-39\-yat/?$ /uk/torks-v-trymachi-1-2-100-mm-t60-intertool-ht-1959
+RedirectMatch 301 ^/uk/splajn\-m6\-62\-mm\-1\-2\-intertool\-ht\-2b1962/?$ /uk/splajn-m6-62-mm-1-2-intertool-ht-1962
+RedirectMatch 301 ^/uk/splajn\-m10\-62\-mm\-1\-2\-intertool\-ht\-tysyacha\-dev\-39\-yatsot\-shistdesyat\-chotyry/?$ /uk/splajn-m10-62-mm-1-2-intertool-ht-1964
+RedirectMatch 301 ^/uk/splajn\-m5\-100\-mm\-1\-2\-intertool\-ht\-tysyachu\-dev\-39\-yatsot\-shistdesyat\-shist/?$ /uk/splajn-m5-100-mm-1-2-intertool-ht-1966
+RedirectMatch 301 ^/uk/riven\-z\-povorotnoyu\-kapsuloyu\-1200\-mm\-3\-ochky\-intertool\-mt\-tysyacha\-dvisti\-simdesyat\-dvi/?$ /uk/riven-z-povorotnoyu-kapsuloyu-1200-mm-3-vichka-intertool-mt-1272
+RedirectMatch 301 ^/uk/shlang\-gumovyj\-povitryanyj\-armovanyj\-20\-atm\-8x15\-mm\-10\-m\-z\-shvydkoroz\-yemnymy\-spolukamy\-intertool\-pt\-tysyacha\-simsot\-trydcyat\-odna/?$ /uk/shlang-gumovyj-povitryanyj-armovanyj-do-20-atm-8-x-15-mm-10m-zi-shvydkoroz-yemnymy-z-yednannyamy-intertool-pt-1731
+RedirectMatch 301 ^/uk/gajkovert\-pnevmatychnyj\-3\-4/?$ /uk/gajkovert-pnevmatychnyj-3-4-1300-nm-profesijnyj-5000-ob-hv-intertool-pt-1105
+RedirectMatch 301 ^/uk/gajkovert\-pnevmatychnyj\-3\-4\-1/?$ /uk/gajkovert-pnevmatychnyj-3-4-1600-nm-profesijnyj-4200-ob-hv-dvoruchnyj-intertool-pt-1106
+RedirectMatch 301 ^/uk/shlang\-gumovyj\-povitryanyj\-armovanyj\-20\-atm\-6x13\-mm\-20\-m\-z\-shvydkoroz\-yemnymy\-spolukamy\-intertool\-pt\-2b1721/?$ /uk/shlang-gumovyj-povitryanyj-armovanyj-do-20-atm-6-x-13-mm-20m-zi-shvydkoroz-yemnymy-z-yednannyamy-intertool-pt-1721
+RedirectMatch 301 ^/uk/manometr\-do\-pistoleta\-dlya\-pidkachky\-z\-gumovym\-pokryttyam\-diametr\-63mm\-nptf\-1\-8/?$ /uk/manometr-do-pistoletu-dlya-pidkachuvannya-kolis-z-gumovym-pokryttyam-diametr-63-mm-1-4-intertool-pt-0502
+RedirectMatch 301 ^/uk/regulyator\-tysku\-povitrya\-dlya\-pistoletiv\-farbuvalnyh\-profesijnyj\-1\-4\-intertool\-pt\-2b1423/?$ /uk/regulyator-tysku-dlya-pistoletiv-farbuvalnyh-profesijnyj-1-4-intertool-pt-1423
+RedirectMatch 301 ^/uk/klyuch\-l\-podibnyj\-shestygrannyj\-4\-mm\-105h24\-mm\-intertool\-ht\-tysyacha\-visimsot\-p\-39\-yatdesyat\-chotyry/?$ /uk/klyuch-g-podibnyj-shestygrannyj-4-mm-105x24-mm-intertool-ht-1854
+RedirectMatch 301 ^/uk/klyuch\-l\-podibnyj\-shestygrannyj\-19\-mm\-265x70\-mm\-intertool\-ht\-2b1869/?$ /uk/klyuch-g-podibnyj-shestygrannyj-19-mm-265x70-mm-intertool-ht-1869
+RedirectMatch 301 ^/uk/nasadka\-pinna\-z\-bachkom\-dlya\-myjok\-vysokogo\-tysku\-dt\-1503\-1504\-1508\-1509\-intertool\-dt\-2b1531/?$ /uk/nasadka-pinna-z-bachkom-dlya-myjok-vysokogo-tysku-dt-1502-dt-1503-1504-1508-1515-1517-wt-1509-intertool-dt-1531
+RedirectMatch 301 ^/uk/nasadka\-freza\-gryazova\-dlya\-myjok\-vysokogo\-tysku\-dt\-1503\-1504\-1508\-1509\-intertool\-dt\-tysyachu\-p\-yatsot\-sorok\-odyn/?$ /uk/nasadka-freza-gryazova-dlya-myjok-vysokogo-tysku-dt-1502-1503-1504-1508-1515-1517-wt-1509-intertool-dt-1541
+RedirectMatch 301 ^/uk/riven\-budivelnyj\-400mm\-3\-ochky\-peretyn\-23\-58\-mm\-intertool\-mt\-odna\-tysyacha\-sto\-sorok\-odyn/?$ /uk/riven-budivelnyj-400-mm-3-vichka-peretyn-23-58-mm-intertool-mt-1141
+RedirectMatch 301 ^/uk/rukoyatka\-z\-hrapovym\-mekhanizmom\-na\-72\-zuba\-1\-4/?$ /uk/rukoyatka-z-hrapovym-mekhanizmom-72-zuba-1-4-cr-v-storm-intertool-et-8001
+RedirectMatch 301 ^/uk/doshchuvach\-zroshuvach\-statychnyj\-krugovyj\-na\-mylyci/?$ /uk/zroshuvach-statychnyj-krugovyj-na-kilku-intertool-ge-0058
+RedirectMatch 301 ^/uk/golovka\-shestygrannaya\-1\-2/?$ /uk/golovka-shestygranna-1-2-23mm-cr-v-intertool-et-0023
+RedirectMatch 301 ^/uk/golovka\-shestygrannaya\-1\-2\-1/?$ /uk/golovka-shestygranna-1-2-25mm-cr-v-intertool-et-0025
+RedirectMatch 301 ^/uk/golovka\-shestygrannaya\-1\-2\-2/?$ /uk/golovka-shestygranna-1-2-26mm-cr-v-intertool-et-0026
+RedirectMatch 301 ^/uk/golovka\-shestygrannaya\-1\-2\-3/?$ /uk/golovka-shestygranna-1-2-28mm-cr-v-intertool-et-0028
+RedirectMatch 301 ^/uk/golovka\-shestygrannaya\-1\-2\-4/?$ /uk/golovka-shestygranna-1-2-29mm-cr-v-intertool-et-0029
+RedirectMatch 301 ^/uk/regulyator\-tysku\-1\-4/?$ /uk/regulyator-tysku-1-4-0-5-8-bar-intertool-pt-1425
+RedirectMatch 301 ^/uk/regulyator\-tysku\-1\-2/?$ /uk/regulyator-tysku-1-2-0-5-8-bar-intertool-pt-1426
+RedirectMatch 301 ^/uk/rukoyatka\-z\-hrapovym\-mekhanizmom\-na\-72\-zuba\-3\-8/?$ /uk/rukoyatka-iz-hrapovym-mekhanizmom-na-72-zuba-3-8-cr-v-storm-intertool-et-8002
+RedirectMatch 301 ^/uk/gyrobord\-skuter\-ehlektrycheskyj\-4400\-mach\-kolesa\-6\-5/?$ /uk/girobord-skuter-elektrychnyj-4400-mag-kolesa-6-5-intertool-ss-0601
+RedirectMatch 301 ^/uk/gyrobord\-skuter\-ehlektrycheskyj\-4400\-mach\-kolesa\-6\-5\-1/?$ /uk/girobord-skuter-elektrychnyj-4400-mag-kolesa-6-5-intertool-ss-0602
+RedirectMatch 301 ^/uk/gyrobord\-skuter\-ehlektrycheskyj\-4400\-mach\-kolesa\-6\-5\-2/?$ /uk/girobord-skuter-elektrychnyj-4400-mag-kolesa-6-5-intertool-ss-0603
+RedirectMatch 301 ^/uk/gyrobord\-skuter\-ehlektrycheskyj\-4400\-mach\-kolesa\-6\-5\-3/?$ /uk/girobord-skuter-elektrychnyj-4400-mag-kolesa-6-5-intertool-ss-0604
+RedirectMatch 301 ^/uk/gyrobord\-skuter\-ehlektrycheskyj\-4400\-mach\-kolesa\-8/?$ /uk/girobord-skuter-elektrychnyj-4400-mag-kolesa-8-intertool-ss-0801
+RedirectMatch 301 ^/uk/gyrobord\-skuter\-ehlektrycheskyj\-4400\-mach\-kolesa\-8\-1/?$ /uk/girobord-skuter-elektrychnyj-4400-mag-kolesa-8-intertool-ss-0802
+RedirectMatch 301 ^/uk/gyrobord\-skuter\-ehlektrycheskyj\-4400\-mach\-kolesa\-8\-2/?$ /uk/girobord-skuter-elektrychnyj-4400-mag-kolesa-8-intertool-ss-0804
+RedirectMatch 301 ^/uk/gyrobord\-skuter\-ehlektrycheskyj\-4400\-mach\-kolesa\-10/?$ /uk/girobord-skuter-elektrychnyj-4400-mag-kolesa-10-intertool-ss-1001
+RedirectMatch 301 ^/uk/gyrobord\-skuter\-ehlektrycheskyj\-4400\-mach\-kolesa\-10\-1/?$ /uk/girobord-skuter-elektrychnyj-4400-mag-kolesa-10-intertool-ss-1002
+RedirectMatch 301 ^/uk/gyrobord\-skuter\-ehlektrycheskyj\-4400\-mach\-kolesa\-10\-2/?$ /uk/girobord-skuter-elektrychnyj-4400-mag-kolesa-10-intertool-ss-1003
+RedirectMatch 301 ^/uk/shlang\-gibrydnyj\-profesijnyj\-20\-atm\-10\-17mm\-10m\-z\-latunnymy\-shvydkoroz\-yemnymy\-spolukamy\-storm\-intertool\-pt\-tysyachi\-simsot\-visimdesyat\-odyn/?$ /uk/shlang-gibrydnyj-profesijnyj-20-atm-10-17mm-10m-z-latunnymy-shvydkoroz-yemnymy-z-yednannyamy-storm-intertool-pt-1781
+RedirectMatch 301 ^/uk/nabor\-golovok\-3\-8/?$ /uk/nabir-golovok-3-8-6-24-mm-podovzhuvach-rukoyatka-z-hrapovym-mekhanizmom-72-zuba-20-od-cr-v-storm-intertool-et-8015
+RedirectMatch 301 ^/uk/filtruyuchyj\-element\-5mkm\-dlya\-prof\-filtriv\-1\-2\-3\-4\-material\-syntetychne\-volokno\-intertool\-pt\-tysyachu\-chotyresta\-p\-39\-yatdesyat\-dva/?$ /uk/filtruyuchyj-element-5-mkm-dlya-prof-filtriv-1-2-3-4-material-syntetychne-volokno-intertool-pt-1452
+RedirectMatch 301 ^/uk/shlang\-gibrydnyj\-profesijnyj\-20\-atm\-6\-11mm\-10m\-z\-latunnymy\-shvydkoroz\-yemnymy\-spolukamy\-storm\-intertool\-pt\-odna\-tysyacha\-simsot\-shistdesyat\-odyn/?$ /uk/shlang-gibrydnyj-profesijnyj-20-atm-6-11mm-10m-z-latunnymy-shvydkoroz-yemnymy-z-yednannyamy-storm-intertool-pt-1761
+RedirectMatch 301 ^/uk/shlang\-gibrydnyj\-profesijnyj\-20\-atm\-6\-11mm\-20m\-z\-latunnymy\-shvydkoroz\-yemnymy\-spolukamy\-storm\-intertool\-pt\-tysyacha\-simsot\-shistdesyat\-dvi/?$ /uk/shlang-gibrydnyj-profesijnyj-20-atm-6-11mm-20m-z-latunnymy-shvydkoroz-yemnymy-z-yednannyamy-storm-intertool-pt-1762
+RedirectMatch 301 ^/uk/shlang\-gibrydnyj\-profesijnyj\-20\-atm\-8\-15mm\-20m\-z\-latunnymy\-shvydkoroz\-yemnymy\-spolukamy\-storm\-intertool\-pt\-2b1772/?$ /uk/shlang-gibrydnyj-profesijnyj-20-atm-8-15mm-20m-z-latunnymy-shvydkoroz-yemnymy-z-yednannyamy-storm-intertool-pt-1772
+RedirectMatch 301 ^/uk/shlang\-gibrydnyj\-profesijnyj\-20\-atm\-10\-17mm\-20m\-z\-latunnymy\-shvydkoroz\-yemnymy\-spolukamy\-storm\-intertool\-pt\-2b1782/?$ /uk/shlang-gibrydnyj-profesijnyj-20-atm-10-17mm-20m-z-latunnymy-shvydkoroz-yemnymy-z-yednannyamy-storm-intertool-pt-1782
+RedirectMatch 301 ^/uk/shlang\-gibrydnyj\-profesijnyj\-20\-atm\-10\-17mm\-30m\-z\-latunnymy\-shvydkoroz\-yemnymy\-spolukamy\-storm\-intertool\-pt\-odyn\-tysyacha\-simsot\-visimdesyat\-try/?$ /uk/shlang-gibrydnyj-profesijnyj-20-atm-10-17mm-30m-z-latunnymy-shvydkoroz-yemnymy-z-yednannyamy-storm-intertool-pt-1783
+RedirectMatch 301 ^/uk/kran\-kulovyj\-povitryanyj\-latun\-zovnishnya\-rizba\-1\-4\-na\-shlang\-6mm\-storm\-intertool\-pt\-2b1886/?$ /uk/kran-sharovyj-povitryanyj-latun-zovnishnya-rizba-1-4-na-shlang-6mm-storm-intertool-pt-1886
+RedirectMatch 301 ^/uk/kran\-kulovyj\-povitryanyj\-latun\-vnutrishnye\-rizblennya\-1\-4\-na\-shlang\-8mm\-storm\-intertool\-pt\-2b1887/?$ /uk/kran-sharovyj-povitryanyj-latun-vnutrishnya-rizba-1-4-na-shlang-8mm-storm-intertool-pt-1887
+RedirectMatch 301 ^/uk/kran\-kulovyj\-povitryanyj\-latun\-na\-shlang\-10mm\-storm\-intertool\-pt\-odyn\-tysyachi\-visimsot\-dev\-39\-yanosto\-p\-39\-yat/?$ /uk/kran-kulovyj-povitryanyj-latun-na-shlang-10-mm-storm-intertool-pt-1895
+RedirectMatch 301 ^/uk/shlang\-pryamyj\-poliuretanovyj\-2\-5\-4\-mm\-100m\-plastykova\-bobina\-storm\-intertool\-pt\-tysyacha\-simsot\-p\-yatdesyat\-dva/?$ /uk/shlang-pryamyj-poliuretanovyj-2-5-4-mm-100m-plastykova-bobina-storm-intertool-pt-1752
+RedirectMatch 301 ^/uk/shlang\-pryamyj\-poliuretanovyj\-5\-8\-mm\-50m\-plastykova\-bobina\-storm\-intertool\-pt\-tysyacha\-simsot\-p\-yatdesyat\-chotyry/?$ /uk/shlang-pryamyj-poliuretanovyj-5-8-mm-50m-plastykova-bobina-storm-intertool-pt-1754
+RedirectMatch 301 ^/uk/trijnyk\-na\-shlang\-6mm\-shlang\-i\-shvydkoroz\-39\-yemne\-z\-39\-yednannya\-do\-naboru\-dlya\-produvky\-kabiny\-vantazhnyh\-avto\-intertool\-pt\-2b1866/?$ /uk/trijnyk-na-shlang-6mm-shlang-i-shvydkoroz-yemne-z-yednannya-do-naboru-dlya-produvky-kabiny-vantazhnyh-avto-intertool-pt-1866
+RedirectMatch 301 ^/uk/shtany\-transformer\-robitnyky\-z\-lyamkamy\-6\-v\-1\-100\-bavovna\-shchilnist\-180\-g\-m2\-s\-intertool\-sp\-3041\-1/?$ /uk/shtany-transformer-robochi-z-lyamkamy-6-v-1-100-bavovna-shchilnist-180-g-m2-m-intertool-sp-3042
+RedirectMatch 301 ^/uk/shlifmashyna\-kutova\-720vt\-diametr\-kola\-125mm\-11000\-ob\-hv\-intertool\-wt\-0217/?$ /uk/komplekt-nasadok-vykrutkovyh-pz2-1-4-25mm-acr-s2-up-5od-storm-intertool-vt-0209
+RedirectMatch 301 ^/uk/kolo\-nazhdachne\-samokleyuchyj\-125mm\-z\-otvoramy\-papir\-klas\-s\-shchilnist\-140\-g\-m2\-k150\-up\-5od\-intertool\-bt\-0588/?$ /uk/krug-nazhdakovyj-samokleyuchyj-125-mm-z-otvoramy-papir-klas-s-gustyna-140-g-m2-k120-up-5-od-intertool-bt-0587
+RedirectMatch 301 ^/uk/skrebok\-iz\-fiksovanym\-lezom\-100\-mm\-dovzhyna\-350\-mm\-intertool\-ht\-0535/?$ /uk/skrebok-iz-fiksovanym-lezom-100-mm-dovzhyna-350-mm-intertool-ht-0535-intertool-ht-0338
+RedirectMatch 301 ^/uk/z\-yednannya\-cangove\-dlya\-poliuretanovyh\-ta\-in\-shlangiv\-4\-mm\-1\-4\-nar/?$ /uk/z-yednannya-cangove-dlya-poliuretanovyh-ta-in-shlangiv-4-mm-1-4-zovn-rizba-intertool-pt-2300
+RedirectMatch 301 ^/uk/z\-yednannya\-cangove\-dlya\-poliuretanovyh\-ta\-in\-shlangiv\-6\-mm\-1\-4\-nar/?$ /uk/z-yednannya-cangove-dlya-poliuretanovyh-ta-in-shlangiv-6-mm-1-4-zovn-rizba-intertool-pt-2301
+RedirectMatch 301 ^/uk/z\-yednannya\-cangove\-dlya\-poliuretanovyh\-ta\-in\-shlangiv\-12\-mm\-1\-2\-nar/?$ /uk/z-yednannya-cangove-dlya-poliuretanovyh-ta-in-shlangiv-12-mm-1-2-zovn-rizba-intertool-pt-2314
+RedirectMatch 301 ^/uk/nabir\-sverdel\-intertool\-sd\-0208/?$ /uk/sverdlo-po-sklu-ta-keramici-8-mm-hex-1-4-6-35-mm-intertool-sd-0288
+RedirectMatch 301 ^/uk/zaryadnij\-pristrіj\-6\-12v\-15a\-230v\-zimovij\-rezhim\-zaryadki\-displej\-єmnіst\-akumulyatornoї\-batareї\-12\-40\-ag\-intertool\-at\-3030/?$ /uk/zaryadnyj-prystrij-6-12v-1-5a-230v-zymovyj-rezhym-zaryadky-dysplej-yemnist-akumulyatornoyi-batareyi-1-2-40-ag-intertool-at-3027
+RedirectMatch 301 ^/uk/perforator\-1000\-vt\-35\-dzh\-0\-1300\-ob\-khv\-0\-5100\-ud\-khv\-3\-rezhimi\-sds\-plus\-znіmnij\-shvidkozatisknij\-patron\-intertool\-dt\-189/?$ /uk/perforator-1000-vt-3-5-dzh-0-1300-ob-hv-0-5100-ud-hv-3-rezhymy-sds-plus-znimnyj-shvydkozatysknyj-patron-intertool-dt-0186
+RedirectMatch 301 ^/uk/gazonokosarka\-elektrichna\-12\-kvt\-230\-v\-\~50\-gts\-3300\-ob\-khv\-shirina\-zakhvatu\-320\-mm\-visota\-zrіzu\-27\-45\-52\-mm\-kontejner\-30\-lіtrіv\-intertool\-dt\-2263/?$ /uk/gazonokosarka-elektrychna-1-2-kvt-230-v-50-gc-3300-ob-hv-shyryna-zahvatu-320-mm-vysota-zrizu-27-45-52-mm-kontejner-30-litriv-intertool-dt-2260
+RedirectMatch 301 ^/uk/volosіn\-dlya\-trimera\-kolo\-16\-mm\- 15\-m\-intertool\-dt\-2304/?$ /uk/volosin-dlya-trymera-kolo-1-6-mm-15-m-intertool-dt-2301
+RedirectMatch 301 ^/uk/volosіn\-dlya\-trimera\-kolo\-20\-mm\- 15\-m\-intertool\-dt\-2305/?$ /uk/volosin-dlya-trymera-kolo-2-0-mm-15-m-intertool-dt-2302
+RedirectMatch 301 ^/uk/volosіn\-dlya\-trimera\-kolo\-24\-mm\- 15\-m\-intertool\-dt\-2306/?$ /uk/volosin-dlya-trymera-kolo-2-4-mm-15-m-intertool-dt-2303
+RedirectMatch 301 ^/uk/volosіn\-dlya\-trimera\-kolo\-27\-mm\- 15\-m\-intertool\-dt\-2307/?$ /uk/volosin-dlya-trymera-kolo-2-7-mm-15-m-intertool-dt-2304
+RedirectMatch 301 ^/uk/volosіn\-dlya\-trimera\-zіrka\-16\-mm\- 15\-m\-intertool\-dt\-2309/?$ /uk/volosin-dlya-trymera-zirka-1-6-mm-15-m-intertool-dt-2306
+RedirectMatch 301 ^/uk/volosіn\-dlya\-trimera\-zіrka\-20\-mm\- 15\-m\-intertool\-dt\-2310/?$ /uk/volosin-dlya-trymera-zirka-2-0-mm-15-m-intertool-dt-2307
+RedirectMatch 301 ^/uk/volosіn\-dlya\-trimera\-zіrka\-24\-mm\- 15\-m\-intertool\-dt\-2311/?$ /uk/volosin-dlya-trymera-zirka-2-4-mm-15-m-intertool-dt-2308
+RedirectMatch 301 ^/uk/volosіn\-dlya\-trimera\-zіrka\-27\-mm\- 15\-m\-intertool\-dt\-2312/?$ /uk/volosin-dlya-trymera-zirka-2-7-mm-15-m-intertool-dt-2309
+RedirectMatch 301 ^/uk/volosіn\-dlya\-trimera\-zіrka\-30\-mm\- 15\-m\-intertool\-dt\-2313/?$ /uk/volosin-dlya-trymera-zirka-3-0-mm-15-m-intertool-dt-2310
+RedirectMatch 301 ^/uk/volosіn\-dlya\-trimera\-kvadrat\-16\-mm\- 15\-m\-intertool\-dt\-2314/?$ /uk/volosin-dlya-trymera-kvadrat-1-6-mm-15-m-intertool-dt-2311
+RedirectMatch 301 ^/uk/volosіn\-dlya\-trimera\-kvadrat\-20\-mm\- 15\-m\-intertool\-dt\-2315/?$ /uk/volosin-dlya-trymera-kvadrat-2-0-mm-15-m-intertool-dt-2312
+RedirectMatch 301 ^/uk/volosіn\-dlya\-trimera\-kvadrat\-24\-mm\- 15\-m\-intertool\-dt\-2316/?$ /uk/volosin-dlya-trymera-kvadrat-2-4-mm-15-m-intertool-dt-2313
+RedirectMatch 301 ^/uk/volosіn\-dlya\-trimera\-kvadrat\-27\-mm\- 15\-m\-intertool\-dt\-2317/?$ /uk/volosin-dlya-trymera-kvadrat-2-7-mm-15-m-intertool-dt-2314
+RedirectMatch 301 ^/uk/volosіn\-dlya\-trimera\-kvadrat\-30\-mm\- 15\-m\-intertool\-dt\-2318/?$ /uk/volosin-dlya-trymera-kvadrat-3-0-mm-15-m-intertool-dt-2315
+RedirectMatch 301 ^/uk/volosіn\-dlya\-trimera\-kvadrat\-armovana\-16\-mm\- 15\-m\-intertool\-dt\-2319/?$ /uk/volosin-dlya-trymera-kvadrat-armovana-1-6-mm-15-m-intertool-dt-2316
+RedirectMatch 301 ^/uk/volosіn\-dlya\-trimera\-kvadrat\-armovana\-20\-mm\- 15\-m\-intertool\-dt\-2320/?$ /uk/volosin-dlya-trymera-kvadrat-armovana-2-0-mm-15-m-intertool-dt-2317
+RedirectMatch 301 ^/uk/volosіn\-dlya\-trimera\-kvadrat\-armovana\-24\-mm\- 15\-m\-intertool\-dt\-2321/?$ /uk/volosin-dlya-trymera-kvadrat-armovana-2-4-mm-15-m-intertool-dt-2318
+RedirectMatch 301 ^/uk/volosіn\-dlya\-trimera\-kvadrat\-armovana\-27\-mm\- 15\-m\-intertool\-dt\-2322/?$ /uk/volosin-dlya-trymera-kvadrat-armovana-2-7-mm-15-m-intertool-dt-2319
+RedirectMatch 301 ^/uk/volosіn\-dlya\-trimera\-kvadrat\-kruchena\-16\-mm\- 15\-m\-intertool\-dt\-2324/?$ /uk/volosin-dlya-trymera-kvadrat-kruchena-1-6-mm-15-m-intertool-dt-2321
+RedirectMatch 301 ^/uk/volosіn\-dlya\-trimera\-kvadrat\-kruchena\-20\-mm\- 15\-m\-intertool\-dt\-2325/?$ /uk/volosin-dlya-trymera-kvadrat-kruchena-2-0-mm-15-m-intertool-dt-2322
+RedirectMatch 301 ^/uk/volosіn\-dlya\-trimera\-kvadrat\-kruchena\-24\-mm\- 15\-m\-intertool\-dt\-2326/?$ /uk/volosin-dlya-trymera-kvadrat-kruchena-2-4-mm-15-m-intertool-dt-2323
+RedirectMatch 301 ^/uk/volosіn\-dlya\-trimera\-kvadrat\-kruchena\-27\-mm\- 15\-m\-intertool\-dt\-2327/?$ /uk/volosin-dlya-trymera-kvadrat-kruchena-2-7-mm-15-m-intertool-dt-2324
+RedirectMatch 301 ^/uk/volosіn\-dlya\-trimera\-kvadrat\-kruchena\-30\-mm\- 15\-m\-intertool\-dt\-2328/?$ /uk/volosin-dlya-trymera-kvadrat-kruchena-3-0-mm-15-m-intertool-dt-2325
+RedirectMatch 301 ^/uk/volosіn\-dlya\-trimera\-kvadrat\-kruchena\-armovana\-16\-mm\- 15\-m\-intertool\-dt\-2329/?$ /uk/volosin-dlya-trymera-kvadrat-kruchena-armovana-1-6-mm-15-m-intertool-dt-2326
+RedirectMatch 301 ^/uk/volosіn\-dlya\-trimera\-kvadrat\-kruchena\-armovana\-20\-mm\- 15\-m\-intertool\-dt\-2330/?$ /uk/volosin-dlya-trymera-kvadrat-kruchena-armovana-2-0-mm-15-m-intertool-dt-2327
+RedirectMatch 301 ^/uk/volosіn\-dlya\-trimera\-kvadrat\-kruchena\-armovana\-24\-mm\- 15\-m\-intertool\-dt\-2331/?$ /uk/volosin-dlya-trymera-kvadrat-kruchena-armovana-2-4-mm-15-m-intertool-dt-2328
+RedirectMatch 301 ^/uk/volosіn\-dlya\-trimera\-kvadrat\-kruchena\-armovana\-27\-mm\- 15\-m\-intertool\-dt\-2332/?$ /uk/volosin-dlya-trymera-kvadrat-kruchena-armovana-2-7-mm-15-m-intertool-dt-2329
+RedirectMatch 301 ^/uk/nіzh\-dlya\-motokosi\-trimera\-z\-tverdosplavnimi\-napajkami\-ø255254135\-mm\-40t\-hrc\-82\-86\-4\-pіdrіznі\-lopatі\-intertool\-dt\-2353/?$ /uk/nizh-dlya-motokosy-trymera-z-tverdosplavnymy-napajkamy-255-25-4-1-35-mm-40t-hrc-82-86-4-pidrizni-lopati-intertool-dt-2350
+RedirectMatch 301 ^/uk/nіzh\-dlya\-motokosi\-trimera\-z\-tverdosplavnimi\-napajkami\-ø255254135\-mm\-40t\-hrc\-82\-86\-4\-pіdrіznі\-lopatі\-anodovane\-pokrittya\-intertool\-dt\-2358/?$ /uk/nizh-dlya-motokosy-trymera-z-tverdosplavnymy-napajkamy-255-25-4-1-35-mm-40t-hrc-82-86-4-pidrizni-lopati-anodovane-pokryttya-intertool-dt-2355
+RedirectMatch 301 ^/uk/nіzh\-dlya\-motokosi\-trimera\-z\-tverdosplavnimi\-napajkami\-ø255254135\-mm\-40t\-hrc\-82\-86\-3\-pіdrіznі\-lopatі\-anodovane\-pokrittya\-intertool\-dt\-2359/?$ /uk/nizh-dlya-motokosy-trymera-z-tverdosplavnymy-napajkamy-255-25-4-1-35-mm-40t-hrc-82-86-3-pidrizni-lopati-anodovane-pokryttya-intertool-dt-2356
+RedirectMatch 301 ^/uk/aparat\-zvaryuvalnij\-іnvertornij\-mma\-140a\-intertool\-dt\-4004/?$ /uk/aparat-zvaryuvalnyj-invertornyj-mma-140a-intertool-dt-4001
+RedirectMatch 301 ^/uk/aparat\-zvaryuvalnij\-іnvertornij\-mma\-150a\-intertool\-dt\-4005/?$ /uk/aparat-zvaryuvalnyj-invertornyj-mma-150a-intertool-dt-4002
+RedirectMatch 301 ^/uk/golovka\-shestigranna\-3\-8\-10\-mm\-cr\-v storm\-intertool\-et\-413/?$ /uk/golovka-shestygranna-3-8-10-mm-cr-v-storm-intertool-et-0410
+RedirectMatch 301 ^/uk/golovka\-shestigranna\-3\-8\-11\-mm\-cr\-v storm\-intertool\-et\-414/?$ /uk/golovka-shestygranna-3-8-11-mm-cr-v-storm-intertool-et-0411
+RedirectMatch 301 ^/uk/golovka\-shestigranna\-3\-8\-13\-mm\-cr\-v storm\-intertool\-et\-416/?$ /uk/golovka-shestygranna-3-8-13-mm-cr-v-storm-intertool-et-0413
+RedirectMatch 301 ^/uk/golovka\-shestigranna\-3\-8\-14\-mm\-cr\-v storm\-intertool\-et\-417/?$ /uk/golovka-shestygranna-3-8-14-mm-cr-v-storm-intertool-et-0414
+RedirectMatch 301 ^/uk/golovka\-shestigranna\-3\-8\-15\-mm\-cr\-v storm\-intertool\-et\-418/?$ /uk/golovka-shestygranna-3-8-15-mm-cr-v-storm-intertool-et-0415
+RedirectMatch 301 ^/uk/golovka\-shestigranna\-3\-8\-16\-mm\-cr\-v storm\-intertool\-et\-419/?$ /uk/golovka-shestygranna-3-8-16-mm-cr-v-storm-intertool-et-0416
+RedirectMatch 301 ^/uk/golovka\-shestigranna\-3\-8\-17\-mm\-cr\-v storm\-intertool\-et\-420/?$ /uk/golovka-shestygranna-3-8-17-mm-cr-v-storm-intertool-et-0417
+RedirectMatch 301 ^/uk/golovka\-shestigranna\-3\-8\-18\-mm\-cr\-v storm\-intertool\-et\-421/?$ /uk/golovka-shestygranna-3-8-18-mm-cr-v-storm-intertool-et-0418
+RedirectMatch 301 ^/uk/golovka\-shestigranna\-3\-8\-19\-mm\-cr\-v storm\-intertool\-et\-422/?$ /uk/golovka-shestygranna-3-8-19-mm-cr-v-storm-intertool-et-0419
+RedirectMatch 301 ^/uk/golovka\-shestigranna\-podovzhena\-3\-8\-10\-mm\-cr\-v storm\-intertool\-et\-423/?$ /uk/golovka-shestygranna-podovzhena-3-8-10-mm-cr-v-storm-intertool-et-0420
+RedirectMatch 301 ^/uk/golovka\-shestigranna\-podovzhena\-3\-8\-11\-mm\-cr\-v storm\-intertool\-et\-424/?$ /uk/golovka-shestygranna-podovzhena-3-8-11-mm-cr-v-storm-intertool-et-0421
+RedirectMatch 301 ^/uk/golovka\-shestigranna\-podovzhena\-3\-8\-12\-mm\-cr\-v storm\-intertool\-et\-425/?$ /uk/golovka-shestygranna-podovzhena-3-8-12-mm-cr-v-storm-intertool-et-0422
+RedirectMatch 301 ^/uk/golovka\-shestigranna\-podovzhena\-3\-8\-13\-mm\-cr\-v storm\-intertool\-et\-426/?$ /uk/golovka-shestygranna-podovzhena-3-8-13-mm-cr-v-storm-intertool-et-0423
+RedirectMatch 301 ^/uk/golovka\-shestigranna\-podovzhena\-3\-8\-14\-mm\-cr\-v storm\-intertool\-et\-427/?$ /uk/golovka-shestygranna-podovzhena-3-8-14-mm-cr-v-storm-intertool-et-0424
+RedirectMatch 301 ^/uk/golovka\-shestigranna\-podovzhena\-3\-8\-15\-mm\-cr\-v storm\-intertool\-et\-428/?$ /uk/golovka-shestygranna-podovzhena-3-8-15-mm-cr-v-storm-intertool-et-0425
+RedirectMatch 301 ^/uk/golovka\-shestigranna\-podovzhena\-3\-8\-16\-mm\-cr\-v storm\-intertool\-et\-429/?$ /uk/golovka-shestygranna-podovzhena-3-8-16-mm-cr-v-storm-intertool-et-0426
+RedirectMatch 301 ^/uk/golovka\-shestigranna\-podovzhena\-3\-8\-17\-mm\-cr\-v storm\-intertool\-et\-430/?$ /uk/golovka-shestygranna-podovzhena-3-8-17-mm-cr-v-storm-intertool-et-0427
+RedirectMatch 301 ^/uk/golovka\-shestigranna\-podovzhena\-3\-8\-18\-mm\-cr\-v storm\-intertool\-et\-431/?$ /uk/golovka-shestygranna-podovzhena-3-8-18-mm-cr-v-storm-intertool-et-0428
+RedirectMatch 301 ^/uk/golovka\-shestigranna\-podovzhena\-3\-8\-19\-mm\-cr\-v\-storm\-intertool\-et\-432/?$ /uk/golovka-shestygranna-podovzhena-3-8-19-mm-cr-v-storm-intertool-et-0429
+RedirectMatch 301 ^/uk/golovka\-shestigranna\-1\-4\-4\-mm\-cr\-v storm\-intertool\-et\-435/?$ /uk/golovka-shestygranna-1-4-4-mm-cr-v-storm-intertool-et-0432
+RedirectMatch 301 ^/uk/golovka\-shestigranna\-1\-4\-45\-mm\-cr\-v storm\-intertool\-et\-436/?$ /uk/golovka-shestygranna-1-4-4-5-mm-cr-v-storm-intertool-et-0433
+RedirectMatch 301 ^/uk/golovka\-shestigranna\-1\-4\-5\-mm\-cr\-v storm\-intertool\-et\-437/?$ /uk/golovka-shestygranna-1-4-5-mm-cr-v-storm-intertool-et-0434
+RedirectMatch 301 ^/uk/golovka\-shestigranna\-1\-4\-55\-mm\-cr\-v storm\-intertool\-et\-438/?$ /uk/golovka-shestygranna-1-4-5-5-mm-cr-v-storm-intertool-et-0435
+RedirectMatch 301 ^/uk/golovka\-shestigranna\-1\-4\-6\-mm\-cr\-v\-storm\-intertool\-et\-439/?$ /uk/golovka-shestygranna-1-4-6-mm-cr-v-storm-intertool-et-0436
+RedirectMatch 301 ^/uk/golovka\-shestigranna\-1\-4\-9\-mm\-cr\-v storm\-intertool\-et\-442/?$ /uk/golovka-shestygranna-1-4-9-mm-cr-v-storm-intertool-et-0439
+RedirectMatch 301 ^/uk/golovka\-shestigranna\-1\-4\-11\-mm\-cr\-v storm\-intertool\-et\-444/?$ /uk/golovka-shestygranna-1-4-11-mm-cr-v-storm-intertool-et-0441
+RedirectMatch 301 ^/uk/golovka\-shestigranna\-1\-4\-12\-mm\-cr\-v\-storm\-intertool\-et\-445/?$ /uk/golovka-shestygranna-1-4-12-mm-cr-v-storm-intertool-et-0442
+RedirectMatch 301 ^/uk/golovka\-shestigranna\-1\-4\-13\-mm\-cr\-v storm\-intertool\-et\-446/?$ /uk/golovka-shestygranna-1-4-13-mm-cr-v-storm-intertool-et-0443
+RedirectMatch 301 ^/uk/golovka\-shestigranna\-1\-4\-14\-mm\-cr\-v\-storm\-intertool\-et\-447/?$ /uk/golovka-shestygranna-1-4-14-mm-cr-v-storm-intertool-et-0444
+RedirectMatch 301 ^/uk/golovka\-shestigranna\-podovzhena\-1\-4\-4\-mm\-cr\-v storm\-intertool\-et\-455/?$ /uk/golovka-shestygranna-podovzhena-1-4-4-mm-cr-v-storm-intertool-et-0452
+RedirectMatch 301 ^/uk/golovka\-shestigranna\-podovzhena\-1\-4\-45\-mm\-cr\-v storm\-intertool\-et\-456/?$ /uk/golovka-shestygranna-podovzhena-1-4-4-5-mm-cr-v-storm-intertool-et-0453
+RedirectMatch 301 ^/uk/golovka\-shestigranna\-podovzhena\-1\-4\-5\-mm\-cr\-v storm\-intertool\-et\-457/?$ /uk/golovka-shestygranna-podovzhena-1-4-5-mm-cr-v-storm-intertool-et-0454
+RedirectMatch 301 ^/uk/golovka\-shestigranna\-podovzhena\-1\-4\-55\-mm\-cr\-v storm\-intertool\-et\-458/?$ /uk/golovka-shestygranna-podovzhena-1-4-5-5-mm-cr-v-storm-intertool-et-0455
+RedirectMatch 301 ^/uk/golovka\-shestigranna\-podovzhena\-1\-4\-6\-mm\-cr\-v storm\-intertool\-et\-459/?$ /uk/golovka-shestygranna-podovzhena-1-4-6-mm-cr-v-storm-intertool-et-0456
+RedirectMatch 301 ^/uk/golovka\-shestigranna\-podovzhena\-1\-4\-9\-mm\-cr\-v storm\-intertool\-et\-462/?$ /uk/golovka-shestygranna-podovzhena-1-4-9-mm-cr-v-storm-intertool-et-0459
+RedirectMatch 301 ^/uk/golovka\-shestigranna\-podovzhena\-1\-4\-11\-mm\-cr\-v storm\-intertool\-et\-464/?$ /uk/golovka-shestygranna-podovzhena-1-4-11-mm-cr-v-storm-intertool-et-0461
+RedirectMatch 301 ^/uk/golovka\-shestigranna\-podovzhena\-1\-4\-12\-mm\-cr\-v storm\-intertool\-et\-465/?$ /uk/golovka-shestygranna-podovzhena-1-4-12-mm-cr-v-storm-intertool-et-0462
+RedirectMatch 301 ^/uk/golovka\-shestigranna\-podovzhena\-1\-4\-13\-mm\-cr\-v storm\-intertool\-et\-466/?$ /uk/golovka-shestygranna-podovzhena-1-4-13-mm-cr-v-storm-intertool-et-0463
+RedirectMatch 301 ^/uk/golovka\-shestigranna\-podovzhena\-1\-4\-14\-mm\-cr\-v storm\-intertool\-et\-467/?$ /uk/golovka-shestygranna-podovzhena-1-4-14-mm-cr-v-storm-intertool-et-0464
+RedirectMatch 301 ^/uk/golovka\-shestigranna\-1\-2\-838\-mm\-intertool\-et\-2011/?$ /uk/golovka-shestygranna-1-2-8-38-mm-intertool-et-2008
+RedirectMatch 301 ^/uk/golovka\-shestigranna\-1\-2\-1038\-mm\-intertool\-et\-2013/?$ /uk/golovka-shestygranna-1-2-10-38-mm-intertool-et-2010
+RedirectMatch 301 ^/uk/golovka\-shestigranna\-1\-2\-1238\-mm\-intertool\-et\-2015/?$ /uk/golovka-shestygranna-1-2-12-38-mm-intertool-et-2012
+RedirectMatch 301 ^/uk/golovka\-shestigranna\-1\-2\-1338\-mm\-intertool\-et\-2016/?$ /uk/golovka-shestygranna-1-2-13-38-mm-intertool-et-2013
+RedirectMatch 301 ^/uk/golovka\-shestigranna\-1\-2\-1438\-mm\-intertool\-et\-2017/?$ /uk/golovka-shestygranna-1-2-14-38-mm-intertool-et-2014
+RedirectMatch 301 ^/uk/golovka\-shestigranna\-1\-2\-1538\-mm\-intertool\-et\-2018/?$ /uk/golovka-shestygranna-1-2-15-38-mm-intertool-et-2015
+RedirectMatch 301 ^/uk/golovka\-shestigranna\-1\-2\-1638\-mm\-intertool\-et\-2019/?$ /uk/golovka-shestygranna-1-2-16-38-mm-intertool-et-2016
+RedirectMatch 301 ^/uk/golovka\-shestigranna\-1\-2\-1738\-mm\-intertool\-et\-2020/?$ /uk/golovka-shestygranna-1-2-17-38-mm-intertool-et-2017
+RedirectMatch 301 ^/uk/golovka\-shestigranna\-1\-2\-1838\-mm\-intertool\-et\-2021/?$ /uk/golovka-shestygranna-1-2-18-38-mm-intertool-et-2018
+RedirectMatch 301 ^/uk/golovka\-shestigranna\-1\-2\-1938\-mm\-intertool\-et\-2022/?$ /uk/golovka-shestygranna-1-2-19-38-mm-intertool-et-2019
+RedirectMatch 301 ^/uk/golovka\-shestigranna\-1\-2\-2138\-mm\-intertool\-et\-2024/?$ /uk/golovka-shestygranna-1-2-21-38-mm-intertool-et-2021
+RedirectMatch 301 ^/uk/golovka\-shestigranna\-1\-2\-2238\-mm\-intertool\-et\-2025/?$ /uk/golovka-shestygranna-1-2-22-38-mm-intertool-et-2022
+RedirectMatch 301 ^/uk/golovka\-shestigranna\-1\-2\-2438\-mm\-intertool\-et\-2027/?$ /uk/golovka-shestygranna-1-2-24-38-mm-intertool-et-2024
+RedirectMatch 301 ^/uk/golovka\-shestigranna\-1\-2\-2742\-mm\-intertool\-et\-2030/?$ /uk/golovka-shestygranna-1-2-27-42-mm-intertool-et-2027
+RedirectMatch 301 ^/uk/golovka\-shestigranna\-1\-2\-3044\-mm\-intertool\-et\-2033/?$ /uk/golovka-shestygranna-1-2-30-44-mm-intertool-et-2030
+RedirectMatch 301 ^/uk/golovka\-shestigranna\-1\-2\-3244\-mm\-intertool\-et\-2035/?$ /uk/golovka-shestygranna-1-2-32-44-mm-intertool-et-2032
+RedirectMatch 301 ^/uk/elektrodi\-zvaryuvalnі\-6013\-ø\-3\-2\-mm\-up\-1\-kg\-storm\-intertool\-ew\-1035/?$ /uk/elektrody-zvaryuvalni-6013-3-2-mm-up-1-kg-storm-intertool-ew-1032
+RedirectMatch 301 ^/uk/elektrodi\-zvaryuvalnі\-6013\-ø\-2\-mm\-up\-2\-5\-kg\-storm\-intertool\-ew\-2523/?$ /uk/elektrody-zvaryuvalni-6013-2-mm-up-2-5-kg-storm-intertool-ew-2520
+RedirectMatch 301 ^/uk/elektrodi\-zvaryuvalnі\-6013\-ø\-2\-5\-mm\-up\-2\-5\-kg\-storm\-intertool\-ew\-2528/?$ /uk/elektrody-zvaryuvalni-6013-2-5-mm-up-2-5-kg-storm-intertool-ew-2525
+RedirectMatch 301 ^/uk/elektrodi\-zvaryuvalnі\-6013\-ø\-3\-2\-mm\-up\-2\-5\-kg\-storm\-intertool\-ew\-2535/?$ /uk/elektrody-zvaryuvalni-6013-3-2-mm-up-2-5-kg-storm-intertool-ew-2532
+RedirectMatch 301 ^/uk/elektrodi\-zvaryuvalnі\-6013\-ø\-4\-mm\-up\-2\-5\-kg\-storm\-intertool\-ew\-2543/?$ /uk/elektrody-zvaryuvalni-6013-4-mm-up-2-5-kg-storm-intertool-ew-2540
+RedirectMatch 301 ^/uk/elektrodi\-zvaryuvalnі\-6013\-ø\-3\-2\-mm\-up\-5\-kg\-storm\-intertool\-ew\-5035/?$ /uk/elektrody-zvaryuvalni-6013-3-2-mm-up-5-kg-storm-intertool-ew-5032
+RedirectMatch 301 ^/uk/elektrodi\-zvaryuvalnі\-6013\-ø\-4\-mm\-up\-5\-kg\-storm\-intertool\-ew\-5043/?$ /uk/elektrody-zvaryuvalni-6013-4-mm-up-5-kg-storm-intertool-ew-5040
+RedirectMatch 301 ^/uk/sprej\-dlya\-zvaryuvannya\-aerozol\-400\-ml\-intertool\-fs\-67/?$ /uk/sprej-dlya-zvaryuvannya-aerozol-400-ml-intertool-fs-0064
+RedirectMatch 301 ^/uk/ochischuvach\-elektrokontaktіv\-aerozol\-400\-ml\-intertool\-fs\-77/?$ /uk/ochyshchuvach-elektrokontaktiv-aerozol-400-ml-intertool-fs-0074
+RedirectMatch 301 ^/uk/ochischuvach\-karbyuratora\-aerozol\-400\-ml\-intertool\-fs\-87/?$ /uk/ochyshchuvach-karbyuratora-aerozol-400-ml-intertool-fs-0084
+RedirectMatch 301 ^/uk/zmivach\-staroї\-farbi\-aerozol\-400\-ml\-intertool\-fs\-93/?$ /uk/zmyvach-staroyi-farby-aerozol-400-ml-intertool-fs-0090
+RedirectMatch 301 ^/uk/ochischuvach\-nalіpok\-aerozol\-200\-ml\-intertool\-fs\-95/?$ /uk/ochyshchuvach-nalipok-aerozol-200-ml-intertool-fs-0092
+RedirectMatch 301 ^/uk/znezhiryuvach\-unіversalnij\-antisilіkon\-300\-ml\-intertool\-fs\-96/?$ /uk/znezhyryuvach-universalnyj-antysylikon-300-ml-intertool-fs-0093
+RedirectMatch 301 ^/uk/ochischuvach\-galmіvnikh\-kolodok\-і\-diskіv\-500\-ml\-standart\-intertool\-fs\-99/?$ /uk/ochyshchuvach-galmivnyh-kolodok-i-dyskiv-500-ml-standart-intertool-fs-0096
+RedirectMatch 301 ^/uk/rozmorozhuvach\-zamkіv\-aerozol\-100\-ml\-intertool\-fs\-101/?$ /uk/rozmorozhuvach-zamkiv-aerozol-100-ml-intertool-fs-0098
+RedirectMatch 301 ^/uk/mastilo\-unіversalne\-prof\-aerozol\-500\-ml\-intertool\-fs\-4003/?$ /uk/mastylo-universalne-prof-aerozol-500-ml-intertool-fs-4000
+RedirectMatch 301 ^/uk/mastilo\-dlya\-lantsyugіv\-aerozol\-200\-ml\-intertool\-fs\-4218/?$ /uk/mastylo-dlya-lancyugiv-aerozol-200-ml-intertool-fs-4215
+RedirectMatch 301 ^/uk/mastilo\-dlya\-zbroї\-aerozol\-200\-ml\-intertool\-fs\-4223/?$ /uk/mastylo-dlya-zbroyi-aerozol-200-ml-intertool-fs-4220
+RedirectMatch 301 ^/uk/mastilo\-mіdne\-aerozol\-200\-ml\-intertool\-fs\-4225/?$ /uk/mastylo-midne-aerozol-200-ml-intertool-fs-4222
+RedirectMatch 301 ^/uk/movіl\-aerozol\-500\-ml\-intertool\-fs\-5003/?$ /uk/movil-aerozol-500-ml-intertool-fs-5000
+RedirectMatch 301 ^/uk/palnik\-gazovij\-pєzozapalyuvannya\-shvidke\-regulyuvannya\-polumya\-intertool\-gb\-32/?$ /uk/palnyk-gazovyj-p-039-yezozapalyuvannya-shvydke-regulyuvannya-polum-039-ya-intertool-gb-0029
+RedirectMatch 301 ^/uk/multiіnstrument\-turistichnij\-5\-v\-1\-chokhol\-intertool\-ht\-546/?$ /uk/multyinstrument-turystychnyj-5-v-1-chohol-intertool-ht-0543
+RedirectMatch 301 ^/uk/multiіnstrument\-turistichnij\-8\-v\-1\-chokhol\-intertool\-ht\-547/?$ /uk/multyinstrument-turystychnyj-8-v-1-chohol-intertool-ht-0544
+RedirectMatch 301 ^/uk/multiіnstrument\-8\-v\-1\-z\-chokhlom\-blackstone\-storm\-intertool\-ht\-548/?$ /uk/multyinstrument-8-v-1-z-chohlom-blackstone-storm-intertool-ht-0545
+RedirectMatch 301 ^/uk/multiіnstrument\-6\-v\-1\-slider\-storm\-intertool\-ht\-549/?$ /uk/multyinstrument-6-v-1-slider-storm-intertool-ht-0546
+RedirectMatch 301 ^/uk/multiіnstrument\-12\-v\-1\-z\-chokhlom\-hornet\-storm\-intertool\-ht\-550/?$ /uk/multyinstrument-12-v-1-z-chohlom-hornet-storm-intertool-ht-0547
+RedirectMatch 301 ^/uk/nіzh\-skladanij\-8\-sm\-drop\-point\-storm\-intertool\-ht\-591/?$ /uk/nizh-skladanyj-8-sm-drop-point-storm-intertool-ht-0588
+RedirectMatch 301 ^/uk/klyuch\-balonnij\-rozkladnij\-17192123mm\-intertool\-ht\-1599/?$ /uk/klyuch-balonnyj-rozkladnyj-17-19-21-23mm-intertool-ht-1596
+RedirectMatch 301 ^/uk/klyuch\-balonnij\-khrestovij\-ukrіplenij\-16\-406mm\-16mm\-17\-19\-21\-22mm\-intertool\-ht\-1600/?$ /uk/klyuch-balonnyj-hrestovyj-ukriplenyj-16-406mm-16mm-17-19-21-22mm-intertool-ht-1597
+RedirectMatch 301 ^/uk/klyuch\-balonnij\-teleskopіchnij\-17\-19mm\-intertool\-ht\-1601/?$ /uk/klyuch-balonnyj-teleskopichnyj-17-19mm-intertool-ht-1598
+RedirectMatch 301 ^/uk/lіkhtar\-ruchnij\-multi\-6\-rezhimіv\-intertool\-lb\-128/?$ /uk/lihtar-ruchnyj-multy-6-rezhymiv-intertool-lb-0125
+RedirectMatch 301 ^/uk/lіkhtar\-ruchnij\-alu\-1200\-lm\-3\-rezhimi\-storm\-intertool\-lb\-133/?$ /uk/lihtar-ruchnyj-alu-1200-lm-3-rezhymy-storm-intertool-lb-0130
+RedirectMatch 301 ^/uk/lіkhtar\-worklight\-270°\-storm\-intertool\-lb\-148/?$ /uk/lihtar-worklight-270-storm-intertool-lb-0145
+RedirectMatch 301 ^/uk/lіkhtar\-worklight\-power\-storm\-intertool\-lb\-153/?$ /uk/lihtar-worklight-power-storm-intertool-lb-0150
+RedirectMatch 301 ^/uk/lіkhtar\-nalobnij\-svіtlodіodnij\-pilovologozakhischenij\-korpus\-batarejki\-3\-aaa\-intertool\-lb\-307/?$ /uk/lihtar-nalobnyj-svitlodiodnyj-pylovologozahyshchenyj-korpus-batarejky-3-aaa-intertool-lb-0304
+RedirectMatch 301 ^/uk/lіkhtar\-nalobnij\-akumulyatornij\-7\-rezhimіv\-roboti\-sensor\-storm\-intertool\-lb\-314/?$ /uk/lihtar-nalobnyj-akumulyatornyj-7-rezhymiv-roboty-sensor-storm-intertool-lb-0311
+RedirectMatch 301 ^/uk/sverdlo\-stupіnchaste\-po\-metalu\-spіralne\-4\-12\-mm\-intertool\-sd\-5836/?$ /uk/sverdlo-stupinchaste-po-metalu-spiralne-4-12-mm-intertool-sd-5833
+RedirectMatch 301 ^/uk/berushі\-z\-penomaterialu\-intertool\-sp\-40/?$ /uk/berushi-z-pinomaterialu-intertool-sp-0037
+RedirectMatch 301 ^/uk/okulyari\-zakhisnі\-prozorі\-materіal\-lіnz\-polіkarbonat\-materіal\-zavushnikіv\-polіkarbonat\-zakhist\-vіd\-udaru\-intertool\-sp\-88/?$ /uk/okulyary-zahysni-prozori-material-linz-polikarbonat-material-zavushnykiv-polikarbonat-zahyst-vid-udaru-intertool-sp-0085
+RedirectMatch 301 ^/uk/okulyari\-zakhisnі\-zhovtі\-materіal\-lіnz\-polіkarbonat\-materіal\-zavushnikіv\-polіkarbonat\-zakhist\-vіd\-udaru\-intertool\-sp\-89/?$ /uk/okulyary-zahysni-zhovti-material-linz-polikarbonat-material-zavushnykiv-polikarbonat-zahyst-vid-udaru-intertool-sp-0086
+RedirectMatch 301 ^/uk/okulyari\-zakhisnі\-zatemnenі\-materіal\-lіnz\-polіkarbonat\- materіal\-zavushnikіv\-polkarbonat\- zakhist\-vіd\-udaru\-intertool\-sp\-91/?$ /uk/okulyary-zahysni-zatemneni-material-linz-polikarbonat-material-zavushnykiv-polikarbonat-zahyst-vid-udaru-intertool-sp-0088
+RedirectMatch 301 ^/uk/okulyari\-zakhisnі\-prozorі\-materіal\-lіnz\-polіkarbonat zavushini\-chornogo\-koloru\-materіal\-nejlon gumova\-nakladka\-dlya\-nosa\-zakhist\-vіd\-udaru\-intertool\-sp\-95/?$ /uk/okulyary-zahysni-prozori-material-linz-polikarbonat-zavushyny-chornogo-koloru-material-nejlon-gumova-nakladka-dlya-nosa-zahyst-vid-udaru-intertool-sp-0092
+RedirectMatch 301 ^/uk/okulyari\-zakhisnі\-zhovtі\-materіal\-lіnz\-polіkarbonat zavushini\-chornogo\-koloru\-materіal\-nejlon gumova\-nakladka\-dlya\-nosa\-zakhist\-vіd\-udaru\-intertool\-sp\-96/?$ /uk/okulyary-zahysni-zhovti-material-linz-polikarbonat-zavushyny-chornogo-koloru-material-nejlon-gumova-nakladka-dlya-nosa-zahyst-vid-udaru-intertool-sp-0093
+RedirectMatch 301 ^/uk/okulyari\-zakhisnі\-zatemnenі\-materіal\-lіnz\-polіkarbonat zavushini\-chornogo\-koloru\-materіal\-nejlon gumova\-nakladka\-dlya\-nosa\-zakhist\-vіd\-udaru\-intertool\-sp\-97/?$ /uk/okulyary-zahysni-zatemneni-material-linz-polikarbonat-zavushyny-chornogo-koloru-material-nejlon-gumova-nakladka-dlya-nosa-zahyst-vid-udaru-intertool-sp-0094
+RedirectMatch 301 ^/uk/okulyari\-zakhisnі\-prozorі\-materіal\-polіkarbonat\-zavushini\-chornogo\-koloru\-materіal\-nejlon gumova\-nakladka\-dlya\-nosa\-zakhist\-vіd\-udaru\-intertool\-sp\-98/?$ /uk/okulyary-zahysni-prozori-material-polikarbonat-zavushyny-chornogo-koloru-material-nejlon-gumova-nakladka-dlya-nosa-zahyst-vid-udaru-intertool-sp-0095
+RedirectMatch 301 ^/uk/okulyari\-zakhisnі\-zhovtі\-materіal\-polіkarbonat zavushini\-chornogo\-koloru\-materіal\-nejlon gumova\-nakladka\-dlya\-nosa\-zakhist\-vіd\-udaru\-intertool\-sp\-99/?$ /uk/okulyary-zahysni-zhovti-material-polikarbonat-zavushyny-chornogo-koloru-material-nejlon-gumova-nakladka-dlya-nosa-zahyst-vid-udaru-intertool-sp-0096
+RedirectMatch 301 ^/uk/okulyari\-zakhisnі\-zatemnenі\-materіal\-polіkarbonat zavushini\-chornogo\-koloru\-materіal\-nejlon gumova\-nakladka\-dlya\-nosa\-zakhist\-vіd\-udaru\-intertool\-sp\-100/?$ /uk/okulyary-zahysni-zatemneni-material-polikarbonat-zavushyny-chornogo-koloru-material-nejlon-gumova-nakladka-dlya-nosa-zahyst-vid-udaru-intertool-sp-0097
+RedirectMatch 301 ^/uk/okulyari\-zakhisnі\-prozorі\-materіal\-polіkarbonat regulovanі\-zavushini\-chornogo\-koloru\-materіal\-nejlon zakhist\-vіd\-udaru\-intertool\-sp\-101/?$ /uk/okulyary-zahysni-prozori-material-polikarbonat-regulovani-zavushyny-chornogo-koloru-material-nejlon-zahyst-vid-udaru-intertool-sp-0098
+RedirectMatch 301 ^/uk/okulyari\-zakhisnі\-zhovtі\-materіal\-polіkarbonat regulovanі\-zavushini\-chornogo\-koloru\-materіal\-nejlon zakhist\-vіd\-udaru\-intertool\-sp\-102/?$ /uk/okulyary-zahysni-zhovti-material-polikarbonat-regulovani-zavushyny-chornogo-koloru-material-nejlon-zahyst-vid-udaru-intertool-sp-0099
+RedirectMatch 301 ^/uk/rukavichka\-trikotazhna\-sintetichna\-chornogo\-koloru\-z\-nіtrilovim\-pokrittyam\-chornogo\-koloru\-7\-intertool\-sp\-103/?$ /uk/rukavychka-trykotazhna-syntetychna-chornogo-koloru-z-nitrylovym-pokryttyam-chornogo-koloru-7-intertool-sp-0100
+RedirectMatch 301 ^/uk/rukavichka\-trikotazhna\-sintetichna\-chornogo\-koloru\-z\-nіtrilovim\-pokrittyam\-chornogo\-koloru\-8\-intertool\-sp\-104/?$ /uk/rukavychka-trykotazhna-syntetychna-chornogo-koloru-z-nitrylovym-pokryttyam-chornogo-koloru-8-intertool-sp-0101
+RedirectMatch 301 ^/uk/rukavichka\-trikotazhna\-sintetichna\-posilena\-3\-4\-obliv\-pokrita\-spіnenim\-lateksom\-sinogo\-koloru\-pokrittya\-paltsіv\-zmorshkuvatim\-lateksom\-chornogo\-koloru\-8\-intertool\-sp\-108/?$ /uk/rukavychka-trykotazhna-syntetychna-posylena-3-4-oblyv-pokryta-spinenym-lateksom-synogo-koloru-pokryttya-palciv-zmorshkuvatym-lateksom-chornogo-koloru-8-intertool-sp-0105
+RedirectMatch 301 ^/uk/rukavichka\-trikotazhna\-sintetichna\-chornogo\-koloru\-z\-polіuritanovim\-pokrittyam\-7\-intertool\-sp\-169/?$ /uk/rukavychka-trykotazhna-syntetychna-chornogo-koloru-z-poliuretanovym-pokryttyam-7-intertool-sp-0166
+RedirectMatch 301 ^/uk/rukavichka\-trikotazhna\-sintetichna\-chornogo\-koloru\-z\-polіuritanovim\-pokrittyam\-8\-intertool\-sp\-170/?$ /uk/rukavychka-trykotazhna-syntetychna-chornogo-koloru-z-poliuretanovym-pokryttyam-8-intertool-sp-0167
+RedirectMatch 301 ^/uk/rukavichka\-trikotazhna\-sintetichna\-chornogo\-koloru\-z\-polіuretanovim\-pokrittyam\-9\-intertool\-sp\-171/?$ /uk/rukavychka-trykotazhna-syntetychna-chornogo-koloru-z-poliuretanovym-pokryttyam-9-intertool-sp-0168
+RedirectMatch 301 ^/uk/rukavichka\-trikotazhna\-sintetichna\-chornogo\-koloru\-z\-polіuretanovim\-pokrittyam\-10\-intertool\-sp\-172/?$ /uk/rukavychka-trykotazhna-syntetychna-chornogo-koloru-z-poliuretanovym-pokryttyam-10-intertool-sp-0169
+RedirectMatch 301 ^/uk/perforator\-1000\-vt\-32\-dzh\-0\-1300\-ob\-khv\-0\-5100\-ud\-khv\-3\-rezhimi\-metalevij\-korpus\-reduktora\-intertool\-wt\-175/?$ /uk/perforator-1000-vt-3-2-dzh-0-1300-ob-hv-0-5100-ud-hv-3-rezhymy-metalevyj-korpus-reduktora-intertool-wt-0172
+RedirectMatch 301 ^/uk/gazonokosarka\-elektrichna\-14\-kvt\-230\-v\-\~50\-gts\-3300\-ob\-khv\-shirina\-zakhvatu\-340\-mm\-visota\-zrіzu\-30\-80\-mm\-kontejner\-35\-lіtrіv\-storm\-intertool\-wt\-2267/?$ /uk/gazonokosarka-elektrychna-1-4-kvt-230-v-50-gc-3300-ob-hv-shyryna-zahvatu-340-mm-vysota-zrizu-30-80-mm-kontejner-35-litriv-storm-intertool-wt-2264
+RedirectMatch 301 ^/uk/aparat\-zvaryuvalnij\-іnvertornij\-mma\-180a\-storm\-intertool\-wt\-4007/?$ /uk/aparat-zvaryuvalnyj-invertornyj-mma-180a-storm-intertool-wt-4004
+RedirectMatch 301 ^/uk/apparat\-zvaryuvalnij\-tig\-180a\-storm\-intertool\-wt\-4023/?$ /uk/aparat-zvaryuvalnyj-tig-180a-storm-intertool-wt-4020
+RedirectMatch 301 ^/uk/plazmorіz\-cut\-40a\-storm\-intertool\-wt\-4043/?$ /uk/plazmoriz-cut-40a-storm-intertool-wt-4040
+RedirectMatch 301 ^/uk/gazonokosarka\-akumulyatorna\-z\-bezschіtkovim\-dvigunom\-40\-v\-2kh20\-v\-3500\-ob\-khv\-shirina\-zakhvatu\-370\-mm\-visota\-zrіzu\-25\-75\-mm\-kontejner\-40\-lіtrіv\-bez\-zp\-ta\-akb\-storm\-intertool\-wt\-9219/?$ /uk/gazonokosarka-akumulyatorna-z-bezshchitkovym-dvygunom-40-v-2h20-v-3500-ob-hv-shyryna-zahvatu-370-mm-vysota-zrizu-25-75-mm-kontejner-40-litriv-bez-zp-ta-akb-storm-intertool-wt-9216
+RedirectMatch 301 ^/uk/adapter\-dlya\-akumulyatora\-li\-ion\-20\-v\-usb\-2a\-led\-lіkhtar\-intertool\-wt\-9303/?$ /uk/adapter-dlya-akumulyatora-li-ion-20-v-usb-2a-led-lihtar-intertool-wt-9300
+RedirectMatch 301 ^/uk/nabіr\-znіmachіv\-obshivki\-salonu\-6\-sht\-intertool\-at\-153/?$ /uk/nabir-znimachiv-obshyvky-salonu-6-sht-intertool-at-0151
+RedirectMatch 301 ^/uk/yaschik\-kontejner\-vodoneproniknij 115\-290140190\-mm\-intertool\-bx\-292/?$ /uk/yashchyk-kontejner-vodonepronyknyj-11-5-290-140-190-mm-intertool-bx-0290
+RedirectMatch 301 ^/uk/golovka\-shestigranna\-podovzhena\-1\-4\-8\-mm\-cr\-v storm\-intertool\-et\-460/?$ /uk/golovka-shestygranna-podovzhena-1-4-8-mm-cr-v-storm-intertool-et-0458
+RedirectMatch 301 ^/uk/nabіr\-іnstrumentіv\-1\-2\-1\-4\-77odgol4\-32mm\-klkomb\-7\-19mm\-klsharn8\-15mm\-intertool\-et\-6079/?$ /uk/nabir-instrumentiv-1-2-1-4-77od-gol-4-32mm-kl-komb-7-19mm-kl-sharn-8-15mm-intertool-et-6077sp
+RedirectMatch 301 ^/uk/sekator\-dlya\-scheplennya\-200mm\-carbon\-intertool\-ft\-1021/?$ /uk/sekator-dlya-shcheplennya-200mm-carbon-intertool-ft-1020
+RedirectMatch 301 ^/uk/lezo\-dlya\-suchkorіzu\-ft\-1112\-ft\-1116\-intertool\-ft\-1217/?$ /uk/lezo-dlya-suchkorizu-ft-1112-ft-1116-intertool-ft-1216
+RedirectMatch 301 ^/uk/nabіr\-dlya\-peremіschennya\-meblіv\-5\-od\-intertool\-hp\-11/?$ /uk/nabir-dlya-peremishchennya-mebliv-5-od-intertool-hp-0010
+RedirectMatch 301 ^/uk/vantuz\-porshnevij\-visokogo\-tisku\-intertool\-hp\-1002/?$ /uk/vantuz-porshnevyj-vysokogo-tysku-intertool-hp-1001
+RedirectMatch 301 ^/uk/tros\-dlya\-chischennya\-trub\-9\-mm\-5\-m\-probivnij\-nakіnechnik\-intertool\-hp\-1007/?$ /uk/tros-dlya-chyshchennya-trub-9-mm-5-m-probyvnyj-nakonechnyk-intertool-hp-1006
+RedirectMatch 301 ^/uk/nіzh\-skrebok\-z\-komplektom\-lez\-dlya\-chischennya\-skla\-і\-roboti\-z\-samokleyuchimi\-plіvkami\-intertool\-ht\-560/?$ /uk/nizh-skrebok-z-komplektom-lez-dlya-chyshchennya-skla-i-roboty-z-samokleyuchymy-plivkamy-intertool-ht-0559
+RedirectMatch 301 ^/uk/nabіr\-udarnikh\-montuvalok\-3\-sht\-intertool\-ht\-1682/?$ /uk/nabir-udarnyh-montuvalok-3-sht-intertool-ht-1681
+RedirectMatch 301 ^/uk/nabіr\-almaznikh\-nadfіlіv\-10\-sht\-upak\-140\-mm\-intertool\-ht\-3702/?$ /uk/nabir-almaznyh-nadfiliv-10-sht-upak-140-mm-intertool-ht-3701
+RedirectMatch 301 ^/uk/znіmach\-kulovikh\-opor\-і\-rulovikh\-tyag\-22\-mm\-intertool\-ht\-7036/?$ /uk/znimach-kulovyh-opor-i-rulovyh-tyag-22-mm-intertool-ht-7035
+RedirectMatch 301 ^/uk/nabіr\-dlya\-rozvaltsovuvannya\-trubok\-6\-15\-mm\-intertool\-nt\-26/?$ /uk/nabir-dlya-rozvalcovuvannya-trubok-6-15-mm-intertool-nt-0025
+RedirectMatch 301 ^/uk/golovka\-kompresorna\-do\-pt\-0011\-pt\-0012\-intertool\-pt\-12/?$ /uk/golovka-kompresorna-do-pt-0011-pt-0012-intertool-pt-0011ap
+RedirectMatch 301 ^/uk/nabіr\-zenkerіv\-12\-16\-19\-mm\-3\-od\-intertool\-sd\-5006/?$ /uk/nabir-zenkeriv-12-16-19-mm-3-od-intertool-sd-5005
+RedirectMatch 301 ^/uk/nabіr\-sverdel\-mіtchikіv\-6\-od\-intertool\-sd\-5842/?$ /uk/nabir-sverdel-mitchykiv-6-od-intertool-sd-5841
+RedirectMatch 301 ^/uk/sverdlo\-mіtchik\-m4x07\-intertool\-sd\-5845/?$ /uk/sverdlo-mitchyk-m4x0-7-intertool-sd-5844
+RedirectMatch 301 ^/uk/kerner\-100\-mm\-intertool\-sd\-8001/?$ /uk/kerner-100-mm-intertool-sd-8000
+RedirectMatch 301 ^/uk/rezbomіr\-metrichnij\-12\-od\-0\-5\-3\-0\-intertool\-sd\-8401/?$ /uk/rizbomir-metrychnyj-12-od-0-5-3-0-intertool-sd-8400
+RedirectMatch 301 ^/uk/trimach\-dlya\-mіtchikіv\-m3\-m12\-reversivnij\-intertool\-sd\-8409/?$ /uk/trymach-dlya-mitchykiv-m3-m12-reversyvnyj-intertool-sd-8408
+RedirectMatch 301 ^/uk/okulyari\-zakhisnі\-prozorі\-zakritogo\-tipu\-materіal\-lіnz\-polіkarbonat\-optichnij\-klas\-2\-intertool\-sp\-79/?$ /uk/okulyary-zahysni-prozori-zakrytogo-typu-material-linz-polikarbonat-optychnyj-klas-2-intertool-sp-0078
+RedirectMatch 301 ^/uk/rukavichka\-shkіryana\-z\-visokoyakіsnoї\-ovechoї\-shkіri\-10\-driver\-style\-intertool\-sp\-171/?$ /uk/rukavychka-shkiryana-z-vysokoyakisnoyi-ovechoyi-shkiry-10-driver-style-intertool-sp-0170
+RedirectMatch 301 ^/uk/vikrutka\-pretsizіjna\-z\-komplektom\-nasadok\-29\-od\-cr\-v\-intertool\-vt\-3337/?$ /uk/vykrutka-precyzijna-z-komplektom-nasadok-29-od-cr-v-intertool-vt-3336
+RedirectMatch 301 ^/uk/nabіr\-gachkіv\-4\-od\-intertool\-vt\-3339/?$ /uk/nabir-gachkiv-4-od-intertool-vt-3338
+RedirectMatch 301 ^/uk/nabіr\-vikrutok\-z\-komplektom\-nasadok\-114\-od\-intertool\-vt\-3373/?$ /uk/nabir-vykrutok-z-komplektom-nasadok-114-od-intertool-vt-3372
+RedirectMatch 301 ^/uk/leschata\-slyusarnі\-povorotnі\-100\-mm\-ekonom\-intertool\-ht\-81/?$ /uk/leshchata-slyusarni-povorotni-100-mm-ekonom-intertool-ht-0080
+RedirectMatch 301 ^/uk/pіstolet\-dlya\-produvannya\-korotkij\-z\-dodatkovim\-nakonechnikom\-80\-mm\-intertool\-pt\-804/?$ /uk/pistolet-dlya-produvannya-korotkyj-z-dodatkovym-nakonechnykom-80-mm-intertool-pt-0803
+RedirectMatch 301 ^/uk/pіstolet\-dlya\-produvannya\-korotkij\-z\-dodatkovim\-nakonechnikom\-120\-mm\-intertool\-pt\-805/?$ /uk/pistolet-dlya-produvannya-korotkyj-z-dodatkovym-nakonechnykom-120-mm-intertool-pt-0804
+RedirectMatch 301 ^/uk/akumulyator\-20\-v\-lіtіj\-іon\-60\-ach\-іndikator\-rіvnya\-zaryadu\-intertool\-wt\-343/?$ /uk/akumulyator-20-v-litij-ion-6-0-ach-indykator-rivnya-zaryadu-intertool-wt-0342
+RedirectMatch 301 ^/uk/akumulyator\-20\-v\-lіtіj\-іon\-80\-ach\-іndikator\-rіvnya\-zaryadu\-intertool\-wt\-344/?$ /uk/akumulyator-20-v-litij-ion-8-0-ach-indykator-rivnya-zaryadu-intertool-wt-0343
+RedirectMatch 301 ^/uk/shtangentsirkul\-150\-mm\-005\-mm\-m\-mt\-3016/?$ /uk/shtangencyrkul-150-mm-0-05-mm-m-mt-3015
+RedirectMatch 301 ^/uk/shtangentsirkul\-200\-mm\-005\-mm\-m\-mt\-3021/?$ /uk/shtangencyrkul-200-mm-0-05-mm-m-mt-3020
+RedirectMatch 301 ^/uk/shtangentsirkul\-300\-mm\-005\-mm\-m\-mt\-3031/?$ /uk/shtangencyrkul-300-mm-0-05-mm-m-mt-3030
+RedirectMatch 301 ^/uk/sverdlo\-po\-metalu\-podovzhene\-din\-340\-13\-0\-mm\-hss\-intertool\-sd\-5331/?$ /uk/sverdlo-po-metalu-podovzhene-din-340-13-0-mm-hss-intertool-sd-5330
+RedirectMatch 301 ^/uk/palnik\-dlya\-komplektu\-gazovogo\-kempіngovogo\-gs\-0005\-gs\-0008\-gs\-0012/?$ /uk/palnyk-dlya-komplektu-gazovogo-kempingovogo-gs-0005-gs-0008-gs-0012-intertool-gs-0004
+RedirectMatch 301 ^/uk/katalog\-intertool\-2018/?$ /uk/katalog-intertool-2018-pr-0323
+RedirectMatch 301 ^/uk/okulyari\-zakhisnі\-prozorі\-lіnzi\-polіkarbonat\-regulovanі\-nejlonovі\-zaushniki\-zakhist\-vіd\-udaru\-optichnij\-klas\-1/?$ /uk/okulyary-zahysni-prozori-linzy-polikarbonat-regulovani-nejlonovi-zaushnyky-zahyst-vid-udaru-optychnyj-klas-1-intertool-sp-0080
+RedirectMatch 301 ^/uk/okulyari\-zakhisnі\-prozorі\-lіnzi\-polіkarbonat\-zaushniki\-polіkarbonat\-zakhist\-vіd\-udaru\-optichnij\-klas\-1/?$ /uk/okulyary-zahysni-prozori-linzy-polikarbonat-zaushnyky-polikarbonat-zahyst-vid-udaru-optychnyj-klas-1-intertool-sp-0081
+RedirectMatch 301 ^/uk/ekran\-zakhisnij\-dlya\-oblichchya\-pvc\-krіplennya\-na\-kasku/?$ /uk/ekran-zahysnyj-dlya-oblychchya-pvc-kriplennya-na-kasku-intertool-sp-0034
+RedirectMatch 301 ^/uk/ekran\-zakhisnij\-dlya\-oblichchya\-sіtka\-krіplennya\-na\-kasku/?$ /uk/ekran-zahysnyj-dlya-oblychchya-sitka-kriplennya-na-kasku-intertool-sp-0035
+RedirectMatch 301 ^/uk/golovka\-kompresorna\-1\-1\-kvt\-230\-v\-8\-atm\-200\-l\-khv\-2800\-ob\-khv\-bezmaslyana\-2\-tsilіndri\-63\-db\-do\-pt\-0029\-pt\-0030\-pt\-0031/?$ /uk/golovka-kompresorna-1-1-kvt-230-v-8-atm-200-l-hv-2800-ob-hv-bezmaslyana-2-cylindry-63-db-do-pt-0029-pt-0030-pt-0031-intertool-pt-0029ap
+RedirectMatch 301 ^/uk/rukavichka\-trikotazhna\-z\-gladkim\-nіtrilovim\-pokrittyam\-sintetichna\-8\-storm/?$ /uk/rukavychka-trykotazhna-z-gladkym-nitrylovym-pokryttyam-syntetychna-8-storm-intertool-sp-0186
+RedirectMatch 301 ^/uk/akumulyator\-12\-v\-li\-ion\-2\-0\-ag\-dlya\-drilya\-shurupokruta\-wt\-0321/?$ /uk/akumulyator-12-v-li-ion-2-0-ag-dlya-drylya-shurupokruta-wt-0321-intertool-wt-0323
+RedirectMatch 301 ^/uk/zhilet\-signalnij\-zelenij\-xxl\-62×72\-sm\-60\-g\-m²/?$ /uk/zhylet-sygnalnyj-zelenyj-xxl-62-72-sm-60-g-m-intertool-sp-2019
+RedirectMatch 301 ^/uk/zhilet\-signalnij\-pomaranchevij\-xxl\-62×72\-sm\-60\-g\-m²/?$ /uk/zhylet-sygnalnyj-pomaranchevyj-xxl-62-72-sm-60-g-m-intertool-sp-2020
+RedirectMatch 301 ^/uk/shtanga\-teleskopіchna\-dlya\-lazernogo\-rіvnya/?$ /uk/shtanga-teleskopichna-dlya-lazernogo-rivnya-intertool-mt-3060
+RedirectMatch 301 ^/uk/nabіr\-dlya\-domashnogo\-vikoristannya\-standart/?$ /uk/nabir-dlya-domashnogo-vykorystannya-standart-intertool-bx-1005
+RedirectMatch 301 ^/uk/nabіr\-dlya\-domashnogo\-vikoristannya\-ekstra/?$ /uk/nabir-dlya-domashnogo-vykorystannya-ekstra-intertool-bx-1006
+RedirectMatch 301 ^/uk/nabіr\-dlya\-nadzvichajnikh\-situatsіj\-standart/?$ /uk/nabir-dlya-nadzvychajnyh-sytuacij-standart-intertool-bx-1007
+RedirectMatch 301 ^/uk/nabіr\-dlya\-nadzvichajnikh\-situatsіj\-ekstra/?$ /uk/nabir-dlya-nadzvychajnyh-sytuacij-ekstra-intertool-bx-1008
+RedirectMatch 301 ^/uk/nabіr\-dlya\-vizhivannya\-standart/?$ /uk/nabir-dlya-vyzhyvannya-standart-intertool-bx-1009
+RedirectMatch 301 ^/uk/nabіr\-dlya\-vizhivannya\-ekstra/?$ /uk/nabir-dlya-vyzhyvannya-ekstra-intertool-bx-1010
+RedirectMatch 301 ^/uk/generator\-benzinovij\-5\-5\-5\-kvt\-230\-v\-bak\-25\-l\-elektro\-ruchnij\-start\-mіdna\-obmotka\-storm/?$ /uk/generator-benzynovyj-5-5-5-kvt-230-v-bak-25-l-elektro-ruchnyj-start-midna-obmotka-storm-intertool-dt-1156
+RedirectMatch 301 ^/uk/generator\-benzinovij\-7\-0\-7\-5\-kvt\-230\-v\-bak\-25\-l\-elektro\-ruchnij\-start\-mіdna\-obmotka\-storm/?$ /uk/generator-benzynovyj-7-0-7-5-kvt-230-v-bak-25-l-elektro-ruchnyj-start-midna-obmotka-storm-intertool-dt-1175
+RedirectMatch 301 ^/uk/komplekt\-gazovij\-kempіngovij\-12\-l/?$ /uk/komplekt-gazovyj-kempingovyj-12-l-intertool-gs-0012
+RedirectMatch 301 ^/uk/perforator\-akumulyatornij\-bezschіtkovij\-20\-v\-2\-dzh\-0\-1250\-ob\-khv\-0\-4800\-ud\-khv\-sds\-plus\-bez\-zp\-ta\-akb\-kejs/?$ /uk/perforator-akumulyatornyj-bezshchitkovyj-20-v-2-dzh-0-1250-ob-hv-0-4800-ud-hv-sds-plus-bez-zp-ta-akb-kejs-intertool-wt-9370
+RedirectMatch 301 ^/uk/pila\-lantsyugova\-elektrichna\-1\-6\-kvt\-shina\-40\-sm\-11\-2\-m\-s\-bokovij\-dvigun/?$ /uk/pyla-lancyugova-elektrychna-1-6-kvt-shyna-40-sm-11-2-m-s-bokovyj-dvygun-intertool-dt-2200
+RedirectMatch 301 ^/uk/bur\-sds\-max\-quadro\-18×1000\-mm/?$ /uk/bur-sds-max-quadro-18-1000-mm-intertool-sdm-18100
+RedirectMatch 301 ^/uk/nabіr\-іnstrumentіv\-1\-2\-1\-4\-111od\-impact\-cr\-v\-golovki\-podovzhenі\-15\-17\-19\-21\-22\-podovzhuvach\-125mm/?$ /uk/nabir-instrumentiv-1-2-1-4-111od-impact-cr-v-golovky-podovzheni-15-17-19-21-22-podovzhuvach-125mm-intertool-et-9111
+RedirectMatch 301 ^/uk/shlіfuvalna\-strіchka\-na\-tkaninnіj\-osnovі\-k36\-200\-mm\-1\-m/?$ /uk/shlifuvalna-strichka-na-tkanynnij-osnovi-k36-200-mm-1-m-intertool-bt-0713m
+RedirectMatch 301 ^/uk/shlіfuvalna\-strіchka\-na\-tkaninnіj\-osnovі\-k40\-200\-mm\-1\-m/?$ /uk/shlifuvalna-strichka-na-tkanynnij-osnovi-k40-200-mm-1-m-intertool-bt-0714m
+RedirectMatch 301 ^/uk/shlіfuvalna\-strіchka\-na\-tkaninnіj\-osnovі\-k80\-200\-mm\-1\-m/?$ /uk/shlifuvalna-strichka-na-tkanynnij-osnovi-k80-200-mm-1-m-intertool-bt-0718m
+RedirectMatch 301 ^/uk/shlіfuvalna\-strіchka\-na\-tkaninnіj\-osnovі\-k100\-200\-mm\-1\-m/?$ /uk/shlifuvalna-strichka-na-tkanynnij-osnovi-k100-200-mm-1-m-intertool-bt-0720m
+RedirectMatch 301 ^/uk/shlіfuvalna\-strіchka\-na\-tkaninnіj\-osnovі\-k150\-200\-mm\-1\-m/?$ /uk/shlifuvalna-strichka-na-tkanynnij-osnovi-k150-200-mm-1-m-intertool-bt-0722m
+RedirectMatch 301 ^/uk/disk\-shlіfuvalnij\-gumovij\-z\-lipuchkoyu\-125\-mm\-m14/?$ /uk/dysk-shlifuvalnyj-gumovyj-z-lypuchkoyu-125-mm-m14-intertool-st-6004
+RedirectMatch 301 ^/uk/maska\-zakhisna\-dlya\-oblichchya/?$ /uk/maska-zahysna-dlya-oblychchya-intertool-sp-0040
+RedirectMatch 301 ^/uk/maska\-zakhisna\-dlya\-oblichchya\-up10\-sht/?$ /uk/maska-zahysna-dlya-oblychchya-up-10-sht-intertool-sp-0041
+RedirectMatch 301 ^/uk/maska\-zakhisna\-dlya\-oblichchya\-up50\-sht/?$ /uk/maska-zahysna-dlya-oblychchya-up-50-sht-intertool-sp-0042
 RedirectMatch 301 ^/pasta-bga-legkoplavkaya-mechanic-bs458-b80-60-gr-sn-42-bi-58/?$ /pasta-bga-legkoplavkaya-mechanic-bs458-b30-20-gr-sn-42-bi-58
 RedirectMatch 301 ^/generator-elektricheskogo-toka-benzinovyj-yato-w-2-kvt-u-230-v-rasxod-0-6-l-ch-bak-3-6-l/?$ /generator-elektricheskogo-toka-benzinovyj-yato-yt-85451-2-kvt-230-v
 RedirectMatch 301 ^/uk/generator-elektrychnogo-strumu-benzynovyj-yato-yt-85451-w-2-kvt-u-230-v-vytrata-0-6-l-god-bak-3-6-l/?$ /uk/generator-elektrychnogo-strumu-benzynovyj-yato-yt-85451-2-kvt-230-v
