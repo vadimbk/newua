@@ -15,7 +15,7 @@ if (!is_file($root . '/html/config.php')) {
 
 require $root . '/html/config.php';
 
-$brands = array('Cynel', 'UNI-T', 'Tcom', 'Proskit', 'INTERTOOL', 'Zhongdi', 'YATO');
+$brands = array('Cynel', 'UNI-T', 'Tcom', 'Proskit', 'INTERTOOL', 'Zhongdi', 'YATO', 'HOEGERT');
 $prefixes = array(2 => '', 3 => '/uk');
 
 $name = 'Popular brands (home)';
