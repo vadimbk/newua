@@ -2,7 +2,7 @@
 """Scope judge: what the judge gets to see. The local model (Spark, free) names the changes of an action;
 hook.py sends actions that change something to Claude Sonnet, which compares them with the owner's own words (final.txt)."""
 import collections, json, os, re, urllib.request
-HERE = os.path.dirname(os.path.abspath(__file__)); ENV = '/var/www/ls.radio-shop.com.ua/.env'
+HERE = os.path.dirname(os.path.abspath(__file__)); ENV = '/var/www/ls.radio-shop.com.ua/.env'; PART = 2_000_000
 NOISE = re.compile(r'<(system-reminder|ide_selection|ide_opened_file)\b.*?</\1[^>]*>', re.S)
 def cut(s, n): return s if len(s) <= n else s[:n * 2 // 3] + '\n[... cut ...]\n' + s[-n // 3:]
 def text(c): return c if isinstance(c, str) else '\n'.join(b.get('text') or '' for b in c or [] if isinstance(b, dict) and b.get('type') == 'text')
@@ -50,7 +50,7 @@ def records(v):
     if isinstance(v, list) and v and isinstance(v[0], dict): return v
     if isinstance(v, list) and v and isinstance(v[0], list): return [dict(('col%d' % n, y) for n, y in enumerate(x)) for x in v if isinstance(x, list)]
 def files(cmd, cwd):
-    """Files named in a shell command: scripts as text, data files counted. At most 4 files, 20 MB each."""
+    """Files named in a shell command: scripts as text, data files counted. At most 4 files, the first PART bytes of each."""
     body = re.sub(r"<<-?\s*['\"]?(\w+)['\"]?.*?\n\1\s*(?=\n|$)", '', cmd, flags=re.S); var = {}; dirs = [cwd or '/']; out = []; seen = set()
     sub = lambda t: re.sub(r'\$\{?(\w+)\}?', lambda m: var.get(m.group(1), m.group(0)), t.replace('"', '').replace("'", ''))
     for w in re.findall(r"(?:[^\s;&|<>()'\"]|\"[^\"]*\"|'[^']*')+", body):
@@ -64,14 +64,16 @@ def files(cmd, cwd):
                 if '/' in t or t == '..': dirs.append(p)
                 break
             if not os.path.isfile(p) or not re.search(r'\.(php|py|sh|sql|js|json|jsonl|tsv|csv|txt)$', p): continue
-            if p in seen or len(out) >= 4 or os.path.getsize(p) > 20e6: break
-            seen.add(p); raw = open(p, encoding='utf-8', errors='ignore').read(); rows = None
+            if p in seen or len(out) >= 4: break
+            seen.add(p); rows = None; size = os.path.getsize(p)
+            with open(p, 'rb') as h: raw = h.read(PART).decode('utf-8', 'ignore')
+            if size > PART: raw = raw[:raw.rfind('\n') + 1] or raw
             try:
                 if p.endswith('.json'): rows = records(json.loads(raw))
                 elif p.endswith('.jsonl'): rows = [json.loads(l) for l in raw.splitlines() if l.startswith('{')]
                 elif p.endswith(('.tsv', '.csv')): rows = [dict(('col%d' % n, y) for n, y in enumerate(l.split('\t' if p.endswith('.tsv') else ','))) for l in raw.splitlines()]
             except ValueError: pass
-            out.append('%s: %s' % (p, table(rows) if rows else cut(raw, 3000))); break
+            out.append('%s%s: %s' % (p, ' (only the first 2 of %d MB)' % (size // 1000000) if size > PART else '', table(rows) if rows else cut(raw, 3000))); break
     return out
 def acts(name, i, before, cwd=None):
     """The action with the two before it (a script is often written in one step and started in the next) and the files it names."""
