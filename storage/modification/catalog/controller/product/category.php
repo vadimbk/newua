@@ -1329,7 +1329,7 @@ if (!empty($this->request->get['path'])) {
 			if (isset($this->request->get['page'])) {
 				$page_raw = $this->request->get['page'];
 
-				if (!is_string($page_raw) || !preg_match('/^[1-9][0-9]{0,8}$/', $page_raw) || ((int)$limit > 0 && (int)$page_raw > max(1, (int)ceil($product_total / (int)$limit)))) {
+				if (!is_string($page_raw) || !preg_match('/^[1-9][0-9]{0,8}\z/', $page_raw) || ((int)$limit > 0 && (int)$page_raw > max(1, (int)ceil($product_total / (int)$limit)))) {
 					return $this->load->controller('error/not_found');
 				}
 			}
