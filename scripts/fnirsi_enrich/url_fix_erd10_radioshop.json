@@ -1,0 +1,19 @@
+{
+ "db": "radioshop",
+ "rows": [
+  {
+   "seo_url_id": 188380,
+   "language_id": 2,
+   "query": "product_id=7806786",
+   "old": "dozimetr-radiometr-fnirsi-erd-10",
+   "new": "elektromagnitnyj-detektor-fnirsi-erd-10"
+  },
+  {
+   "seo_url_id": 188381,
+   "language_id": 3,
+   "query": "product_id=7806786",
+   "old": "dozymetr-radiometr-fnirsi-erd-10",
+   "new": "elektromahnitnyi-detektor-fnirsi-erd-10"
+  }
+ ]
+}
