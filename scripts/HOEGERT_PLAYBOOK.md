@@ -167,6 +167,7 @@ joins the row of its own RU/UK name first, a row of the same value only then, an
 Check before a write: content.py with DROP_LOG=<file> on the old and the new build, no card may lose a size sentence.
 Done 2026-12-22 on ls and prod (save/hoegert_sd_20261222: write_ls = 113 screwdrivers, write_ls2 / write_prod = 1705 / 1817 cards,
 journals before_*.json, row dumps *_rows_before.sql.gz, list catalog_list.tsv).
+Cards with no source of attributes get rows from scripts/hoegert/attr_add.tsv (article, RU/UK name, RU/UK value; added only when missing).
 Name fixes (only on Vadym's order, names are never changed by the import): `lsphp74 scripts/hoegert/name_fix.php fix --config=<cfg> --tsv=scripts/hoegert/name_fix.tsv --journal=<file> [--dry-run]`
 (name + meta and SEO fields, fragment must stand once in the name; `rollback --journal=`). Wrong source values by article: scripts/hoegert/attr_fix.tsv.
 Cards with one language row get the other one at once (Vadym 2026-12-22): `hoegert_db.php plan` runs `scripts/hoegert/lang_complete.py`

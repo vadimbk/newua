@@ -1,0 +1,14 @@
+# article	RU name	UK name	RU value	UK value. Rows for cards without a source of attributes (Vadym 2026-12-22 "решай сам"): added only when the card has no such row.
+# HT1S210: shop.hoegert.com "Wkrętak uniwersalny 8 w 1, 60 mm" (one double-ended universal tip: cross heads + flat), old card text: S2
+HT1S210	Вид	Вид	Отвертки	Викрутки
+HT1S210	Тип	Тип	Крестовые, Шлицевые	Хрестові, Шліцеві
+HT1S210	Профиль	Профіль	PH, PZ, SL	PH, PZ, SL
+HT1S210	Материал	Матеріал	Легированная сталь S2	Легована сталь S2
+HT1S210	Длина стержня, мм	Довжина стрижня, мм	60	60
+# HT7G137: shop.hoegert.com "Zestaw wkrętaków 1000V i tester napięcia 6 szt., wkład EVA" (EAN 5902801232497 = our upc); insert size of the whole HT7G line
+HT7G137	Вид	Вид	Наборы	Набори
+HT7G137	Количество позиций в наборе	Кількість позицій в наборі	6	6
+HT7G137	Особенности	Особливості	изолированные, в SOS-ложементе	ізольовані, у SOS-ложементі
+HT7G137	Материал ложемента	Матеріал ложемента	EVA	EVA
+HT7G137	Размер ложемента дл. х шир. х выс., мм	Розмір ложемента довж х шир х вис, мм	395 x 180	395 x 180
+HT7G137	Размер SOS	Розмір SOS	1/3	1/3

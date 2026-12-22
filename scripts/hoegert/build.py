@@ -253,6 +253,9 @@ def confirmed(o, v):
 
 
 EXTRA = {}; ALIAS = {}
+AADD = {}
+for _x in (l.rstrip('\n').split('\t') for l in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'attr_add.tsv'), encoding='utf-8') if l[0] != '#'):
+    if len(_x) == 5: AADD.setdefault(_x[0], []).append(_x[1:3] + _x[3:5])
 AFIX = {(x[0], key(x[1])): (x[2], x[3]) for x in (l.rstrip('\n').split('\t') for l in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'attr_fix.tsv'), encoding='utf-8') if l[0] != '#') if len(x) == 4}
 
 
@@ -337,6 +340,8 @@ def merge(c, notes, conflicts):
         f = AFIX.get((M[c]['art'], key(r[0])))
         if f: r[2], r[3] = f; notes.append('attr_fix: ' + r[0])
     out[:] = [r for r in out if AFIX.get((M[c]['art'], key(r[0]))) != ('-', '-')]
+    for x in AADD.get(M[c]['art'], []):              # rows for cards without a source (attr_add.tsv), only when missing
+        if not any(key(r[0]) == key(x[0]) for r in out): out.append(list(x)); notes.append('attr_add: ' + x[0])
     EXTRA[c] = extra
     return out, use, kit
 

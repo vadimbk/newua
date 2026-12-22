@@ -526,6 +526,8 @@ RedirectMatch 301 ^/udlinitel\-udarnyj\-hoegert\-1\-ht4r321\-2/?$ /udlinitel-uda
 RedirectMatch 301 ^/udlinitel\-udarnyj\-hoegert\-3\-4\-ht4r311\-2/?$ /udlinitel-udarnyj-hoegert-3-4-ht4r311
 RedirectMatch 301 ^/udlinitel\-udarnyj\-hoegert\-3\-4\-ht4r310\-2/?$ /udlinitel-udarnyj-hoegert-3-4-ht4r310
 RedirectMatch 301 ^/uk/pokrivelni\-shchypci\-hoegert\-273\-ht3b512\-2/?$ /uk/pokrivelni-shchypci-hoegert-273-ht3b512
+RedirectMatch 301 ^/nejlonovye\-styazhki\-3\-6\-x\-300\-mm\-25\-sht\-białe\-hoegert\-300\-ht2c724/?$ /nejlonovye-styazhki-3-6-x-300-mm-25-sht-belye-hoegert-300-ht2c724
+RedirectMatch 301 ^/uk/styazhki\-nejlonovі\-hoegert\-300\-ht2c724/?$ /uk/styazhky-nejlonovi-hoegert-300-ht2c724
 RedirectMatch 301 ^/otvertka-stanley-6-way-nasadki-dvustoronnie-ph1-ph2-1-sht-sl4-5-sl6-1-sht-udlinitel-6x8-mm/?$ /otvertka-4-nacadki-dynagrip-2-dvuctoronnix-biti-ph1-2-sl4-5-6mm-cterzhen-dvuctoronnii-torcevoi-klyuch-na-6-i-8-mm-dvuxkomponentnaya
 RedirectMatch 301 ^/uk/vykrutka-stanley-6-way-nasadky-dvostoronni-ph1-ph2-1-sht-sl4-5-sl6-1-sht-podovzhuvach-6x8-mm/?$ /uk/vykrutka-2b-4-nasadky-dynagrip-2-dvostoronnih-bity-ph1-2-2b-sl4-5-6mm-2b-sterzhen-dvostoronnij-torcevoyi-klyuch-na-6-i-8-mm-dvokomponentna-0-68-012-stanley
 RedirectMatch 301 ^/dalnomer-lazernyj-s-diapazonom-20-m-stanley-tlm65/?$ /dalnomer-lazernyj-stanley-tlm65-20-m
