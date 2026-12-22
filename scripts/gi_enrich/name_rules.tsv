@@ -1,0 +1,64 @@
+# old attribute or old text line (RU name)	action	only when the card has this supplier row (comma list, empty = always)	why; read by hand 2026-12-22
+Тип	drop		category label, the name says it
+Категория	drop		category label
+Набор ручного инструмента	drop		category label
+Ключевые особенности	drop	Реверс	the same "Реверс"
+Ключевые особенности	drop		features go to the text
+Набор насадок	drop		kit goes to the text
+Страна-производитель товара	drop		duplicate of "Страна производитель"
+Рабочая среда	drop	Измеряемые параметры	the same fact
+Габаритные размеры, мм	drop	Размеры	the same fact, supplier value
+Длина, мм	drop	Размеры	part of the supplier size
+Высота, мм	drop	Размеры	part of the supplier size
+Ширина, мм	drop	Размеры	part of the supplier size
+Максимальный диапазон измерения, %	drop	Диапазон измерения влажности древесины	the same fact
+Погрешность, ±, %	drop	Точность измерения влажности древесины	the same fact
+Шаг измерения, %	drop	Чувствительность измерения влажности древесины	the same fact
+Разрешение	drop	Чувствительность измерения влажности древесины	the same fact, supplier value
+Погрешность	drop	Точность измерения влажности древесины	the same fact
+Погрешность измерения температуры	drop	Точность измерения температуры	the same fact
+Разрешение при измерении температуры	drop	Чувствительность измерения температуры	the same fact
+Диапазон влажности воздуха	drop	Диапазон измерения влажности воздуха	the same fact, supplier value
+Разрешение при измерении влажности воздуха	drop	Чувствительность измерения влажности воздуха	the same fact
+Длина иглы	drop	Длина игл	the same fact, supplier value
+Тип питания	drop	Питание	the same fact
+Минимальная дальность измерений, м	drop	Диапазон измерения расстояния	the same fact
+Максимальная дальность измерений, м	drop	Диапазон измерения расстояния	the same fact
+Максимальное время измерения, сек	drop	Скорость измерения	the same fact
+Измерительная шкала	drop	Единицы измерения	the same fact
+Максимальная рабочая температура, град.	drop	Рабочая температура	the same fact
+Сложение/вычитание результатов измерения	drop	Сложение/Вычитание	the same fact
+Дополнительные функции	drop	Режим рулетки (непрерывное измерение)	the same fact
+Тип наконечника	drop	Рабочий профиль	vague, the supplier profile is exact
+Назначение инструмента	drop		wrong value (every card says "Компрессор"), STATE.md
+Дополнительные характеристики	drop		a dump of text lines that repeat the supplier rows
+Состояние	drop		"Новое", not a characteristic
+Емкость бака распылителя, л	drop	Объем бака	the same fact
+Максимальный диапазон измерений	drop	Диапазон измерения*	the same fact
+Минимальный диапазон измерений	drop	Диапазон измерения*	the same fact
+Максимальный диапазон, мм	drop	Диапазон измерения*	the same fact
+Минимальный диапазон, мм	drop	Диапазон измерения*	the same fact
+Погрешность, +/	drop	Точность*	the same fact
+Шкала измерений	drop	Единицы измерения	the same fact
+Единица измерения	drop	Единицы измерения	the same fact
+Цена деления, мм	drop	Чувствительность*	the same fact
+Разрешение	drop	Чувствительность*	the same fact
+Дискретность	drop	Чувствительность*	the same fact
+Погрешность	drop	Точность*	the same fact
+Точность	drop	Точность*	the same fact
+Точность измерения	drop	Точность*	the same fact
+Габариты	drop	Размеры	the same fact
+Диапазон	drop	Диапазон измерения*	the same fact
+Диапазон измерения	drop	Диапазон измерения*	the same fact
+Оптимальное рабочее давление	drop	Рабочее давление	the same fact
+Максимальное рабочее давление	drop	Рабочее давление,Максимальное давление	the same fact
+Подача воздуха	drop	Вход воздуха	the same fact
+Ширина факела распыления	drop	Размер факела	the same fact
+Ширина факела	drop	Размер факела	the same fact
+Сменные форсунки	drop	Сменные форсунки (опционально)	the same fact
+Сменные форсунки(опционально)	drop	Сменные форсунки (опционально)	the same fact
+Материал бачка	drop	Материал бака	the same fact
+Объем бачка	drop	Объем бака	the same fact
+Диапазон рабочих температур	drop	Рабочая температура	the same fact
+Дисплей	drop	Экран,Подсветка экрана	the same fact
+Квадрат вала	drop	Присоединительный профиль	the same fact

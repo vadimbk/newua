@@ -160,3 +160,13 @@ The redirect table is read only when the keyword is absent from `oc_seo_url`. If
   file referenced by `oc_product.image` / `oc_product_image` is jpeg, png or gif.
 - Many broken image URLs in admin can trigger the anti-flood ban on the front proxy 10.100.0.91 (blank 403 for that IP).
 - Dev `ls` cannot receive supplier crons; without step 8 its GI prices drift within a day.
+
+## 7. Card content: scripts/gi_enrich (2026-12-22)
+Texts, attributes, kit/purpose blocks and gallery photos of GI cards, existing and newly imported. Run after an import of new products.
+Order: match.py -> fetch_gi.py (grandinstrument.ua RU+UK, full characteristics and kit through the site's AJAX) + fetch_urls.py/parse_toptul.py
+(toptul.com) + parse_feed.py -> parse_gi.py -> facts.py -> build.py (rules: syn.tsv, name_rules.tsv, rename.tsv, uk_names.tsv, page_check.tsv)
+-> jobs.py -> one LLM text per series (prompt.md, agent_task.md) -> fix_texts.py (manual.tsv) -> check_texts.py, match_check.py -> content.py
+(use_fill.tsv, photos as JPEG under catalog/product/Toptul/gi/) -> drift.php -> gi_enrich.php plan|apply|rollback -> lost_check.php ->
+kit_to_desc/purge.py -> kit_to_desc/live_check.py. Another DB: content.json with del_pairs (attribute names), see save/gi_struct_20261221/STATE.md.
+Rules: the main photo stays; uploads of 2021 on grandinstrument.ua carry a watermark and are skipped; a new attribute name only on 3+ cards,
+rarer rows go to "Дополнительные характеристики"; translations of shop data through AI Studio; eopt is not a GI source.
