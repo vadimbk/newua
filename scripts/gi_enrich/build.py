@@ -120,6 +120,13 @@ for l in open(os.path.join(HERE, 'brands.tsv'), encoding='utf-8'):
         a, b = l.rstrip('\n').split('\t')[:2]; BRANDS[a] = b
 
 
+# ru_from_uk.tsv: UK name or value of a supplier page without a RU version -> RU
+RU_FROM_UK = {}
+for l in open(os.path.join(HERE, 'ru_from_uk.tsv'), encoding='utf-8'):
+    if not l.startswith('#') and '\t' in l:
+        a, b = l.rstrip('\n').split('\t')[:2]; RU_FROM_UK[a] = b
+
+
 # old_uk.tsv: RU name or value of an old text line without a UK line -> UK (AI Studio, read by hand)
 OLD_UK = {}
 for l in open(os.path.join(HERE, 'old_uk.tsv'), encoding='utf-8'):
@@ -141,8 +148,8 @@ NAMES = {nk(x) for x in set(DBNAME) | set(RENAME) | set(SYN) | {low(u) for u in 
 def site_pairs(s):
     """[[ru name, uk name, ru value, uk value]] of the supplier rows; the languages pair by position (checked on every card)"""
     ru, uk = s.get('ru', {}).get('chars', []), s['uk']['chars']
-    if not ru:
-        ru = uk
+    if not ru:                                  # no RU page at the supplier (902484): RU from ru_from_uk.tsv (AI Studio)
+        ru = [[RU_FROM_UK.get(clean(n), n), [RU_FROM_UK.get(clean(x), x) for x in v]] for n, v in uk]
     out = []
     for i, (n, v) in enumerate(ru):
         un, uv = (uk[i][0], uk[i][1]) if i < len(uk) else (n, v)
