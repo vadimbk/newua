@@ -6,7 +6,7 @@
  *   after a number and typographic double quote pairs (U+201E/U+201C ... U+201D) become straight quotes.
  * Words quoted with apostrophes ('Бабочка', '2 в 1') and quoted words after a number (1/2 "PHILIPS") are kept.
  * The same rules fixed the catalogue on 2026-12-20 (save/supplier_ads_20261220/names/build.py).
- * Used by intertool_import_new.php and gi_import_new.php; meta_title, meta_description and tag are built from the name.
+ * Used by intertool_import_new.php and gi_enrich/new.php; meta_title, meta_description and tag are built from the name.
  */
 function fix_name_quotes($s) {
     return preg_replace('~^[\s\x{00a0}]+|[\s\x{00a0}]+$~u', '', fix_text_quotes($s));

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Match GI cards (dump) to grandinstrument.ua product slugs from the sitemap.
-usage: match.py <dump.json> <urls_all.txt> <out.json>
+usage: match.py <dump.json[,dump_new.json]> <urls_all.txt> <out.json>
 Exact key first (lowercase, Cyrillic look-alikes folded, non-alnum dropped), then transliteration variants of Cyrillic articles."""
 import json, re, sys, itertools, collections
 
@@ -28,7 +28,9 @@ def translit_keys(s, cap=4096):
 
 
 def main(dump, urls, outp):
-    d = json.load(open(dump))
+    d = {}
+    for x in dump.split(','):
+        d.update(json.load(open(x)))
     slugs = [u.rstrip('/').split('/')[-1] for u in open(urls).read().split() if '/ua/' in u]
     idx = collections.defaultdict(list)
     for s in slugs:

@@ -1,0 +1,31 @@
+# vendor slug on grandinstrument.ua (/vendors/<slug>/) -> manufacturer name on the shop. A new GI card is created only for these
+# brands (Vadym's rule 2026-11-20: brands of the supplier's official list that already have GI cards; never "Без бренда" or none).
+# Existing cards: build.py reports a manufacturer that differs from the supplier page (review.tsv "manufacturer"), never writes it.
+toptul	Toptul
+standart	Стандарт
+airkraft	Airkraft
+torin	TORIN
+protester	PROTESTER
+sng	Україна
+auarita	Auarita
+khzso	ХЗСО
+gikraft	G.I.Kraft
+benetech	Benetech
+launch	Launch
+italco	Italco
+wintact	wintact
+aeropro	Aeropro
+bright	BRIGHT
+trisco	Trisco
+powerlift	Powerlift
+fiac	Fiac
+scanmatik	Сканматик
+robinair	Robinair
+aomai	Aomai
+spin	Spin
+valu-air	VALU-AIR
+delkol	Delkol
+heshitools	HESHITOOLS
+coton	COTON
+nitromac	Nitromac
+forch	Forch

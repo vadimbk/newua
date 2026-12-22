@@ -94,7 +94,8 @@ $known = rows($m, "SELECT r.name ru, u.name uk FROM oc_attribute a JOIN oc_attri
                    JOIN oc_attribute_description u ON u.attribute_id=a.attribute_id AND u.language_id=3 WHERE a.attribute_group_id=8 AND r.name LIKE '%&quot;%' AND u.name LIKE '%&quot;%' ORDER BY a.attribute_id LIMIT 1")[0];
 $counts = function () use ($m) { return rows($m, 'SELECT (SELECT COUNT(*) FROM oc_product) p, (SELECT COUNT(*) FROM oc_product_description) d, (SELECT COUNT(*) FROM oc_attribute) a, (SELECT COUNT(*) FROM oc_attribute_description) ad, (SELECT COUNT(*) FROM oc_product_attribute) pa, (SELECT COUNT(*) FROM oc_seo_url) s')[0]; };
 $before = $counts();
-foreach (array('gi' => 'GI-', 'intertool' => 'INT-', 'hoegert' => 'BOC-') as $s => $prefix) {
+// GI: new products are created by scripts/gi_enrich/gi_enrich.php (2026-12-22, checked with apply --dry-run); gi_import_new.php is gone
+foreach (array('intertool' => 'INT-', 'hoegert' => 'BOC-') as $s => $prefix) {
     $script = "{$s}_import_new.php";
     $names = array('ТЕСТ головка 1/2" A & B з\'єднання ' . $s, mb_substr("ТЕСТ $s " . str_repeat('1/2" ', 60), 0, 255));
     $new_attr = "ТЕСТ $s розмір, \""; $new_attr_ru = $s === 'gi' ? $new_attr : "ТЕСТ $s размер, \""; $long_attr = mb_substr("ТЕСТ $s " . str_repeat('3/8" ', 20), 0, 64);
@@ -134,12 +135,6 @@ foreach (array('gi' => 'GI-', 'intertool' => 'INT-', 'hoegert' => 'BOC-') as $s 
         foreach (rows($m, "SELECT language_id, name, meta_title, tag FROM oc_product_description WHERE product_id={$p['product_id']}") as $r) $desc[$r['language_id']] = $r;
         if ($i === 0) check($desc[3]['name'] === oc($p['name_uk']) && $desc[2]['name'] === oc($p['name_ru']), "$s: name stored in full", $desc[3]['name']);
         check_product_form($desc, "$s card " . ($i + 1));
-    }
-    if ($s === 'gi') {
-        file_put_contents("$TMP/map.json", json_encode(array($new_attr => 'ТЕСТ переклад, "', $long_attr => $long_attr . '"'), JSON_UNESCAPED_UNICODE));
-        $code = run('gi_attr_uk.php', array($CONFIG, "$TMP/gi.journal.json", "$TMP/map.json"), $out);
-        $uk = rows($m, "SELECT name FROM oc_attribute_description WHERE language_id=3 AND attribute_id=" . (int)$J['created_attributes'][0]['attribute_id'])[0]['name'];
-        check($code === 0 && strpos($out, 'translated=2') !== false && $uk === 'ТЕСТ переклад, &quot;', 'gi_attr_uk: attributes with a quote are translated and encoded', "$out | $uk");
     }
     $code = run($script, array('rollback', "--config=$CONFIG", "--journal=$TMP/$s.journal.json"), $out);
     check($code === 0 && $counts() == $before, "$s: rollback leaves no test data", $out);

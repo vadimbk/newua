@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""jobs.py <work dir> <out dir>: one LLM job per series (series.json of build.py) with every fact the text may use.
+"""jobs.py <work dir> <out dir> [texts.json of earlier runs ...]: one LLM job per series (series.json of build.py) with every fact the
+text may use. A series that already has a text (<out>/texts.json or the files given) gets no job: one LLM run per text; those texts are
+copied into <out>/texts.json, so a new product of a known series takes the series text.
 Writes <out>/jobs.json and <out>/prompt.md (the rules). The LLM answers <out>/texts.json: series key -> {ru, uk, use_ru, use_uk}.
 A series text names no size or code of one card: the script puts the card's own name in (placeholder {NAME})."""
 import html, json, os, re, sys
@@ -8,6 +10,12 @@ W, OUT = sys.argv[1:3]
 F = json.load(open(os.path.join(W, 'facts.json')))
 C = json.load(open(os.path.join(OUT, 'cards.json')))
 S = json.load(open(os.path.join(OUT, 'series.json')))
+TX = {}
+for x in sys.argv[3:] + [os.path.join(OUT, 'texts.json')]:
+    if os.path.exists(x):
+        TX.update(json.load(open(x)))
+TX = {k: v for k, v in TX.items() if k in S}
+json.dump(TX, open(os.path.join(OUT, 'texts.json'), 'w'), ensure_ascii=False, indent=1)
 
 
 def plain(s):
@@ -22,6 +30,8 @@ def plain(s):
 
 jobs = {}
 for key, pids in S.items():
+    if key in TX:
+        continue
     p = pids[0]; f = F[p]; c = C[p]; s = f.get('site', {})
     jobs[key] = {
         'cards': [{'pid': x, 'name_ru': html.unescape(F[x]['name']['2']), 'name_uk': html.unescape(F[x]['name']['3']), 'code': C[x]['codes'][0]} for x in pids],
@@ -37,4 +47,4 @@ for key, pids in S.items():
         'maker_site_en': [{'title': t['title'], 'lines': t['head'][:12]} for t in f.get('toptul', [])][:2],
     }
 json.dump(jobs, open(os.path.join(OUT, 'jobs.json'), 'w'), ensure_ascii=False, indent=1)
-print(len(jobs), 'jobs')
+print(len(jobs), 'jobs;', len(TX), 'series have a text already')

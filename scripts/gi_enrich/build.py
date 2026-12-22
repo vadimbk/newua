@@ -87,6 +87,14 @@ def ruled_out(name, have):
     return False
 
 
+# a selling sentence in the value of an old text line ("... - оптимально подобраны для ...", "что позволяет ...")
+SELL = re.compile(r'(?=.{60})(.*\b(что|позволя|удобн|обеспечива|оптимальн|подходит для|для экономии|для защиты|для длительн|для надежн|для создания|для легкого|для высокой|легко чистится|сохраняет|надежно фиксир|которы[йе]))', re.I)
+
+
+CARS = {'audi', 'skoda', 'seat', 'volkswagen', 'vw', 'bmw', 'mercedes', 'mercedes-benz', 'opel', 'ford', 'renault', 'peugeot', 'citroen', 'toyota',
+        'nissan', 'honda', 'mazda', 'hyundai', 'kia', 'fiat', 'volvo', 'porsche', 'mini', 'land rover', 'jaguar', 'chevrolet', 'mitsubishi'}
+
+
 # old text lines whose "name" is a selling point, not a characteristic: they go to the text facts
 PROSE = re.compile(r'^(удобств|универсальн|прост|эргоном|компактн|модель|отделка|надежн|надёжн|преимуществ|важно|примечание|три режима|\d+ шт)', re.I)
 
@@ -105,6 +113,31 @@ for l in open(os.path.join(HERE, 'uk_fix.tsv'), encoding='utf-8'):
         a, b = l.rstrip('\n').split('\t')[:2]; UKFIX[a] = b
 
 
+# brands.tsv: vendor slug of the supplier page -> manufacturer name (new cards only for these brands)
+BRANDS = {}
+for l in open(os.path.join(HERE, 'brands.tsv'), encoding='utf-8'):
+    if not l.startswith('#') and '\t' in l:
+        a, b = l.rstrip('\n').split('\t')[:2]; BRANDS[a] = b
+
+
+# old_uk.tsv: RU name or value of an old text line without a UK line -> UK (AI Studio, read by hand)
+OLD_UK = {}
+for l in open(os.path.join(HERE, 'old_uk.tsv'), encoding='utf-8'):
+    if not l.startswith('#') and '\t' in l:
+        a, b = l.rstrip('\n').split('\t')[:2]; OLD_UK[a] = b
+# attribute name pairs of the DB (attr_names.php): RU name -> the UK name of the most used pair
+DBNAME = {}   # RU name -> UK name
+if os.path.exists(os.path.join(W, 'attr_names.json')):
+    for ru, uk in json.load(open(os.path.join(W, 'attr_names.json'))):
+        DBNAME.setdefault(low(ru), uk)
+
+
+# known characteristic names (lower case) for splitting inline lists: DB attributes, supplier rows, rename.tsv, syn.tsv
+nk = lambda x: re.sub(r'\s*/\s*', '/', low(x))
+NAMES = {nk(x) for x in set(DBNAME) | set(RENAME) | set(SYN) | {low(u) for u in DBNAME.values()}
+         | {low(n) for f in F.values() if 'site' in f for lg in ('ru', 'uk') for n, _ in f['site'].get(lg, {}).get('chars', [])}} - {''}
+
+
 def site_pairs(s):
     """[[ru name, uk name, ru value, uk value]] of the supplier rows; the languages pair by position (checked on every card)"""
     ru, uk = s.get('ru', {}).get('chars', []), s['uk']['chars']
@@ -121,12 +154,13 @@ def site_pairs(s):
     return out
 
 
-def covered(old_name, old_val, rows):
-    """the supplier row that carries the same fact as the old attribute, or None"""
+def covered(old_name, old_val, rows, unit_base=False):
+    """the supplier row that carries the same fact as the old attribute, or None;
+    unit_base: also a supplier name with a unit or a note ("Вес, кг" covers an old text line "Вес")"""
     on, ov = low(old_name), low(old_val)
     base = re.sub(r'\s*(,\s*[^,]+|\([^)]*\))$', '', on)
     for r in rows:
-        if low(r[0]) in SYN.get(on, set()) or low(r[0]) == base:
+        if low(r[0]) in SYN.get(on, set()) or low(r[0]) == base or (unit_base and re.sub(r'\s*(,\s*[^,]+|\([^)]*\))$', '', low(r[0])) == base):
             return r
     if ov in YESNO:
         return None
@@ -136,6 +170,46 @@ def covered(old_name, old_val, rows):
         if not nums(ov) and len(ov) > 3 and ov == low(r[2]):
             return r
     return None
+
+
+def same_old(n, v, keep):
+    """an old attribute the card keeps carries the line already: same name without the unit, same numbers ("Диаметр сопла, мм" = "1.3")"""
+    b = lambda x: re.sub(r'\s*(,\s*[^,]+|\([^)]*\))$', '', low(x))
+    return any(b(k) == b(n) and nums(kv) == nums(v) for k, kv in keep)
+
+
+def inline(t):
+    """a line with 4+ "name: value" pairs in a row ("Тип: HVLP Объем бачка: 600 мл ...") -> one line per pair. A pair starts where the
+    words before a colon are a known name (NAMES: DB attributes, supplier rows, old text lines), else the shortest capitalised run"""
+    if len(re.findall(r'\S:\s', t)) < 4 or KIT_OLD.search(t[:40]) or re.match(r'(в набор|набор включает|в комплект)', low(t)):
+        return [t]                                     # a kit list ("В набор ... входят: головка: 33 зубца | ...") is not a list of characteristics
+    t = re.sub(r'^.*?\bХарактеристики:\s*', '', t)
+    cuts, pos = [], [m.start() for m in re.finditer(r':\s', t)]
+    for i, c in enumerate(pos):
+        lo = cuts[-1][1] + 2 if cuts else 0
+        words = list(re.finditer(r'\S+', t[lo:c]))
+        best = None
+        for k in range(len(words) - 1, -1, -1):
+            nm = t[lo + words[k].start():c].strip(' ;,')
+            if nk(nm) in NAMES or nk(re.sub(r'\s*(,\s*[^,]+|\([^)]*\))$', '', nm)) in NAMES:
+                best = lo + words[k].start()
+        if best is None:
+            for k in range(len(words) - 1, -1, -1):
+                if words[k].group(0)[0].isupper():
+                    best = lo + words[k].start(); break
+        if best is not None:
+            cuts.append((best, c))
+    if len(cuts) < 4:
+        return [t]
+    out, i = [], 0
+    while i < len(cuts):
+        b, c = cuts[i]; j = i + 1
+        while j < len(cuts) and not t[c + 1:cuts[j][0]].strip(' ;,'):
+            j += 1                                     # "Время ... отключения: На выбор: 5 / 20": the value holds a colon
+        end = cuts[j][0] if j < len(cuts) else len(t)
+        out.append(t[b:c].strip(' ;,') + ': ' + t[c + 1:end].strip(' ;,'))
+        i = j
+    return out
 
 
 def old_lines(desc):
@@ -148,11 +222,49 @@ def old_lines(desc):
         if len(c) == 2 and len(c[0]) <= 60:
             out.append((c[0].rstrip(':'), c[1]))
     s = re.sub(r'<table.*?</table>', ' ', s, flags=re.S | re.I)
-    for l in re.split(r'<br\s*/?>|</p>|</li>|\n', s, flags=re.I):
-        t = clean(re.sub(r'<[^>]+>', ' ', l))
-        m = re.match(r'^[-•*✔ ]*([А-ЯЁІЇЄҐA-Z][^:]{1,50}):\s*(\S.{0,120})$', t)
-        if m and not re.search(r'[.!?]\s', m.group(2)):
-            out.append((m.group(1).strip(), m.group(2).strip()))
+    L = [t for t in (clean(re.sub(r'<[^>]+>', ' ', l)) for l in re.split(r'<br\s*/?>|</p>|</li>|</div>|</h\d>|\n', s, flags=re.I)) if t]
+    L = [x for t in L for x in inline(t)]
+    i, split = 0, -9
+    one = lambda t: re.match(r'^[-•*✔ ]*([А-ЯЁІЇЄҐA-Z][^:]{1,50}):\s*(\S.{0,200})$', t)
+    head = lambda t: re.match(r'^[-•*✔ ]*[А-ЯЁІЇЄҐA-Z][^:]{1,50}:$', t)
+    while i < len(L):
+        t = L[i]
+        m = one(t)
+        if m and not re.search(r'[.!?]\s', m.group(2)) and (len(m.group(2)) <= 80 or low(m.group(1)) in DBNAME or low(m.group(1)) in SYN):
+            out.append((m.group(1).strip(), m.group(2).strip()))   # a long value only under a known attribute name (else a selling line)
+        elif head(t) and i + 1 < len(L) and not L[i + 1].endswith(':') and len(L[i + 1]) <= 200 and not one(L[i + 1]) \
+                and (i + 2 >= len(L) or head(L[i + 2]) or one(L[i + 2]) or split == i - 2):
+            # "Name:" and a one-line value on the next line (spray guns); a heading over a list ("Особенности:" + items) is not one
+            out.append((t.rstrip(':').lstrip('-•*✔ ').strip(), L[i + 1].rstrip('.')))
+            split = i; i += 1
+        i += 1
+    return out
+
+
+def align(lr, lu):
+    """RU line index -> UK line index: the best order-keeping match by the text of name and value (UK text may lack or add lines);
+    lines with numbers match only lines with the same numbers"""
+    import difflib
+    def sc(a, b):
+        if nums(a[1]) != nums(b[1]):
+            return -1
+        return difflib.SequenceMatcher(None, low(a[0] + ' ' + a[1]), low(b[0] + ' ' + b[1])).ratio() - 0.35
+    n, k = len(lr), len(lu)
+    if n == k and all(nums(a[1]) == nums(b[1]) for a, b in zip(lr, lu)):
+        return {i: i for i in range(n)}          # the same lines in both texts: by position
+    D = [[0.0] * (k + 1) for _ in range(n + 1)]
+    for i in range(n - 1, -1, -1):
+        for j in range(k - 1, -1, -1):
+            D[i][j] = max(D[i + 1][j], D[i][j + 1], sc(lr[i], lu[j]) + D[i + 1][j + 1])
+    out, i, j = {}, 0, 0
+    while i < n and j < k:
+        s = sc(lr[i], lu[j])
+        if s > 0 and abs(D[i][j] - (s + D[i + 1][j + 1])) < 1e-9:
+            out[i] = j; i += 1; j += 1
+        elif D[i][j] == D[i + 1][j]:
+            i += 1
+        else:
+            j += 1
     return out
 
 
@@ -193,6 +305,16 @@ cards, review, jobs = {}, [], collections.defaultdict(list)
 for pid, c in F.items():
     if PIDS and pid not in PIDS:
         continue
+    code0 = c['codes'][0] if c['codes'] else ''
+    vend = c['site']['uk']['vendor'][0] if 'site' in c and c['site']['uk'].get('vendor') else ''
+    maker = BRANDS.get(vend, '')
+    if c.get('new') and not maker:                    # a new product: only with a supplier page of a known brand
+        review.append((pid, code0, 'new product not created', 'no supplier page' if 'site' not in c else 'brand ' + (vend or 'none') + ' not in brands.tsv', ''))
+        continue
+    if c.get('new'):
+        c = dict(c, brand=maker)                      # the series of a new product goes by the shop manufacturer, as the existing cards
+    if not c.get('new') and maker and maker != c['brand']:
+        review.append((pid, code0, 'manufacturer', c['brand'], maker + ' on the supplier page'))
     rows = site_pairs(c['site']) if 'site' in c else []
     attrs, text_rows = [], []
     for r in rows:
@@ -219,21 +341,54 @@ for pid, c in F.items():
             if nums(val) and nums(r[2]) and nums(val) != nums(r[2]):
                 review.append((pid, c['codes'][0] if c['codes'] else '', 'conflict, supplier wins', name + ' = ' + val, r[0] + ' = ' + r[2]))
         else:
+            if c.get('new'):                              # nothing to keep on a card that does not exist: write it, UK required
+                if '3' in v:
+                    attrs.append([name, v['3'][0], val, v['3'][1]])
+                else:
+                    review.append((pid, code0, 'new product: feed param without UK', name + ' = ' + val, ''))
+                continue
             keep_old.append([name, val])
     # old text lines nothing covers -> attributes when RU and UK pair cleanly
     lr, lu = old_lines(c['old_desc'].get('2')), old_lines(c['old_desc'].get('3'))
+    sup = list(attrs)
     known = [r for r in attrs] + [[n, n, v, v] for n, v in keep_old]
     have = {low(x[0]) for x in known}
-    rest = [(i, n, v) for i, (n, v) in enumerate(lr) if not covered(n, v, known) and not TEXT_ROW.match(low(n)) and not KIT_OLD.search(n)
-            and not ruled_out(n, have) and low(n) not in have and not PROSE.match(n) and len(n) <= 45 and len(v) <= 80 and not re.search(r'[.!?]\s', n)]
+    rest = [(i, n, v) for i, (n, v) in enumerate(lr) if not covered(n, v, known) and not covered(n, v, sup, True) and not same_old(n, v, keep_old) and not SELL.search(v) and not TEXT_ROW.match(low(n)) and not KIT_OLD.search(n)
+            and not ruled_out(n, have) and low(n) not in have and not PROSE.match(n) and len(n) <= 45 and not re.search(r'[.!?]\s', n)]
     prose_lines = [n + ': ' + v for n, v in lr if PROSE.match(n)]
+    AL = align(lr, lu) if (rest or lr) else {}
+    # replaceable nozzles: the supplier names one, the old text the whole list (Vadym 2026-12-22 "форсунки списком"): the list wins
+    for i, (n, v) in enumerate(lr):
+        sr = next((r for r in attrs if low(r[0]).startswith('сменные форсунки')), None)
+        if not sr or not low(n).startswith('сменные форсунки') or not nums(sr[2]) or len(nums(v)) <= len(nums(sr[2])) \
+                or not set(nums(sr[2])) <= set(nums(v)):
+            continue
+        u = lu[AL[i]][1] if i in AL else (v if not re.search(r'[А-Яа-яЁёІіЇїЄєҐґ]', v) else OLD_UK.get(v))
+        if not u or nums(u) != nums(v):
+            review.append((pid, code0, 'nozzle list without UK', n + ': ' + v, '')); continue
+        lst = ', '.join(sorted(dict.fromkeys(x.replace(',', '.') for x in re.findall(r'\d+(?:[.,]\d+)?', v)), key=float)) + ' мм'   # "0,5,0,8,1,0" / "1.0.1.3" / "1.2-1.5" -> "0.5, 0.8, 1.0 мм"
+        sr[2] = sr[3] = lst
+        break
+    cars = []                                          # "Audi: A1, A3", "Skoda: Fabia" lines -> one row "Марки автомобилей" (the DB pair)
     for i, n, v in rest:
-        if len(lr) == len(lu) and nums(v) == nums(lu[i][1]):
-            nr, nu = RENAME.get(low(n), (n, lu[i][0]))
-            if low(nr) not in {low(x[0]) for x in attrs}:
-                attrs.append([nr, nu, v.rstrip('.'), lu[i][1].rstrip('.')])
-        else:
-            review.append((pid, c['codes'][0] if c['codes'] else '', 'old text line not paired', n + ': ' + v, ''))
+        nr = RENAME.get(low(n), (n,))[0]
+        if nr == '-' or low(nr) in {low(x[0]) for x in attrs}:
+            continue                                   # rename.tsv "-": not a characteristic (a selling line, a list of models)
+        u = lu[AL[i]] if i in AL else None
+        if u:
+            un, uv = (RENAME[low(n)][1] if low(n) in RENAME else u[0]), u[1]
+        else:                                          # no UK line: old_uk.tsv (AI Studio), the name may come from a known attribute pair
+            un = RENAME[low(n)][1] if low(n) in RENAME else OLD_UK.get(n, UKNAME.get(nr, DBNAME.get(low(nr))))
+            uv = v if not re.search(r'[А-Яа-яЁёІіЇїЄєҐґ]', v) else OLD_UK.get(v)
+        un, uv = UKFIX.get(un, un), UKFIX.get(uv, uv)
+        if not un or not uv:
+            review.append((pid, c['codes'][0] if c['codes'] else '', 'old text line without UK', n + ': ' + v, ''))
+            continue
+        if low(n) in CARS:
+            cars.append((n, v.rstrip('.'), uv.rstrip('.'))); continue
+        attrs.append([nr, un, v.rstrip('.'), uv.rstrip('.')])
+    if cars and 'марки автомобилей' not in {low(x[0]) for x in attrs}:
+        attrs.append(['Марки автомобилей', 'Марки автомобілів', ', '.join('%s (%s)' % (n, v) for n, v, _ in cars), ', '.join('%s (%s)' % (n, u) for n, _, u in cars)])
     ur = [r for r in text_rows if re.match(r'(назначение|применение|область|сфера)', low(r[0]))]
     dd = lambda xs: ', '.join(dict.fromkeys(y.strip() for x in xs for y in re.split(r'[,|]', x) if y.strip()))
     use = [dd(r[2] for r in ur), dd(r[3] for r in ur)] if ur else None
@@ -247,7 +402,11 @@ for pid, c in F.items():
         row = next(([r[2], r[3]] for r in text_rows if re.match(r'(комплект|в комплекте)', low(r[0]))), None) or (list(kit_old) if kit_old else None)
         if row:
             kit = [[clean(x) for x in row[0].split(',') if clean(x)], [clean(x) for x in row[1].split(',') if clean(x)]]
-    cards[pid] = {'codes': c['codes'], 'brand': c['brand'], 'name': c['name'], 'attrs': attrs, 'del': dele, 'keep_old': keep_old,
+    for a in attrs:                                    # "<85% RH": "<" before a letter or digit is taken for a tag by the DB write (empty value)
+        a[2], a[3] = re.sub(r'<(?=\S)', '< ', a[2]), re.sub(r'<(?=\S)', '< ', a[3])
+        if low(a[0]).startswith('сменные форсунки') and nums(a[2]) and nums(a[2]) == nums(a[3]):   # one form: "1.3, 1.4, 1.8 мм"
+            a[2] = a[3] = ', '.join(sorted(dict.fromkeys(x.replace(',', '.') for x in re.findall(r'\d+(?:[.,]\d+)?', a[2])), key=float)) + ' мм'
+    cards[pid] = {'codes': c['codes'], 'brand': c['brand'], 'new': 1 if c.get('new') else 0, 'name': c['name'], 'attrs': attrs, 'del': dele, 'keep_old': keep_old,
                   'kit': kit, 'use': use, 'features': feats,
                   'photos': PREV[pid]['photos'] if pid in PREV else [os.path.relpath(f, W) for f in gallery(pid, c)],
                   'series': series_key(c)}

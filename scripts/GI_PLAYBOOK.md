@@ -1,15 +1,16 @@
 # Playbook: mass update of Grand Instrument products (upc `GI-`)
 
-Based on the 2026-11-20/21 run (2033 new products, 204 manufacturer fixes, 19 disabled, 5 duplicates retired).
-Working files of that run: `save/gi_20261120/` (PLAN.md, inputs, payloads, journals, dumps).
+One run of `scripts/gi_enrich` creates the new products and fills the content of new and existing cards (2026-12-22; it replaced
+`gi_import_new.php`, `gi_fix_existing.php` and `gi_attr_uk.php`, which stay in the git history). Earlier runs: `save/gi_20261120/`
+(2033 new products, the old scripts), `save/gi_struct_20261221/` (content of all 6368 cards, STATE.md with decisions and traps).
 
 ## 1. What runs by itself and what needs this playbook
 
 | Task | How | Action needed |
 |---|---|---|
 | Price, stock, cost of existing cards | prod cron `toptul-23062026` at minute 20 of 08/12/16/20 h, DMPRO profile `Toptul-parsing-23062026`, matches `upc = 'GI-' . sku` | none, check it works (step 2) |
-| New products from the supplier | this playbook, steps 3-9 | periodic, when many in-stock items are missing on the site |
-| Brand / status cleanup of existing cards | `scripts/gi_fix_existing.php` | same run as new products |
+| New products and the content of all GI cards | this playbook, steps 3-9 (`scripts/gi_enrich`) | periodic, when in-stock items are missing on the site |
+| Manufacturer of an existing card differs from the supplier page | reported by build.py (`review.tsv`, "manufacturer") | change only after Vadym's go |
 | Dev (`ls`) prices and stock | `scripts/gi_align_dev_from_prod.php` | after every prod change, dev runs no supplier crons |
 
 ## 2. Sources and which one is right
@@ -40,133 +41,114 @@ Working files of that run: `save/gi_20261120/` (PLAN.md, inputs, payloads, journ
 Set once per run (date of the run):
 ```
 cd /var/www/ls.radio-shop.com.ua
-PHP=/usr/local/lsws/lsphp74/bin/php
-D=save/gi_YYYYMMDD; mkdir -p $D/src
+PHP=/usr/local/lsws/lsphp74/bin/php; G=scripts/gi_enrich
+W=save/gi_YYYYMMDD; mkdir -p $W/gi/src $W/toptul
 P=/var/www/radio-shop.com.ua/html/config.php     # prod config
+export GI_ROUTES=direct,PROXY,PROXY1,PROXY6,PROXY8,PROXY9,RPROXY_UA   # grandinstrument.ua answers only Ukrainian exits
 ```
 
 ### Step 1. Freeze the inputs
-Download the feed and the CSV once into `$D/src/` (`toptul_feed.xml`, `5_toptul.csv`). Every later step reads these files,
-so build, staging and prod use the same snapshot. Allow `LIBXML_PARSEHUGE` (feed ~40 MB).
+Download once into `$W/gi/src/`: the feed (`toptul_feed.xml`, URL with the hash in the ls DMPRO profiles `Grand_*`, ~40 MB) and the CSV
+(`5_toptul.csv`); the sitemap product URLs of grandinstrument.ua (products-1..5.xml) into `$W/gi/urls_all.txt`. Every later step reads
+these files, so ls and prod get the same snapshot. Dump of the existing GI cards of ls (texts, attributes, photos; the base for the
+three-way check and the rollback): `$PHP scripts/yato_enrich/dump.php html/config.php $W/dump_ls_0.json <GI manufacturer ids> <extra ids>`
+and `images_ls_0.json`, see save/gi_struct_20261221/STATE.md for the exact commands; `$PHP $G/attr_names.php html/config.php $W/attr_names.json`.
 
 ### Step 2. Check the cron before touching anything
 Count GI cards with `date_modified` today and compare prices with the fresh CSV (`price = CSV/45`).
 Reference: `save/gi_20261120/discovery/croncheck.php`. If the cron is broken, fix that first: new cards would not be updated either.
 
-### Step 3. Find candidates (read-only)
-1. Candidates = CSV articles that are not inside any prod `upc` (split the upc by comma; `GI-` prefix).
-2. Keep only feed vendors that map to the official brand list and already have GI cards.
-3. Look every candidate up on grandinstrument.ua: article -> slug (lowercase, translit, non-alnum -> `-`, also without dashes,
-   `х`->`h|kh`, `ц`->`c|ts`), check the URL in the sitemap list, fetch the page, read manufacturer and sku. Pause ~0.4 s between requests.
-4. Mark possible duplicates: the same article typed with Cyrillic look-alike letters (`З`/`3`, `В`, `Н`, `Р`, `С`...),
-   the code inside another upc (`GI-FSEB1240G`), an extra `N` prefix or `G`/`-B` suffix. They go to a review list, not to the import.
-5. Output: `$D/gi_final_list_YYYYMMDD.csv` with `vendorCode,gi_brand`, and `gi_offbrand_final_YYYYMMDD.csv` for existing cards
-   whose manufacturer must change.
-
-The 2026-11 run did this with ad-hoc scripts, kept in `save/gi_20261120/discovery/` (p19 candidates, gi_take_check / gi_take_pass2 supplier lookup,
-gi_brand_fetch / gi_pass2 existing cards, catsug category suggestions). They are not a tool yet: consolidating them into
-`scripts/gi_candidates.php` is the open improvement for the next run.
-
-Note: MariaDB compares `upc` case-insensitively and ignores trailing spaces, so `GI-RP7336s` and `GI-ANBV24A0 ` ARE found by the cron.
-Only true look-alike letters break the match.
-
-### Step 4. Categories
-Run a build with `--no-images` first (fast). Products whose feed category has no clear vote from existing GI cards (share >= 0.7)
-land in `category_todo.csv`. Prepare `feed category id -> site category id` suggestions, Vadym approves, save as `$D/category_map.json`
-(start from `save/gi_20261120/category_map.json`, 71 entries). Feed category 73875618 (promotional goods) stays unmapped (skipped).
-
-### Step 5. Build (no DB writes; downloads images into the staging root)
+### Step 3. New products (read-only)
 ```
-$PHP scripts/gi_import_new.php build --feed=$D/src/toptul_feed.xml --csv=$D/src/5_toptul.csv \
-  --list=$D/gi_final_list_YYYYMMDD.csv --categories=$D/category_map.json \
-  --prod-config=$P --dev-config=html/config.php --root=html --out=$D/build1 > $D/build1.log 2>&1
-$PHP scripts/gi_fix_existing.php build --prod-config=$P --offbrand=$D/gi_offbrand_final_YYYYMMDD.csv \
-  --csv=$D/src/5_toptul.csv --out=$D/fix_data.json
+$PHP $G/new.php candidates --work=$W --feed=$W/gi/src/toptul_feed.xml --csv=$W/gi/src/5_toptul.csv --prod-config=$P --dev-config=html/config.php \
+  [--categories=$W/category_map.json]
 ```
-`--id-start` defaults to 7813001: pick a range free in BOTH DBs (`max(product_id)` of prod + margin).
-Review `preview.csv` (one row per product), `skipped.csv`, `warnings.txt`, `category_todo.csv`. Expect a few minutes for ~2000 products.
+Candidates = feed articles in today's CSV that are on no card of prod or ls (look-alike letters folded, also not an article of another
+product, not inside another GI code). Out: `new.json` (product_id and sku above the maximum of both DBs, price = CSV/45, stock, cost,
+category, feed names, SEO keywords, meta), `dump_new.json` (the same cards in the dump format), `new_skipped.tsv`, `new_category_todo.tsv`.
+Category: the approved map `{feed category name: category_id}` first, else the vote of existing GI cards (>= 70 %). Categories in
+`new_category_todo.tsv` need Vadym's decision (start from `save/gi_20261120/category_map.json`, it is keyed by feed category id).
+The brand is checked in step 5 on the supplier page: `brands.tsv` (vendor slug -> manufacturer), only brands that already have GI cards.
 
-Image handling inside the build (already in the script):
-- `a.allegroimg.com` hangs from our servers; it is fetched through `https://external-content.duckduckgo.com/iu/?u=<url>&f=1`.
-- Prom serves part of the pictures as WebP under a `.jpg` name; OpenCart 3 cannot make thumbnails from WebP (empty picture in admin
-  and listings). The build re-encodes WebP to JPEG. Check after any build:
-  `file -b --mime-type` over `files.json` paths must show only jpeg/png/gif.
-- Description pictures are localised to `catalog/desc/GRANDINSTRUMENT/`; hidden external background images are stripped.
+### Step 4. Facts (supplier site, feed, toptul.com)
+```
+python3 $G/match.py $W/dump_ls_0.json,$W/dump_new.json $W/gi/urls_all.txt $W/gi/match.json
+python3 $G/fetch_gi.py $W/gi/match.json $W/gi/pages 2          # RU+UK pages, full characteristics and kit through the site's AJAX; restartable
+python3 $G/parse_gi.py $W/gi/match.json $W/gi/pages $W/gi/gi_facts.json
+python3 $G/parse_feed.py $W/gi/src/toptul_feed.xml $W/gi/feed.json
+python3 $G/fetch_urls.py <toptul.com urls> $W/toptul/pages 2; python3 $G/parse_toptul.py $W/toptul/pages $W/toptul/toptul.json
+python3 $G/fetch_img.py <site photo urls> $W/gi/img_site 2; python3 $G/fetch_img.py <feed picture urls> $W/gi/img_feed 2; (toptul.com: $W/toptul/img)
+python3 $G/facts.py $W                                           # facts.json: old + new cards; page_check.tsv rejects pages of another article
+```
+
+### Step 5. Cards, texts, content (no DB writes)
+```
+python3 $G/build.py $W $W/out          # attributes, kit, purpose, gallery, series; review.tsv; new products without a supplier page
+                                        # or of an unknown brand are not created ("new product not created")
+python3 $G/jobs.py $W $W/out save/gi_struct_20261221/all3/texts.json    # jobs only for series without a text (one LLM run per text)
+# texts: Sonnet agents by agent_task.md + prompt.md (jobs_txt.py), answers merged by fix_texts.py (manual.tsv), checked by
+# check_texts.py and match_check.py, then read by hand; translations of names and values through AI Studio (old_uk.tsv, uk_names.tsv)
+python3 $G/content.py $W $W/out html/image    # texts + "Назначение"/"Комплектация" blocks, photos as JPEG in catalog/product/Toptul/gi/;
+                                               # a new product: first photo = main one, "create" from new.json
+```
+Rules of build.py: supplier rows first; old attributes stay unless a supplier row carries the same fact (syn.tsv, same name, same
+numbers); "name: value" lines of the old texts (one line, "Name:" + value on the next line, tables, inline lists) become attributes
+unless covered, a selling line (SELL, rename.tsv "-") or a name rule (name_rules.tsv); RU and UK lines pair by an order-keeping match,
+lines without a UK pair take old_uk.tsv; car brand lines go to "Марки автомобилей"; uk_fix.tsv corrects wrong UK of the sources.
 
 ### Step 6. Staging (`ls`)
 ```
-mysqldump -h 10.100.0.103 -u <db user> --single-transaction --quick --routines --triggers --default-character-set=utf8mb4 ls \
-  | gzip > save/ls_full_YYYYMMDD_before_gi_import.sql.gz
-$PHP scripts/gi_fix_existing.php apply --config=html/config.php --data=$D/fix_data.json --journal=$D/fix_journal_ls.json --no-quantity-guard [--dry-run]
-$PHP scripts/gi_import_new.php apply --config=html/config.php --payload=$D/build1/payload.json --journal=$D/import_journal_ls.json [--dry-run]
-$PHP scripts/gi_attr_uk.php html/config.php $D/import_journal_ls.json scripts/gi_attr_uk.json [--dry-run]
-rm -rf /var/www/ls.radio-shop.com.ua/cache/*      # LSCache of staging; absolute path only
+$PHP $G/gi_enrich.php plan --config=html/config.php --save=$W/out      # read only: plan_ls.json; checks new ids, sku, upc, keywords, category, manufacturer
+$PHP $G/gi_enrich.php apply --config=html/config.php --save=$W/out --dry-run   # writes, reads back, rolls back
+$PHP $G/gi_enrich.php apply --config=html/config.php --save=$W/out     # one transaction, journal before_ls_<time>.json
+$PHP $G/gi_enrich.php plan ...                                         # again: must be empty
+$PHP $G/now_state.php html/config.php $W/now_ls.json; python3 $G/lost_text.py $W/facts.json $W/now_ls.json $W/lost_ls.tsv   # "LOST" rows
+$PHP $G/lost_check.php html/config.php $W $W/out                       # old attribute rows
+python3 scripts/kit_to_desc/purge.py cache <ids.json> delete; python3 scripts/kit_to_desc/live_check.py ...   # Accept: text/html
 ```
-Run every apply with `--dry-run` first. The fix must run before the import (the import needs new manufacturers such as Spin).
-A dry-run of the import reports fewer attribute rows than the real run, because new attributes are not created in a dry-run.
-`gi_attr_uk.php` translates only names present in `scripts/gi_attr_uk.json`; add the new names it reports as "no translation" (UK, by hand).
-Attribute VALUES: the feed has RU only; the import takes the UK text from `scripts/gi_attr_value_uk.tsv` (ru<TAB>uk, 1142 values,
-built 2026-12-19) and flags "attr uk: no translation" for new ones - add them to the TSV (UK, by hand) and re-run, else the UK page shows a blank value.
-Verify on `https://ls.radio-shop.com.ua:4443/`: 10 random new product pages, a category listing, search by article, admin product form.
+A new attribute name is created only when it lands on 3+ cards; rarer rows go to "Дополнительные характеристики" (664).
+New products: after the staging write ask Vadym for links RU/UK and his yes before prod.
 
 ### Step 7. Prod (`radioshop`), only after the go
-```
-mysqldump ... radioshop | gzip > $D/radioshop_full_YYYYMMDD_before_gi_import.sql.gz
-$PHP scripts/gi_import_new.php sync-files --manifest=$D/build1/files.json --from=html --to=/var/www/radio-shop.com.ua/html --created-log=$D/prod_files_created.log [--dry-run]
-$PHP scripts/gi_fix_existing.php apply --config=$P --data=$D/fix_data.json --journal=$D/fix_journal_prod.json [--dry-run]
-$PHP scripts/gi_import_new.php apply --config=$P --payload=$D/build1/payload.json --journal=$D/import_journal_prod.json --assign-sku [--dry-run]
-$PHP scripts/gi_attr_uk.php $P $D/import_journal_prod.json scripts/gi_attr_uk.json
-```
-`--assign-sku` gives the next internal sku numbers on prod and writes them to `payload.json.applied.json`; copy them to `ls`
-(same product_id) so both DBs carry the same sku.
-Then ask Vadym to save any one product in the prod admin without changes: the LSCache module purges the Product/Category tags,
-and only then the new products appear in category listings. Do not wipe the whole prod LSCache.
-The save does not purge every cached category or filter page (seen 2026-11-21). For leftovers, scan the cache and delete only the
-matching entry files: many entries are gzip-compressed, so a text grep misses them; use
-`$PHP scripts/lscache_scan.php /var/www/radio-shop.com.ua/cache '<needle>'` (decompresses bodies).
-A useful needle is `/var/www/radio-shop.com.ua/html/image/`: OpenCart prints that filesystem path as `<img src>` when it cannot make a thumbnail.
-
-Verify with `curl -sk --resolve radio-shop.com.ua:443:127.0.0.1 ...`: random new product pages (200, local images only),
-a category listing (`x-litespeed-cache: miss` after the purge), search, admin product list thumbnails.
-After the next cron run, check that the new products got `date_modified` today and `price = CSV/45`.
+Outside HH:15-HH:30 at 08/12/16/20 h. `$PHP $G/drift.php $P <dump_prod_0.json> <out>` (cards changed on prod since the dump are left out),
+dump of the touched tables, photos copied to the prod root without overwriting (log of the created files), then plan / apply / replan
+with `--config=$P` on a content.json made for prod (attributes by name pairs: `del_pairs`, see save/gi_struct_20261221/STATE.md).
+Ask Vadym to save one product in the prod admin (LSCache tags), check new pages, listings and search.
+SalesDrive: `$PHP scripts/salesdrive_push.php --no-price` for the touched cards. After the next cron run, check `price = CSV/45` of the new products.
 
 ### Step 8. Align dev with prod
 ```
-$PHP scripts/gi_align_dev_from_prod.php --source-config=$P --target-config=html/config.php --journal=$D/align_dev_journal.json [--dry-run]
+$PHP scripts/gi_align_dev_from_prod.php --source-config=$P --target-config=html/config.php --journal=$W/align_dev_journal.json [--dry-run]
 ```
 Copies upc, sku, quantity, price, cost_price, status, stock_status_id, manufacturer_id (and specials) for every prod `GI-%` card that exists on dev.
-Run it after the prod cron has updated prices.
 
 ### Step 9. Rollback
-Each script has a journal and its own rollback; go in reverse order:
-```
-$PHP scripts/gi_import_new.php rollback --config=<cfg> --journal=$D/import_journal_<db>.json
-$PHP scripts/gi_import_new.php remove-files --created-log=$D/prod_files_created.log --root=/var/www/radio-shop.com.ua/html
-$PHP scripts/gi_fix_existing.php rollback --config=<cfg> --journal=$D/fix_journal_<db>.json
-```
-Last resort: the full dump taken before the run.
+`$PHP $G/gi_enrich.php rollback --config=<cfg> --journal=$W/out/before_<db>_<time>.json` puts texts, attributes and photo rows back
+and deletes the products the run created (with their SEO URLs); then delete the photo files of the created-files log.
+Last resort: the table dump taken before the run.
 
 ## 5. Look-alike duplicates (old cards with Cyrillic letters in the upc)
 If an old card carries a broken upc and a live card with the correct upc exists, do not merge them: disable the old card and move its
 seo keywords to `oc_seo_url_generator_redirects` (301 to the live card), see `scripts/gi_twins_redirect.php` (pairs are hard-coded, one-off).
 The redirect table is read only when the keyword is absent from `oc_seo_url`. If no live twin exists, fix the upc instead
-(`gi_fix_existing.php` does that for codes present in the CSV).
+(after Vadym's go; `gi_fix_existing.php` of the git history did that for codes present in the CSV).
 
 ## 6. Known traps
 - Supplier vendor in the feed is unreliable: always use the supplier site.
 - Some feed names lack the article or carry look-alike letters; reported by the build, not changed.
-- After replacing image files on disk, pages in LSCache still point to the old result; purge as in step 7 and scan for leftovers.
+- After replacing image files on disk, pages in LSCache still point to the old result; purge by product tags and scan for leftovers
+  (`$PHP scripts/lscache_scan.php <cache dir> '<needle>'`, entries are gzip-compressed).
+- "<85%" in a value is taken for a tag by the DB write (empty value): build.py writes "< 85%".
+- The old UK texts are machine translations ("Дозвіл детектора"): uk_fix.tsv; an attribute created with a wrong UK name is renamed
+  with `attr_rename.php` (journal), never duplicated.
 - The 2024 GI batch also had WebP pictures under `.jpg` names (54 files, converted 2026-11-21). After any image work, check that every
   file referenced by `oc_product.image` / `oc_product_image` is jpeg, png or gif.
 - Many broken image URLs in admin can trigger the anti-flood ban on the front proxy 10.100.0.91 (blank 403 for that IP).
 - Dev `ls` cannot receive supplier crons; without step 8 its GI prices drift within a day.
 
-## 7. Card content: scripts/gi_enrich (2026-12-22)
-Texts, attributes, kit/purpose blocks and gallery photos of GI cards, existing and newly imported. Run after an import of new products.
-Order: match.py -> fetch_gi.py (grandinstrument.ua RU+UK, full characteristics and kit through the site's AJAX) + fetch_urls.py/parse_toptul.py
-(toptul.com) + parse_feed.py -> parse_gi.py -> facts.py -> build.py (rules: syn.tsv, name_rules.tsv, rename.tsv, uk_names.tsv, page_check.tsv)
--> jobs.py -> one LLM text per series (prompt.md, agent_task.md) -> fix_texts.py (manual.tsv) -> check_texts.py, match_check.py -> content.py
-(use_fill.tsv, photos as JPEG under catalog/product/Toptul/gi/) -> drift.php -> gi_enrich.php plan|apply|rollback -> lost_check.php ->
-kit_to_desc/purge.py -> kit_to_desc/live_check.py. Another DB: content.json with del_pairs (attribute names), see save/gi_struct_20261221/STATE.md.
-Rules: the main photo stays; uploads of 2021 on grandinstrument.ua carry a watermark and are skipped; a new attribute name only on 3+ cards,
-rarer rows go to "Дополнительные характеристики"; translations of shop data through AI Studio; eopt is not a GI source.
+## 7. Lessons of the 2026-12-22 run
+- The first content run read only "Name: value" on one line: parameters written as "Name:" + value on the next line and inline lists
+  were dropped from the texts and never written (812 + 36 rows on ls, restored the same day). lost_text.py is now part of step 6.
+- The main photo of an existing card stays; uploads of 2021 on grandinstrument.ua carry a watermark and are skipped.
+- eopt is not a GI source (HOEGERT only); the toptul.online feed serves every GI brand.
+- One LLM run per text: jobs.py skips series that have a text, a new product of a known series takes the series text.

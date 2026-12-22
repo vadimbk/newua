@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """facts.py <work dir> -> <work dir>/facts.json + stats on stdout.
-Joins per card (dump_ls_0.json): the ls card (names, texts, attributes), the supplier page (gi/gi_facts.json, minus the pages rejected
+Joins per card (dump_ls_0.json, plus dump_new.json of new.php: new products, flagged "new"): the ls card (names, texts, attributes), the supplier page (gi/gi_facts.json, minus the pages rejected
 in page_check.tsv), the Prom feed offer (gi/feed.json) and the toptul.com pages of the article (toptul/toptul.json).
 Read-only, no LLM. Stats: coverage, characteristics, kits, purpose, spec lines left in the old texts, value conflicts, photos, series."""
 import html, json, os, re, sys, collections
@@ -8,6 +8,8 @@ import html, json, os, re, sys, collections
 W = sys.argv[1]
 J = lambda p: json.load(open(os.path.join(W, p)))
 dump, site, feed, tt = J('dump_ls_0.json'), J('gi/gi_facts.json')['cards'], J('gi/feed.json'), J('toptul/toptul.json')
+if os.path.exists(os.path.join(W, 'dump_new.json')):
+    dump.update(J('dump_new.json'))
 here = os.path.dirname(os.path.abspath(__file__))
 page_ok = {l.split('\t')[0]: l.split('\t')[1] == '1' for l in open(os.path.join(here, 'page_check.tsv')) if not l.startswith('#')}
 K = lambda s: re.sub(r'[^A-Z0-9А-ЯІЇЄҐ]', '', s.upper().translate(str.maketrans('АСЕОКРХУВТНМЗ', 'ACEOKPXYBTHM3')))
@@ -34,6 +36,8 @@ conf, old_only = [], collections.Counter()
 for pid, c in dump.items():
     codes = [re.sub(r'^1?GI-', '', x.strip(), flags=re.I) for x in c['upc'].split(',') if re.match(r'^1?GI-', x.strip(), re.I)]
     f = {'status': c['status'], 'upc': c['upc'], 'brand': c['brand'], 'name': c['name'], 'codes': codes}
+    if c.get('new'):
+        f['new'] = 1
     s = site.get(pid)
     if s and page_ok.get(pid, True) and 'uk' in s:
         f['site'] = s

@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """content.py <work dir> <out dir> <image root> [skip pids file]: cards.json (build.py) + texts.json (LLM, one per series) -> content.json for gi_enrich.php.
 Text = LLM text + "Назначение" paragraph + "Комплектация" list (kit_purpose.add_blocks); photos converted to JPEG under
-<image root>/catalog/product/Toptul/gi/ (existing files are never overwritten); main photo stays."""
+<image root>/catalog/product/Toptul/gi/ (existing files are never overwritten); main photo stays.
+A new product (build.py "new", new.php): the first photo is the main one, and "create" carries what gi_enrich.php inserts besides the
+content (new.json: upc, sku, price, stock, category, names, SEO keywords, meta; manufacturer from the supplier page)."""
 import html, json, os, re, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'lib'))
@@ -11,6 +13,11 @@ W, OUT, IMG = sys.argv[1:4]
 SKIP = set(open(sys.argv[4]).read().split()) if len(sys.argv) > 4 else set()     # cards already written (the approved trial)
 C = {p: c for p, c in json.load(open(os.path.join(OUT, 'cards.json'))).items() if p not in SKIP}
 S = json.load(open(os.path.join(OUT, 'series.json')))
+FIX = {}
+if os.path.exists(os.path.join(OUT, 'fix_rows.json')):     # [pid, RU name, UK name, RU, UK, new RU, new UK]: rows written earlier to delete or cut
+    for r in json.load(open(os.path.join(OUT, 'fix_rows.json'))):
+        FIX.setdefault(r[0], []).append(r[1:])
+NEW = json.load(open(os.path.join(W, 'new.json'))) if os.path.exists(os.path.join(W, 'new.json')) else {}
 T = json.load(open(os.path.join(OUT, 'texts.json')))
 key_of = {p: k for k, ps in S.items() for p in ps}
 FILL = {l.split('\t')[0]: l.rstrip('\n').split('\t')[1:3] for l in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'use_fill.tsv'), encoding='utf-8') if not l.startswith('#')}
@@ -55,5 +62,11 @@ for pid, c in C.items():
         desc[l] = add_blocks(body, l, use, c['kit'][i] if c['kit'] else ())
     extra = [photo(os.path.join(W, f), c['codes'][0], n + 1) for n, f in enumerate(c['photos'])]
     O[pid] = {'desc': desc, 'attrs': c['attrs'], 'del_ids': c['del'], 'main': '', 'extra': extra}
+    if pid in FIX:
+        O[pid]['fix_rows'] = FIX[pid]
+    if c.get('new'):
+        if pid not in NEW:
+            sys.exit('%s: new card without new.json' % pid)
+        O[pid].update({'main': extra[0] if extra else '', 'extra': extra[1:], 'create': dict(NEW[pid], manufacturer=c['brand'])})
 json.dump(O, open(os.path.join(OUT, 'content.json'), 'w'), ensure_ascii=False, indent=1)
 print(len(O), 'cards,', sum(len(v['extra']) for v in O.values()), 'photos; without text:', miss)
