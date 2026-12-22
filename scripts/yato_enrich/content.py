@@ -2,7 +2,7 @@
 """content.py <txt dir> <work dir> ..: attr_plan.json + photos_final.json + texts -> <work dir>/content.json for toya_enrich.php; report.txt = what needs an eye.
 Texts: pid_text.tsv (by hand), then the text of the series ({CODE} and {1}.. put in, the size sentence goes when a value is missing), otherwise the long text of the card without specs and kits."""
 import collections, glob, html, json, os, re, sys
-H = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [H, H + '/../lib']; import long_text, kit_purpose
+H = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [H, H + '/../lib']; import long_text, kit_purpose, func_desc
 D = sys.argv[1]; I = json.load(open(D + '/index.json')); rd = lambda f: [l.rstrip('\n').split('\t') for l in open(f, encoding='utf-8') if l.strip()] if os.path.exists(f) else []
 TX = {r[0]: r for f in sorted(glob.glob(D + '/part_??.out.tsv')) for r in rd(f) if len(r) == 7}; FX = rd(H + '/txt_fix.tsv'); HAND = {r[0]: r[1:] for r in rd(H + '/pid_text.tsv')}; rep = []; st = collections.Counter()
 for s, a, b in sorted(FX, key=lambda r: r[0][0] == '*'):  # single texts first
@@ -68,5 +68,6 @@ for W in sys.argv[2:]:
             if re.search(r'[<>&]|\{', v): rep.append('sign\t%s\t%s' % (i, re.search(r'.{0,30}[<>&{].{0,30}', v).group(0)))
         if c['desc'] or at or c['del'] or c['main'] or c['extra']: C[i] = c
     kit_purpose.finish(C, A)   # kit and purpose go to the text, never to the attributes (Vadym 2026-12-21)
+    rep += ['functions not paired\t%s' % i for i in func_desc.finish(C, A)]   # "Функции" too, as "Дополнительные функции" (Vadym 2026-12-22)
     json.dump(C, open(W + '/content.json', 'w'), ensure_ascii=False); print(W, len(C), 'cards')
 open(sys.argv[2] + '/report.txt', 'w').write('\n'.join(rep)); print(dict(st), collections.Counter(r.split('\t')[0] for r in rep))

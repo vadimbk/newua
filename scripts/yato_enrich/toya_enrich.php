@@ -5,17 +5,19 @@
  *   plan     --config=<config.php> --save=<dir>             - read only: content.json -> plan_<db>.json, prints a summary
  *   apply    --config=<config.php> --save=<dir>             - one transaction, stops when a card changed since the plan; journal before_<db>_<time>.json
  *   rollback --config=<config.php> --journal=<before.json>  - put texts, attributes and photos back
- * content.json (content.py): pid -> {desc: {2, 3}, attrs: [[RU name, UK name, ru, uk]], del: [[RU name, UK name]], main, extra: [path below image/]}.
+ * content.json (content.py): pid -> {desc: {2, 3}, attrs: [[RU name, UK name, ru, uk(, 'ext')]], del: [[RU name, UK name]], main, extra: [path below image/]}.
  * Attributes go by the RU+UK name pair, so ls and prod may differ in ids. Names, meta, prices, URLs and categories are never touched.
  */
 if (!defined('STDERR')) define('STDERR', fopen('php://stderr', 'w'));
 require_once __DIR__ . '/../lib/attr_common.php';
-/** attributes of every group by name pair, the most used first */
-function index_all($m) {
-    $i = array();
-    foreach (rows($m, "SELECT r.attribute_id id, r.name ru, u.name uk, COALESCE(c.n,0) used FROM oc_attribute_description r JOIN oc_attribute_description u ON u.attribute_id=r.attribute_id AND u.language_id=3
-                       LEFT JOIN (SELECT attribute_id, COUNT(*) n FROM oc_product_attribute GROUP BY attribute_id) c ON c.attribute_id=r.attribute_id WHERE r.language_id=2 ORDER BY used DESC, id") as $r) { $k = attr_pair_key($r['ru'], $r['uk']); if (!isset($i[$k])) $i[$k] = (int)$r['id']; }
-    return $i;
+/** attributes by name pair, the most used first: [every group but "Дополнительные характеристики", that group alone]; an attribute of
+ *  group 0 or of a group without a name is not shown on the card, so it is never used */
+function index_all($m, $ext) {
+    $i = array(); $x = array();
+    foreach (rows($m, "SELECT r.attribute_id id, r.name ru, u.name uk, a.attribute_group_id g, COALESCE(c.n,0) used FROM oc_attribute_description r JOIN oc_attribute_description u ON u.attribute_id=r.attribute_id AND u.language_id=3 JOIN oc_attribute a ON a.attribute_id=r.attribute_id
+                       JOIN oc_attribute_group_description g ON g.attribute_group_id=a.attribute_group_id AND g.language_id=2 AND g.name<>'' LEFT JOIN (SELECT attribute_id, COUNT(*) n FROM oc_product_attribute GROUP BY attribute_id) c ON c.attribute_id=r.attribute_id WHERE r.language_id=2 ORDER BY used DESC, id") as $r) {
+        $k = attr_pair_key($r['ru'], $r['uk']); if ($ext && (int)$r['g'] === $ext) { if (!isset($x[$k])) $x[$k] = (int)$r['id']; } elseif (!isset($i[$k])) $i[$k] = (int)$r['id']; }
+    return array($i, $x);
 }
 function card_state($m, $pid) {
     $s = array('image' => rows($m, "SELECT image FROM oc_product WHERE product_id=$pid")[0]['image'], 'desc' => array());
@@ -40,15 +42,18 @@ if ($cmd === 'rollback') {
 $dir = need($o, 'save');
 if ($cmd === 'plan') {
     $IN = json_decode(file_get_contents("$dir/content.json"), true); if (!$IN) fail('no content.json');
-    $ix = index_all($m); $P = array(); $new = array(); $n = array('cards' => 0, 'texts' => 0, 'attrs add' => 0, 'attrs change' => 0, 'attrs same' => 0, 'del' => 0, 'main' => 0, 'extra' => 0);
+    list($ix, $ixe) = index_all($m, attr_group_ext($m, false)); $P = array(); $new = array(); $n = array('cards' => 0, 'texts' => 0, 'attrs add' => 0, 'attrs change' => 0, 'attrs same' => 0, 'del' => 0, 'main' => 0, 'extra' => 0);
     foreach ($IN as $pid => $c) { $pid = (int)$pid; $s = card_state($m, $pid); if (count($s['desc']) < 2) fail("$pid: no text rows");
         $cur = array(); foreach ($s['attrs'] as $r) $cur[(int)$r['attribute_id']][(int)$r['language_id']] = oc_plain($r['text']);
         $p = array('before' => $s, 'desc' => array(), 'attrs' => array(), 'del' => array(), 'main' => '', 'extra' => array()); $used = array();
-        foreach ($c['attrs'] as $a) { $k = attr_pair_key($a[0], $a[1]); $id = attr_mains_id($m, $pid, $a[0], $a[2], isset($ix[$k]) ? $ix[$k] : 0); if (!$id) $new[$k] = array($a[0], $a[1]);
-            if (isset($used[$k])) fail("$pid: $a[0] twice"); $used[$k] = 1; if (trim($a[2]) === '' || trim($a[3]) === '') fail("$pid: $a[0] empty");
+        foreach ($c['attrs'] as $a) { $k = attr_pair_key($a[0], $a[1]); $ext = isset($a[4]) && $a[4] === 'ext'; // ext: a rare parameter, its own row in the group "Дополнительные характеристики" unless the shop has the name already
+            if (isset($used[$k])) fail("$pid: $a[0] twice");
+            if ($ext) { $id = isset($ix[$k]) ? $ix[$k] : (isset($ixe[$k]) ? $ixe[$k] : 0); if (!$id) { $k = 'x|' . $k; $new[$k] = array($a[0], $a[1], 'ext'); } }
+            else { $id = attr_mains_id($m, $pid, $a[0], $a[2], isset($ix[$k]) ? $ix[$k] : 0); if (!$id) $new[$k] = array($a[0], $a[1]); }
+            $used[attr_pair_key($a[0], $a[1])] = 1; if (trim($a[2]) === '' || trim($a[3]) === '') fail("$pid: $a[0] empty");
             if ($id && isset($cur[$id][2], $cur[$id][3]) && $cur[$id][2] === $a[2] && $cur[$id][3] === $a[3]) { $n['attrs same']++; continue; }
             $n[$id && isset($cur[$id]) ? 'attrs change' : 'attrs add']++; $p['attrs'][] = array('aid' => $id, 'key' => $k, 'name' => $a[0], 'ru' => $a[2], 'uk' => $a[3]); }
-        foreach ($c['del'] as $a) { $k = attr_pair_key($a[0], $a[1]); if (isset($ix[$k], $cur[$ix[$k]])) { $p['del'][] = $ix[$k]; $n['del']++; } }
+        foreach ($c['del'] as $a) { $k = attr_pair_key($a[0], $a[1]); $d = isset($ix[$k]) ? $ix[$k] : (isset($ixe[$k]) ? $ixe[$k] : 0); if ($d && isset($cur[$d])) { $p['del'][] = $d; $n['del']++; } }
         foreach (array(2, 3) as $l) if (isset($c['desc'][$l]) && oc_plain($s['desc'][$l]) !== $c['desc'][$l]) $p['desc'][$l] = $c['desc'][$l];
         $have = $c['main'] !== '' && $c['main'] !== $s['image'] ? array() : array($s['image']); foreach ($s['images'] as $r) $have[] = $r['image'];
         if ($c['main'] !== '' && $c['main'] !== $s['image']) $p['main'] = $c['main'];
@@ -66,7 +71,7 @@ q($m, 'START TRANSACTION');
 try {
     $before = array(); foreach ($PL['cards'] as $pid => $c) { $s = card_state($m, (int)$pid); if ($s != $c['before']) throw new RuntimeException("card $pid changed after the plan"); $before[$pid] = $s; }
     $jf = "$dir/before_{$m->db_name}_" . date('Ymd_His') . '.json'; if (!file_put_contents($jf, json_encode($before, JSON_UNESCAPED_UNICODE))) throw new RuntimeException('journal not written');
-    $new = array(); foreach ($PL['new'] as $k => $a) $new[$k] = attr_create($m, $a[0], $a[1]); $n = 0;
+    $new = array(); foreach ($PL['new'] as $k => $a) $new[$k] = attr_create($m, $a[0], $a[1], isset($a[2]) && $a[2] === 'ext' ? attr_group_ext($m) : ATTR_GROUP_ID); $n = 0;
     foreach ($PL['cards'] as $pid => $c) { $pid = (int)$pid;
         foreach ($c['desc'] as $l => $h) q($m, "UPDATE oc_product_description SET description=" . e($m, oc($h)) . " WHERE product_id=$pid AND language_id=" . (int)$l);
         foreach ($c['del'] as $a) q($m, "DELETE FROM oc_product_attribute WHERE product_id=$pid AND attribute_id=" . (int)$a);

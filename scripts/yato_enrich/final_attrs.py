@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """final_attrs.py <attr_dict.tsv> <work dir> ..: maker_attrs.json + rest rows + the attributes of the card -> attrs_final.json: pid -> [[RU name, UK name, ru, uk]] and attr_plan.json: pid -> {attrs, del}.
 Same name: the maker wins, except richer clothes sizes. An old attribute goes only when it repeats a maker row (syn.tsv). A new name needs 3+ cards of all TOYA brands
-(owner's rule for YATO), rarer ones go to "Дополнительные характеристики". Prints what is lost (must be nothing) and one-language values."""
+(owner's rule for YATO), rarer ones become rows of their own (5th field 'ext') in the group "Дополнительные характеристики" (Vadym 2026-12-22,
+was one attribute holding "Имя: значение; ..."; an old such list of the card is split the same way, ext_rows.py). Prints what is lost (must be nothing) and one-language values."""
 import collections, html, json, os, re, sys
-H = os.path.dirname(os.path.abspath(__file__)); EXT = ('Дополнительные характеристики', 'Додаткові характеристики')
+H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H); import ext_rows; EXT = ext_rows.EXT
 rd = lambda f: [l.rstrip('\n').split('\t') for l in open(f, encoding='utf-8') if l.strip() and l[0] != '#']
 SHOP = {}
 for a in rd(sys.argv[1]):
@@ -68,13 +69,16 @@ rare = {k for k, c in use.items() if c < 3 and SHOP.get(k, 0) < 3}; new = {k for
 for W, X in J.items():
     F = {}; PL = {}
     for i, c in X.items():
-        a = c['attrs']; ex = [(k, a.pop(k)) for k in [k for k in a if k in rare]]
-        if ex:
-            r = '; '.join('%s: %s' % (k[0], v[0]) for k, v in ex); u = '; '.join('%s: %s' % (k[1], v[1]) for k, v in ex); o = a.get(EXT)
-            a[EXT] = [o[0] + '; ' + r, o[1] + '; ' + u] if o and r not in o[0] else [r, u]; st['rare rows'] += len(ex)
-        for k, v in a.items():
+        a = c['attrs']; ex = [(k, a.pop(k)) for k in [k for k in a if k in rare]]; st['rare rows'] += len(ex); o = a.pop(EXT, None)
+        if o:  # the old list of the card: its parameters become rows too, unless the card has the name already
+            xr = ext_rows.split(*o)
+            if xr is None: a[EXT] = o; st['old list not split'] += 1
+            else:
+                have = {k[0].lower() for k in a} | {k[0].lower() for k, v in ex}; ex += [((r[0], r[1]), r[2:4]) for r in xr if r[0].lower() not in have]; c['del_'].append(EXT); st['old list split'] += 1
+        for k, v in list(a.items()) + ex:
             if RUL.search(k[0] + v[0]) or UKL.search(k[1] + v[1]): bad.append((i, k[0], v[0][:60], v[1][:60]))
-        F[i] = [[k[0], k[1], unit(v[0]), unit(v[1]).replace("\u0440\u0456\u0436\u0443\u0447", "\u0440\u0456\u0437\u0430\u043b\u044c\u043d")] for k, v in a.items()]; PL[i] = dict(attrs=F[i], **{'del': c['del_']}); less += len(a) + len(ex) < c['n0'] - len(c['del_'])
+        uk = lambda v: unit(v).replace("\u0440\u0456\u0436\u0443\u0447", "\u0440\u0456\u0437\u0430\u043b\u044c\u043d")
+        F[i] = [[k[0], k[1], unit(v[0]), uk(v[1])] for k, v in a.items()] + [[ext_rows.short(k[0]), ext_rows.short(k[1]), unit(v[0]), uk(v[1]), 'ext'] for k, v in ex]; PL[i] = dict(attrs=F[i], **{'del': c['del_']}); less += len(F[i]) < c['n0'] - len(c['del_'])
     json.dump(F, open(W + '/attrs_final.json', 'w'), ensure_ascii=False); json.dump(PL, open(W + '/attr_plan.json', 'w'), ensure_ascii=False)
     n = [len(v) for v in F.values()]; o = [c['n0'] for c in X.values()]; print(W, len(F), 'cards; attributes', sum(o), '->', sum(n), '; without', sum(x == 0 for x in o), '->', sum(x == 0 for x in n), '; below 3', sum(x < 3 for x in n))
 print(dict(st), 'new names', len(new), 'rare', len(rare), 'cards that lose', less, 'language', len(bad)); [print('  ', *b, sep=' | ') for b in bad[:25]]

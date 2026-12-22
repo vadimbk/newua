@@ -216,9 +216,24 @@ function attr_row_defect($a) {
     return '';
 }
 
-/** Create a group-8 attribute with both names (admin form), return its id. */
-function attr_create($m, $name_ru, $name_uk) {
-    q($m, "INSERT INTO oc_attribute SET attribute_group_id=" . ATTR_GROUP_ID . ", sort_order=0");
+/** Group "Дополнительные характеристики": rare parameters of a card as a block of their own under "Характеристики"
+ *  (Vadym 2026-12-22: one row per parameter, not one attribute holding a list). Found by its RU name; created when missing
+ *  unless $create is false (read-only plan), then 0. */
+define('ATTR_EXT_GROUP', array('Дополнительные характеристики', 'Додаткові характеристики'));
+function attr_group_ext($m, $create = true) {
+    $r = rows($m, "SELECT attribute_group_id id FROM oc_attribute_group_description WHERE language_id=" . ATTR_LANG_RU . " AND name=" . e($m, ATTR_EXT_GROUP[0]) . " ORDER BY id LIMIT 1");
+    if ($r) return (int)$r[0]['id'];
+    if (!$create) return 0;
+    $s = rows($m, "SELECT MAX(sort_order) s FROM oc_attribute_group");
+    q($m, "INSERT INTO oc_attribute_group SET sort_order=" . ((int)$s[0]['s'] + 1));
+    $g = (int)$m->insert_id;
+    q($m, "INSERT INTO oc_attribute_group_description (attribute_group_id, language_id, name) VALUES ($g, " . ATTR_LANG_RU . ", " . e($m, ATTR_EXT_GROUP[0]) . "), ($g, " . ATTR_LANG_UK . ", " . e($m, ATTR_EXT_GROUP[1]) . ")");
+    return $g;
+}
+
+/** Create an attribute (group 8 unless told) with both names (admin form), return its id. */
+function attr_create($m, $name_ru, $name_uk, $group = ATTR_GROUP_ID) {
+    q($m, "INSERT INTO oc_attribute SET attribute_group_id=" . (int)$group . ", sort_order=0");
     $aid = (int)$m->insert_id;
     q($m, "INSERT INTO oc_attribute_description (attribute_id, language_id, name) VALUES
         ($aid, " . ATTR_LANG_RU . ", " . e($m, oc_fit($name_ru, 64)) . "), ($aid, " . ATTR_LANG_UK . ", " . e($m, oc_fit($name_uk, 64)) . ")");
