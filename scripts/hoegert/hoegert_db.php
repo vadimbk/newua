@@ -2,7 +2,8 @@
 /**
  * Write the HOEGERT card plan of build.py / content.py (texts RU+UK, the whole attribute set, main photo and gallery). lsphp74.
  * Made from yato_enrich/toya_enrich.php; differences: the attribute set and the gallery of a card are replaced as a whole.
- *   plan     --config=<config.php> --save=<dir>             - read only: <dir>/content.json -> plan_<db>.json, prints a summary
+ *   plan     --config=<config.php> --save=<dir> [--no-lang-complete]  - <dir>/content.json -> plan_<db>.json, prints a summary; a card with
+ *            one language row first gets the other one (lang_complete.py: size sibling, else AI Studio translation of the name), the only write
  *   apply    --config=<config.php> --save=<dir>             - one transaction, stops when a card changed since the plan; journal before_<db>_<time>.json
  *   rollback --config=<config.php> --journal=<before.json>  - texts, attributes, main photo and gallery back as they were
  * content.json: pid -> {desc: {2, 3}, attrs: [[RU name, UK name, ru, uk]], main: path below image/ ('' = keep), gallery: [paths] (null = keep)}.
@@ -40,8 +41,14 @@ if ($cmd === 'rollback') {
 $dir = need($o, 'save');
 if ($cmd === 'plan') {
     $IN = json_decode(file_get_contents("$dir/content.json"), true); if (!$IN) fail('no content.json');
+    $one = rows($m, 'SELECT product_id FROM oc_product_description WHERE language_id IN (2,3) AND product_id IN (' . implode(',', array_map('intval', array_keys($IN))) . ') GROUP BY product_id HAVING COUNT(*) < 2');
+    if ($one && !isset($o['no-lang-complete'])) {   // the missing language is made at once (Vadym 2026-12-22), not reported for later
+        say(count($one) . ' cards with one language row: lang_complete.py');
+        passthru('python3 ' . escapeshellarg(__DIR__ . '/lang_complete.py') . ' --config=' . escapeshellarg(need($o, 'config')) . ' --dir=' . escapeshellarg("$dir/lang"), $rc);
+        if ($rc) say("lang_complete.py exit $rc: the cards still without a row are defects below");
+    }
     $ix = index_all($m); $P = array(); $new = array(); $bad = array(); $n = array('cards' => 0, 'texts' => 0, 'attrs add' => 0, 'attrs change' => 0, 'attrs same' => 0, 'attrs del' => 0, 'main' => 0, 'gallery' => 0);
-    foreach ($IN as $pid => $c) { $pid = (int)$pid; $s = card_state($m, $pid); if (count($s['desc']) < 2) { $bad[] = "$pid\t-\tno description row in one language: run scripts/hoegert/ru_row_add.php auto first\t\t"; continue; }
+    foreach ($IN as $pid => $c) { $pid = (int)$pid; $s = card_state($m, $pid); if (count($s['desc']) < 2) { $bad[] = "$pid\t-\tno description row in one language: lang_complete.py did not make it (see its output)\t\t"; continue; }
         $cur = array(); foreach ($s['attrs'] as $r) $cur[(int)$r['attribute_id']][(int)$r['language_id']] = oc_plain($r['text']);
         $p = array('before' => $s, 'desc' => array(), 'attrs' => array(), 'del' => array(), 'main' => '', 'gallery' => null); $used = array(); $keep = array();
         foreach ($c['attrs'] as $a) { $k = attr_pair_key($a[0], $a[1]); $id = attr_mains_id($m, $pid, $a[0], $a[2], isset($ix[$k]) ? $ix[$k] : 0); if (!$id) $new[$k] = array($a[0], $a[1]);

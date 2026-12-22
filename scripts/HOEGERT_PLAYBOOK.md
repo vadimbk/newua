@@ -155,9 +155,13 @@ Rules: kit = eopt kit table first; pack quantity, packaging and care go to the t
 eopt ranges are series ranges or broken string min/max; attribute names go to the existing pair (canon.py).
 Name fixes (only on Vadym's order, names are never changed by the import): `lsphp74 scripts/hoegert/name_fix.php fix --config=<cfg> --tsv=scripts/hoegert/name_fix.tsv --journal=<file> [--dry-run]`
 (name + meta and SEO fields, fragment must stand once in the name; `rollback --journal=`). Wrong source values by article: scripts/hoegert/attr_fix.tsv.
-Cards with one language row: `lsphp74 scripts/hoegert/ru_row_add.php auto --config=<cfg> --journal=<file> [--dry-run]` BEFORE the dump: it finds the
-cards and a size sibling whose name, with the size replaced, is exactly the card's name, and adds the missing row and keyword (no sibling = DEFECT
-line: the name needs a translation). hoegert_db.php plan refuses such cards (defects_<db>.tsv). Attribute name fixes by exact old text:
+Cards with one language row get the other one at once (Vadym 2026-12-22): `hoegert_db.php plan` runs `scripts/hoegert/lang_complete.py`
+by itself (or run it alone: `--config=<cfg> --dir=<dir> [--dry-run]`): `ru_row_add.php auto` first takes a size sibling whose name, with the
+size replaced, is exactly the card's name; the names left are translated in ONE AI Studio request, checked (article kept, no letters of the
+other language) and written with shop meta templates and a keyword from the name. Only a failed translation leaves a defect that stops
+the plan. Wrong product URLs: `scripts/hoegert/url_fix.php fix --config=<cfg> --ids=<pids> [--force=<pids>] --journal=<f> --redirects=<f>`
+(only keywords without the card's article, -N suffixes whose base is free, --force cards); its RedirectMatch 301 lines go into
+html/.htaccess (byte-wise, mixed line endings) of both sites. Attribute name fixes by exact old text:
 `scripts/hoegert/attr_name_fix.php fix --config=<cfg> --tsv=scripts/hoegert/attr_name_fix.tsv --journal=<file>`.
 Shared EANs (2026-12-22): the feed gives one EAN to two or three articles (14 EANs). The CT 124 parser (`/opt/projects/parser/hoegert.py`) writes
 the first in-stock article under `<EAN>`, the next under `<EAN>-1` (moves when one sells out) and, since 2026-12-22, every offer also under
