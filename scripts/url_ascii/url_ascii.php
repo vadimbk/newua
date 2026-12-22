@@ -14,7 +14,7 @@ require_once __DIR__ . '/../lib/import_common.php';
 $o = opts(); $m = db_connect(need($o, 'config'));
 $MAP = array('і' => 'i', 'І' => 'i', 'ї' => 'yi', 'Ї' => 'yi', 'є' => 'ye', 'Є' => 'ye', 'ґ' => 'g', 'Ґ' => 'g', '×' => 'x', '°' => '', '²' => '2', '³' => '3',
     '¼' => '1-4', '½' => '1-2', '¾' => '3-4', "\u{2013}" => '-', "\u{2014}" => '-', "\u{a0}" => '-', "\u{201d}" => '', "\u{201c}" => '', "\u{201e}" => '',
-    "\u{2019}" => '', 'ø' => '', "\u{2300}" => '', 'ω' => 'om', 'μ' => 'mk', 'ë' => 'e', 'Ω' => 'om');
+    "\u{2019}" => '', 'ø' => '', "\u{2300}" => '', 'ω' => 'om', 'μ' => 'mk', 'ë' => 'e', 'Ω' => 'om', '~' => '-');
 function ascii_kw($k, $MAP) {
     $n = strtr($k, $MAP);
     $n = preg_replace('/[^\x00-\x7f]/u', '', $n);          // anything left that has no rule
@@ -37,14 +37,20 @@ if ($cmd === 'plan') {
     $pids = array_map(function ($r) { return (int)$r['product_id']; }, rows($m, "SELECT DISTINCT p.product_id FROM oc_seo_url s JOIN oc_product p ON s.query=CONCAT('product_id=',p.product_id) WHERE $w ORDER BY p.product_id" . (isset($o['limit']) ? ' LIMIT ' . (int)$o['limit'] : '')));
     if (!$pids) fail('nothing to do');
     $rows = rows($m, "SELECT s.seo_url_id, s.language_id, s.keyword, s.query FROM oc_seo_url s WHERE s.store_id=0 AND s.keyword REGEXP '[^ -~]' AND s.query IN (" . implode(',', array_map(function ($p) { return "'product_id=$p'"; }, $pids)) . ')');
-    $taken = array(); foreach (rows($m, 'SELECT keyword, seo_url_id FROM oc_seo_url WHERE store_id=0') as $r) $taken[mb_strtolower($r['keyword'])][] = (int)$r['seo_url_id'];
+    // a keyword is free when only rows of the same product hold it (RU and UK of one card may share one, 1341 cards do)
+    $taken = array(); foreach (rows($m, 'SELECT keyword, seo_url_id, query, language_id FROM oc_seo_url WHERE store_id=0') as $r) $taken[mb_strtolower($r['keyword'])][] = $r;
+    $busy = function ($k, $r) use (&$taken, &$used) {
+        foreach (isset($taken[$k]) ? $taken[$k] : array() as $t) if ((int)$t['seo_url_id'] !== (int)$r['seo_url_id'] && ($t['query'] !== $r['query'] || (int)$t['language_id'] === (int)$r['language_id'])) return true;
+        foreach (isset($used[$k]) ? $used[$k] : array() as $u) if ($u['query'] !== $r['query'] || $u['language_id'] === (int)$r['language_id']) return true;
+        return false;
+    };
     $P = array(); $used = array(); $suf = 0;
     foreach ($rows as $r) {
         $base = ascii_kw($r['keyword'], $MAP); if ($base === '') fail("{$r['seo_url_id']}: empty keyword from {$r['keyword']}");
         $new = $base; $i = 1;
-        while ((isset($taken[$new]) && $taken[$new] !== array((int)$r['seo_url_id'])) || isset($used[$new])) $new = $base . '-' . (++$i);
+        while ($busy($new, $r)) $new = $base . '-' . (++$i);
         if ($new !== $base) $suf++;
-        $used[$new] = 1;
+        $used[$new][] = array('query' => $r['query'], 'language_id' => (int)$r['language_id']);
         $P[] = array('seo_url_id' => (int)$r['seo_url_id'], 'language_id' => (int)$r['language_id'], 'query' => $r['query'], 'old' => $r['keyword'], 'new' => $new);
     }
     file_put_contents(need($o, 'out'), json_encode(array('db' => $m->db_name, 'rows' => $P), JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT));
@@ -59,7 +65,7 @@ try {
     foreach ($PL['rows'] as $r) {
         $cur = rows($m, 'SELECT keyword FROM oc_seo_url WHERE seo_url_id=' . (int)$r['seo_url_id'] . ' FOR UPDATE');
         if (!$cur || $cur[0]['keyword'] !== $r['old']) throw new RuntimeException("{$r['seo_url_id']} changed since the plan");
-        if (rows($m, 'SELECT 1 FROM oc_seo_url WHERE store_id=0 AND keyword=' . e($m, $r['new']) . ' AND seo_url_id<>' . (int)$r['seo_url_id'])) throw new RuntimeException("{$r['new']} is taken now");
+        if (rows($m, 'SELECT 1 FROM oc_seo_url WHERE store_id=0 AND keyword=' . e($m, $r['new']) . ' AND seo_url_id<>' . (int)$r['seo_url_id'] . ' AND (query<>' . e($m, $r['query']) . ' OR language_id=' . (int)$r['language_id'] . ')')) throw new RuntimeException("{$r['new']} is taken now");
         $J['seo'][] = array('seo_url_id' => $r['seo_url_id'], 'old' => $r['old'], 'new' => $r['new']);
         foreach (rows($m, 'SELECT seo_url_id FROM oc_seo_url_generator_redirects WHERE store_id=0 AND language_id=' . (int)$r['language_id'] . ' AND seo_url_actual=' . e($m, $r['old'])) as $x) $J['redir_moved'][] = array('id' => (int)$x['seo_url_id'], 'old' => $r['old']);
     }
