@@ -11,7 +11,8 @@
  *   - not an article of another product (name, upc, model, mpn tokens) on either DB;
  *   - not inside another GI code (GI-FSEB1240G for FSEB1240: a variant or a duplicate) - these go to the skipped list for a look.
  * Category: the approved map (--categories) first, else the vote of existing GI cards of the same feed category (one category
- * holds >= 70 %), else the item waits in new_category_todo.tsv. The brand is checked later on the supplier page (build.py): only
+ * holds >= 70 %), else the item is not imported (Vadym 2026-12-23: no existing category -> no card; listed in new_category_todo.tsv
+ * for information only). The brand is checked later on the supplier page (build.py): only
  * brands of grandinstrument.ua that already have GI cards on prod.
  *
  * Out, in <W>:

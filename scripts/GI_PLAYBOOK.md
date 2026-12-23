@@ -66,8 +66,8 @@ $PHP $G/new.php candidates --work=$W --feed=$W/gi/src/toptul_feed.xml --csv=$W/g
 Candidates = feed articles in today's CSV that are on no card of prod or ls (look-alike letters folded, also not an article of another
 product, not inside another GI code). Out: `new.json` (product_id and sku above the maximum of both DBs, price = CSV/45, stock, cost,
 category, feed names, SEO keywords, meta), `dump_new.json` (the same cards in the dump format), `new_skipped.tsv`, `new_category_todo.tsv`.
-Category: the approved map `{feed category name: category_id}` first, else the vote of existing GI cards (>= 70 %). Categories in
-`new_category_todo.tsv` need Vadym's decision (start from `save/gi_20261120/category_map.json`, it is keyed by feed category id).
+Category: the approved map `{feed category name: category_id}` first, else the vote of existing GI cards (>= 70 %). A product that
+falls into no existing category is not imported (Vadym 2026-12-23); `new_category_todo.tsv` only lists them, no question to him.
 The brand is checked in step 5 on the supplier page: `brands.tsv` (vendor slug -> manufacturer), only brands that already have GI cards.
 
 ### Step 4. Facts (supplier site, feed, toptul.com)
