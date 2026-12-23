@@ -122,7 +122,8 @@ foreach ($feed as $code => $f) {
     elseif (!empty($vote[$fc]) && reset($vote[$fc]) / array_sum($vote[$fc]) >= 0.7) { $c = (int)key($vote[$fc]); $src = 'vote ' . reset($vote[$fc]) . '/' . array_sum($vote[$fc]); }
     if (!$c) { $todo[$fc][] = $code; $skip[] = array($code, $f['vendor'], $f['name_ru'], "no category for the feed category \"$fc\""); continue; }
     foreach (array('prod', 'ls') as $env) if (empty($cat[$env][$c][3]) || !$cat[$env][$c][3][1]) { $skip[] = array($code, $f['vendor'], $f['name_ru'], "category $c missing or disabled on $env"); continue 2; }
-    $name = array(2 => mb_substr(fix_name_quotes($f['name_ru']), 0, 255), 3 => mb_substr(fix_name_quotes($f['name_uk'] !== '' ? $f['name_uk'] : $f['name_ru']), 0, 255));
+    $sp1 = function ($x) { return trim(preg_replace('/\s+/u', ' ', $x)); };   // feed names carry double spaces
+    $name = array(2 => mb_substr($sp1(fix_name_quotes($f['name_ru'])), 0, 255), 3 => mb_substr($sp1(fix_name_quotes($f['name_uk'] !== '' ? $f['name_uk'] : $f['name_ru'])), 0, 255));
     $keys = array();
     foreach (array(3 => 'sug_translit_ukr', 2 => 'sug_translit_rus') as $l => $fn) {
         $k = mb_substr(slug($name[$l], $fn), 0, 250); if ($k === '') $k = 'gi-' . mb_strtolower(preg_replace('/[^A-Za-z0-9]+/', '-', $code));

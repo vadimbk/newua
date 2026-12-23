@@ -88,7 +88,7 @@ def ruled_out(name, have):
 
 
 # a selling sentence in the value of an old text line ("... - оптимально подобраны для ...", "что позволяет ...")
-SELL = re.compile(r'(?=.{60})(.*\b(что|позволя|удобн|обеспечива|оптимальн|подходит для|для экономии|для защиты|для длительн|для надежн|для создания|для легкого|для высокой|легко чистится|сохраняет|надежно фиксир|которы[йе]))', re.I)
+SELL = re.compile(r'(?=.{60})(.*\b(что|позволя|удобн|обеспечива|оптимальн|подходит для|для экономии|для защиты|для длительн|для надежн|для создания|для легкого|для высокой|легко чистится|сохраняет|надежно фиксир|которы[йе]|для долговечн))', re.I)
 
 
 CARS = {'audi', 'skoda', 'seat', 'volkswagen', 'vw', 'bmw', 'mercedes', 'mercedes-benz', 'opel', 'ford', 'renault', 'peugeot', 'citroen', 'toyota',
@@ -349,8 +349,10 @@ for pid, c in F.items():
                 review.append((pid, c['codes'][0] if c['codes'] else '', 'conflict, supplier wins', name + ' = ' + val, r[0] + ' = ' + r[2]))
         else:
             if c.get('new'):                              # nothing to keep on a card that does not exist: write it, UK required
-                if '3' in v:
-                    attrs.append([name, v['3'][0], val, v['3'][1]])
+                un = v['3'][0] if '3' in v else OLD_UK.get(name, UKNAME.get(name, DBNAME.get(low(name))))
+                uv = v['3'][1] if '3' in v else (val if not re.search(r'[А-Яа-яЁёІіЇїЄєҐґ]', val) else OLD_UK.get(val))
+                if un and uv:                             # UK of a feed param: the GI dictionaries (new.php), else old_uk.tsv / DB pairs
+                    attrs.append([name, un, val, uv])
                 else:
                     review.append((pid, code0, 'new product: feed param without UK', name + ' = ' + val, ''))
                 continue
