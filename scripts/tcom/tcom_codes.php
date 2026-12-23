@@ -11,6 +11,9 @@
  *   unknown code   "EMT-64123"   -> the supplier code whose name is our name
  *   other goods    "EMT-7-0304A" on a card named like 7-0304 (CU, not CCA) -> the code of our name
  * A leading "1" (unhooked code, see exchange_lib parse_upc) is left alone. A code already on another card is reported, never written.
+ * Price guard (2026-12-22, card 7794183: plastic barrel coupler named like the metal coupler 1-0772): a fix to the code of another
+ * name ("unknown code", "code of other goods") is written only when supplier retail UAH / our price lies inside the 1st-99th
+ * percentile of that ratio over all cards with a plain known code in the same run; outside it goes to the report.
  * In-stock supplier codes without any card are listed for the import of new goods (new_codes.tsv).
  *
  *   plan     --config=<cfg> --out=<dir>          read only: <dir>/codes_plan.tsv, codes_report.tsv, new_codes.tsv
@@ -47,15 +50,26 @@ fclose($f);
 foreach (array(array("$base/research_20261220/site.tsv", 2), array("$base/research_20261220/tg_listing.tsv", 3)) as $src) {
     foreach (file($src[0], FILE_IGNORE_NEW_LINES) as $l) { $c = explode("\t", $l); if (isset($c[$src[1]]) && isset($sup[$c[0]]) && $sup[$c[0]] === '') $sup[$c[0]] = $c[$src[1]]; }
 }
+$rozn = array(); foreach (file("$base/research_20261220/site.tsv", FILE_IGNORE_NEW_LINES) as $l) { $c = explode("\t", $l); if (isset($c[6]) && (float)$c[6] > 0) $rozn[mb_strtoupper($c[0])] = (float)$c[6]; }
 $byname = array(); foreach ($sup as $code => $name) if ($name !== '') $byname[nkey($name)][] = $code;
 $supU = array(); foreach ($sup as $code => $x) $supU[mb_strtoupper($code)] = $code;
 
 // our cards
-$cards = rows($m, "SELECT p.product_id pid, p.upc, p.status, d.name FROM oc_product p JOIN oc_product_description d ON d.product_id=p.product_id AND d.language_id=2");
+$cards = rows($m, "SELECT p.product_id pid, p.upc, p.status, p.price, d.name FROM oc_product p JOIN oc_product_description d ON d.product_id=p.product_id AND d.language_id=2");
 $used = array();                                          // supplier code -> pids that carry it as an active token
-$tok = function ($upc) { return preg_split('/,\s+/', trim($upc)); };
+$tok = function ($upc) { return array_values(array_filter(array_map(function ($t) { return rtrim(trim($t), ','); }, preg_split('/,\s+/', trim($upc))), 'strlen')); };   // "RCS167457, EMT-12-1732A," ends with a comma
 foreach ($cards as $c) foreach ($tok($c['upc']) as $t) if (preg_match('/^EMT-(.+)$/i', trim($t), $x) && isset($supU[mb_strtoupper($x[1])])) $used[$supU[mb_strtoupper($x[1])]][] = (int)$c['pid'];
 
+// usual ratio supplier retail UAH / our price over the cards with one plain known code
+$ratios = array();
+foreach ($cards as $c) if ((float)$c['price'] > 0 && preg_match('/^EMT-([^,\s]+)$/i', trim($c['upc']), $x) && isset($rozn[mb_strtoupper($x[1])])) $ratios[] = $rozn[mb_strtoupper($x[1])] / (float)$c['price'];
+sort($ratios); $nr = count($ratios);
+$band = $nr >= 100 ? array($ratios[(int)(0.01 * ($nr - 1))], $ratios[(int)(0.99 * ($nr - 1))]) : null;
+$price_ok = function ($code, $c) use ($rozn, $band) {
+    if ($band === null || (float)$c['price'] <= 0 || !isset($rozn[mb_strtoupper($code)])) return 'no price to compare';
+    $r = $rozn[mb_strtoupper($code)] / (float)$c['price'];
+    return ($r >= $band[0] && $r <= $band[1]) ? true : sprintf('price does not fit: supplier %.2f UAH / our %.2f = %.1f, usual %.1f-%.1f', $rozn[mb_strtoupper($code)], $c['price'], $r, $band[0], $band[1]);
+};
 $plan = array(); $report = array();
 foreach ($cards as $c) {
     $pid = (int)$c['pid']; $ts = $tok($c['upc']); $new = $ts; $why = array();
@@ -67,7 +81,11 @@ foreach ($cards as $c) {
         if (preg_match('/^EMT-(.+)$/i', $t, $x)) {
             $code = isset($supU[mb_strtoupper($x[1])]) ? $supU[mb_strtoupper($x[1])] : null;
             if ($code !== null && ($own === array() || in_array($code, $own, true) || nkey($sup[$code]) === nkey($c['name']))) continue;   // known code, the name does not contradict it
-            if (count($own) === 1) { $new[$i] = 'EMT-' . $own[0]; $why[] = $code === null ? 'unknown code' : 'code of other goods (' . $code . ')'; continue; }
+            if (count($own) === 1) {
+                $pc = $price_ok($own[0], $c);
+                if ($pc !== true) { $report[] = array($pid, $c['status'], $c['upc'], $c['name'], "name equals supplier $own[0], not written: $pc"); continue; }
+                $new[$i] = 'EMT-' . $own[0]; $why[] = $code === null ? 'unknown code' : 'code of other goods (' . $code . ')'; continue;
+            }
             if ($code === null) $report[] = array($pid, $c['status'], $c['upc'], $c['name'], 'code not at the supplier, no supplier name equals ours' . (count($own) > 1 ? ' (' . implode(' ', $own) . ')' : ''));
             continue;
         }
@@ -94,6 +112,7 @@ if ($cmd === 'plan') {
     foreach ($plan as $p) foreach ($tok($p[2]) as $t) if (preg_match('/^EMT-(.+)$/', $t, $x)) $have[mb_strtoupper($x[1])] = 1;
     $nc = array(); foreach ($instock as $code => $x) if (!isset($have[mb_strtoupper($code)])) $nc[] = array($code, $sup[$code]);
     $w("$out/new_codes.tsv", array('code', 'supplier name'), $nc);
+    if ($band) say(sprintf('price ratio band %.1f-%.1f over %d cards', $band[0], $band[1], $nr));
     say($m->db_name . ': ' . count($plan) . ' codes to fix, ' . count($report) . ' to look at, ' . count($nc) . ' in-stock codes without a card');
     foreach ($plan as $p) say("  $p[0]: $p[1] -> $p[2] ($p[3])");
     exit;

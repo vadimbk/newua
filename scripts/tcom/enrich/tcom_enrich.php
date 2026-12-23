@@ -43,7 +43,7 @@ function create_product($m, $pid, $c, $mid, $desc) {
     q($m, "INSERT INTO oc_product SET product_id=$pid, model='', sku=" . e($m, $c['sku']) . ", upc=" . e($m, $c['upc']) . ", ean='', jan='', isbn='', mpn='', location='',
         quantity=" . (int)$c['quantity'] . ", stock_status_id=5, image='', manufacturer_id=$mid, shipping=1, price=" . sprintf('%.4F', $c['price']) . ",
         cost_price=" . sprintf('%.4F', $c['cost_price']) . ", points=0, tax_class_id=0, date_available=CURDATE(), weight=0, weight_class_id=1, length=0, width=0,
-        height=0, length_class_id=1, subtract=0, minimum=1, sort_order=0, status=1, date_added=NOW(), date_modified=NOW(), unixml_feed='', unixml_link='', viewed=0, oct_stickers=''");
+        height=0, length_class_id=1, subtract=0, minimum=1, sort_order=0, status=" . (isset($c['status']) ? (int)$c['status'] : 1) . ", date_added=NOW(), date_modified=NOW(), unixml_feed='', unixml_link='', viewed=0, oct_stickers=''");
     foreach (array(2, 3) as $l) {
         q($m, "INSERT INTO oc_product_description SET product_id=$pid, language_id=$l, name=" . e($m, oc($c['name'][$l])) . ", featured='', fimage='', video1='',
             html_slick_listing='', html_product_right='', html_product_tab='', tab_title='', description=" . e($m, oc($desc[$l])) . ", tag='',

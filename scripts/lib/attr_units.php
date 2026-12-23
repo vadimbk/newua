@@ -94,9 +94,12 @@ function num_norm($s) { return str_replace(array(' ', '.', "\u{2013}"), array(''
 /** Unit siblings of the DB: base key => unit class => array(ru name, uk name) of the attribute on most cards. */
 function attr_unit_siblings($m) {
     $S = array(); $best = array();
-    foreach (rows($m, "SELECT a.attribute_id id, r.name ru, u.name uk, (SELECT COUNT(*) FROM oc_product_attribute pa WHERE pa.attribute_id=a.attribute_id) used
+    // one grouped count instead of a subquery per attribute (the per-row count scanned oc_product_attribute for every attribute: minutes)
+    foreach (rows($m, "SELECT a.attribute_id id, r.name ru, u.name uk, COALESCE(c.n, 0) used
         FROM oc_attribute a JOIN oc_attribute_description r ON r.attribute_id=a.attribute_id AND r.language_id=2
-        JOIN oc_attribute_description u ON u.attribute_id=a.attribute_id AND u.language_id=3 WHERE a.attribute_group_id=8") as $r) {
+        JOIN oc_attribute_description u ON u.attribute_id=a.attribute_id AND u.language_id=3
+        LEFT JOIN (SELECT attribute_id, COUNT(*) n FROM oc_product_attribute GROUP BY attribute_id) c ON c.attribute_id=a.attribute_id
+        WHERE a.attribute_group_id=8") as $r) {
         list($br, $cr) = name_unit($r['ru'], 2); list($bu, $cu) = name_unit($r['uk'], 3);
         if ($cr === '' || $cr !== $cu) continue;
         $k = attr_key($br) . '|' . attr_loose_key($bu);

@@ -24,6 +24,9 @@ for p in sorted(glob.glob(os.path.join(OUT, '*', 'texts.json')) + glob.glob(os.p
 MAINFIX = {l.split('\t')[0]: l.rstrip('\n').split('\t')[1] for l in open(os.path.join(W, 'main_fix.tsv')) if l.strip() and not l.startswith('#')} \
     if os.path.exists(os.path.join(W, 'main_fix.tsv')) else {}
 key_of = {p: k for k, ps in S.items() for p in ps}
+CREATE = json.load(open(os.path.join(W, 'create.json'))) if os.path.exists(os.path.join(W, 'create.json')) else {}
+NEWMAIN = {l.split('\t')[0]: l.rstrip('\n').split('\t')[1] for l in open(os.path.join(W, 'new_main.tsv')) if l.strip() and not l.startswith('#')} \
+    if os.path.exists(os.path.join(W, 'new_main.tsv')) else {}           # pid -> cleaned file to use as the main photo of a new card
 TFIX = [l.rstrip('\n').split('\t')[:2] for l in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'text_fix.tsv'), encoding='utf-8')
         if not l.startswith('#') and '\t' in l]
 for v in T.values():                        # hand fixes of LLM answers (text_fix.tsv)
@@ -76,11 +79,16 @@ for pid, c in C.items():
         use = use[:1].upper() + use[1:] if use else ''
         if use and not use.endswith('.'): use += '.'
         desc[l] = add_blocks(body, l, use, c['kit'][i] if c['kit'] else ()) + pack_block(c.get('pack'), l)
+    if c.get('new') and pid not in MAINFIX and c['photos']:                    # a new card: the first cleaned photo (or new_main.tsv) is the main one
+        MAINFIX[pid] = NEWMAIN.get(pid) or c['photos'][0]
     gal = [f for f in c['photos'] if f != MAINFIX.get(pid)]                     # the cleaned main photo is not repeated in the gallery
     extra = [photo(os.path.join(ROOT, f), '%s%s_g%d.jpg' % (DIR, fn(c['code']), n + 1)) for n, f in enumerate(gal)]
     main = photo(os.path.join(ROOT, MAINFIX[pid]), '%s%s_m.jpg' % (DIR, fn(c['code']))) if pid in MAINFIX else ''
     NOATTR = re.compile(r'^(назначение|применение|комплектация|комплект поставки|в комплекте)', re.I)   # purpose and kit live in the text only
     O[pid] = {'desc': desc, 'attrs': [r[:4] for r in c['add'] if not NOATTR.match(r[0].strip())], 'del_ids': c['del'], 'main': main, 'extra': extra}
+    if c.get('new'):                                                            # new.php: the product is created by tcom_enrich.php
+        if pid not in CREATE: raise SystemExit('%s: new card without a create block (create.json of new.php)' % pid)
+        O[pid]['create'] = dict(CREATE[pid], status=1 if main else 0)          # no cleaned photo yet: created switched off
 json.dump(O, open(os.path.join(OUT, 'content.json'), 'w'), ensure_ascii=False, indent=1)
 with open(os.path.join(OUT, 'use_todo.tsv'), 'w') as g:      # purpose values without a phrase: their cards get no purpose block yet
     for x in NOUSE: g.write('\t'.join(x) + '\n')

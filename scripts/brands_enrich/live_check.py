@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """live_check.py <content.json> [...]: open every written card on ls (UK and RU, Accept text/html) and look for one new attribute
 value, the first words of a new text and the new photo files. Prints the cards where something is missing."""
-import json, sys, re, html, subprocess, concurrent.futures as cf
-H = ['-H', 'Host: ls.radio-shop.com.ua', '-H', 'Accept: text/html']
+import json, sys, re, html, subprocess, os, concurrent.futures as cf
+HOST = os.environ.get('HOST', 'ls.radio-shop.com.ua'); BASE = os.environ.get('BASE', 'https://127.0.0.1:4443')  # prod: HOST=radio-shop.com.ua BASE=https://127.0.0.1
+H = ['-H', 'Host: ' + HOST, '-H', 'Accept: text/html']
 def get(url):
-    return subprocess.run(['curl', '-sk', '-L', '--max-time', '60'] + H + ['https://127.0.0.1:4443' + url], capture_output=True, text=True).stdout
+    return subprocess.run(['curl', '-sk', '-L', '--max-time', '60'] + H + [BASE + url], capture_output=True, text=True).stdout
 def norm(s):
     return re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', s)))
 C = {}

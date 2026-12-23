@@ -22,7 +22,7 @@ for fn in sys.argv[2:]:
                      'cur_attrs': [[a[0], a[1], a[2], html.unescape(a[3]), html.unescape(a[4])] for a in c['attrs']],
                      'cat_names': CN.get(pid, [])[:80],
                      'src': {'url': f['url'], 'row': f.get('row', ''), 'specs': f.get('specs', []),
-                             'features': f.get('features', '')[:7000], 'kit_allowed': bool(f.get('kit')) or bool(f.get('kit_allowed')),
+                             'features': f.get('features', '')[:7000], 'specs_text': f.get('specs_text', '')[:7000], 'kit_allowed': bool(f.get('kit')) or bool(f.get('kit_allowed')),
                              'kit_page': f.get('kit') or f.get('kit_page') or [], 'note': f.get('why', '')}}
 json.dump(jobs, open(out_dir + '/jobs.json', 'w'), ensure_ascii=False, indent=1)
 open(out_dir + '/ids.txt', 'w').write('\n'.join(jobs) + '\n')

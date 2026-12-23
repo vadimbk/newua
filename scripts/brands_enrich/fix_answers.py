@@ -41,7 +41,14 @@ E2 = {
 # the probe count of these kits is a guess of the agent (the page gives none): no kit
 for _p in ('898290', '898293', '898289', '902254', '898301', '898300', '902252', '7793966', '902247', '902248', '902249'):
     E2.setdefault(_p, {}).setdefault('empty', []).extend(['kit_ru', 'kit_uk'])
-E = E1 if run.rstrip('/').endswith('c1') else E2
+# round 2 (c3: Daier, Mechanic, small brands from maker sites and dealers, 2026-12-22 night)
+E3 = {
+    # the agent split the card's own extra row; the 25 C of the viscosity goes into the value, not the name
+    '7806525': {'drop_attr': ['Вязкость (при 25 °C)'], 'add_attr': [['Вязкость', "В'язкість", '200 Па*с при 25 °C', '200 Па*с при 25 °C']]},
+    '898187': {'drop_attr': ['Пенетрация (консистенция), 1/10 мм']},   # 320 is not on the HY880 1 g page
+}
+E4 = {}   # c4: YIHUA factory site
+E = {'c1': E1, 'c2': E2, 'c3': E3, 'c4': E4}[os.path.basename(run.rstrip('/'))]
 out = {}
 for pid, e in E.items():
     a = json.loads(json.dumps(A[pid]))

@@ -17,7 +17,7 @@ Only empty fields are planned. Sources (all verified 2026-12-22):
        (rows with verdict "ok" only).
   HOEGERT EAN is not stored: the product controller reads it from upc (BOC-<EAN>).
 
-Usage: python3 -I build.py <export.jsonl> <out_dir> [--toya file ...] [--eopt feed.xml] [--gi-feed feed.xml] [--lechpol lechpol_ean.tsv] [--bosch bosch_ean.tsv]
+Usage: python3 -I build.py <export.jsonl> <out_dir> [--toya file ...] [--eopt feed.xml] [--gi-feed feed.xml] [--lechpol lechpol_ean.tsv] [--bosch bosch_ean.tsv] [--by-pid by_pid.tsv]
 Writes plan.tsv (product_id, field, value, source) and skipped.tsv (product_id, field, reason, detail).
 """
 import argparse
@@ -129,6 +129,23 @@ def load_bosch(path):
     return out
 
 
+def load_by_pid(path):
+    """Hand-checked maker/dealer pages: product_id, field (mpn, mpn_page or isbn), value, source.
+    mpn needs the article in the name; mpn_page is a maker catalogue article (ACTCP00001B) whose page
+    was matched to the card by hand, written without the name check."""
+    out = defaultdict(dict)
+    if not path:
+        return out
+    for line in open(path, encoding='utf-8'):
+        if line.startswith('#') or not line.strip():
+            continue
+        f = line.rstrip('\n').split('\t')
+        if f[1] not in ('mpn', 'mpn_page', 'isbn'):
+            raise SystemExit('bad by-pid line: ' + line)
+        out[f[0].strip()][f[1]] = (f[2].strip(), f[3].strip() if len(f) > 3 else 'page')
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('export')
@@ -138,6 +155,7 @@ def main():
     ap.add_argument('--gi-feed', default='')
     ap.add_argument('--lechpol', default='')
     ap.add_argument('--bosch', default='')
+    ap.add_argument('--by-pid', default='')
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
 
@@ -146,6 +164,7 @@ def main():
     gi = load_gi_feed(a.gi_feed)
     lechpol = load_lechpol(a.lechpol)
     bosch = load_bosch(a.bosch)
+    by_pid = load_by_pid(a.by_pid)
     rows = [json.loads(l) for l in open(a.export, encoding='utf-8')]
 
     plan, skipped = [], []
@@ -187,10 +206,15 @@ def main():
                 else:
                     mpn, src = code, 'upc ' + pref
                 break
+        page = by_pid.get(pid, {})
+        if not mpn and 'mpn_page' in page:
+            mpn, src = page['mpn_page'][0], page['mpn_page'][1]
+        elif not mpn and 'mpn' in page:
+            mpn, src = page['mpn'][0], page['mpn'][1]
         if mpn:
             if (r['mpn'] or '').strip():
                 skipped.append((pid, 'mpn', 'field not empty', r['mpn']))
-            elif not in_name(mpn, names):
+            elif 'mpn_page' not in page and not in_name(mpn, names):
                 skipped.append((pid, 'mpn', 'article not in name', mpn + ' | ' + names[0]))
             else:
                 plan.append((pid, 'mpn', mpn, src))
@@ -219,6 +243,8 @@ def main():
                 if m and m.group(1).upper() in bosch:
                     ean, esrc = bosch[m.group(1).upper()], 'bosch'
                     break
+        if not ean and 'isbn' in page:
+            ean, esrc = page['isbn']
         if not ean:
             e = (r['ean'] or '').strip()
             if re.fullmatch(r'\d{12,14}', e):

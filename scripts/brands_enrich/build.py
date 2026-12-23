@@ -30,6 +30,8 @@ def nfmt(x):
 
 def nums(s, conv=False):
     s = html.unescape(str(s))
+    # "10 000 циклов" is one number; not "UL1007 150mm" (a code, then a length)
+    s = re.sub(r'(?<![\w.,])\d{1,3}(?:[ \u00a0\u202f]\d{3})+(?![\d.,])', lambda m: re.sub(r'\s', '', m.group(0)), s)
     s = re.sub(r'(?<=\d),(?=\d{3}(?!\d))', '', s) if conv else s
     s = s.replace(',', '.')
     out = set()

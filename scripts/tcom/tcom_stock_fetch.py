@@ -48,8 +48,8 @@ def curl(url, jar=None, data=None, timeout=240, tries=3):
     if data is None:
         cmd += ['-L']
     else:  # without the AJAX header the site answers 301 and the change is lost
+        # Safe to repeat: a doubled add only changes the quantity, and every edit sets the exact quantity.
         cmd += ['-H', 'X-Requested-With: XMLHttpRequest', '--data-binary', '@-']
-        tries = 1
     for n in range(tries):
         p = subprocess.run(cmd + [url], input=(data or '').encode(), capture_output=True)
         if p.returncode == 0:

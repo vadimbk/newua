@@ -6,12 +6,13 @@ Sources in the fuse dir (save/tcom/fuse_20261222, built on CT 185):
 check5.json / check6.json list leftovers (logo still found, the text grid still correlating, the text lattice still repeating): skipped.
 Photos that repeat the card's current main or gallery photos (imgsim > 0.65, the current state read from the DB) or each other
 are dropped. Files go to image/catalog/product/Tcom/gal/<code>_g<n>.jpg, n after the highest existing number; nothing overwritten.
+--fuse=<dir>: another fuse dir (default save/tcom/fuse_20261222).
 --list=<tsv>: code and path of each cleaned picture instead of the sources above (originals, FLUX, grid, odd-size).
 Output <out dir>/content.json for tcom_enrich.php (photos only: no texts, no attributes) and singles.tsv (pid, code, source, file)."""
 import glob, json, os, re, subprocess, sys
 ROOT = '/var/www/ls.radio-shop.com.ua'
 sys.path.insert(0, os.path.join(ROOT, 'scripts/unit_enrich')); from imgsim import sig, sim
-W, OUT = sys.argv[1:3]; LIST = next((a.split('=', 1)[1] for a in sys.argv[3:] if a.startswith('--list=')), None); FUSE = os.path.join(ROOT, 'save/tcom/fuse_20261222'); IMG = os.path.join(ROOT, 'html/image/'); DIR = 'catalog/product/Tcom/gal/'
+W, OUT = sys.argv[1:3]; LIST = next((a.split('=', 1)[1] for a in sys.argv[3:] if a.startswith('--list=')), None); FUSE = next((a.split('=', 1)[1] for a in sys.argv[3:] if a.startswith('--fuse=')), os.path.join(ROOT, 'save/tcom/fuse_20261222')); IMG = os.path.join(ROOT, 'html/image/'); DIR = 'catalog/product/Tcom/gal/'
 os.makedirs(OUT, exist_ok=True)
 fn = lambda code: re.sub(r'[^A-Za-z0-9.+-]', '_', code)
 bad = {(d, i) for d, i, l, c in json.load(open(os.path.join(FUSE, 'check5.json'))) if l > 0 or c > .15}
