@@ -2,9 +2,11 @@
 /**
  * Technocom (upc EMT-<code>) stock: writes <base>/stock/stock.tsv (see tcom_stock_fetch.py) into oc_product.quantity.
  *
- * Writes directly, not through DMPRO: the profile EMT-8012026 zeroes every EMT card first. Only quantity and
+ * Writes directly, not through DMPRO: the profile EMT-8012026 zeroes every EMT card first. Only quantity, status and
  * date_modified change, only on cards whose whole upc is one EMT code. A quantity of 100 set by hand is replaced too
- * (Vadym 2026-12-20: "if it is EMT, take it from the site and remove 100"). Left alone and counted:
+ * (Vadym 2026-12-20: "if it is EMT, take it from the site and remove 100").
+ * A disabled card is enabled when the supplier has the goods again and the card has a main photo (Vadym 2026-12-23:
+ * cards switched off at a zero stock stayed off after the stock came back). Cards are never disabled here. Left alone and counted:
  *   composite  the upc holds another supplier's code as well
  *   unknown    the code is not on cables.kiev.ua or its stock could not be read
  *
@@ -12,7 +14,7 @@
  *   codes    --config=<cfg> --out=<file>                      EMT codes of our cards, for tcom_stock_fetch.py --codes
  *   plan     --config=<cfg> --base=save/tcom                  report only, no DB writes
  *   apply    --config=<cfg> --base=save/tcom                  plan + write, journal.json in the run dir
- *   rollback --config=<cfg> --journal=<journal.json>          restores quantity where nobody changed it since
+ *   rollback --config=<cfg> --journal=<journal.json>          restores quantity (and status) where nobody changed it since
  * Options of plan/apply: --low (only codes the supplier shows with 0-2 bars, for the runs between the daily ones),
  *   --hold=<file> (product_ids, one per line: never set to 0, a positive supplier stock is still written).
  */
@@ -26,7 +28,7 @@ $o = opts();
 /** Cards with an EMT code, each with its code (null for a composite upc). */
 function emt_cards($m) {
     $out = array();
-    foreach (rows($m, "SELECT product_id, sku, upc, quantity, status FROM oc_product WHERE upc LIKE '%EMT%'") as $r) {
+    foreach (rows($m, "SELECT product_id, sku, upc, quantity, status, image FROM oc_product WHERE upc LIKE '%EMT%'") as $r) {
         $u = mb_strtoupper(trim($r['upc']));
         $r['code'] = preg_match('/^EMT-(\d{1,3}-[^,;\s]+)$/u', $u, $x) ? $x[1] : null;
         $out[(int)$r['product_id']] = $r;
@@ -66,13 +68,19 @@ function make_plan($m, $stock, $low, $hold = array()) {
             elseif ($new === 0 && isset($hold[$id])) $why = 'hold';
             else $why = 'write';
         }
-        if ($why === 'write') $todo[$id] = array('upc' => $c['upc'], 'old' => $old, 'new' => $new);
+        // enable: the supplier has the goods, the card is off and has a main photo (a card without a photo stays off)
+        $en = ($why === 'write' || $why === 'same') && (int)$c['status'] === 0 && $new > 0 && trim((string)$c['image']) !== '';
+        if ($why === 'write' || $en) $todo[$id] = array('upc' => $c['upc'], 'old' => $old, 'new' => $new) + ($en ? array('status_old' => 0, 'status_new' => 1) : array());
         else $n[$why]++;
-        $report[] = array($why, $id, $c['sku'], trim($c['upc']), $c['status'], $old, $new, $s ? $s['bars'] : '', $s ? $s['source'] : '');
+        $report[] = array($why . ($en ? '+enable' : ''), $id, $c['sku'], trim($c['upc']), $c['status'], $old, $new, $s ? $s['bars'] : '', $s ? $s['source'] : '');
     }
-    $z = $b = $c2 = 0;
-    foreach ($todo as $t) { if ($t['old'] > 0 && $t['new'] === 0) $z++; elseif ($t['old'] <= 0 && $t['new'] > 0) $b++; else $c2++; }
-    say('EMT cards: ' . count($cards) . '; to write: ' . count($todo) . " (in stock -> 0: $z, 0 -> in stock: $b, only the number: $c2)");
+    $z = $b = $c2 = $e = 0;
+    foreach ($todo as $t) {
+        if (isset($t['status_new'])) $e++;
+        if ($t['old'] === $t['new']) continue;
+        if ($t['old'] > 0 && $t['new'] === 0) $z++; elseif ($t['old'] <= 0 && $t['new'] > 0) $b++; else $c2++;
+    }
+    say('EMT cards: ' . count($cards) . '; to write: ' . count($todo) . " (in stock -> 0: $z, 0 -> in stock: $b, only the number: $c2; enabled: $e)");
     say('left alone: ' . implode(', ', array_map(function ($k) use ($n) { return "$k {$n[$k]}"; }, array_keys($n))));
     return array($todo, $z, $report);
 }
@@ -84,14 +92,16 @@ function save_report($file, $report) {
     fclose($f);
 }
 
-/** Set quantities in one transaction; $from/$to name the journal fields. Returns ids skipped because the card changed. */
+/** Set quantities (and status where the item carries status_old/status_new) in one transaction; $from/$to name the
+ * journal fields ('old'/'new'). Returns ids skipped because the card changed. */
 function write_qty($m, $items, $from, $to) {
     $skipped = array();
     q($m, 'START TRANSACTION');
     try {
         foreach ($items as $id => $t) {
-            q($m, 'UPDATE oc_product SET quantity=' . (int)$t[$to] . ', date_modified=NOW() WHERE product_id=' . (int)$id
-                . ' AND quantity=' . (int)$t[$from] . ' AND upc=' . e($m, $t['upc']));
+            $st = isset($t['status_' . $from], $t['status_' . $to]) ? array((int)$t['status_' . $from], (int)$t['status_' . $to]) : null;
+            q($m, 'UPDATE oc_product SET quantity=' . (int)$t[$to] . ($st ? ', status=' . $st[1] : '') . ', date_modified=NOW() WHERE product_id=' . (int)$id
+                . ' AND quantity=' . (int)$t[$from] . ' AND upc=' . e($m, $t['upc']) . ($st ? ' AND status=' . $st[0] : ''));
             if ($m->affected_rows !== 1) $skipped[] = $id;
         }
         q($m, 'COMMIT');
@@ -106,8 +116,11 @@ function write_qty($m, $items, $from, $to) {
 function verify_qty($m, $items, $to, $skipped) {
     $bad = array();
     foreach (array_chunk(array_keys($items), 500) as $ids)
-        foreach (rows($m, 'SELECT product_id, quantity FROM oc_product WHERE product_id IN (' . implode(',', $ids) . ')') as $r)
-            if ((int)$r['quantity'] !== (int)$items[$r['product_id']][$to] && !in_array((int)$r['product_id'], $skipped, true)) $bad[] = $r['product_id'];
+        foreach (rows($m, 'SELECT product_id, quantity, status FROM oc_product WHERE product_id IN (' . implode(',', $ids) . ')') as $r) {
+            $t = $items[$r['product_id']];
+            $differs = (int)$r['quantity'] !== (int)$t[$to] || (isset($t['status_' . $to]) && (int)$r['status'] !== (int)$t['status_' . $to]);
+            if ($differs && !in_array((int)$r['product_id'], $skipped, true)) $bad[] = $r['product_id'];
+        }
     if ($bad) fail(count($bad) . ' cards differ after the write: ' . implode(',', array_slice($bad, 0, 20)));
 }
 
