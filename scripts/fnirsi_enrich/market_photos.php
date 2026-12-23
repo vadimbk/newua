@@ -4,7 +4,9 @@
  * и маркетплейсов"). Table market_photos.tsv: pid, main|extra, image path, source name; files in save/fnirsi_20261222/img/market/.
  * "main" replaces the main photo (7793739: the old main is the same shot with a supplier watermark, so it is not kept);
  * "extra" rows go to the gallery after the present ones. Files are copied into <shop>/html/image. lsphp74.
- *   market_photos.php <shop root> <journal dir> [apply]      rollback: market_photos.php <shop root> --rollback=<journal>
+ *   market_photos.php <shop root> <journal dir> [apply] [--table=<tsv in this dir>]   rollback: market_photos.php <shop root> --rollback=<journal>
+ * market_photos2.tsv (2026-12-23 "ставь цвета c cn. и картинки"): fnirsi.cn photos of FAM-02 and FNB38 (other colour / revision than the
+ * card's own photo) and the red-board GM328 photos from Yandex Images; the card's own main photo stays.
  */
 $root = rtrim($argv[1], '/'); require "$root/html/config.php";
 $m = new mysqli(DB_HOSTNAME, DB_USERNAME, DB_PASSWORD, DB_DATABASE, DB_PORT); $m->set_charset('utf8');
@@ -16,8 +18,9 @@ if (isset($argv[2]) && strpos($argv[2], '--rollback=') === 0) {
     if ($J['new_ids']) $m->query('DELETE FROM oc_product_image WHERE product_image_id IN (' . implode(',', array_map('intval', $J['new_ids'])) . ')');
     $m->commit(); exit("rolled back\n");
 }
-$dir = $argv[2]; $go = isset($argv[3]) && $argv[3] === 'apply';
-$rows = array_map(function ($l) { return explode("\t", rtrim($l, "\n")); }, file(__DIR__ . '/market_photos.tsv'));
+$dir = $argv[2]; $go = in_array('apply', $argv, true); $table = 'market_photos.tsv';
+foreach ($argv as $a) if (strpos($a, '--table=') === 0) $table = basename(substr($a, 8));
+$rows = array_map(function ($l) { return explode("\t", rtrim($l, "\n")); }, file(__DIR__ . '/' . $table));
 foreach ($rows as $r) if (!is_file("$src/" . basename($r[2]))) exit("missing file {$r[2]}\n");
 $J = array('db' => DB_DATABASE, 'main' => array(), 'new_ids' => array());
 foreach ($rows as $r) { $p = (int)$r[0]; if (!isset($J['main'][$p])) $J['main'][$p] = $m->query("SELECT image FROM oc_product WHERE product_id=$p")->fetch_row()[0]; }
@@ -26,7 +29,7 @@ foreach ($rows as $r) {
     if ($go && !is_file($dst) && !copy("$src/" . basename($r[2]), $dst)) exit("copy failed $dst\n");
 }
 if (!$go) exit(count($rows) . " photos (dry run)\n");
-$jf = "$dir/market_photos_" . DB_DATABASE . '_' . date('Ymd_His') . '.json';
+$jf = "$dir/" . basename($table, '.tsv') . '_' . DB_DATABASE . '_' . date('Ymd_His') . '.json';
 if (!file_put_contents($jf, json_encode($J))) exit("journal not written\n");
 $m->begin_transaction();
 foreach ($rows as $r) {
