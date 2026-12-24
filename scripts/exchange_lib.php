@@ -294,6 +294,112 @@ function ex_status_row($oid, $h) {
     );
 }
 
+// Public URL of a file path relative to the site root; spaces and non-ASCII bytes are encoded.
+function ex_url($path) {
+    return SITE_URL . preg_replace_callback('~[^A-Za-z0-9/._\~!$&\'()*+,;=:@-]~', function ($m) {
+        return rawurlencode($m[0]);
+    }, ltrim($path, '/'));
+}
+
+// src/href value from a description -> absolute https URL. A value that is already a URL is only escaped.
+function ex_abs_url($u) {
+    $u = trim($u);
+    if ($u === '' || $u[0] === '#' || preg_match('~^(data|mailto|tel|javascript):~i', $u)) return $u;
+    if (strpos($u, '//') === 0) $u = 'https:' . $u;
+    elseif (!preg_match('~^https?://~i', $u)) $u = SITE_URL . preg_replace('~^(\.{0,2}/)+~', '', $u);
+    return preg_replace_callback('~[^\x21-\x7E]|%(?![0-9A-Fa-f]{2})~', function ($m) {
+        return rawurlencode($m[0]);
+    }, $u);
+}
+
+// <iframe> -> a plain link (Odoo drops iframes); YouTube embeds become watch links.
+function ex_iframe_link($src, $title) {
+    $src = ex_abs_url(html_entity_decode($src, ENT_QUOTES, 'UTF-8'));
+    if (preg_match('~youtube(?:-nocookie)?\.com/embed/([\w-]+)~i', $src, $m)) $src = 'https://www.youtube.com/watch?v=' . $m[1];
+    if (!preg_match('~^https?://~i', $src)) return '';
+    return '<a href="' . htmlspecialchars($src, ENT_QUOTES, 'UTF-8') . '">' . $title . '</a>';
+}
+
+// Stored site HTML (plain or entity-escaped) -> clean HTML in one line, no style/script/iframe/comments.
+function ex_clean_html($h, $video_title) {
+    $h = dec($h);
+    $h = preg_replace('~<!--.*?-->~su', '', $h);
+    $h = preg_replace('~<(style|script)\b[^>]*>.*?</\1\s*>~isu', '', $h);
+    $h = preg_replace_callback('~<iframe\b([^>]*)>(?:.*?</iframe\s*>)?~isu', function ($m) use ($video_title) {
+        return preg_match('~\bsrc\s*=\s*(["\'])(.*?)\1~is', $m[1], $s) ? ex_iframe_link($s[2], $video_title) : '';
+    }, $h);
+    $h = preg_replace('~</?o:p\b[^>]*>~iu', '', $h);
+    $h = preg_replace_callback('~(<(?:img|a)\b[^>]*?\s(?:src|href)\s*=\s*)(["\'])(.*?)\2~isu', function ($m) {
+        $u = ex_abs_url(html_entity_decode($m[3], ENT_QUOTES, 'UTF-8'));
+        return $m[1] . '"' . htmlspecialchars($u, ENT_QUOTES, 'UTF-8') . '"';
+    }, $h);
+    $h = preg_replace('~[\x00-\x1F\x7F]+~', ' ', $h);
+    $h = trim(preg_replace('~ {2,}~', ' ', $h));
+    // Text without any tag gets its paragraph.
+    return $h !== '' && strpos($h, '<') === false ? '<p>' . $h . '</p>' : $h;
+}
+
+// Attribute name or value -> escaped plain text; "<0,5" stays, real tags go.
+function ex_attr_text($t) {
+    $t = preg_replace('~<br\s*/?>|[\r\n]+~iu', '; ', trim(dec($t)));
+    $t = preg_replace('~</?[a-z][^<>]*>~iu', '', $t);
+    return htmlspecialchars(trim(preg_replace('~[\x00-\x20]+~', ' ', $t), ' ;'), ENT_NOQUOTES, 'UTF-8');
+}
+
+/**
+ * payload.description of the given products: product_id => array('uk' => html, 'ru' => html).
+ * One HTML string per language: description, then attributes as a list (groups and order as on
+ * the product page), then the extra tab "Video" as a link. A language with no text is left out.
+ */
+function ex_descriptions($in) {
+    $heads = array('uk' => 'Характеристики', 'ru' => 'Характеристики');
+    $video = array('uk' => 'Відео', 'ru' => 'Видео');
+    $html = array();
+    foreach (q("SELECT d.product_id, l.code, d.description FROM oc_product_description d JOIN oc_language l USING(language_id)
+                WHERE d.product_id IN ($in)") as $r) {
+        $lang = substr($r['code'], 0, 2);
+        $html[(int)$r['product_id']][$lang] = ex_clean_html($r['description'], $video[$lang]);
+    }
+    $attrs = array();
+    foreach (q("SELECT pa.product_id, l.code, gd.name grp, ad.name, pa.text
+                FROM oc_product_attribute pa
+                JOIN oc_language l ON l.language_id = pa.language_id
+                JOIN oc_attribute a ON a.attribute_id = pa.attribute_id
+                JOIN oc_attribute_group g ON g.attribute_group_id = a.attribute_group_id
+                JOIN oc_attribute_group_description gd ON gd.attribute_group_id = g.attribute_group_id AND gd.language_id = pa.language_id
+                JOIN oc_attribute_description ad ON ad.attribute_id = a.attribute_id AND ad.language_id = pa.language_id
+                WHERE pa.product_id IN ($in)
+                ORDER BY pa.product_id, g.sort_order, gd.name, a.sort_order, ad.name") as $r) {
+        $text = ex_attr_text($r['text']);
+        if ($text === '') continue;
+        $attrs[(int)$r['product_id']][substr($r['code'], 0, 2)][ex_attr_text($r['grp'])][] =
+            '<li><strong>' . rtrim(ex_attr_text($r['name']), ': ') . ':</strong> ' . $text . '</li>';
+    }
+    foreach ($attrs as $pid => $langs) {
+        foreach ($langs as $lang => $groups) {
+            $out = '<h2>' . $heads[$lang] . '</h2>';
+            foreach ($groups as $name => $items) {
+                if ($name !== $heads[$lang]) $out .= '<h3>' . $name . '</h3>';
+                $out .= '<ul>' . implode('', $items) . '</ul>';
+            }
+            $html[$pid][$lang] = (isset($html[$pid][$lang]) ? $html[$pid][$lang] : '') . $out;
+        }
+    }
+    foreach (q("SELECT t.product_id, l.code, t.text FROM oc_oct_product_extra_tabs t
+                JOIN oc_oct_extra_tabs e ON e.extra_tab_id = t.extra_tab_id AND e.status = 1
+                JOIN oc_language l ON l.language_id = t.language_id
+                WHERE t.product_id IN ($in) ORDER BY t.product_id, e.sort_order") as $r) {
+        $lang = substr($r['code'], 0, 2);
+        $tab = ex_clean_html($r['text'], $video[$lang]);
+        if (trim(strip_tags($tab)) === '') continue;
+        $pid = (int)$r['product_id'];
+        $html[$pid][$lang] = (isset($html[$pid][$lang]) ? $html[$pid][$lang] : '')
+            . (preg_match('~^<(p|div|h\d|ul)\b~i', $tab) ? $tab : '<p>' . $tab . '</p>');
+    }
+    foreach ($html as $pid => $langs) $html[$pid] = array_filter($langs, 'strlen');
+    return $html;
+}
+
 /**
  * Rows for `products`, version 1, for the given product ids.
  * Returns array(rows, number of ids not found in oc_product).
@@ -308,6 +414,7 @@ function ex_build_products($pids) {
         foreach (q("SELECT d.product_id, l.code, d.name FROM oc_product_description d JOIN oc_language l USING(language_id) WHERE d.product_id IN ($in)") as $r) {
             $names[(int)$r['product_id']][substr($r['code'], 0, 2)] = dec($r['name']);
         }
+        $descriptions = ex_descriptions($in);
         $cats = array();
         foreach (q("SELECT pc.product_id, pc.category_id, cd.name FROM oc_product_to_category pc
                     JOIN oc_category_description cd ON cd.category_id = pc.category_id AND cd.language_id = " . LANG_UK . "
@@ -320,7 +427,7 @@ function ex_build_products($pids) {
         }
         $imgs = array();
         foreach (q("SELECT product_id, image FROM oc_product_image WHERE product_id IN ($in) ORDER BY product_id, sort_order") as $r) {
-            if ($r['image'] !== '') $imgs[(int)$r['product_id']][] = SITE_URL . 'image/' . $r['image'];
+            if ($r['image'] !== '') $imgs[(int)$r['product_id']][] = ex_url('image/' . $r['image']);
         }
         $found = array();
         foreach (q("SELECT p.*, m.name manufacturer, ss.name stock_status FROM oc_product p
@@ -332,13 +439,14 @@ function ex_build_products($pids) {
             $codes = parse_upc($p['upc']);
             $unh = false;
             foreach ($codes as $c) $unh = $unh || $c['unhooked'];
-            $images = $p['image'] !== '' ? array(SITE_URL . 'image/' . $p['image']) : array();
+            $images = $p['image'] !== '' ? array(ex_url('image/' . $p['image'])) : array();
             if (isset($imgs[$pid])) $images = array_merge($images, $imgs[$pid]);
             $payload = array(
                 'source' => 'radio-shop', 'product_id' => $pid, 'sku' => $p['sku'], 'model' => $p['model'],
                 'status' => (bool)$p['status'], 'deleted' => false,
                 'upc_raw' => $p['upc'], 'upc' => $codes, 'multi_supplier' => count($codes) > 1, 'unhooked' => $unh,
                 'name' => isset($names[$pid]) ? $names[$pid] : (object)array(),
+                'description' => !empty($descriptions[$pid]) ? $descriptions[$pid] : (object)array(),
                 'manufacturer' => dec($p['manufacturer']),
                 'categories' => isset($cats[$pid]) ? $cats[$pid] : array(),
                 'price_usd' => round((float)$p['price'], 4), 'price_uah' => uah($p['price'], $uah_rate),
