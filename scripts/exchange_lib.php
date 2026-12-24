@@ -1,6 +1,6 @@
 <?php
 /**
- * Shared code of the Odoo exchange scripts (exchange_backfill.php, exchange_writer.php).
+ * Shared code of the Odoo exchange scripts (exchange_backfill.php, exchange_writer.php, exchange_sync.php).
  *
  * Builds order, order history and product rows in the format of schema `exchange`
  * (see docs/odoo/exchange_schema_draft.sql) from the OpenCart DB. Rows are returned as PHP
@@ -112,6 +112,39 @@ function phone($t) {
 function uah($usd, $rate) {
     global $uah_decimals;
     return round((float)$usd * $rate, $uah_decimals);
+}
+
+/**
+ * Supplier feed CSV -> rows for `supplier_feeds` (supplier_sku, price_uah, purchase_uah, stock, vat).
+ * stock: no column in the feed -> null (in stock, quantity unknown); empty value -> 0.
+ * Throws when the feed cannot be downloaded in full or has no sku/price columns.
+ */
+function ex_fetch_feed($feed) {
+    $ctx = stream_context_create(array('http' => array('timeout' => 60)));
+    $body = @file_get_contents(FEEDS_URL . $feed . '.csv', false, $ctx);
+    if ($body === false) throw new RuntimeException("feed $feed fetch failed");
+    foreach ($http_response_header as $h) {
+        if (preg_match('/^content-length:\s*(\d+)/i', $h, $m) && (int)$m[1] !== strlen($body)) {
+            throw new RuntimeException("feed $feed is incomplete: " . strlen($body) . " of {$m[1]} bytes");
+        }
+    }
+    $lines = preg_split('/\r\n|\n|\r/', trim($body));
+    $head = str_getcsv(array_shift($lines), ';');
+    if (!in_array('sku', $head) || !in_array('price', $head)) throw new RuntimeException("feed $feed has no sku/price columns");
+    $has_stock = in_array('stock', $head);
+    $rows = array();
+    foreach ($lines as $l) {
+        $r = @array_combine($head, str_getcsv($l, ';'));
+        if (!$r || trim($r['sku']) === '' || isset($rows[trim($r['sku'])])) continue;
+        $sku = trim($r['sku']);
+        $rows[$sku] = array(
+            'supplier_sku' => $sku, 'price_uah' => round((float)$r['price'], 2),
+            'purchase_uah' => isset($r['purchase']) && (float)$r['purchase'] > 0 ? round((float)$r['purchase'], 2) : null,
+            'stock' => $has_stock ? (int)$r['stock'] : null,
+            'vat' => strtolower(trim($r['vat'])) === 'true',
+        );
+    }
+    return array_values($rows);
 }
 
 function ex_json($a) {
@@ -369,7 +402,7 @@ function ex_descriptions($in) {
                 JOIN oc_attribute_group_description gd ON gd.attribute_group_id = g.attribute_group_id AND gd.language_id = pa.language_id
                 JOIN oc_attribute_description ad ON ad.attribute_id = a.attribute_id AND ad.language_id = pa.language_id
                 WHERE pa.product_id IN ($in)
-                ORDER BY pa.product_id, g.sort_order, gd.name, a.sort_order, ad.name") as $r) {
+                ORDER BY pa.product_id, g.sort_order, gd.name, a.sort_order, ad.name, a.attribute_id") as $r) {
         $text = ex_attr_text($r['text']);
         if ($text === '') continue;
         $attrs[(int)$r['product_id']][substr($r['code'], 0, 2)][ex_attr_text($r['grp'])][] =
@@ -388,7 +421,7 @@ function ex_descriptions($in) {
     foreach (q("SELECT t.product_id, l.code, t.text FROM oc_oct_product_extra_tabs t
                 JOIN oc_oct_extra_tabs e ON e.extra_tab_id = t.extra_tab_id AND e.status = 1
                 JOIN oc_language l ON l.language_id = t.language_id
-                WHERE t.product_id IN ($in) ORDER BY t.product_id, e.sort_order") as $r) {
+                WHERE t.product_id IN ($in) ORDER BY t.product_id, e.sort_order, e.extra_tab_id") as $r) {
         $lang = substr($r['code'], 0, 2);
         $tab = ex_clean_html($r['text'], $video[$lang]);
         if (trim(strip_tags($tab)) === '') continue;
@@ -418,7 +451,7 @@ function ex_build_products($pids) {
         $cats = array();
         foreach (q("SELECT pc.product_id, pc.category_id, cd.name FROM oc_product_to_category pc
                     JOIN oc_category_description cd ON cd.category_id = pc.category_id AND cd.language_id = " . LANG_UK . "
-                    WHERE pc.product_id IN ($in)") as $r) {
+                    WHERE pc.product_id IN ($in) ORDER BY pc.product_id, pc.category_id") as $r) {
             $cats[(int)$r['product_id']][] = array('category_id' => (int)$r['category_id'], 'name' => dec($r['name']));
         }
         $urls = array();
@@ -426,7 +459,7 @@ function ex_build_products($pids) {
             $urls[(int)substr($r['query'], 11)] = SITE_URL . $r['keyword'];
         }
         $imgs = array();
-        foreach (q("SELECT product_id, image FROM oc_product_image WHERE product_id IN ($in) ORDER BY product_id, sort_order") as $r) {
+        foreach (q("SELECT product_id, image FROM oc_product_image WHERE product_id IN ($in) ORDER BY product_id, sort_order, product_image_id") as $r) {
             if ($r['image'] !== '') $imgs[(int)$r['product_id']][] = ex_url('image/' . $r['image']);
         }
         $found = array();

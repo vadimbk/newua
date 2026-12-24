@@ -132,29 +132,13 @@ foreach ($SUPPLIERS as $prefix => $s) {
         $supplier_rows[] = array(pg($prefix), pg($s[0]), pg($s[1]), 'NULL', pg($s[3]), 100, pg($s[4]), pg($s[5]), 'NULL', 'NULL', 'NULL');
         continue;
     }
-    $body = @file_get_contents(FEEDS_URL . $s[2] . '.csv');
-    if ($body === false) {
-        fwrite(STDERR, "feed {$s[2]} fetch failed\n");
-        exit(1);
+    $feed = ex_fetch_feed($s[2]);
+    foreach ($feed as $r) {
+        $feed_rows[] = array(pg($prefix), pg($r['supplier_sku']), pg($r['price_uah']), pg($r['purchase_uah']),
+            pg($r['stock']), pg($r['vat']), pg($now));
     }
-    $lines = preg_split('/\r\n|\n|\r/', trim($body));
-    $head = str_getcsv(array_shift($lines), ';');
-    $has_stock = in_array('stock', $head);
-    $seen = array();
-    foreach ($lines as $l) {
-        $r = @array_combine($head, str_getcsv($l, ';'));
-        if (!$r || trim($r['sku']) === '' || isset($seen[trim($r['sku'])])) continue;
-        $sku = trim($r['sku']);
-        $seen[$sku] = true;
-        $purchase = isset($r['purchase']) && (float)$r['purchase'] > 0 ? round((float)$r['purchase'], 2) : null;
-        $feed_rows[] = array(
-            pg($prefix), pg($sku), pg(round((float)$r['price'], 2)), pg($purchase),
-            $has_stock ? (int)$r['stock'] : 'NULL',
-            pg(strtolower(trim($r['vat'])) === 'true'), pg($now),
-        );
-    }
-    $stats['feeds'][$prefix] = count($seen);
-    $supplier_rows[] = array(pg($prefix), pg($s[0]), pg($s[1]), pg($s[2] . '.csv'), pg($s[3]), 100, pg($s[4]), pg($s[5]), pg($now), pg($now), count($seen));
+    $stats['feeds'][$prefix] = count($feed);
+    $supplier_rows[] = array(pg($prefix), pg($s[0]), pg($s[1]), pg($s[2] . '.csv'), pg($s[3]), 100, pg($s[4]), pg($s[5]), pg($now), pg($now), count($feed));
 }
 
 // --- Leads (samples) -------------------------------------------------------

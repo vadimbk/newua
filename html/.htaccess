@@ -1,5 +1,7 @@
 <IfModule Litespeed>
 RewriteEngine On
+# Supplier import logs are private
+RewriteRule ^image/ocext_log/ - [F,L]
 
 
 # Serve static files directly (bypass PHP)
