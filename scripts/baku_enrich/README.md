@@ -15,3 +15,7 @@ Source traps: maker tables are copied between models (BK-2000 60 W, BA-222); bak
 Meter limits come from the panel photo (A830L 600 V/10 A, BA-890D, BA-28, BA-18B 10 A, BK-890B 750 V AC), not from the old card.
 
 Prod: the same `content.json` with `--config=<prod config> --save=<work>/prod`, journal `prod/before_radioshop_20261223_163103.json`; cache purge in 6 parts, two at a time; SalesDrive by `salesdrive_push.php --no-price`.
+
+Cleaned 2026-12-25: `save/baku_20261223` keeps the rollback journals, `content.json`, `fixes.json`, `check.tsv`, photo lists, dealer facts and mpn plans.
+Downloaded pages, raw photos, contact sheets and dumps are deleted, so steps 1-5 and `sheet.py` need a new download. New facts now come from the
+supercatalog: `scripts/SUPERCATALOG_PLAYBOOK.md`.

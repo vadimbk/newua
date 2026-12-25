@@ -25,97 +25,17 @@ API description: CT 108 `/opt/tools/docs/api.md`; a new or poor brand is fixed t
 
 ## 3. Match the cards
 
-Read-only client. Save the two blocks to the work folder as `shop.php` and `sc.py`.
-
-```php
-<?php
-// shop.php <config.php> <brand>: read only, cards of a brand as JSON
-require $argv[1];
-$m = new mysqli(DB_HOSTNAME, DB_USERNAME, DB_PASSWORD, DB_DATABASE, (int)DB_PORT); $m->set_charset('utf8mb4');
-$b = $m->real_escape_string($argv[2]);
-$r = $m->query("SELECT p.product_id, b.name brand, p.mpn, p.isbn, p.upc, p.status, p.quantity, d.name FROM oc_product p JOIN oc_manufacturer b ON b.manufacturer_id=p.manufacturer_id JOIN oc_product_description d ON d.product_id=p.product_id AND d.language_id=3 WHERE b.name='$b' ORDER BY p.product_id");
-if (!$r) { fwrite(fopen('php://stderr', 'w'), $m->error . "\n"); exit(1); }
-echo json_encode($r->fetch_all(MYSQLI_ASSOC), JSON_UNESCAPED_UNICODE);
-```
-
-```python
-#!/usr/bin/env python3
-"""sc.py match <dir> <brand code>   shop.json -> links.tsv (sure pairs) + review.tsv (a person decides)
-sc.py pull <dir>                 links.tsv -> cards.json (uk, ru, en, de) + lang.tsv (what has to be translated)
-sc.py changes <dir>              links.tsv against the live versions -> changed.txt
-sc.py new <dir> <brand code> [after id]   products of the brand added after that id -> new.tsv, prints the id for the next time
-sc.py glossary <dir>             checked terms -> glossary.tsv (term, kind, uk, ru)"""
-import collections, json, sys, urllib.request
-ENV = '/var/www/ls.radio-shop.com.ua/.env'; API = 'http://10.100.0.108:8080/v1/'
-KEY = next(l.split('=', 1)[1].strip().strip('"\'') for l in open(ENV) if l.startswith('TOOLBASE_API_KEY='))
-def call(path, data=None):
-    q = urllib.request.Request(API + path, None if data is None else json.dumps(data).encode(), {'Authorization': 'Bearer ' + KEY, 'Content-Type': 'application/json'})
-    return json.load(urllib.request.urlopen(q, timeout=90))   # any error stops the run, nothing is guessed
-def parts(x, n): return [x[i:i + n] for i in range(0, len(x), n)]
-def links(d): return [l.rstrip('\n').split('\t') for l in open(d + '/links.tsv')]
-cmd, d = sys.argv[1:3]
-if cmd == 'match':
-    shop = json.load(open(d + '/shop.json')); ask = []; sure = []; review = []
-    for c in shop:
-        i = {k: v for k, v in {'brand': sys.argv[3], 'ean': c['isbn'], 'article': c['mpn'], 'model': c['mpn']}.items() if v}
-        if len(i) > 1: ask.append((c, i))
-        else: review.append((c, 'no mpn and no EAN', []))
-    res = [r for p in parts(ask, 500) for r in call('match', {'items': [i for _, i in p]})['results']]
-    for (c, i), r in zip(ask, res):
-        k = r['candidates']; by = k[0]['matched_by'] if k else []
-        code = any(x.startswith(('article', 'model')) for x in by)
-        if not k: review.append((c, 'not in the catalogue', k))
-        elif len(k) > 1: review.append((c, 'several candidates', k))
-        elif 'article' in i and not code: review.append((c, 'EAN fits, article differs', k))
-        else: sure.append((c, k[0]))
-    n = collections.Counter(k['id'] for _, k in sure)
-    review += [(c, 'one product on several cards', [k]) for c, k in sure if n[k['id']] > 1]
-    sure = [(c, k) for c, k in sure if n[k['id']] == 1]
-    with open(d + '/links.tsv', 'w') as f:
-        for c, k in sure: print(c['product_id'], k['id'], '', k['article'] or '', c['name'], sep='\t', file=f)
-    with open(d + '/review.tsv', 'w') as f:
-        for c, why, k in review: print(c['product_id'], c['quantity'], why, c['mpn'], c['name'], '; '.join('%s %s' % (x['id'], x['article']) for x in k), sep='\t', file=f)
-    print('cards', len(shop), 'sure', len(sure), 'review', dict(collections.Counter(w for _, w, _ in review)))
-elif cmd == 'pull':
-    L = links(d); C = {}; gone = []
-    for p in parts([int(x[1]) for x in L], 100):
-        r = call('products', {'ids': p, 'langs': ['uk', 'ru', 'en', 'de']}); C.update((x['id'], x) for x in r['products']); gone += r['missing']
-    json.dump(C, open(d + '/cards.json', 'w'), ensure_ascii=False, indent=1)
-    with open(d + '/links.tsv', 'w') as f:
-        for x in L: x[2] = C[int(x[1])]['version'] if int(x[1]) in C else x[2]; print(*x, sep='\t', file=f)
-    n = collections.Counter()
-    with open(d + '/lang.tsv', 'w') as f:
-        for x in L:
-            t = C.get(int(x[1]), {}).get('texts', {})
-            for field in ('description', 'params'):
-                src = next((l for l in ('en', 'de', 'uk', 'ru') if t.get(l, {}).get(field)), None)
-                for l in ('uk', 'ru'):
-                    s = 'official' if t.get(l, {}).get(field) and not t[l]['translated_from'] else 'translated' if t.get(l, {}).get(field) else 'from ' + src if src else 'no source'
-                    n[field, l, s] += 1; print(x[0], x[1], field, l, s, sep='\t', file=f)
-    print('cards', len(C), 'missing', gone); [print(*k, v) for k, v in sorted(n.items())]
-elif cmd == 'changes':
-    L = links(d); V = {}; gone = []
-    for p in parts([int(x[1]) for x in L], 500): r = call('versions', {'ids': p}); V.update(r['versions']); gone += r['missing']
-    ch = [x for x in L if x[1] in V and V[x[1]] != x[2]]
-    open(d + '/changed.txt', 'w').write(''.join('%s\t%s\n' % (x[0], x[1]) for x in ch)); print('linked', len(L), 'changed', len(ch), 'missing', gone)
-elif cmd == 'new':
-    after = int(sys.argv[4]) if len(sys.argv) > 4 else 0; page = after; P = []
-    while page is not None: r = call('brands/%s/products?after=%d' % (sys.argv[3], page)); P += r['products']; page = r['next']
-    with open(d + '/new.tsv', 'w') as f:
-        for p in P: print(p['id'], p['article'] or '', p['kind'] or '', p['created'], p['name'] or '', sep='\t', file=f)
-    print('new', len(P), 'next time after', max([p['id'] for p in P] + [after]))
-elif cmd == 'glossary':
-    T = call('glossary')['terms']
-    with open(d + '/glossary.tsv', 'w') as f:
-        for x in T: print(x['term'], x['kind'], x['texts'].get('uk', ''), x['texts'].get('ru', ''), sep='\t', file=f)
-    print('terms', len(T))
-```
+Tools, all in git: `scripts/supercatalog/shop.php` (cards of a brand, read only) and `sc.py` (API client: `match`, `pull`, `changes`, `new`, `glossary`).
 
 ```bash
-R=/var/www/ls.radio-shop.com.ua; W=$R/save/supercatalog_baku_$(date +%Y%m%d); PHP=/usr/local/lsws/lsphp74/bin/php
-$PHP $W/shop.php /var/www/radio-shop.com.ua/html/config.php BAKU > $W/shop.json    # prod: the real stock
-python3 $W/sc.py match $W baku
+cd /var/www/ls.radio-shop.com.ua; B=baku; NAME=BAKU; MID=44      # catalogue code, brand name and manufacturer_id of the shop
+S=scripts/supercatalog; W=save/supercatalog_${B}_$(date +%Y%m%d); PHP=/usr/local/lsws/lsphp74/bin/php
+LS=html/config.php; R=/var/www/radio-shop.com.ua; PR=$R/html/config.php; mkdir -p $W/ls $W/prod
+$PHP $S/shop.php $PR $NAME > $W/shop.json    # prod: the real stock
+python3 $S/sc.py match $W $B
 ```
+
+These variables are used in every command below.
 
 Reading the result:
 - `links.tsv`: product_id, catalogue id, version, article, name. Look through the names once.
@@ -127,7 +47,7 @@ Reading the result:
 
 ## 4. Take the cards, later only the changes
 
-`python3 $W/sc.py pull $W` writes `cards.json` and fills the versions. Then copy `links.tsv` to `scripts/supercatalog/links_<brand>.tsv`.
+`python3 $S/sc.py pull $W` writes `cards.json` and fills the versions. Then copy `links.tsv` to `scripts/supercatalog/links_<brand>.tsv`.
 
 Refresh: put that file into a new work folder as `links.tsv`, run `changes`. It changes nothing in the shop. Pull only the pairs of
 `changed.txt` and compare with the previous `cards.json`: only the fields that differ go on. The version does not depend on `langs`.
@@ -147,7 +67,10 @@ number in the address. Originals reach several MB, they are never put into the s
 | `from uk` / `from ru` | the maker's text exists only in the other shop language: translate from it |
 | `no source` | nothing to translate: the card keeps its text, nothing is invented |
 
-BOSCH has official uk and ru for almost every linked card; BAKU is English only, so every text and parameter needs translation.
+BOSCH has official uk and ru for almost every linked card; BAKU is English only.
+
+**First look at what the card already has.** A card with full uk and ru texts is not translated again: only facts it lacks are taken. Of the 98 linked
+BAKU cards none needed a translated text on 2026-12-25.
 
 Translate as little as possible, in this order:
 1. **Parameter names**: the RU/UK attribute pair the shop already uses (`attrs_dump.php`), then the glossary, only then a translation.
@@ -156,7 +79,7 @@ Translate as little as possible, in this order:
    self-contained prompt, the glossary `term` rows that occur in the texts, lines `id<TAB>text`, answer `id<TAB>uk<TAB>ru`.
    AI Studio busy: do not wait, take the fallback named in the approved plan.
 
-Glossary (common for all brands; kinds: `name`, `value` = the whole string, `term` = a word inside a text): `python3 $W/sc.py glossary $W`.
+Glossary (common for all brands; kinds: `name`, `value` = the whole string, `term` = a word inside a text): `python3 $S/sc.py glossary $W`.
 Compare names without letter case. On 2026-12-25 it has 95 terms and covers 22 of the 244 parameter names of the linked BAKU cards (125 of 575 rows).
 
 Check the answer by script and by reading, one pass, fixes by hand:
@@ -186,29 +109,55 @@ model, logos, text in Chinese and near-duplicates. Then as in `baku_enrich/photo
 
 ## 8. Write to ls
 
-Copy the scripts of the last brand (`scripts/baku_enrich`) and change the brand first: `manufacturer_id=44` in dump/slugs, `M_44` in purge.py, photo folder.
+First time for a brand: copy `scripts/baku_enrich/{dump,attrs_dump,slugs,baku_enrich}.php` and `purge.py` to `scripts/<brand>_enrich`, change
+`manufacturer_id=44` / `M_44` and the photo folder. `E` is that folder.
 
-1. `dump.php`, `attrs_dump.php` -> dump of ls and of prod **before the first write** (needed again in step 9).
-2. `content.json` (pid -> desc, attrs, del, main, extra) with the checks of `content.py`; read a sample of whole cards yourself.
-3. `baku_enrich.php plan` -> show the owner: number of cards, texts, attributes, photos, conflicts, some finished cards. **Wait for the yes.**
-4. `apply` (one transaction, journal, stops if a card changed since the plan), then identifiers by `scripts/gtin_mpn/apply.php`.
-5. Read back from the DB, `purge.py` (LSCache), `live_check.py`: RU and UK pages, always with `text/html` in Accept.
+```bash
+E=scripts/baku_enrich
+$PHP $E/dump.php $LS > $W/ls/dump.json;   $PHP $E/attrs_dump.php $LS > $W/ls/attrs.json
+$PHP $E/dump.php $PR > $W/prod/dump.json; $PHP $E/attrs_dump.php $PR > $W/prod/attrs.json
+python3 $S/baku_facts.py $W $W/ls/dump.json $W/ls/attrs.json $W/ls      # content.json + photos; copy the script for another brand
+$PHP $E/baku_enrich.php plan --config=$LS --save=$W/ls                  # "attrs change" and "del" must be 0 when only adding
+```
+
+Show the owner: number of cards, texts, attributes, photos, new attribute names, values that disagree. **Wait for the yes.** Then:
+
+```bash
+$PHP $E/baku_enrich.php apply --config=$LS --save=$W/ls                 # one transaction, journal before_*.json, reads everything back
+$PHP $E/slugs.php $LS > $W/ls/slugs.tsv
+python3 -c "import json,sys; w=sys.argv[1]; c=json.load(open(w+'/content.json')); json.dump(list(c),open(w+'/pids.json','w')); open(w+'/ids.txt','w').write(','.join(c)); open(w+'/slugs.txt','w').write('\n'.join(k for p,l,k in (x.rstrip('\n').split('\t') for x in open(w+'/slugs.tsv')) if p in c))" $W/ls
+for k in 0 1; do nice -n 19 python3 $E/purge.py cache $W/ls/pids.json $W/ls/slugs.txt delete $k/2 & done; wait
+python3 $S/live_check.py $W/ls ls                                       # every card, RU and UK, expected "0 with remarks"
+```
+
+New mpn / EAN go separately by `scripts/gtin_mpn/apply.php`.
 
 ## 9. Prod and SalesDrive
 
-1. Compare prod with the first prod dump; cards edited there meanwhile are merged by hand.
-2. Copy the photos, then `plan` / `apply` with the prod config. Attributes go by the RU+UK name pair, never by id.
-3. Before **every** prod write check the clock: no writes from :15 to :30 at 08, 12, 16 and 20 h (supplier crons).
-4. Purge in parallel parts, live check on prod.
-5. `scripts/salesdrive_push.php --root=/var/www/radio-shop.com.ua --ids=... --no-price`: dry run, then `--send`. Disabled cards are skipped.
-6. Commit only the own files, save the new `links_<brand>.tsv`.
+Each of the two needs the owner's yes. Before **every** prod write look at the clock: no writes from :15 to :30 at 08, 12, 16 and 20 h (supplier crons).
 
-Undo: `baku_enrich.php rollback --config=... --journal=<before_*.json>`.
+```bash
+python3 $S/baku_facts.py $W $W/prod/dump.json $W/prod/attrs.json $W/prod     # from the prod dump: prod may hold other markup
+cp -n html/image/catalog/product/baku/m/*_sc*.jpg $R/html/image/catalog/product/baku/m/
+$PHP $E/baku_enrich.php plan --config=$PR --save=$W/prod; date
+$PHP $E/baku_enrich.php apply --config=$PR --save=$W/prod
+$PHP $E/slugs.php $PR > $W/prod/slugs.tsv      # then the python3 -c line of step 8 with $W/prod
+for r in 0 2 4; do for k in $r $((r+1)); do nice -n 19 python3 $E/purge.py $R/cache $W/prod/pids.json $W/prod/slugs.txt delete $k/6 & done; wait; done
+python3 $S/live_check.py $W/prod prod
+$PHP scripts/salesdrive_push.php --root=$R --ids=$(cat $W/prod/ids.txt) --no-price          # dry run; the same with --send after the yes
+```
+
+Attributes go by the RU+UK name pair, never by id. Disabled cards are skipped by SalesDrive.
+
+Undo: `$PHP $E/baku_enrich.php rollback --config=... --journal=<before_*.json>`, then purge again.
+
+Finish: copy `links.tsv` to `$S/links_$B.tsv`, commit only the own files, clean the work folder. Keep `links.tsv`, `review.tsv`, `cards.json` (base for the
+next `changes`), `content.json`, the journals; delete raw photos, dumps, plans, slugs.
 
 ## 10. New goods
 
 The API knows no price or stock, so a card is created **only for goods of a supplier's feed**, never from the catalogue alone.
-`sc.py new $W <brand> <after id>` shows what the catalogue has got since the last time. Use it to match again the cards of `review.tsv` and to
+`python3 $S/sc.py new $W $B <after id>` shows what the catalogue has got since the last time. Use it to match again the cards of `review.tsv` and to
 ask the suppliers for goods the shop does not sell; keep the printed id in the first line of the work notes. BAKU: 430 products, BOSCH: 33609.
 
 1. Feed rows in stock that the shop does not have (by upc = prefix + supplier code; also by mpn and EAN, so that no second card appears).
@@ -226,13 +175,12 @@ ask the suppliers for goods the shop does not sell; keep the printed id in the f
 | Brand | Cards | Sure | Review | Languages of the sure ones |
 |---|---|---|---|---|
 | BOSCH | 563 | 559 | 4 | params uk+ru official 558; description official uk 520, ru 532; to translate uk 34, ru 22; no source 5 |
-| BAKU | 209 | 98 | 111 (83 in stock): 65 without mpn, 46 not in the catalogue | English only: 72 descriptions and 87 parameter sets to translate; 26 have no description |
+| BAKU | 209 | 98 | 111 (83 in stock): 65 without mpn, 46 not in the catalogue | English only (72 descriptions, 87 parameter sets); the cards have their own uk+ru texts |
 
 BAKU, 2026-12-25, ls + prod: the 98 sure cards already had full RU+UK texts, so nothing was translated. Only facts and photos the cards did not have:
-32 cards, 63 attribute rows, 5 texts (RU+UK), 14 photos; the other 66 stay. SalesDrive: not sent yet.
+32 cards, 63 attribute rows, 5 texts (RU+UK), 14 photos; the other 66 stay. SalesDrive: 32 sent without prices.
 
-- Tools: `scripts/supercatalog/baku_facts.py` (additions only, stops when the card already has the attribute), then `baku_enrich.php plan|apply`, `purge.py`,
-  `scripts/supercatalog/live_check.py <dir> ls|prod`. Links: `scripts/supercatalog/links_baku.tsv`.
+- `baku_facts.py` only adds: it stops when the card already has the attribute.
 - Build `content.json` for ls and for prod separately, each from its own fresh dump: a card saved in the prod admin has other markup.
 - The admin editor stores the apostrophe as `&#39;`; put a plain apostrophe before the write, else the read-back of `apply` stops and rolls back.
 - A value that disagrees with the card is listed for the owner, the card keeps its own.
