@@ -124,6 +124,9 @@ foreach (rows($dev, "SELECT p.product_id, p.manufacturer_id, p.upc, d.name FROM 
 $brands = array(); foreach (rows($dev, 'SELECT manufacturer_id, name FROM oc_manufacturer') as $r) $brands[$r['manufacturer_id']] = oc_plain($r['name']);
 
 $dump = array(); $create = array(); $report = array(array('code', 'reason', 'supplier name'));
+// upc codes are Latin only (2026-12-29): supplier data typed with a Cyrillic letter ("5-0115А") is found by the Latin code too
+require_once __DIR__ . '/../../lib/upc_lat.php';
+foreach (array('site', 'prices', 'pages', 'stock', 'group') as $v) foreach ($$v as $k => $x) { $l = look_lat((string)$k); if (!isset(${$v}[$l])) ${$v}[$l] = $x; }
 foreach ($codes as $code) {
     $cu = mb_strtoupper($code); $sname = isset($site[$cu]) ? $site[$cu][2] : '';
     $no = function ($why) use (&$report, $code, $sname) { $report[] = array($code, $why, $sname); };
@@ -169,10 +172,10 @@ foreach ($codes as $code) {
         $taken[$k] = true; $kw[$l] = $k;
     }
     $pid = ++$id;
-    $dump[$pid] = array('product_id' => (string)$pid, 'manufacturer_id' => (string)$mid, 'sku' => (string)($sku + 1), 'upc' => "EMT-$code", 'status' => '1',
+    $dump[$pid] = array('product_id' => (string)$pid, 'manufacturer_id' => (string)$mid, 'sku' => (string)($sku + 1), 'upc' => 'EMT-' . look_lat($code), 'status' => '1',
         'quantity' => (string)max(0, $stock[$cu] ?? 0), 'image' => '', 'name' => array('2' => $p['name_ru'], '3' => $p['name_uk']),
         'desc' => array('2' => '', '3' => ''), 'images' => array(), 'attrs' => array(), 'new' => 1);
-    $create[$pid] = array('sku' => (string)++$sku, 'upc' => "EMT-$code", 'quantity' => max(0, $stock[$cu] ?? 0), 'price' => price_usd($usd),
+    $create[$pid] = array('sku' => (string)++$sku, 'upc' => 'EMT-' . look_lat($code), 'quantity' => max(0, $stock[$cu] ?? 0), 'price' => price_usd($usd),
         'cost_price' => 0, 'usd' => $usd, 'name' => array('2' => $p['name_ru'], '3' => $p['name_uk']),
         'meta_title' => array('2' => '', '3' => ''), 'meta_description' => array('2' => '', '3' => ''),
         'keyword' => $kw, 'category_id' => $cid, 'category' => array('2' => $cats[$dev->db_name][$cid][2][0], '3' => $cats[$dev->db_name][$cid][3][0] ?? ''),

@@ -28,6 +28,7 @@ mysqli_report(MYSQLI_REPORT_OFF);
 $o = opts(); $cmd = $o['_cmd'];
 $m = db_connect(need($o, 'config'), $cmd === 'plan');
 $base = __DIR__ . '/../../save/tcom';
+require_once __DIR__ . '/../lib/upc_lat.php';   // supplier codes with a Cyrillic letter are compared and written in Latin (2026-12-29)
 
 function nkey($s) { return preg_replace('/[^\p{L}\p{N}]+/u', '', mb_strtolower(str_replace(array('ё', 'Ё'), 'е', html_entity_decode(html_entity_decode($s, ENT_QUOTES, 'UTF-8'), ENT_QUOTES, 'UTF-8')))); }
 
@@ -45,12 +46,12 @@ if ($cmd === 'rollback') {
 // supplier list
 $sup = array(); $instock = array();
 $f = fopen("$base/stock/stock.tsv", 'r'); fgetcsv($f, 0, "\t");
-while (($r = fgetcsv($f, 0, "\t")) !== false) { if (count($r) < 2) continue; $sup[$r[0]] = ''; if ((int)$r[1] > 0) $instock[$r[0]] = 1; }
+while (($r = fgetcsv($f, 0, "\t")) !== false) { if (count($r) < 2) continue; $r[0] = look_lat($r[0]); $sup[$r[0]] = ''; if ((int)$r[1] > 0) $instock[$r[0]] = 1; }
 fclose($f);
 foreach (array(array("$base/research_20261220/site.tsv", 2), array("$base/research_20261220/tg_listing.tsv", 3)) as $src) {
-    foreach (file($src[0], FILE_IGNORE_NEW_LINES) as $l) { $c = explode("\t", $l); if (isset($c[$src[1]]) && isset($sup[$c[0]]) && $sup[$c[0]] === '') $sup[$c[0]] = $c[$src[1]]; }
+    foreach (file($src[0], FILE_IGNORE_NEW_LINES) as $l) { $c = explode("\t", $l); $c[0] = look_lat($c[0]); if (isset($c[$src[1]]) && isset($sup[$c[0]]) && $sup[$c[0]] === '') $sup[$c[0]] = $c[$src[1]]; }
 }
-$rozn = array(); foreach (file("$base/research_20261220/site.tsv", FILE_IGNORE_NEW_LINES) as $l) { $c = explode("\t", $l); if (isset($c[6]) && (float)$c[6] > 0) $rozn[mb_strtoupper($c[0])] = (float)$c[6]; }
+$rozn = array(); foreach (file("$base/research_20261220/site.tsv", FILE_IGNORE_NEW_LINES) as $l) { $c = explode("\t", $l); if (isset($c[6]) && (float)$c[6] > 0) $rozn[look_lat(mb_strtoupper($c[0]))] = (float)$c[6]; }
 $byname = array(); foreach ($sup as $code => $name) if ($name !== '') $byname[nkey($name)][] = $code;
 $supU = array(); foreach ($sup as $code => $x) $supU[mb_strtoupper($code)] = $code;
 

@@ -19,6 +19,7 @@
  *   --hold=<file> (product_ids, one per line: never set to 0, a positive supplier stock is still written).
  */
 require __DIR__ . '/../lib/import_common.php';
+require_once __DIR__ . '/../lib/upc_lat.php';
 
 
 error_reporting(E_ALL);
@@ -50,6 +51,8 @@ function read_stock($base) {
     }
     if (!$in) fail('stock.tsv has nothing in stock, it was not read properly');
     say(sprintf('stock.tsv: %d codes, %d in stock, %.1f h old', count($s), $in, $age));
+    // our upc codes are Latin only (2026-12-29), the supplier types some codes with a Cyrillic letter ("5-0115А"): found by the Latin form too
+    foreach ($s as $c => $v) { $l = look_lat((string)$c); if (!isset($s[$l])) $s[$l] = $v; }
     return $s;
 }
 
