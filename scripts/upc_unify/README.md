@@ -15,6 +15,14 @@ A leading `1` marks a code unhooked from the feed and stays. Several codes stay 
 - ls and prod 2026-12-29: upc widened to varchar(63), 812 codes written on prod (`apply --all --allow-dup`, Anna reviewed every row).
   Journals `journal_ls_5.json`, `journal_prod.json`, backups `backup_ls.tsv`, `backup_prod.tsv`.
 - SalesDrive: 812 barcodes sent with `salesdrive_push.php --barcode-only`. A rollback on the site needs the old barcodes sent again.
+- 2026-12-30: 58 bare prefixes without an article got the dash (`GL-` 25, `LP-` 20, `TME-` 9, `GI-` 4), ls, prod and SalesDrive barcodes;
+  journals in `save/upc_dash_20261230/`.
+  Then bare `EMT-` 7, `RM-` 6, `ALLS-` 1 and 12 `DVS-` -> `DVS`, journals in `save/upc_dash2_20261230/`.
+- 2026-12-30: `FLUS-` 41, `AKFIX-` 6, journals in `save/upc_dash3_20261230/`. Two Bosch codes became `1B-`, not `B-`: they are in no
+  Bosch price, and the Bosch import zeroes the stock of every `B-%` card before each run.
+- 2026-12-30: duplicate and empty SKUs fixed, 7 cards got 68176-68182, journals in `save/sku_dups_20261230/`.
+- 2026-12-30: 16 ProWest lights `LL-<model>` became `PW-LL-<model>` (LL is part of the model), journals in `save/upc_ll_20261230/`.
+- 2026-12-30: 197 bare `1A` became `1A-` on ls and prod, journals in `save/upc_1a_20261230/`; SalesDrive barcodes sent.
 
 ## Next run
 
