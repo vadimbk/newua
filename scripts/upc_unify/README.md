@@ -23,6 +23,12 @@ A leading `1` marks a code unhooked from the feed and stays. Several codes stay 
 - 2026-12-30: duplicate and empty SKUs fixed, 7 cards got 68176-68182, journals in `save/sku_dups_20261230/`.
 - 2026-12-30: 16 ProWest lights `LL-<model>` became `PW-LL-<model>` (LL is part of the model), journals in `save/upc_ll_20261230/`.
 - 2026-12-30: 197 bare `1A` became `1A-` on ls and prod, journals in `save/upc_1a_20261230/`; SalesDrive barcodes sent.
+- 2026-12-30: spaces inside 220 `PW-` codes became dashes (the ProWest price writes them with a space: `ZD37 40W` -> `PW-ZD37-40W`), 6 cards with two
+  codes and no comma fixed; journals in `save/upc_space_20261230/`. Spaces in `GI-` and `BOC-` codes stay: the imports match by the exact code.
+- 2026-12-30: `Zhongdi` added to the upc of every card of the brand (Zhongdi is a direct supplier now), journals in `save/upc_zhongdi_20261230/`.
+  Their stock is not updated by feeds any more (Anna's decision). It stands last (`EMT-13-1063, Zhongdi`), but first on cards with an RCS code
+  (`Zhongdi, RCS123628`): the RCS import zeroes every upc that starts with `RCS` and then finds a card by the exact code only.
+- 2026-12-30: 12 ZD cards moved from the ProWest brand to Zhongdi, `Zhongdi` added to their upc, journals in `save/zhongdi_brand_20261230/`.
 
 ## Next run
 
