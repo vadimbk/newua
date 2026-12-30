@@ -372,7 +372,7 @@ class ModelCatalogProduct extends Model {
 		}
 		
 						if (!empty($data['filter_upc'])) {
-			$sql .= " AND p.upc LIKE '" . $this->db->escape($data['filter_upc']) . "%'";
+			$sql .= " AND p.upc LIKE '" . $this->db->escape(str_replace('\\', '\\\\', $data['filter_upc'])) . "%'";
 		}
 
 		if (!empty($data['filter_price'])) {
@@ -444,7 +444,7 @@ class ModelCatalogProduct extends Model {
 		}
 		
 						if (!empty($data['filter_upc'])) {
-			$sql .= " AND p.upc LIKE '" . $this->db->escape($data['filter_upc']) . "%'";
+			$sql .= " AND p.upc LIKE '" . $this->db->escape(str_replace('\\', '\\\\', $data['filter_upc'])) . "%'";
 		}
 
 		if (!empty($data['filter_price'])) {
@@ -727,7 +727,7 @@ class ModelCatalogProduct extends Model {
 		}
 		
 				if (!empty($data['filter_upc'])) {
-			$sql .= " AND p.upc LIKE '" . $this->db->escape($data['filter_upc']) . "%'";
+			$sql .= " AND p.upc LIKE '" . $this->db->escape(str_replace('\\', '\\\\', $data['filter_upc'])) . "%'";
 		}
 		
 				if (!empty($data['filter_sku'])) {
